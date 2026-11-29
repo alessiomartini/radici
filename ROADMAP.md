@@ -18,6 +18,9 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Catalogo, calendario degli ultimi 30 giorni, tema chiaro/scuro, feedback
 - [ ] Tre settimane di uso quotidiano, poi rivedere limiti (5 nuove/giorno, 1 grande) e formato delle carte
 - [ ] Ampliare il pilota a ~15 carte per campo (meccanica: trasformazioni canoniche, corpo rigido, variabili azione-angolo; complessa: Laurent e singolarità, prolungamento analitico, mappe conformi)
+- [ ] Approfondimenti: o una spiegazione completa o un link (es. Wikipedia), mai a metà (nota dal sito, 2026-11-28, su `cm-hj`)
+- [ ] Dopo le domande di teoria/definizioni, brevi esercizi per fissare i concetti (nota dal sito, 2026-11-28)
+- [ ] Nei temi matematici, dire esplicitamente quali strutture servono e come si usano (insieme, topologia, metrica, forma simplettica, fibrato vettoriale, connessione, G-struttura su fibrato principale...) (nota dal sito, 2026-11-26, su `ca-olomorfa`)
 
 ## Catalogo
 - [ ] Elenco dei fondamentali per ogni corso della sezione Education del sito personale (bachelor, master, seminari)
@@ -25,6 +28,8 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [ ] Teoremi portanti di ogni campo matematico (perché il campo esiste), con albero dei prerequisiti
 - [ ] Argomenti nuovi dalla lista di studio: RMT, meccanica statistica fuori equilibrio e grandi deviazioni, informazione classica e quantistica, caos, complessità, teoria dei giochi / economia / finanza
 - [ ] Carte ponte esplicite: Wick ⇔ Isserlis, QFT euclidea ⇔ meccanica statistica, Langevin ⇔ MSRJD
+- [ ] Elettromagnetismo (quando ci sarà): una domanda sull'espansione in multipoli (nota dal sito, 2026-11-28)
+- [ ] Equazioni differenziali (quando ci saranno): ripasso delle tecniche di soluzione, serie di potenze, teoria di (Sturm-)Liouville, ecc. (nota dal sito, 2026-11-28)
 
 ## Idee
 - [ ] Vista "connessioni": grafo dei campi e dei ponti fra carte
@@ -32,6 +37,16 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [ ] Ottimizzare i parametri FSRS sul mio storico dopo qualche centinaio di voti
 - [ ] Modalità per ambiti nuovi (storia, economia...): prima esempi svolti, poi richiamo
 - [ ] Import dei mazzi di `anki-decks` per avere tutto in un posto
+- Domande dalle note del sito (2026-11-26/28), da usare per approfondimenti o carte nuove:
+  - [ ] `cm-ciclica`: la coordinata ciclica è Noether per una simmetria interna (nel target space)? Questi termini hanno senso anche in meccanica classica o solo in QFT?
+  - [ ] `cm-azione`: fuori da R^n serve una metrica nell'integrale (√−g)? Con base 1d forse no; collegare con varietà differenziabili e fibrati: L vive sul fibrato tangente (con metrica), H sul cotangente (con forma simplettica)?
+  - [ ] `cm-el`: Eulero-Lagrange su una varietà generica con topologia non banale, e con L che dipende da derivate più alte di q
+  - [ ] `cm-noether`: simmetrie spaziali; le trasformazioni agiscono sullo spazio delle funzioni o sulle coordinate? Particella vincolata sulla sfera: servono fibrati e almeno due carte?
+  - [ ] `cm-legendre`: capire meglio la trasformata di Legendre: significato geometrico (curva definita dalle tangenti), Legendre-Fenchel per funzioni non convesse, termodinamica (U, H, F, G), grandi deviazioni; nella derivazione fatta mancava la dipendenza dal tempo
+  - [ ] `cm-poisson`: intuizione (non solo derivazione dalla forma simplettica) del perché {f, g} dà la variazione di f lungo il campo hamiltoniano di g; legame con algebre e gruppi di Lie, campi invarianti a sinistra?
+  - [ ] `ca-olomorfa`: C = R^2 con una struttura complessa in più? Olomorfa = differenziabile in modo compatibile con la struttura complessa?
+  - [ ] `ca-cerchio`: ricordare perché si può deformare liberamente il contorno di integrazione
+  - [ ] `ca-cr`: evidenziare le semplificazioni della derivazione 2; ripasso dell'algebra di Virasoro (connessione apprezzata)
 
 ## Decisioni e cose provate
 - Niente Anki a parte: il sito fa anche la ripetizione spaziata, ma lo scheduler è la libreria ufficiale `ts-fsrs` (non riscritto a mano).
@@ -41,4 +56,5 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Soluzioni da confrontare invece della correzione di Claude: costa troppo uso ogni giorno.
 
 ## Log
+- 2026-11-29: 14 note dal sito portate nel ROADMAP (approfondimenti completi o link, esercizi brevi, strutture matematiche esplicite, multipoli, tecniche per EDO, domande sulle carte)
 - 2026-11-21: progetto avviato; pilota con FSRS, sessione, catalogo e 19 carte (meccanica classica, analisi complessa); pubblicato su GitHub Pages con progressi nel browser
