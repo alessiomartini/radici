@@ -11,7 +11,7 @@ Sito: https://alessiomartini.github.io/radici/ (GitHub Pages, statico, nessun bu
 python -m http.server 8770
 ```
 
-Poi apri http://localhost:8770. Controllo del contenuto: `python check.py` (YAML valido, id unici, prerequisiti esistenti).
+Poi apri http://localhost:8770. Controllo del contenuto: `python check.py` (YAML valido, id unici, prerequisiti esistenti, traduzioni allineate all'italiano).
 
 ## Come funziona
 
@@ -30,8 +30,12 @@ aiuta soprattutto in matematica (Brunmair & Richter 2019).
 
 ## Dati
 
-- `content/*.yaml`: le carte, una lista per campo. È la fonte di verità; un file nuovo va aggiunto anche a `CONTENT` in `app.js`
-  (e si alza `VERSION` quando cambia il contenuto).
+- `content/<lingua>/*.yaml`: le carte, una lista per campo. L'italiano (`content/it/`) è la fonte di verità; un file nuovo va aggiunto
+  anche a `CONTENT` in `app.js` (e si alza `VERSION` quando cambia il contenuto).
+- Lingue: italiano e inglese (selettore in alto, salvato in `localStorage` `radici-lang`; di default la lingua del browser, altrimenti inglese).
+  I progressi sono legati all'id, quindi valgono in tutte le lingue. **Aggiungere una lingua** (es. spagnolo): copiare `content/it/`
+  in `content/es/` e tradurre i testi (id, ordine, `kind`, `prereq` e matematica restano identici), poi aggiungere un blocco `es` al
+  dizionario `T` in `app.js`. `python check.py` segnala ogni differenza di struttura o di formule.
 - Progressi (stato FSRS di ogni carta + log di ogni voto): in `localStorage` del browser, chiave `radici-state`. Restano solo su quel
   browser: **Esporta** scarica un backup JSON, **Importa** lo ripristina. Se l'ultimo backup ha più di 7 giorni, la barra in alto lo dice.
 
@@ -40,7 +44,7 @@ aiuta soprattutto in matematica (Brunmair & Richter 2019).
 ```yaml
 - id: cm-el                 # stabile per sempre: lo storico è legato all'id
   field: Meccanica classica
-  kind: derivazione         # definizione | proposizione | formula | teorema | derivazione
+  kind: derivazione         # definizione | proposizione | formula | teorema | derivazione (in italiano in tutte le lingue)
   title: Equazioni di Eulero-Lagrange
   prereq: [cm-azione]       # id che devono essere già visti
   prompt: Deriva ...        # testo con matematica $...$ / $$...$$ (KaTeX)

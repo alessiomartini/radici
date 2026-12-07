@@ -1,0 +1,201 @@
+# Complex analysis (pilot). Schema in README.md. Ids are never changed.
+
+- id: ca-olomorfa
+  field: Complex analysis
+  kind: definizione
+  title: Holomorphic function
+  prereq: []
+  prompt: When is a function $f:U\to\mathbb C$ ($U$ open) called holomorphic? How does this differ from "differentiable as a map $\mathbb R^2\to\mathbb R^2$"?
+  answer: |
+    $f$ is holomorphic if at every $z_0\in U$ the limit $f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$ exists, with $h\in\mathbb C$, independent of how $h\to0$.
+    As a real map, the differential must be multiplication by a complex number (a rotation composed with a dilation), not an arbitrary $2\times2$ matrix.
+
+- id: ca-cr
+  field: Complex analysis
+  kind: derivazione
+  title: Cauchy-Riemann equations
+  prereq: [ca-olomorfa]
+  prompt: With $f = u + iv$, derive the Cauchy-Riemann equations and show that $u$ and $v$ are harmonic.
+  answer: $u_x = v_y$, $u_y = -v_x$; hence $\Delta u = \Delta v = 0$ (if $u,v$ are $C^2$).
+  solutions:
+    - label: Two directions of the limit
+      steps: |
+        With $h$ real: $f' = u_x + i v_x$. With $h = it$ imaginary: $f' = \frac{1}{i}(u_y + iv_y) = v_y - iu_y$.
+        Equating real and imaginary parts: $u_x = v_y$, $v_x = -u_y$.
+        Then $u_{xx} = v_{yx} = v_{xy} = -u_{yy}$, so $\Delta u = 0$; the same for $v$.
+    - label: Derivative with respect to $\bar z$
+      steps: |
+        With $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, the Cauchy-Riemann equations are the single equation $\partial_{\bar z}f = 0$: $f$ does not depend on $\bar z$. And $\Delta = 4\,\partial_z\partial_{\bar z}$, so $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$.
+  connections:
+    - field: Electromagnetism / fluid dynamics
+      note: Real and imaginary parts are the potential and the stream function of an irrotational, divergence-free 2D field (electrostatics in the plane, potential flow).
+    - field: CFT
+      note: In 2D holomorphic maps are the local conformal transformations, hence the Virasoro algebra.
+
+- id: ca-cerchio
+  field: Complex analysis
+  kind: formula
+  title: Integral of $z^n$ around the circle
+  prereq: []
+  prompt: Compute $\oint_{|z|=r} z^n\,dz$ for every $n\in\mathbb Z$.
+  answer: |
+    $2\pi i$ if $n=-1$, zero otherwise. With $z = re^{i\theta}$: $\int_0^{2\pi} r^{n+1}\,i\,e^{i(n+1)\theta}d\theta = 2\pi i\,\delta_{n,-1}$.
+  connections:
+    - field: Fourier analysis
+      note: It is the orthogonality relation $\int_0^{2\pi}e^{ik\theta}d\theta = 2\pi\delta_{k,0}$.
+    - field: Topology
+      note: $\frac{1}{2\pi i}\oint\frac{dz}{z}$ counts how many times the curve winds around the origin (winding number, generator of $\pi_1(\mathbb C\setminus 0) = \mathbb Z$).
+
+- id: ca-cauchy
+  field: Complex analysis
+  kind: teorema
+  title: Cauchy's integral theorem
+  prereq: [ca-cr]
+  prompt: State Cauchy's theorem and prove it (even only with extra regularity assumptions).
+  answer: If $f$ is holomorphic on a simply connected open set $U$, then $\oint_\gamma f\,dz = 0$ for every closed curve $\gamma\subset U$.
+  solutions:
+    - label: Green + Cauchy-Riemann (assuming $f'$ continuous)
+      steps: |
+        $$\oint_\gamma(u+iv)(dx+i\,dy) = \oint_\gamma(u\,dx - v\,dy) + i\oint_\gamma(v\,dx + u\,dy).$$
+        By Green's theorem, with $D$ the enclosed region:
+        $$= \iint_D(-v_x - u_y)\,dx\,dy + i\iint_D(u_x - v_y)\,dx\,dy = 0$$
+        by Cauchy-Riemann.
+      uses:
+        - field: Multivariable calculus
+          result: Green's theorem (Stokes in the plane).
+    - label: Differential forms
+      steps: |
+        $d(f\,dz) = \partial_{\bar z}f\,d\bar z\wedge dz = 0$: $f\,dz$ is a closed 1-form. On a simply connected domain every closed form is exact, so its integral over a closed curve is zero.
+      uses:
+        - field: Differential geometry / algebraic topology
+          result: Poincaré lemma; on a simply connected $U$, $H^1_{dR}(U) = 0$.
+    - label: Goursat (no assumption on $f'$)
+      steps: |
+        One first proves it for triangles: split the triangle into four, one of the four carries at least $1/4$ of the integral, and iterate; near the limit point $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ and the linear terms have zero integral. Then one passes to general curves.
+  connections:
+    - field: Topology
+      note: The integral depends only on the homotopy class of the curve; in domains with holes the winding numbers matter.
+
+- id: ca-formula-integrale
+  field: Complex analysis
+  kind: teorema
+  title: Cauchy's integral formula
+  prereq: [ca-cauchy, ca-cerchio]
+  prompt: State and prove Cauchy's integral formula. What does it imply for the regularity of $f$?
+  answer: |
+    $$f(z_0) = \frac{1}{2\pi i}\oint_\gamma\frac{f(z)}{z-z_0}dz,\qquad f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint_\gamma\frac{f(z)}{(z-z_0)^{n+1}}dz$$
+    for $\gamma$ winding once around $z_0$. A holomorphic function is infinitely differentiable and analytic.
+  solutions:
+    - label: Deforming to a small circle
+      steps: |
+        $f(z)/(z-z_0)$ is holomorphic away from $z_0$, so by Cauchy $\gamma$ can be replaced by a circle $|z-z_0|=\epsilon$. There
+        $$\oint\frac{f(z)}{z-z_0}dz = f(z_0)\oint\frac{dz}{z-z_0} + \oint\frac{f(z)-f(z_0)}{z-z_0}dz.$$
+        The first term equals $2\pi i f(z_0)$. In the second the integrand is bounded near $z_0$ (it tends to $f'(z_0)$) and the length is $2\pi\epsilon$, so it tends to zero as $\epsilon\to0$.
+        The derivatives follow by differentiating under the integral sign with respect to $z_0$.
+  connections:
+    - field: Electromagnetism
+      note: As for harmonic functions (mean value property), the value inside is fixed by the values on the boundary.
+
+- id: ca-liouville
+  field: Complex analysis
+  kind: teorema
+  title: Liouville's theorem and the fundamental theorem of algebra
+  prereq: [ca-formula-integrale]
+  prompt: Prove that a bounded entire function is constant, and use it to prove the fundamental theorem of algebra.
+  answer: If $|f|\le M$ on all of $\mathbb C$ then $f' \equiv 0$. A non-constant polynomial without zeros would give $1/p$ entire and bounded, hence constant, a contradiction.
+  solutions:
+    - label: Cauchy estimate
+      steps: |
+        From the integral formula on $|z-z_0|=R$:
+        $$|f'(z_0)| = \Big|\frac{1}{2\pi i}\oint\frac{f(z)}{(z-z_0)^2}dz\Big| \le \frac{1}{2\pi}\cdot\frac{M}{R^2}\cdot 2\pi R = \frac MR\xrightarrow{R\to\infty}0.$$
+        For the fundamental theorem: if $p$ never vanishes, $1/p$ is entire; and $|p(z)|\to\infty$ as $|z|\to\infty$, so $1/p$ is bounded. Then $1/p$ is constant, that is $p$ is constant.
+  connections:
+    - field: Algebra
+      note: The fundamental theorem of algebra, an algebraic statement with an analytic proof; topological proofs also exist (degree of the map $z\mapsto p(z)$ on large circles).
+    - field: Classical mechanics
+      note: Same name, different theorem (phase-space volume, card cm-liouville).
+
+- id: ca-residui
+  field: Complex analysis
+  kind: teorema
+  title: Residue theorem
+  prereq: [ca-cauchy, ca-cerchio]
+  prompt: State the residue theorem, prove it, and give the residue formula at a simple pole and at a pole of order $m$.
+  answer: |
+    $$\oint_\gamma f\,dz = 2\pi i\sum_k \mathrm{Res}_{z_k}f$$
+    (curve traversed counterclockwise, once around each $z_k$). Simple pole: $\mathrm{Res} = \lim_{z\to z_k}(z-z_k)f(z)$. Order $m$: $\frac{1}{(m-1)!}\lim\frac{d^{m-1}}{dz^{m-1}}[(z-z_k)^mf]$.
+  solutions:
+    - label: Laurent + circle
+      steps: |
+        By Cauchy, deform $\gamma$ into small circles around each singularity. Near $z_k$, $f = \sum_n a_n(z-z_k)^n$ (Laurent series); integrating term by term only $n=-1$ survives, giving $2\pi i\,a_{-1}$, and $a_{-1}$ is by definition the residue.
+      uses:
+        - field: Complex analysis
+          result: Laurent series and the integral of $z^n$ around the circle (card ca-cerchio).
+  connections:
+    - field: QFT
+      note: It is the tool for frequency integrals of propagators (card ca-ieps).
+    - field: Random Matrix Theory
+      note: The eigenvalue density is obtained from the imaginary part of the Stieltjes transform, $\rho(x) = -\frac1\pi\mathrm{Im}\,G(x+i0^+)$, with the same logic of poles and $i\epsilon$.
+
+- id: ca-lorentziana
+  field: Complex analysis
+  kind: derivazione
+  title: "$\\int dx/(1+x^2)$ in three ways"
+  prereq: [ca-residui]
+  prompt: Compute $\int_{-\infty}^{\infty}\frac{dx}{1+x^2}$ in at least two different ways.
+  answer: $\pi$.
+  solutions:
+    - label: Residues
+      steps: |
+        Close the contour with a semicircle of radius $R$ in the upper half-plane. Inside there is only the pole $z=i$, with residue $\frac{1}{z+i}\big|_{z=i} = \frac{1}{2i}$. So the closed integral equals $2\pi i\cdot\frac{1}{2i} = \pi$.
+        On the arc $|f|\le\frac{1}{R^2-1}$ and the length is $\pi R$, so its contribution tends to zero.
+      uses:
+        - field: Complex analysis
+          result: Residue theorem.
+    - label: Antiderivative
+      steps: $\int\frac{dx}{1+x^2} = \arctan x$, and $\arctan(+\infty)-\arctan(-\infty) = \frac\pi2+\frac\pi2 = \pi$.
+    - label: Fourier
+      steps: |
+        $\int_{-\infty}^{\infty}e^{-|t|}e^{ikt}dt = 2\,\mathrm{Re}\int_0^\infty e^{-(1-ik)t}dt = \frac{2}{1+k^2}$.
+        By the inversion formula, evaluated at $t=0$: $1 = e^{0} = \int\frac{dk}{2\pi}\frac{2}{1+k^2}$, so $\int\frac{dk}{1+k^2} = \pi$.
+      uses:
+        - field: Fourier analysis
+          result: Fourier inversion formula.
+  connections:
+    - field: Probability
+      note: $\frac{1}{\pi(1+x^2)}$ is the Cauchy (Lorentzian) density; the computation gives its normalization. It has no mean or variance, hence no central limit theorem.
+    - field: Stochastic processes
+      note: $e^{-\gamma|t|}$ is the stationary correlation of the Ornstein-Uhlenbeck process (Langevin with friction $\gamma$); its spectrum is Lorentzian.
+    - field: QFT
+      note: It is the Euclidean propagator of an oscillator, see card ca-ieps.
+
+- id: ca-ieps
+  field: Complex analysis
+  kind: derivazione
+  title: "$i\\epsilon$ prescription and the Feynman propagator"
+  prereq: [ca-residui, ca-lorentziana]
+  prompt: Compute $\displaystyle G(t) = \int_{-\infty}^{\infty}\frac{dk_0}{2\pi}\,\frac{i\,e^{-ik_0t}}{k_0^2-\omega^2+i\epsilon}$ with $\omega>0$, $\epsilon\to0^+$.
+  answer: $G(t) = \dfrac{e^{-i\omega|t|}}{2\omega}$, the Feynman (time-ordered) propagator of a unit-mass oscillator.
+  solutions:
+    - label: Residues
+      steps: |
+        Poles: $k_0^2 = \omega^2 - i\epsilon$, that is $k_0 = \pm(\omega - i\epsilon')$. The pole at $+\omega$ lies below the real axis, the one at $-\omega$ above.
+        **$t>0$**: $e^{-ik_0t}$ decays for $\mathrm{Im}\,k_0<0$, so close below (clockwise, factor $-2\pi i$). Residue at $k_0=\omega$: $\frac{1}{2\pi}\frac{i\,e^{-i\omega t}}{2\omega}$. Result: $-2\pi i\cdot\frac{i\,e^{-i\omega t}}{4\pi\omega} = \frac{e^{-i\omega t}}{2\omega}$.
+        **$t<0$**: close above (counterclockwise, $+2\pi i$), pole at $-\omega$ with residue $\frac{1}{2\pi}\frac{i\,e^{i\omega t}}{-2\omega}$. Result: $\frac{e^{i\omega t}}{2\omega}$.
+        Together: $\frac{e^{-i\omega|t|}}{2\omega}$. The choice of poles is what produces the time ordering.
+      uses:
+        - field: Complex analysis
+          result: Residue theorem and Jordan's lemma (the arc vanishes thanks to the exponential).
+    - label: Wick rotation
+      steps: |
+        With $t = -i\tau$ and $k_0 = ik_E$ (a rotation allowed precisely by the position of the poles) the integral becomes
+        $$\int\frac{dk_E}{2\pi}\frac{e^{ik_E\tau}}{k_E^2+\omega^2} = \frac{e^{-\omega|\tau|}}{2\omega},$$
+        that is the Lorentzian of card ca-lorentziana, rescaled. Going back to $\tau = it$ one recovers $\frac{e^{-i\omega|t|}}{2\omega}$.
+      uses:
+        - field: Complex analysis
+          result: Cauchy's theorem (the contour is rotated without crossing poles).
+  connections:
+    - field: Statistical mechanics
+      note: After the Wick rotation it is the correlation function of a Gaussian chain (oscillator in imaginary time, partition function).
+    - field: Probability
+      note: The propagator is the covariance of the Gaussian measure of the free field; this is why Wick's theorem is Isserlis' theorem on Gaussian moments.
