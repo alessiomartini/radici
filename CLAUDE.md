@@ -11,4 +11,6 @@ Segui il protocollo globale di `ROADMAP.md` (`~/.claude/rules/alessio-preference
   Ogni carta grande ha, dove esistono, più soluzioni da campi diversi; i risultati presi da un altro campo vanno in `uses`,
   i ponti in `connections` (Alessio vuole che le connessioni fra campi siano il centro del metodo).
 - Le soluzioni sono da confrontare da solo: niente correzione di Claude nella routine quotidiana (costa uso).
-- Testi delle carte in italiano.
+- Multilingua: l'italiano (`content/it/`) è la fonte; ogni altra lingua (`content/en/`, poi `es`) ha gli stessi file e id.
+  Ogni modifica a una carta va portata in tutte le lingue nello stesso commit; `check.py` controlla id, struttura e matematica.
+  I testi dell'interfaccia stanno nel dizionario `T` di `app.js`; `kind` resta il valore italiano (enum interno).

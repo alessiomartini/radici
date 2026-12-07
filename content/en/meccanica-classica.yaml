@@ -1,0 +1,216 @@
+# Classical mechanics (pilot). Schema in README.md. Ids are never changed (review history is tied to the id).
+
+- id: cm-azione
+  field: Classical mechanics
+  kind: definizione
+  title: Action and Hamilton's principle
+  prereq: []
+  prompt: Define the action of a system with Lagrangian $L(q,\dot q,t)$ and state Hamilton's principle (with the boundary conditions).
+  answer: |
+    $$S[q] = \int_{t_1}^{t_2} L(q(t),\dot q(t),t)\,dt.$$
+    Among all curves with fixed endpoints $q(t_1)=q_1$, $q(t_2)=q_2$, the physical one makes $S$ **stationary**: $\delta S = 0$ for every variation $\delta q$ with $\delta q(t_1)=\delta q(t_2)=0$. Stationary, not necessarily minimal.
+  connections:
+    - field: Optics
+      note: Fermat's principle, the ray makes the optical path length $\int n\,ds$ stationary.
+    - field: Quantum mechanics
+      note: In the path integral every path is weighted by $e^{iS/\hbar}$; as $\hbar\to 0$ the stationary path dominates (stationary phase).
+
+- id: cm-el
+  field: Classical mechanics
+  kind: derivazione
+  title: Euler-Lagrange equations
+  prereq: [cm-azione]
+  prompt: Derive the Euler-Lagrange equations from $\delta S = 0$.
+  answer: $$\frac{d}{dt}\frac{\partial L}{\partial \dot q_i} - \frac{\partial L}{\partial q_i} = 0.$$
+  solutions:
+    - label: Variation of the action
+      steps: |
+        Let $q \to q + \epsilon\,\eta$ with $\eta(t_1)=\eta(t_2)=0$. To first order
+        $$\delta S = \epsilon\int_{t_1}^{t_2}\Big(\frac{\partial L}{\partial q}\eta + \frac{\partial L}{\partial \dot q}\dot\eta\Big)dt.$$
+        Integrating the second term by parts:
+        $$\delta S = \epsilon\Big[\frac{\partial L}{\partial \dot q}\eta\Big]_{t_1}^{t_2} + \epsilon\int_{t_1}^{t_2}\Big(\frac{\partial L}{\partial q} - \frac{d}{dt}\frac{\partial L}{\partial \dot q}\Big)\eta\,dt.$$
+        The boundary term vanishes because $\eta$ is zero at the endpoints. The integral must vanish for every $\eta$, so the integrand is zero.
+      uses:
+        - field: Analysis
+          result: Fundamental lemma of the calculus of variations (if $\int f\eta = 0$ for every smooth compactly supported $\eta$ and $f$ is continuous, then $f=0$).
+  connections:
+    - field: Classical field theory
+      note: The same derivation with $L(\phi,\partial_\mu\phi)$ gives $\partial_\mu \frac{\partial \mathcal L}{\partial(\partial_\mu\phi)} = \frac{\partial\mathcal L}{\partial\phi}$; the boundary term becomes a surface integral (Stokes).
+    - field: Quantum mechanics
+      note: In the path integral the equations of motion hold as Schwinger-Dyson identities, that is inside expectation values, up to contact terms.
+
+- id: cm-ciclica
+  field: Classical mechanics
+  kind: proposizione
+  title: Cyclic coordinates
+  prereq: [cm-el]
+  prompt: What happens if the Lagrangian does not depend on a coordinate $q_k$? Prove it in one line.
+  answer: |
+    The conjugate momentum $p_k = \partial L/\partial \dot q_k$ is conserved: from the Euler-Lagrange equations $\dot p_k = \partial L/\partial q_k = 0$.
+  connections:
+    - field: Classical mechanics
+      note: This is the simplest case of Noether's theorem, with symmetry $q_k\to q_k+\epsilon$.
+
+- id: cm-noether
+  field: Classical mechanics
+  kind: teorema
+  title: Noether's theorem (mechanics)
+  prereq: [cm-el, cm-ciclica]
+  prompt: State and prove Noether's theorem for an infinitesimal transformation $\delta q_i = \epsilon K_i(q)$ that changes $L$ by at most a total derivative, $\delta L = \epsilon\,\dot F$.
+  answer: |
+    The charge $Q = \sum_i \frac{\partial L}{\partial \dot q_i}K_i - F$ is conserved along solutions of the equations of motion.
+  solutions:
+    - label: On-shell computation
+      steps: |
+        For any variation
+        $$\delta L = \sum_i\Big(\frac{\partial L}{\partial q_i}\delta q_i + \frac{\partial L}{\partial \dot q_i}\delta\dot q_i\Big).$$
+        On solutions $\frac{\partial L}{\partial q_i} = \frac{d}{dt}\frac{\partial L}{\partial \dot q_i}$, so
+        $$\delta L = \frac{d}{dt}\Big(\sum_i \frac{\partial L}{\partial \dot q_i}\delta q_i\Big) = \epsilon\frac{d}{dt}\Big(\sum_i p_i K_i\Big).$$
+        Equating with $\delta L = \epsilon\dot F$ (true by hypothesis, also off solutions) gives $\frac{d}{dt}(\sum_i p_iK_i - F) = 0$.
+    - label: Hamiltonian route
+      steps: |
+        In the Hamiltonian formalism (without the $F$ term): $Q$ generates the transformation, $\delta q_i = \epsilon\{q_i, Q\}$. Symmetry means $\{H,Q\}=0$, that is $\dot Q = \{Q,H\} = 0$. Symmetry and conservation are the same bracket read in the two directions.
+      uses:
+        - field: Classical mechanics
+          result: Poisson bracket and time evolution $\dot f = \{f,H\}$.
+  connections:
+    - field: Classical field theory
+      note: Current $j^\mu$ with $\partial_\mu j^\mu=0$, charge $Q=\int j^0\,d^3x$.
+    - field: QFT
+      note: In the quantum theory it becomes the Ward identities; for generalized symmetries the charge is a topological operator on a surface.
+    - field: Group theory
+      note: The conserved charges generate the Lie algebra of the symmetry group through the Poisson bracket.
+
+- id: cm-legendre
+  field: Classical mechanics
+  kind: derivazione
+  title: From the Lagrangian to Hamilton's equations
+  prereq: [cm-el]
+  prompt: Define $H$ via the Legendre transform and derive Hamilton's equations.
+  answer: |
+    $H(q,p,t) = \sum_i p_i\dot q_i - L$ with $p_i = \partial L/\partial\dot q_i$. Then $\dot q_i = \partial H/\partial p_i$, $\dot p_i = -\partial H/\partial q_i$, $\partial H/\partial t = -\partial L/\partial t$.
+  solutions:
+    - label: Differential
+      steps: |
+        $$dH = \sum_i\big(\dot q_i\,dp_i + p_i\,d\dot q_i\big) - \sum_i\Big(\frac{\partial L}{\partial q_i}dq_i + \frac{\partial L}{\partial\dot q_i}d\dot q_i\Big) - \frac{\partial L}{\partial t}dt.$$
+        The $d\dot q_i$ terms cancel by the definition of $p_i$: this is the point of the Legendre transform, $H$ depends on $(q,p)$ and not on $\dot q$. What remains is
+        $$dH = \sum_i\Big(\dot q_i\,dp_i - \frac{\partial L}{\partial q_i}dq_i\Big) - \frac{\partial L}{\partial t}dt.$$
+        One reads off $\partial H/\partial p_i = \dot q_i$ and $\partial H/\partial q_i = -\partial L/\partial q_i = -\dot p_i$ (Euler-Lagrange).
+      uses:
+        - field: Convex analysis
+          result: The Legendre transform is invertible if $L$ is strictly convex in $\dot q$ (matrix $\partial^2L/\partial\dot q\partial\dot q$ positive definite).
+  connections:
+    - field: Thermodynamics
+      note: The same operation moves between thermodynamic potentials, for example $F = U - TS$ swaps $S$ for $T$.
+    - field: Statistical mechanics / large deviations
+      note: The free energy and the rate function are Legendre transforms of each other (Gärtner-Ellis theorem).
+
+- id: cm-poisson
+  field: Classical mechanics
+  kind: definizione
+  title: Poisson bracket
+  prereq: [cm-legendre]
+  prompt: Define the Poisson bracket and write the time evolution of a function $f(q,p,t)$.
+  answer: |
+    $$\{f,g\} = \sum_i\Big(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\Big),\qquad \frac{df}{dt} = \{f,H\} + \frac{\partial f}{\partial t}.$$
+    In particular $\{q_i,p_j\} = \delta_{ij}$.
+  connections:
+    - field: Quantum mechanics
+      note: Canonical quantization, $\{f,g\}\to \frac{1}{i\hbar}[\hat f,\hat g]$; the evolution becomes the Heisenberg equation.
+    - field: Differential geometry
+      note: It is the structure induced by the symplectic form $\omega = \sum_i dq_i\wedge dp_i$.
+
+- id: cm-liouville
+  field: Classical mechanics
+  kind: teorema
+  title: Liouville's theorem
+  prereq: [cm-legendre]
+  prompt: State and prove Liouville's theorem on phase-space volume.
+  answer: Hamiltonian flow preserves phase-space volume; a density $\rho(q,p,t)$ transported by the flow satisfies $\partial_t\rho + \{\rho,H\} = 0$.
+  solutions:
+    - label: Zero divergence
+      steps: |
+        The velocity field in phase space is $v = (\dot q,\dot p) = (\partial H/\partial p,\,-\partial H/\partial q)$. Its divergence is
+        $$\nabla\cdot v = \sum_i\Big(\frac{\partial^2 H}{\partial q_i\partial p_i} - \frac{\partial^2 H}{\partial p_i\partial q_i}\Big) = 0.$$
+        A divergence-free flow preserves volume: $\frac{d}{dt}\mathrm{Vol}(\Omega_t) = \int_{\Omega_t}\nabla\cdot v = 0$.
+      uses:
+        - field: Analysis / dynamical systems
+          result: Liouville (Jacobi) formula $\frac{d}{dt}\det J = (\nabla\cdot v)\det J$.
+    - label: Symplectic form
+      steps: |
+        Hamiltonian flow preserves $\omega = \sum_i dq_i\wedge dp_i$ : with $X_H = \frac{\partial H}{\partial p}\partial_q - \frac{\partial H}{\partial q}\partial_p$ one has $\iota_{X_H}\omega = dH$, and by Cartan's formula $\mathcal L_{X_H}\omega = d\,\iota_{X_H}\omega + \iota_{X_H}d\omega = d\,dH = 0$. Hence it also preserves $\omega^n/n!$, which is the volume form.
+      uses:
+        - field: Differential geometry
+          result: Cartan's magic formula $\mathcal L_X = d\,\iota_X + \iota_X d$.
+  connections:
+    - field: Statistical mechanics
+      note: It justifies stationary measures (microcanonical) as functions of $H$.
+    - field: Non-equilibrium statistical mechanics
+      note: With friction and noise (Langevin) the volume is not preserved; the Liouville equation becomes the Fokker-Planck equation.
+
+- id: cm-binet
+  field: Classical mechanics
+  kind: derivazione
+  title: Keplerian orbits (Binet equation)
+  prereq: [cm-el, cm-noether]
+  prompt: For an attractive central force $F(r) = -k/r^2$, find the shape of the orbit $r(\theta)$.
+  answer: |
+    $$r(\theta) = \frac{L^2/(mk)}{1 + e\cos\theta},$$
+    a conic of eccentricity $e$ (an ellipse if $e<1$), with $L = mr^2\dot\theta$ conserved.
+  solutions:
+    - label: Binet equation
+      steps: |
+        Radial equation: $m(\ddot r - r\dot\theta^2) = F(r)$, with $\dot\theta = L/(mr^2)$. Set $u = 1/r$ and use $\theta$ as the variable:
+        $$\dot r = -\frac{L}{m}u',\qquad \ddot r = -\frac{L^2}{m^2}u^2u'',\qquad r\dot\theta^2 = \frac{L^2}{m^2}u^3.$$
+        Substituting: $-\frac{L^2}{m}u^2(u''+u) = F$, that is
+        $$u'' + u = -\frac{m}{L^2u^2}F(1/u) = \frac{mk}{L^2}.$$
+        Solution: $u = \frac{mk}{L^2}(1 + e\cos\theta)$ (choosing the origin of $\theta$ at perihelion).
+    - label: Laplace-Runge-Lenz vector
+      steps: |
+        $\mathbf A = \mathbf p\times\mathbf L - mk\,\hat{\mathbf r}$ is conserved for the potential $-k/r$ (check with $\dot{\mathbf p} = -k\hat{\mathbf r}/r^2$). Dotting with $\mathbf r$:
+        $$\mathbf A\cdot\mathbf r = \mathbf r\cdot(\mathbf p\times\mathbf L) - mkr = \mathbf L\cdot(\mathbf r\times\mathbf p) - mkr = L^2 - mkr.$$
+        With $\mathbf A\cdot\mathbf r = Ar\cos\theta$ one gets $r = \frac{L^2/(mk)}{1+(A/mk)\cos\theta}$: no differential equations needed, $e = A/(mk)$.
+      uses:
+        - field: Algebra
+          result: Triple product identity $\mathbf a\cdot(\mathbf b\times\mathbf c) = \mathbf c\cdot(\mathbf a\times\mathbf b)$.
+  connections:
+    - field: Group theory
+      note: $\mathbf L$ and $\mathbf A$ (rescaled) generate $so(4)$ for bound orbits. This is the hidden symmetry that makes the orbits closed.
+    - field: Quantum mechanics
+      note: The same $so(4)$ explains the $n^2$ degeneracy of the hydrogen atom (Pauli 1926, the spectrum without solving Schrödinger).
+
+- id: cm-piccole-osc
+  field: Classical mechanics
+  kind: derivazione
+  title: Small oscillations and normal modes
+  prereq: [cm-el]
+  prompt: Expand a Lagrangian $L = \frac12 T_{ij}(q)\dot q_i\dot q_j - V(q)$ around a minimum $q_0$ of $V$ and find the normal-mode frequencies.
+  answer: |
+    With $\eta = q - q_0$: $L \approx \frac12 T_{ij}\dot\eta_i\dot\eta_j - \frac12 V_{ij}\eta_i\eta_j$ ($T_{ij} = T_{ij}(q_0)$, $V_{ij} = \partial_i\partial_jV(q_0)$). The frequencies solve $\det(V - \omega^2 T) = 0$.
+  solutions:
+    - label: Harmonic ansatz
+      steps: |
+        Euler-Lagrange: $T_{ij}\ddot\eta_j + V_{ij}\eta_j = 0$. With $\eta = a\,e^{i\omega t}$: $(V - \omega^2T)a = 0$, which has nontrivial solutions only if $\det(V-\omega^2T) = 0$. The zeroth-order term of $T$ is enough because $\dot\eta$ is already first order.
+      uses:
+        - field: Linear algebra
+          result: Simultaneous diagonalization of two symmetric quadratic forms when one ($T$) is positive definite; the $\omega^2$ are real, and positive if $V$ is positive definite.
+  connections:
+    - field: QFT
+      note: A free field is an infinite set of decoupled oscillators, one for each mode $\mathbf k$ with $\omega_k = \sqrt{k^2+m^2}$.
+    - field: Condensed matter
+      note: Phonons are the normal modes of the crystal lattice.
+
+- id: cm-hj
+  field: Classical mechanics
+  kind: formula
+  title: Hamilton-Jacobi equation
+  prereq: [cm-legendre]
+  prompt: Write the Hamilton-Jacobi equation and say what $S$ represents.
+  answer: |
+    $$\frac{\partial S}{\partial t} + H\Big(q,\frac{\partial S}{\partial q},t\Big) = 0.$$
+    $S(q,t)$ is the action evaluated along the classical trajectory arriving at $q$ at time $t$, and $p = \partial S/\partial q$.
+  connections:
+    - field: Quantum mechanics
+      note: With $\psi = A\,e^{iS/\hbar}$ in the Schrödinger equation, the order $\hbar^0$ is exactly Hamilton-Jacobi (WKB).
+    - field: Optics
+      note: Eikonal equation, the wavefronts are the surfaces $S=$ constant.

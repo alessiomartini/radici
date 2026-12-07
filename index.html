@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,7 @@ header { display:flex; gap:1rem; align-items:center; padding:.8rem 1.5rem; borde
 header h1 { font-size:1.2rem; margin:0; color:var(--accent); }
 header nav { display:flex; gap:.4rem; }
 button { font:inherit; font-family:system-ui, sans-serif; font-size:14px; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:.4rem .8rem; cursor:pointer; }
+select { font:14px system-ui, sans-serif; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:.35rem .4rem; }
 button:hover, button.on { border-color:var(--accent); }
 #export { margin-left:auto; }
 #stats { color:var(--muted); }
@@ -54,10 +55,11 @@ a:hover { color:var(--link); }
   <nav><button id="tab-session" class="on">Sessione</button><button id="tab-catalog">Catalogo</button></nav>
   <span id="stats"></span>
   <button id="export" type="button" title="Scarica un file con tutti i progressi">Esporta</button><button id="import" type="button" title="Ripristina i progressi da un file">Importa</button><input id="import-file" type="file" accept=".json" hidden>
-  <button class="theme-btn" type="button">Tema</button>
+  <select id="lang" aria-label="Language"></select>
+  <button class="theme-btn" type="button">Theme</button>
 </header>
-<main id="main"><p class="hint">Caricamento…</p></main>
-<script type="module" src="app.js?v=2"></script>
-<script src="js/notes-widget.js?v=2" data-site="radici"></script>
+<main id="main"><p class="hint">…</p></main>
+<script type="module" src="app.js?v=3"></script>
+<!-- il widget di feedback lo carica app.js, con data-lang della lingua scelta -->
 </body>
 </html>

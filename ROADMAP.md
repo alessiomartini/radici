@@ -16,6 +16,8 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Sessione giornaliera: carte piccole + una grande, prerequisiti, interleaving
 - [x] Carte pilota: meccanica classica (10) e analisi complessa (9), con soluzioni multiple e connessioni
 - [x] Catalogo, calendario degli ultimi 30 giorni, tema chiaro/scuro, feedback
+- [x] Sito multilingua: italiano (fonte) e inglese, selettore di lingua, `check.py` controlla che le traduzioni restino allineate
+- [ ] Traduzione in spagnolo (`content/es/` + blocco `es` in `app.js`)
 - [ ] Tre settimane di uso quotidiano, poi rivedere limiti (5 nuove/giorno, 1 grande) e formato delle carte
 - [ ] Ampliare il pilota a ~15 carte per campo (meccanica: trasformazioni canoniche, corpo rigido, variabili azione-angolo; complessa: Laurent e singolarità, prolungamento analitico, mappe conformi)
 - [ ] Approfondimenti: o una spiegazione completa o un link (es. Wikipedia), mai a metà (nota dal sito, 2026-11-28, su `cm-hj`)
@@ -54,7 +56,9 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Prima versione con server Python locale (`fsrs` + `state.json`), sostituita lo stesso giorno: Alessio ha voluto il sito pubblico su GitHub Pages, quindi tutto nel browser. Lo storico in localStorage si perde se si cancellano i dati del browser: per questo Esporta/Importa e l'avviso dopo 7 giorni. Sincronizzazione su D1 rimandata finché il backup a mano basta.
 - Gamification minima (calendario, carte consolidate): l'evidenza sugli effetti è debole e gli streak rotti fanno mollare.
 - Soluzioni da confrontare invece della correzione di Claude: costa troppo uso ogni giorno.
+- Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-07: sito in italiano e inglese (carte in `content/<lingua>/`, interfaccia tradotta, selettore di lingua); pronto per lo spagnolo
 - 2026-11-29: 14 note dal sito portate nel ROADMAP (approfondimenti completi o link, esercizi brevi, strutture matematiche esplicite, multipoli, tecniche per EDO, domande sulle carte)
 - 2026-11-21: progetto avviato; pilota con FSRS, sessione, catalogo e 19 carte (meccanica classica, analisi complessa); pubblicato su GitHub Pages con progressi nel browser
