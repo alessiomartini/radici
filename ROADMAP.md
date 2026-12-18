@@ -39,6 +39,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [ ] Ottimizzare i parametri FSRS sul mio storico dopo qualche centinaio di voti
 - [ ] Modalità per ambiti nuovi (storia, economia...): prima esempi svolti, poi richiamo
 - [ ] Import dei mazzi di `anki-decks` per avere tutto in un posto
+- [ ] Carte di teoria dei giochi (da Hotz, A Short Introduction to Game Theory, in Studio/economia): saper presentare, spiegare e derivare best response, equilibrio di Nash, giochi 2x2, ESS, equazione del replicatore, Falco-Colomba (nota di Alessio nel PDF, 2026-12-17)
 - Domande dalle note del sito (2026-11-26/28), da usare per approfondimenti o carte nuove:
   - [ ] `cm-ciclica`: la coordinata ciclica è Noether per una simmetria interna (nel target space)? Questi termini hanno senso anche in meccanica classica o solo in QFT?
   - [ ] `cm-azione`: fuori da R^n serve una metrica nell'integrale (√−g)? Con base 1d forse no; collegare con varietà differenziabili e fibrati: L vive sul fibrato tangente (con metrica), H sul cotangente (con forma simplettica)?
@@ -59,6 +60,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-18: idea "carte di teoria dei giochi" (da study-pdfs, nota nel PDF di Hotz)
 - 2026-12-07: sito in italiano e inglese (carte in `content/<lingua>/`, interfaccia tradotta, selettore di lingua); pronto per lo spagnolo
 - 2026-11-29: 14 note dal sito portate nel ROADMAP (approfondimenti completi o link, esercizi brevi, strutture matematiche esplicite, multipoli, tecniche per EDO, domande sulle carte)
 - 2026-11-21: progetto avviato; pilota con FSRS, sessione, catalogo e 19 carte (meccanica classica, analisi complessa); pubblicato su GitHub Pages con progressi nel browser
