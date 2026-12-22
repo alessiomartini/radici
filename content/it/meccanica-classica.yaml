@@ -390,7 +390,12 @@
   title: Significato geometrico della trasformata di Legendre
   prereq: [cm-legendre]
   prompt: |
-    Disegna una funzione convessa $f(v)$ e spiega, sul disegno, cos'è la trasformata di Legendre $h(p)$. Perché $h$ contiene la stessa informazione di $f$? Perché serve che $f'$ sia invertibile?
+    Disegna una funzione convessa $f(v)$ e una sua tangente di pendenza $p$.
+
+    1. Dove si legge, sul disegno, la trasformata di Legendre $h(p)$?
+    2. Perché $h$ contiene la stessa informazione di $f$?
+    3. Perché serve che $f'$ sia invertibile?
+  figure_answer: La tangente di pendenza $p$ taglia l'asse verticale in $-h(p)$. La curva è l'inviluppo di tutte le sue tangenti.
   answer: |
     Si descrive la curva con le sue **tangenti** invece che con i suoi punti. A ogni pendenza $p=f'(v)$ si associa l'intercetta della tangente con l'asse verticale, cambiata di segno:
     $$h(p) = p\,v(p)-f(v(p)),\qquad\text{tangente: } y = p\,x-h(p).$$

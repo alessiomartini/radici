@@ -22,6 +22,7 @@ Una sessione al giorno, 20–30 minuti:
 
 Dopo ogni carta dai un voto (1 Di nuovo, 2 Difficile, 3 Bene, 4 Facile; tastiera: spazio e 1–4). Il voto va a
 [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) (lo scheduler di Anki, versione JS `ts-fsrs` da CDN), che decide quando rivederla.
+**Salta domanda** (tasto S) toglie la carta dalla sessione di oggi senza voto: torna domani.
 Le carte nuove arrivano solo quando i loro prerequisiti sono già stati visti, alternando i campi (interleaving).
 
 Perché così (evidenza): retrieval practice e ripetizione spaziata sono le tecniche più efficaci nella review di
@@ -38,6 +39,8 @@ aiuta soprattutto in matematica (Brunmair & Richter 2019).
   dizionario `T` in `app.js`. `python check.py` segnala ogni differenza di struttura o di formule.
 - Progressi (stato FSRS di ogni carta + log di ogni voto): in `localStorage` del browser, chiave `radici-state`. Restano solo su quel
   browser: **Esporta** scarica un backup JSON, **Importa** lo ripristina. Se l'ultimo backup ha più di 7 giorni, la barra in alto lo dice.
+
+Come si scrive una carta (contenuto, aspetto, figure): `docs/scrivere-carte.md`.
 
 ### Schema di una carta
 
@@ -56,6 +59,7 @@ aiuta soprattutto in matematica (Brunmair & Richter 2019).
       uses:                 # risultati importanti presi da un altro campo
         - field: Analisi
           result: Lemma fondamentale del calcolo delle variazioni
+  figure: didascalia        # facoltativo: figura accanto alla domanda, img/<id>.svg (figure_answer: nella risposta, img/<id>-r.svg)
   structures: ...           # facoltativo: quali strutture matematiche servono e come si usano
   applications: ...         # facoltativo: a cosa serve in pratica
   source: ...               # facoltativo: da dove viene (es. Schuller, Mechanik, cap. 18)

@@ -17,7 +17,7 @@ const T = {
     reviews: "ripassi", last30: "Ultimi 30 giorni", stability: (x) => `stabilità ${x} g`,
     prereq: "Prerequisiti", usedFor: "Serve per",
     hintBig: "Carta e penna: scrivi la derivazione completa prima di guardare.", hintSmall: "Rispondi a voce o per iscritto, poi controlla.",
-    reveal: "Mostra risposta (spazio)", answer: "Risposta", solution: "Soluzione", usesFrom: "usa un risultato da", connections: "Connessioni",
+    reveal: "Mostra risposta (spazio)", skip: "Salta domanda (S)", skipTitle: "Nessun voto: la carta torna domani", answer: "Risposta", solution: "Soluzione", usesFrom: "usa un risultato da", connections: "Connessioni",
     rates: [["Di nuovo", "non lo sapevo"], ["Difficile", "con fatica"], ["Bene", "sì"], ["Facile", "subito"]],
     doneTitle: "Fatto per oggi", doneText: "Nessuna carta in scadenza. Torna domani: la ripetizione funziona perché è distribuita nel tempo.",
     new: "nuova", next: "prossimo ripasso", badFile: "File non valido",
@@ -35,7 +35,7 @@ const T = {
     reviews: "reviews", last30: "Last 30 days", stability: (x) => `stability ${x} d`,
     prereq: "Prerequisites", usedFor: "Needed for",
     hintBig: "Pen and paper: write the full derivation before looking.", hintSmall: "Answer aloud or in writing, then check.",
-    reveal: "Show answer (space)", answer: "Answer", solution: "Solution", usesFrom: "uses a result from", connections: "Connections",
+    reveal: "Show answer (space)", skip: "Skip question (S)", skipTitle: "No rating: the card comes back tomorrow", answer: "Answer", solution: "Solution", usesFrom: "uses a result from", connections: "Connections",
     rates: [["Again", "didn't know it"], ["Hard", "with effort"], ["Good", "yes"], ["Easy", "instantly"]],
     doneTitle: "Done for today", doneText: "No cards due. Come back tomorrow: repetition works because it is spread over time.",
     new: "new", next: "next review", badFile: "Invalid file",
@@ -70,8 +70,28 @@ let items = [], state = { cards: {}, log: [] }, byId = {}, queue = [], current =
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-// Testo dei contenuti: paragrafi separati da riga vuota, **grassetto** (non dentro la matematica, dove ** può essere f^{**}), matematica $...$ resa da KaTeX.
-const rich = (t) => esc(t).trim().split(/\n\s*\n/).map(p => `<p>${p.replace(/(\$\$[^$]+\$\$|\$[^$]+\$)|\*\*(.+?)\*\*/g, (_, m, b) => m ?? `<strong>${b}</strong>`).replace(/\n/g, "<br>")}</p>`).join("");
+// Testo dei contenuti: paragrafi separati da riga vuota, elenchi ("1. " o "- " a inizio riga), **grassetto** (non dentro la matematica,
+// dove ** può essere f^{**}), matematica $...$ resa da KaTeX. Una formula $$...$$ è un blocco a sé, senza a capo attorno.
+const inline = (s) => s.replace(/(\$\$[^$]+\$\$|\$[^$]+\$)|\*\*(.+?)\*\*/g, (_, m, b) => m ?? `<strong>${b}</strong>`);
+function rich(text) {
+  return esc(text).trim().split(/\n\s*\n/).map(par => {
+    let html = "", list = null, block = true;  // block: la riga precedente è già un blocco, niente <br>
+    const close = () => { if (list) html += `</${list}>`; list = null; };
+    par.split("\n").forEach(line => {
+      const m = line.match(/^\s*(\d+\.|-)\s+(.*)$/);
+      if (m) {
+        const tag = m[1] === "-" ? "ul" : "ol";
+        if (list !== tag) { close(); html += `<${tag}>`; list = tag; }
+        html += `<li>${inline(m[2])}</li>`;
+      } else { close(); html += (block || /^\s*\$\$/.test(line) ? "" : "<br>") + inline(line); }
+      block = !!m || /\$\$[,.;]?\s*$/.test(line);
+    });
+    close();
+    return `<div class="par">${html}</div>`;
+  }).join("");
+}
+// Figure: img/<id>.svg accanto alla domanda (campo figure), img/<id>-r.svg nella risposta (figure_answer); il valore è la didascalia.
+const figure = (it, key, suffix) => it[key] ? `<figure><img src="img/${it.id}${suffix}.svg?v=${VERSION}" alt="${esc(it[key]).replace(/"/g, "&quot;")}"><figcaption>${inline(esc(it[key]))}</figcaption></figure>` : "";
 const dayKey = (d) => { const x = new Date(d); return `${x.getFullYear()}-${x.getMonth() + 1}-${x.getDate()}`; };
 const today = dayKey(Date.now());
 const endOfToday = new Date(new Date().setHours(23, 59, 59, 999));
@@ -98,9 +118,10 @@ function buildQueue() {
 
   const due = items.filter(it => isDue(it.id) && !doneToday.has(it.id));
   const fresh = interleave(items.filter(it => !state.cards[it.id] && unlocked(it)));
+  const skipped = new Set(state.skipped?.day === today ? state.skipped.ids : []);  // saltate oggi: tornano domani
   const atoms = [...due.filter(it => !BIG.has(it.kind)), ...fresh.filter(it => !BIG.has(it.kind)).slice(0, Math.max(0, newAtomsLeft))];
   const bigs = [...due.filter(it => BIG.has(it.kind)), ...fresh.filter(it => BIG.has(it.kind)).slice(0, newBigLeft)];
-  queue = [...shuffle(atoms), ...shuffle(bigs)];  // prima i pezzi piccoli, poi la derivazione/teorema
+  queue = [...shuffle(atoms), ...shuffle(bigs)].filter(it => !skipped.has(it.id));  // prima i pezzi piccoli, poi la derivazione/teorema
 }
 
 function renderStats() {
@@ -129,13 +150,13 @@ function itemHtml(it, revealed) {
   const st = state.cards[it.id];
   let h = `<div class="meta"><span class="kind">${esc(t.kind[it.kind])}</span><span>${esc(it.field)}</span>`;
   if (st) h += `<span>${t.stability(st.stability.toFixed(1))}</span>`;
-  h += `</div><h2>${esc(it.title)}</h2><div class="prompt">${rich(it.prompt)}</div>`;
+  h += `</div><h2>${esc(it.title)}</h2><div class="prompt">${rich(it.prompt)}${figure(it, "figure", "")}</div>`;
   if (it.prereq?.length) h += `<p class="hint">${t.prereq}: ${it.prereq.map(link).join(", ")}</p>`;
   if (!revealed) {
     h += `<p class="hint">${BIG.has(it.kind) ? t.hintBig : it.kind === "esercizio" ? t.hintEx : t.hintSmall}</p>`;
     return h + `<div class="rate"><button id="reveal">${t.reveal}</button></div>`;
   }
-  h += `<section class="reveal"><h3>${t.answer}</h3>${rich(it.answer)}`;
+  h += `<section class="reveal"><h3>${t.answer}</h3>${rich(it.answer)}${figure(it, "figure_answer", "-r")}`;
   (it.solutions || []).forEach((s, i) => {
     h += `<details ${i === 0 ? "open" : ""}><summary>${t.solution} ${i + 1}: ${esc(s.label)}</summary>${rich(s.steps)}`;
     (s.uses || []).forEach(u => { h += `<div class="uses"><span class="tag">⇄ ${t.usesFrom} ${esc(u.field)}</span>${rich(u.result)}</div>`; });
@@ -168,7 +189,7 @@ function renderSession(revealed = false) {
     h += `<div class="rate">${t.rates
       .map(([l, s], i) => `<button data-rate="${i + 1}">${i + 1} · ${l}<small>${s}</small></button>`).join("")}</div>`;
   }
-  $("#main").innerHTML = h + `</div>`;
+  $("#main").innerHTML = h + `<div class="skip"><button id="skip" type="button" title="${t.skipTitle}">${t.skip}</button></div></div>`;
   math($("#main"));
 }
 
@@ -191,7 +212,7 @@ function renderCatalog(openId) {
   window.scrollTo(0, 0);
 }
 
-const VERSION = 4;  // alzare quando cambia il contenuto (cache-busting)
+const VERSION = 5;  // alzare quando cambia il contenuto (cache-busting)
 
 function save() {
   localStorage.setItem(STORE, JSON.stringify(state));
@@ -213,6 +234,15 @@ async function importState(file) {
   state = data; save(); buildQueue(); renderSession();
 }
 
+// Salta: la carta esce dalla sessione di oggi senza voto e senza toccare FSRS; torna domani.
+function skip() {
+  if (state.skipped?.day !== today) state.skipped = { day: today, ids: [] };
+  state.skipped.ids.push(current.id);
+  save();
+  queue = queue.filter(it => it.id !== current.id);
+  renderSession();
+}
+
 function rate(r) {
   const id = current.id;
   const now = new Date(), old = state.cards[id];
@@ -229,6 +259,7 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest("button, a");
   if (!t) return;
   if (t.id === "reveal") renderSession(true);
+  else if (t.id === "skip") skip();
   else if (t.dataset.rate) rate(+t.dataset.rate);
   else if (t.dataset.open) renderCatalog(t.dataset.open);
   else if (t.id === "export") exportState();
@@ -242,6 +273,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (view !== "session" || !current || e.target.closest("textarea, input")) return;
   if (e.key === " " && $("#reveal")) { e.preventDefault(); renderSession(true); }
+  else if (e.key.toLowerCase() === "s" && !e.ctrlKey && !e.metaKey && !e.altKey) skip();
   else if ("1234".includes(e.key) && $("[data-rate]")) rate(+e.key);
 });
 

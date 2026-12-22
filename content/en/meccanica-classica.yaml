@@ -390,7 +390,12 @@
   title: Geometric meaning of the Legendre transform
   prereq: [cm-legendre]
   prompt: |
-    Draw a convex function $f(v)$ and explain, on the drawing, what the Legendre transform $h(p)$ is. Why does $h$ contain the same information as $f$? Why is it necessary that $f'$ be invertible?
+    Draw a convex function $f(v)$ and one of its tangents, with slope $p$.
+
+    1. Where can you read the Legendre transform $h(p)$ on the drawing?
+    2. Why does $h$ contain the same information as $f$?
+    3. Why must $f'$ be invertible?
+  figure_answer: The tangent of slope $p$ meets the vertical axis at $-h(p)$. The curve is the envelope of all its tangents.
   answer: |
     One describes the curve by its **tangents** instead of its points. To each slope $p=f'(v)$ one associates the intercept of the tangent with the vertical axis, with the sign changed:
     $$h(p) = p\,v(p)-f(v(p)),\qquad\text{tangent: } y = p\,x-h(p).$$

@@ -26,7 +26,21 @@ main { max-width:860px; margin:1.5rem auto; padding:0 1.5rem 6rem; }
 .meta { font-family:system-ui, sans-serif; font-size:13px; color:var(--muted); display:flex; gap:.6rem; flex-wrap:wrap; }
 .kind { color:var(--accent); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
 h2 { margin:.3rem 0 .8rem; font-size:1.35rem; }
-.prompt { font-size:1.08rem; }
+.prompt { font-size:1.14rem; line-height:1.7; margin:1rem 0 1.4rem; }
+.par { margin:0 0 1rem; }
+.par ol, .par ul { margin:.5rem 0; padding-left:1.6rem; }
+.par li { margin:.45rem 0; padding-left:.2rem; }
+.par li::marker { color:var(--accent); font-weight:600; }
+.katex-display { margin:1.1rem 0; padding:.2rem 0; }
+.prompt .katex-display { font-size:1.08em; margin:1.3rem 0; }
+figure { margin:1.4rem auto; text-align:center; }
+figure img { max-width:100%; max-height:340px; }
+figcaption { font-family:system-ui, sans-serif; font-size:13px; color:var(--muted); margin-top:.4rem; }
+:root[data-theme="dark"] figure img { filter:invert(1) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) figure img { filter:invert(1) hue-rotate(180deg); } }
+.skip { text-align:right; margin-top:.8rem; }
+.skip button { background:none; border-color:transparent; color:var(--muted); font-size:13px; }
+.skip button:hover { border-color:var(--line); color:var(--fg); }
 .hint { font-family:system-ui, sans-serif; font-size:13px; color:var(--muted); }
 section.reveal { border-top:1px solid var(--line); margin-top:1.2rem; padding-top:1rem; }
 h3 { font-family:system-ui, sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:1.2rem 0 .4rem; }
@@ -60,7 +74,7 @@ a:hover { color:var(--link); }
   <button class="theme-btn" type="button">Theme</button>
 </header>
 <main id="main"><p class="hint">…</p></main>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 <!-- il widget di feedback lo carica app.js, con data-lang della lingua scelta -->
 </body>
 </html>

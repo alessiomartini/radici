@@ -27,6 +27,8 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [ ] `ca-cr`: controllare la soluzione 2, il passaggio a u_{z z̄} = 0 non sembra giustificato (nota dal sito, 2026-12-01)
 - [x] Applicazioni pratiche (`applications`) su tutte le carte di teoria: a cosa serve lo strumento e come si usa
 - [ ] Aggiungere `structures` anche alle 19 carte del primo pilota
+- [x] Pulsante "Salta domanda" (tasto S): niente voto, la carta torna domani
+- [x] Impaginazione delle domande: formule su riga propria, elenchi numerati, figure SVG (`img/`, generate da `tools/figure_*.py`)
 
 ## Catalogo
 - [x] Mappa di tutti gli ambiti con ordine, numero di carte e capitoli di Schuller: `docs/mappa-ambiti.md`
@@ -90,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-22: formato approvato da Alessio; pulsante "Salta domanda", nuova impaginazione, figure, guida `docs/scrivere-carte.md`; sito solo per PC
 - 2026-12-22: le 11 domande sulle carte sono diventate 26 carte nuove (16 approfondimenti, 10 esercizi); applicazioni sulle carte, campi `structures`/`applications`/`source`, tipo `esercizio`, mappa degli ambiti, geometria differenziale (19 carte da Schuller)
 - 2026-12-22: 4 note dal sito portate nel ROADMAP (carte ripetute in sessione, soluzione 2 di `ca-cr`, domande su Liouville e Legendre)
 - 2026-12-18: idea "carte di teoria dei giochi" (da study-pdfs, nota nel PDF di Hotz)
