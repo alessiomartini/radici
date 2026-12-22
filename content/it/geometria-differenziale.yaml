@@ -1,0 +1,435 @@
+# Geometria differenziale. Base: i corsi di F. P. Schuller (Geometric Anatomy, Gravity and Light, Mechanik). Schema in README.md.
+
+- id: dg-varieta
+  field: Geometria differenziale
+  kind: definizione
+  title: Varietà liscia
+  prereq: []
+  prompt: |
+    Cos'è una varietà liscia di dimensione $d$? Elenca gli strati di struttura, dall'insieme in su, e di' a cosa serve ciascuno. Perché la liscezza sta nei cambi di carta e non nelle carte?
+  answer: |
+    Un insieme $M$, con una **topologia** (di Hausdorff e a base numerabile), localmente omeomorfo a $\mathbb R^d$ tramite **carte** $(U,x)$, e con un **atlante** in cui tutti i cambi di carta $y\circ x^{-1}:x(U\cap V)\to y(U\cap V)$ sono $C^\infty$.
+    Su $M$ da solo "derivabile" non ha senso, perché non si possono sottrarre punti. I cambi di carta invece vanno da un aperto di $\mathbb R^d$ a un altro, dove si sa derivare; se sono lisci, "$f$ è liscia" non dipende dalla carta scelta.
+  structures: |
+    **Insieme**: i punti. **Topologia**: continuità, convergenza, connessione. **Atlante liscio**: derivate, vettori, equazioni differenziali. **Metrica** (non inclusa): lunghezze e angoli. **Connessione** (non inclusa): confrontare vettori in punti diversi.
+    Ogni strato in più va scelto, e la fisica sta quasi sempre in quale strato si aggiunge.
+  applications: |
+    Riconoscere le varietà nei problemi concreti: configurazioni di un braccio robotico (toro), orientazioni di un corpo rigido ($SO(3)$), stati di equilibrio di un gas, spaziotempo. Dove le coordinate "impazziscono" (poli della sfera, blocco cardanico degli angoli di Eulero) è la carta a rompersi, non lo spazio: si cambia carta.
+  source: Schuller, Gravity and Light, cap. 1, 2 e 4; Geometric Anatomy, cap. 4-7
+  connections:
+    - field: Relatività generale
+      note: La singolarità di Schwarzschild in $r=2GM$ è un difetto della carta; quella in $r=0$ è vera, perché diverge un invariante di curvatura.
+
+- id: dg-vettore
+  field: Geometria differenziale
+  kind: definizione
+  title: Vettore tangente come derivazione
+  prereq: [dg-varieta]
+  prompt: |
+    Definisci un vettore tangente in $p\in M$ senza immergere $M$ in uno spazio più grande. Quali sono le componenti in una carta, e come cambiano da una carta all'altra?
+  answer: |
+    La velocità di una curva $\gamma$ con $\gamma(0)=p$ è l'operatore che deriva le funzioni lungo di essa: $v(f)=\frac{d}{ds}f(\gamma(s))\big|_{0}$. $T_pM$ è lo spazio di questi operatori, ha dimensione $\dim M$ e base $\frac{\partial}{\partial x^i}\big|_p$.
+    $$v=v^i\frac{\partial}{\partial x^i},\qquad v^i=\dot\gamma^i(0),\qquad \tilde v^j=\frac{\partial\tilde x^j}{\partial x^i}v^i.$$
+    Il vettore non cambia; cambiano le componenti, perché cambia la base.
+  solutions:
+    - label: La regola della catena fa tutto
+      steps: |
+        In una carta $f\circ\gamma=(f\circ x^{-1})\circ(x\circ\gamma)$, quindi $v(f)=\dot\gamma^i\,\partial_i(f\circ x^{-1})$: da qui componenti e base.
+        In un'altra carta $\frac{\partial}{\partial x^i}=\frac{\partial\tilde x^j}{\partial x^i}\frac{\partial}{\partial\tilde x^j}$, ancora per la regola della catena. Sostituendo in $v=v^i\partial_i$ si legge $\tilde v^j$.
+  structures: |
+    Basta l'atlante liscio. Nessuna metrica: un vettore ha componenti, ma non ancora una lunghezza. Vettori in punti diversi stanno in spazi diversi e non si possono sommare.
+  applications: |
+    Cambiare variabili nelle derivate senza errori: scrivi la vecchia derivata come combinazione delle nuove, $\partial_x=\frac{\partial r}{\partial x}\partial_r+\frac{\partial\theta}{\partial x}\partial_\theta$.
+  source: Schuller, Gravity and Light, cap. 5; Geometric Anatomy, cap. 9
+  connections:
+    - field: Meccanica classica
+      note: $\dot q$ è un vettore tangente a $Q$; per questo $L$ vive su $TQ$ (carta cm-azione-strutture).
+    - field: Meccanica quantistica
+      note: Gli operatori impulso e momento angolare sono campi vettoriali moltiplicati per $-i\hbar$.
+
+- id: dg-ex-polari
+  field: Geometria differenziale
+  kind: esercizio
+  title: Vettori in coordinate polari
+  prereq: [dg-vettore]
+  prompt: |
+    Nel piano, scrivi $\partial_r$ e $\partial_\theta$ in termini di $\partial_x$ e $\partial_y$. Poi trova le componenti polari del campo $V=\partial_x$. Le sue componenti sono costanti?
+  answer: |
+    $\partial_r=\cos\theta\,\partial_x+\sin\theta\,\partial_y$, $\;\partial_\theta=-r\sin\theta\,\partial_x+r\cos\theta\,\partial_y=x\,\partial_y-y\,\partial_x$.
+    $\partial_x=\cos\theta\,\partial_r-\frac{\sin\theta}r\,\partial_\theta$: il campo è uniforme, le componenti polari no.
+  solutions:
+    - label: Regola della catena
+      steps: |
+        Da $x=r\cos\theta$, $y=r\sin\theta$: $\partial_r=\frac{\partial x}{\partial r}\partial_x+\frac{\partial y}{\partial r}\partial_y$, e lo stesso per $\theta$.
+        Per l'inverso servono $\frac{\partial r}{\partial x}=\frac xr=\cos\theta$ e $\frac{\partial\theta}{\partial x}=-\frac y{r^2}=-\frac{\sin\theta}r$. **Errore tipico**: $\frac{\partial\theta}{\partial x}\ne1/\frac{\partial x}{\partial\theta}$, perché si tengono fisse variabili diverse; si inverte l'intera matrice jacobiana.
+  applications: |
+    $\partial_\theta$ qui non ha lunghezza 1 ma $r$. I libri di fisica usano spesso la base normalizzata $\hat\theta=\frac1r\partial_\theta$: prima di confrontare due formule controlla quale base usano.
+
+- id: dg-covettore
+  field: Geometria differenziale
+  kind: definizione
+  title: Covettori, differenziale e gradiente
+  prereq: [dg-vettore]
+  prompt: |
+    Cos'è un covettore? Perché il differenziale $df$ è un covettore e non un vettore? Cosa serve per trasformarlo nel "gradiente" che indica la direzione di massima crescita?
+  answer: |
+    Un covettore è una mappa lineare $T_pM\to\mathbb R$, un elemento di $T^*_pM$. Il differenziale è $df(v)=v(f)$: mangia una direzione e restituisce il tasso di variazione. In una carta $df=\partial_if\,dx^i$, con $dx^i(\partial_j)=\delta^i_j$, e le componenti si trasformano con la matrice inversa di quella dei vettori.
+    Per avere un vettore serve una **metrica**: $(\nabla f)^i=g^{ij}\partial_jf$.
+  structures: |
+    $df$ richiede solo l'atlante, $\nabla f$ anche $g$. "Direzione di massima crescita" vuol dire massima **a parità di lunghezza**, quindi senza metrica non ha senso.
+    Immagine: un vettore è una freccia, un covettore è una pila di linee di livello; $df(v)$ conta quante linee attraversa la freccia.
+  applications: |
+    In machine learning la discesa del gradiente usa di nascosto la metrica euclidea sui parametri, quindi dipende da come li si scala. Scegliendo un'altra metrica si ottengono il metodo di Newton (Hessiana), il gradiente naturale (informazione di Fisher) e, in modo approssimato, Adam.
+  source: Schuller, Gravity and Light, cap. 3 e 5; Geometric Anatomy, cap. 8 e 10
+  connections:
+    - field: Meccanica classica
+      note: Il momento $p_i=\partial L/\partial\dot q^i$ è un covettore; la forza $-dV$ anche.
+    - field: Termodinamica
+      note: $dU=T\,dS-P\,dV$ è un'uguaglianza fra covettori sulla varietà degli stati di equilibrio. Lì non c'è una metrica naturale, e infatti nessuno parla di "gradiente di $U$".
+
+- id: dg-push-pull
+  field: Geometria differenziale
+  kind: proposizione
+  title: Push-forward e pull-back
+  prereq: [dg-covettore]
+  prompt: |
+    Data una mappa liscia $\phi:M\to N$, cosa si può trasportare in avanti e cosa all'indietro? Scrivi le due operazioni, anche in coordinate. Perché un campo vettoriale in generale non si spinge in avanti?
+  answer: |
+    **Vettori in avanti**: $(\phi_*v)(f)=v(f\circ\phi)$, componenti $\frac{\partial\phi^a}{\partial x^i}v^i$ (la jacobiana).
+    **Funzioni e covettori all'indietro**: $\phi^*f=f\circ\phi$ e $(\phi^*\omega)(v)=\omega(\phi_*v)$, componenti $\frac{\partial\phi^a}{\partial x^i}\omega_a$.
+    Un campo di covettori si tira sempre indietro. Un campo vettoriale no: se $\phi$ manda due punti nello stesso punto, lì arriverebbero due vettori diversi; e se non è suriettiva mancano dei punti. Funziona se $\phi$ è un diffeomorfismo.
+  structures: |
+    Solo mappe lisce. Il pull-back della metrica, $(\phi^*g)(u,v)=g(\phi_*u,\phi_*v)$, è la **metrica indotta** su una superficie immersa.
+  applications: |
+    Ogni cambio di variabili in un integrale è un pull-back. In machine learning la differenziazione automatica in avanti è un push-forward (jacobiana per vettore), la backpropagation è un pull-back (vettore per jacobiana): si parte dal covettore $d(\text{loss})$ e lo si tira indietro strato per strato.
+  source: Schuller, Gravity and Light, cap. 11; Geometric Anatomy, cap. 10
+  connections:
+    - field: Machine learning
+      note: Per una loss scalare il pull-back costa quanto una valutazione della rete, il push-forward andrebbe ripetuto per ogni parametro. È il motivo per cui si usa la backpropagation.
+    - field: Meccanica classica
+      note: Il caso in cui il push-forward di $X_Q$ sulla base esiste distingue le simmetrie cinematiche da quelle dinamiche.
+
+- id: dg-commutatore
+  field: Geometria differenziale
+  kind: proposizione
+  title: Commutatore di campi vettoriali
+  prereq: [dg-vettore]
+  prompt: |
+    Definisci $[X,Y]$ e mostra che è ancora un campo vettoriale. Cosa misura geometricamente? Quando due campi possono essere $\partial_1$ e $\partial_2$ di un sistema di coordinate?
+  answer: |
+    $[X,Y]f=X(Yf)-Y(Xf)$, in coordinate $[X,Y]^i=X^j\partial_jY^i-Y^j\partial_jX^i$. Le derivate seconde di $f$ si cancellano, quindi resta un operatore del primo ordine.
+    Misura quanto non si chiude il quadrilatero: seguendo $X$, poi $Y$, poi $-X$, poi $-Y$, ognuno per un tempo $\epsilon$, si torna al punto di partenza a meno di $\epsilon^2[X,Y]$.
+    Due campi linearmente indipendenti sono campi coordinati, localmente, se e solo se $[X,Y]=0$.
+  structures: |
+    Solo struttura liscia. I campi vettoriali con $[\cdot,\cdot]$ formano un'algebra di Lie; i campi invarianti a sinistra su un gruppo ne sono una sottoalgebra di dimensione finita.
+  applications: |
+    **Parcheggio in parallelo**: "avanti" e "sterza" non commutano, e alternandoli si ottiene uno spostamento laterale che nessuno dei due comandi dà da solo. Il criterio generale (teorema di Chow-Rashevskii) dice quali posizioni un robot può raggiungere: si calcolano i commutatori dei comandi e si guarda se generano tutto lo spazio tangente.
+  source: Schuller, Geometric Anatomy, cap. 12-13; Gravity and Light, cap. 8 e 11
+  connections:
+    - field: Meccanica quantistica
+      note: Rotazioni attorno ad assi diversi non commutano, $[K_x,K_y]=-K_z$ per i campi vettoriali sulla sfera; con $\hat L_i=-i\hbar K_i$ si ottiene $[\hat L_x,\hat L_y]=i\hbar\hat L_z$.
+
+- id: dg-forme
+  field: Geometria differenziale
+  kind: definizione
+  title: Forme differenziali, prodotto esterno e derivata esterna
+  prereq: [dg-covettore]
+  prompt: |
+    Cos'è una $n$-forma? Definisci $\wedge$ e $d$, e scrivi $d$ di una 1-forma in componenti. Perché sono proprio questi gli oggetti che si integrano?
+  answer: |
+    Una $n$-forma è un tensore che mangia $n$ vettori ed è totalmente antisimmetrico. $dx\wedge dy(u,v)=u^xv^y-u^yv^x$ è l'area orientata del parallelogramma; $\alpha\wedge\beta=(-1)^{nm}\beta\wedge\alpha$ per gradi $n$ e $m$.
+    $d$ alza il grado di uno: $d(f\,dx^{i_1}\wedge\dots)=df\wedge dx^{i_1}\wedge\dots$, con $d(\alpha\wedge\beta)=d\alpha\wedge\beta+(-1)^n\alpha\wedge d\beta$. Per $A=A_i\,dx^i$:
+    $$dA=\tfrac12(\partial_iA_j-\partial_jA_i)\,dx^i\wedge dx^j.$$
+    Si integrano le forme perché, cambiando coordinate, l'antisimmetria produce da sola il determinante jacobiano.
+  structures: |
+    Struttura liscia, e un'orientazione per integrare. Né metrica né connessione: per questo $d$ esiste in modo canonico su ogni varietà, mentre la derivata covariante va scelta.
+  applications: |
+    Cambiare variabili in un integrale doppio senza ricordare la jacobiana: $dx\wedge dy=(\cos\theta\,dr-r\sin\theta\,d\theta)\wedge(\sin\theta\,dr+r\cos\theta\,d\theta)=r\,dr\wedge d\theta$.
+  source: Schuller, Geometric Anatomy, cap. 12
+  connections:
+    - field: Elettromagnetismo
+      note: Il campo è una 2-forma, $F=dA$, e metà delle equazioni di Maxwell è $dF=0$.
+    - field: Meccanica classica
+      note: La forma simplettica è una 2-forma chiusa e non degenere.
+
+- id: dg-d2
+  field: Geometria differenziale
+  kind: teorema
+  title: $d^2=0$ e le identità di grad, rot e div
+  prereq: [dg-forme]
+  prompt: |
+    Dimostra che $d^2=0$. Poi mostra che in $\mathbb R^3$ contiene $\mathrm{rot}\,\mathrm{grad}=0$ e $\mathrm{div}\,\mathrm{rot}=0$.
+  answer: |
+    $d(d\omega)=0$ per ogni forma, perché le derivate parziali commutano mentre $\wedge$ è antisimmetrico. In $\mathbb R^3$ grad, rot e div sono la stessa $d$ applicata a 0-, 1- e 2-forme.
+  solutions:
+    - label: Derivate simmetriche contro prodotto antisimmetrico
+      steps: |
+        Per una funzione $d(df)=\partial_i\partial_jf\,dx^i\wedge dx^j=0$: contrazione di un oggetto simmetrico con uno antisimmetrico. Per $\omega=f\,dx^{I}$, $d\omega=df\wedge dx^I$ e, per Leibniz, $d^2\omega=d(df)\wedge dx^I-df\wedge d(dx^I)=0$.
+        In $\mathbb R^3$ si identifica $\mathbf A$ con la 1-forma $A_xdx+A_ydy+A_zdz$, e $\mathbf B$ con la 2-forma $B_x\,dy\wedge dz+B_y\,dz\wedge dx+B_z\,dx\wedge dy$. Allora
+        $$df\leftrightarrow\mathrm{grad}f,\qquad dA\leftrightarrow\mathrm{rot}\,\mathbf A,\qquad dB=\mathrm{div}\,\mathbf B\;dx\wedge dy\wedge dz,$$
+        e $d^2=0$ sulle 0-forme e sulle 1-forme dà le due identità.
+  structures: |
+    $d$ non usa la metrica. Le identificazioni fra vettori, 1-forme e 2-forme invece sì (e l'orientazione). Il rotore come vettore esiste solo in dimensione 3, dove le 2-forme hanno 3 componenti; $dA$ esiste in ogni dimensione.
+  applications: |
+    Capire quando si può usare un potenziale: se $\mathrm{rot}\,\mathbf F=0$ si cerca $\mathbf F=\mathrm{grad}f$, se $\mathrm{div}\,\mathbf B=0$ si cerca $\mathbf B=\mathrm{rot}\,\mathbf A$. In termodinamica, $d(dF)=0$ sono le relazioni di Maxwell.
+  source: Schuller, Geometric Anatomy, cap. 12
+  connections:
+    - field: Termodinamica
+      note: Da $dF=-S\,dT-P\,dV$, $d^2F=0$ dà $\big(\frac{\partial S}{\partial V}\big)_T=\big(\frac{\partial P}{\partial T}\big)_V$ (carta cm-legendre-termo).
+    - field: Topologia algebrica
+      note: $\partial^2=0$, "il bordo di un bordo è vuoto", è la stessa identità letta sugli spazi invece che sulle forme.
+
+- id: dg-stokes
+  field: Geometria differenziale
+  kind: teorema
+  title: Teorema di Stokes
+  prereq: [dg-d2]
+  prompt: |
+    Enuncia il teorema di Stokes per le forme e dimostralo su un cubo. Quali teoremi noti contiene?
+  answer: |
+    $$\int_Dd\omega=\int_{\partial D}\omega$$
+    per $D$ orientata e compatta di dimensione $n$, con bordo $\partial D$ orientato di conseguenza, e $\omega$ una $(n-1)$-forma liscia.
+    Contiene: teorema fondamentale del calcolo ($n=1$), Green ($n=2$ nel piano), rotore (superfici in $\mathbb R^3$), divergenza ($n=3$ in $\mathbb R^3$).
+  solutions:
+    - label: Su un quadrato, poi si incolla
+      steps: |
+        Per $\omega=P\,dx+Q\,dy$ su $[0,1]^2$, $d\omega=(\partial_xQ-\partial_yP)\,dx\wedge dy$. Integrando $\partial_xQ$ prima in $x$ e $\partial_yP$ prima in $y$:
+        $$\int d\omega=\int_0^1[Q(1,y)-Q(0,y)]dy-\int_0^1[P(x,1)-P(x,0)]dx,$$
+        che è proprio l'integrale di $\omega$ sul bordo in senso antiorario. In dimensione $n$ è lo stesso conto, una faccia opposta all'altra.
+        Per una $D$ qualsiasi la si divide in cubetti (o si usa una partizione dell'unità): i contributi delle facce interne si cancellano perché ogni faccia è percorsa due volte con orientazione opposta.
+      uses:
+        - field: Analisi
+          result: Teorema fondamentale del calcolo e teorema di Fubini.
+  structures: |
+    Varietà orientata con bordo e forme lisce. Nessuna metrica: compare solo quando si riscrive il risultato con vettori, normali e aree.
+  applications: |
+    Trasformare un integrale difficile in uno di dimensione più bassa, o viceversa: area di un poligono dai vertici ($A=\frac12\oint x\,dy-y\,dx$, usata nei programmi di grafica e cartografia), leggi di Gauss e Ampère, leggi di conservazione nei metodi ai volumi finiti.
+  source: Il teorema è standard (Spivak, Calculus on Manifolds); integrazione in Schuller, Gravity and Light, cap. 12
+  connections:
+    - field: Analisi complessa
+      note: Con $\omega=f\,dz$ e $f$ olomorfa, $d\omega=0$ dà il teorema di Cauchy.
+    - field: QFT
+      note: Se $d\star j=0$ la carica $Q=\int_\Sigma\star j$ non cambia deformando $\Sigma$, che è la conservazione della carica.
+
+- id: dg-derham
+  field: Geometria differenziale
+  kind: proposizione
+  title: Forme chiuse, esatte e coomologia di de Rham
+  prereq: [dg-stokes]
+  prompt: |
+    Ogni forma chiusa è esatta? Trova un controesempio su $\mathbb R^2\setminus\{0\}$, enuncia il lemma di Poincaré e spiega cosa conta $H^n_{dR}(M)$.
+  answer: |
+    No. $\omega=\frac{x\,dy-y\,dx}{x^2+y^2}$ è chiusa, ma $\oint\omega=2\pi$ sul cerchio unitario; se fosse $\omega=df$ l'integrale su una curva chiusa sarebbe zero.
+    **Poincaré**: su un aperto contraibile, come una palla, ogni forma chiusa di grado $\ge1$ è esatta.
+    $H^n_{dR}(M)=\{\text{chiuse}\}/\{\text{esatte}\}$ conta le ostruzioni globali, cioè i "buchi": $H^1(\mathbb R^2\setminus0)=\mathbb R$, $H^2(S^2)=\mathbb R$, $H^0=\mathbb R^{\text{componenti connesse}}$.
+  structures: |
+    Usa solo $d$, quindi solo la struttura liscia; eppure il risultato dipende solo dalla topologia (teorema di de Rham).
+  applications: |
+    Prima di scrivere "campo irrotazionale, quindi esiste un potenziale" controlla il dominio: attorno a un filo percorso da corrente $\mathbf B$ è irrotazionale fuori dal filo, ma non ha un potenziale a un sol valore.
+  source: Schuller, Geometric Anatomy, cap. 12
+  connections:
+    - field: Meccanica quantistica
+      note: Effetto Aharonov-Bohm. Fuori dal solenoide $F=dA=0$, ma $\oint A\ne0$ si misura come sfasamento.
+    - field: Elettromagnetismo
+      note: Un monopolo magnetico ha $F$ chiusa ma non esatta su $S^2$. $A$ non esiste globalmente e il flusso è quantizzato.
+
+- id: dg-metrica
+  field: Geometria differenziale
+  kind: definizione
+  title: Metrica e forma di volume
+  prereq: [dg-forme, dg-push-pull]
+  prompt: |
+    Definisci una metrica e di' cosa permette di fare. Come si calcolano la metrica indotta su una superficie e l'elemento di volume? Perché compare $\sqrt{|g|}$?
+  answer: |
+    $g$ assegna a ogni punto una forma bilineare simmetrica e non degenere su $T_pM$. Se è definita positiva è riemanniana, con segnatura $(1,3)$ o $(3,1)$ è lorentziana. Dà lunghezze, angoli, l'isomorfismo $T_pM\cong T^*_pM$ (alzare e abbassare indici) e un volume,
+    $$\mathrm{vol}=\sqrt{|\det g_{ij}|}\;dx^1\wedge\dots\wedge dx^d.$$
+    La radice serve perché $dx^1\wedge\dots\wedge dx^d$ si moltiplica per $\det J^{-1}$ in un cambio di carta che conserva l'orientazione, mentre $\sqrt{|\det g|}$ si moltiplica per $\det J$: il prodotto è invariante ($J=\partial x/\partial\tilde x$).
+    Metrica indotta: tira indietro quella dell'ambiente, $g_{ab}=\partial_a\mathbf r\cdot\partial_b\mathbf r$.
+  structures: |
+    La metrica è una scelta in più rispetto alla struttura liscia; una riemanniana esiste sempre (partizione dell'unità), una lorentziana no: sulla sfera $S^2$, per esempio, non esiste.
+  applications: |
+    Tre passi per ogni superficie parametrizzata: calcola i vettori $\partial_a\mathbf r$, i loro prodotti scalari, poi $\sqrt{\det g}$ per l'area. Per la sfera: $ds^2=R^2(d\theta^2+\sin^2\theta\,d\varphi^2)$ e area $R^2\sin\theta\,d\theta\,d\varphi$.
+  source: Schuller, Gravity and Light, cap. 10-12
+  connections:
+    - field: Statistica
+      note: L'informazione di Fisher è una metrica sullo spazio dei parametri di una famiglia di distribuzioni; il suo $\sqrt{\det}$ è il prior di Jeffreys, invariante per riparametrizzazione.
+
+- id: dg-ex-laplaciano
+  field: Geometria differenziale
+  kind: esercizio
+  title: Laplaciano in coordinate qualsiasi
+  prereq: [dg-metrica]
+  prompt: |
+    Usa $\Delta f=\frac1{\sqrt g}\partial_i\big(\sqrt g\,g^{ij}\partial_jf\big)$ per ricavare il laplaciano in coordinate sferiche in $\mathbb R^3$. Da dove viene la formula?
+  answer: |
+    $$\Delta f=\frac1{r^2}\partial_r(r^2\partial_rf)+\frac1{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta f)+\frac1{r^2\sin^2\theta}\partial_\varphi^2f.$$
+  solutions:
+    - label: Dalla metrica
+      steps: |
+        $ds^2=dr^2+r^2d\theta^2+r^2\sin^2\theta\,d\varphi^2$, quindi $\sqrt g=r^2\sin\theta$ e $g^{ij}=\mathrm{diag}(1,\,r^{-2},\,(r\sin\theta)^{-2})$. Si sostituisce, e i fattori che non dipendono dalla variabile di derivazione escono.
+        **Origine della formula**: $\Delta f$ è definito da $\int(\Delta f)\,h\,\mathrm{vol}=-\int g^{ij}\partial_if\,\partial_jh\,\mathrm{vol}$ per ogni $h$ a supporto compatto. Si integra per parti ricordando che $\mathrm{vol}$ contiene $\sqrt g$.
+  applications: |
+    Funziona per ogni sistema di coordinate e su ogni superficie: equazione di Schrödinger per l'idrogeno, calore su una sfera, laplaciano su una mesh. La forma con $\int g^{ij}\partial_if\,\partial_jh$ è quella usata negli elementi finiti.
+
+- id: dg-connessione
+  field: Geometria differenziale
+  kind: definizione
+  title: Derivata covariante e trasporto parallelo
+  prereq: [dg-commutatore]
+  prompt: |
+    Perché $\partial_iV^j$ non è un tensore? Cosa aggiunge una connessione $\nabla$, e cosa vuol dire trasportare parallelamente un vettore?
+  answer: |
+    Cambiando carta, $\partial_i$ agisce anche sulla jacobiana e compare un termine con le derivate seconde. Il motivo geometrico: si sottraggono vettori che stanno in spazi tangenti diversi.
+    Una connessione è una regola per confrontarli, $\nabla_XY$, lineare in $X$ sulle funzioni e con Leibniz in $Y$. In coordinate
+    $$\nabla_iV^j=\partial_iV^j+\Gamma^j{}_{ik}V^k,\qquad\nabla_i\omega_j=\partial_i\omega_j-\Gamma^k{}_{ij}\omega_k.$$
+    $V$ è trasportato parallelamente lungo $\gamma$ se $\nabla_{\dot\gamma}V=0$: è un'equazione lineare del primo ordine, quindi $V$ all'arrivo è determinato da $V$ alla partenza **e dal cammino**.
+  structures: |
+    La connessione è una struttura in più, indipendente dalla metrica. I $\Gamma$ non sono un tensore (si annullano in un punto con le coordinate giuste), ma la differenza di due connessioni sì.
+    Una metrica ne sceglie una privilegiata, quella di Levi-Civita (carta dg-levi-civita).
+    Qui $\Gamma^j{}_{ik}$ ha la direzione di derivazione al primo indice basso; altri testi la mettono al secondo. Senza torsione è lo stesso.
+  applications: |
+    Derivare campi vettoriali in coordinate curvilinee: l'accelerazione in polari è $a^j=\ddot x^j+\Gamma^j{}_{ik}\dot x^i\dot x^k$, e i termini centrifugo e di Coriolis sono i $\Gamma$.
+  source: Schuller, Gravity and Light, cap. 7-8; Mechanik, cap. 6; Geometric Anatomy, cap. 21-25
+  connections:
+    - field: Teorie di gauge
+      note: $D_\mu=\partial_\mu+A_\mu$ è la stessa costruzione. $A_\mu$ è la connessione su un fibrato interno invece che su $TM$.
+    - field: Meccanica quantistica
+      note: La fase di Berry è il trasporto parallelo di un autostato mentre i parametri di $H$ percorrono un cammino chiuso.
+
+- id: dg-levi-civita
+  field: Geometria differenziale
+  kind: derivazione
+  title: Connessione di Levi-Civita
+  prereq: [dg-connessione, dg-metrica]
+  prompt: |
+    Dimostra che esiste una sola connessione senza torsione e compatibile con la metrica, e ricava i simboli di Christoffel.
+  answer: |
+    $$\Gamma^k{}_{ij}=\tfrac12g^{kl}\big(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\big).$$
+  solutions:
+    - label: Sommare tre permutazioni
+      steps: |
+        Compatibilità, $\nabla g=0$: $\partial_ig_{jl}=\Gamma_{l,ij}+\Gamma_{j,il}$, con $\Gamma_{l,ij}=g_{lk}\Gamma^k{}_{ij}$. Torsione nulla: $\Gamma_{l,ij}=\Gamma_{l,ji}$.
+        Scrivo le tre permutazioni e faccio la prima più la seconda meno la terza:
+        $$\partial_ig_{jl}=\Gamma_{l,ij}+\Gamma_{j,il},\quad\partial_jg_{il}=\Gamma_{l,ij}+\Gamma_{i,jl},\quad\partial_lg_{ij}=\Gamma_{j,il}+\Gamma_{i,jl}.$$
+        Resta $2\Gamma_{l,ij}$. Il risultato è forzato, quindi la connessione è unica; e definendola così le due proprietà sono verificate, quindi esiste.
+    - label: Leggerli dalle geodetiche
+      steps: |
+        In pratica si fa prima: scrivi $L=\frac12g_{ij}\dot x^i\dot x^j$, ricava Eulero-Lagrange e confronta con $\ddot x^k+\Gamma^k{}_{ij}\dot x^i\dot x^j=0$. Attenzione al fattore 2 nei termini misti: il coefficiente di $\dot x^1\dot x^2$ è $2\Gamma^k{}_{12}$.
+      uses:
+        - field: Meccanica classica
+          result: Equazioni di Eulero-Lagrange (carta cm-el).
+  structures: |
+    Metrica non degenere, di qualunque segnatura. **Senza torsione**: $\nabla_XY-\nabla_YX=[X,Y]$. **Metrica**: il trasporto parallelo conserva lunghezze e angoli.
+  applications: |
+    Il secondo metodo è quello da usare a mano: dà solo i $\Gamma$ non nulli, senza calcolarli tutti uno a uno.
+  source: Schuller, Gravity and Light, cap. 10
+  connections:
+    - field: Relatività generale
+      note: I $\Gamma$ hanno il ruolo del campo gravitazionale, e la metrica quello del potenziale. In coordinate normali si annullano in un punto, che è il principio di equivalenza.
+
+- id: dg-geodetiche
+  field: Geometria differenziale
+  kind: derivazione
+  title: Geodetiche
+  prereq: [dg-levi-civita]
+  prompt: |
+    Definisci le geodetiche in due modi (curva "più dritta" e curva di lunghezza stazionaria) e mostra che coincidono. Sono sempre il cammino più breve?
+  answer: |
+    $$\ddot x^k+\Gamma^k{}_{ij}\dot x^i\dot x^j=0.$$
+    **Più dritta**: trasporta parallelamente la propria velocità, $\nabla_{\dot\gamma}\dot\gamma=0$; serve solo una connessione. **Lunghezza stazionaria**: serve la metrica. Coincidono per la connessione di Levi-Civita.
+    Minimizzano solo su tratti abbastanza corti: sulla sfera un arco di cerchio massimo più lungo di mezzo giro è una geodetica, ma non è il più breve.
+  solutions:
+    - label: Dall'energia alla lunghezza
+      steps: |
+        Eulero-Lagrange per $L=\frac12g_{ij}\dot x^i\dot x^j$: $\frac d{dt}(g_{kj}\dot x^j)-\frac12\partial_kg_{ij}\dot x^i\dot x^j=0$, cioè
+        $$g_{kj}\ddot x^j+\big(\partial_ig_{kj}-\tfrac12\partial_kg_{ij}\big)\dot x^i\dot x^j=0.$$
+        Simmetrizzando $\partial_ig_{kj}$ in $i,j$ e alzando $k$ compaiono proprio i $\Gamma$ di Levi-Civita.
+        La lunghezza ha lagrangiana $\sqrt{2L}$. Se $L$ è costante lungo la curva (parametro proporzionale alla lunghezza, e per una geodetica lo è) le equazioni di Eulero-Lagrange di $\sqrt{2L}$ e di $L$ sono le stesse.
+  structures: |
+    Connessione per la prima definizione, metrica per la seconda. Con una connessione qualsiasi le due nozioni possono differire.
+  applications: |
+    Per trovarle quasi mai si risolve l'equazione del secondo ordine: si usano le simmetrie. Per ogni campo di Killing $K$, $g(K,\dot\gamma)$ è costante, e insieme a $g(\dot\gamma,\dot\gamma)=$ costante spesso basta. Rotte aeree, raggi di luce in un mezzo non omogeneo, orbite in Schwarzschild.
+  source: Schuller, Gravity and Light, cap. 8 e 10
+  connections:
+    - field: Meccanica classica
+      note: Sono il moto libero su $(Q,g)$. Con un potenziale, a energia $E$ fissata, le traiettorie sono geodetiche della metrica di Jacobi $2(E-V)g$.
+    - field: Relatività generale
+      note: La caduta libera è una geodetica di tipo tempo e **massimizza** localmente il tempo proprio; da qui il paradosso dei gemelli.
+
+- id: dg-curvatura
+  field: Geometria differenziale
+  kind: definizione
+  title: Curvatura di Riemann
+  prereq: [dg-levi-civita, dg-commutatore]
+  prompt: |
+    Definisci il tensore di Riemann e spiega cosa misura con il trasporto parallelo. Quante componenti indipendenti ha in 2, 3 e 4 dimensioni? Quando si annulla?
+  answer: |
+    $$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z.$$
+    Trasportando $Z$ attorno a un piccolo parallelogramma di lati $\epsilon X$, $\epsilon Y$, il vettore torna cambiato di $\mp\epsilon^2R(X,Y)Z$ (il segno dipende dal verso). È zero su un aperto se e solo se lì esistono coordinate in cui $g_{ij}$ è costante: lo spazio è piatto.
+    Per Levi-Civita le componenti indipendenti sono $\frac{d^2(d^2-1)}{12}$: 1, 6 e 20.
+  structures: |
+    Basta una connessione. Il termine $\nabla_{[X,Y]}$ è ciò che rende $R$ un tensore, lineare nelle funzioni in tutti gli argomenti. Contraendo: Ricci $R_{ij}=R^k{}_{ikj}$; con la metrica, la curvatura scalare $R=g^{ij}R_{ij}$. In 2D c'è solo la curvatura di Gauss $K=R/2$.
+  applications: |
+    Test per distinguere una curvatura vera da coordinate strane: la metrica $dr^2+r^2d\theta^2$ sembra complicata ma ha $R=0$. Una sfera non ha $R=0$ in nessuna carta, e per questo ogni mappa piana della Terra deforma qualcosa (Gauss).
+  source: Schuller, Gravity and Light, cap. 8 e 10; Geometric Anatomy, cap. 24
+  connections:
+    - field: Relatività generale
+      note: Due corpi in caduta libera vicini accelerano l'uno rispetto all'altro in proporzione a $R$ (deviazione geodetica); è la forza di marea, la parte di gravità che non si può eliminare cambiando riferimento.
+    - field: Teorie di gauge
+      note: $F_{\mu\nu}=[D_\mu,D_\nu]$, il campo elettromagnetico è la curvatura della connessione $A$.
+
+- id: dg-ex-sfera
+  field: Geometria differenziale
+  kind: esercizio
+  title: Christoffel e curvatura della sfera
+  prereq: [dg-curvatura, dg-geodetiche]
+  prompt: |
+    Per $ds^2=R^2(d\theta^2+\sin^2\theta\,d\varphi^2)$ trova i $\Gamma$ dalle equazioni di Eulero-Lagrange, verifica che i meridiani sono geodetiche e i paralleli no (tranne l'equatore), e calcola la curvatura di Gauss.
+  answer: |
+    $\Gamma^\theta{}_{\varphi\varphi}=-\sin\theta\cos\theta$, $\Gamma^\varphi{}_{\theta\varphi}=\cot\theta$, gli altri sono zero. $K=1/R^2$.
+  solutions:
+    - label: Eulero-Lagrange e formula di Gauss
+      steps: |
+        $L=\frac12R^2(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)$ dà $\ddot\theta-\sin\theta\cos\theta\,\dot\varphi^2=0$ e $\ddot\varphi+2\cot\theta\,\dot\theta\dot\varphi=0$, da cui i $\Gamma$ (il 2 è quello dei termini misti).
+        Meridiano: $\dot\varphi=0$, $\ddot\theta=0$, funziona. Parallelo: $\theta$ costante richiede $\sin\theta\cos\theta\,\dot\varphi^2=0$, solo all'equatore.
+        Curvatura: per una metrica $E\,d\theta^2+G\,d\varphi^2$ con $E$ costante, $K=-\frac1{\sqrt{EG}}\partial_\theta\Big(\frac{\partial_\theta\sqrt G}{\sqrt E}\Big)$. Con $\sqrt E=R$ e $\sqrt G=R\sin\theta$: $K=-\frac1{R^2\sin\theta}\partial_\theta(\cos\theta)=\frac1{R^2}$.
+  applications: |
+    Un controllo alternativo, senza conti: un triangolo sulla sfera con tre angoli retti ha eccesso angolare $\pi/2$ e area $\frac{4\pi R^2}8$, e $K=$ eccesso/area $=1/R^2$ (Gauss-Bonnet).
+
+- id: dg-ex-foucault
+  field: Geometria differenziale
+  kind: esercizio
+  title: Trasporto parallelo e pendolo di Foucault
+  prereq: [dg-ex-sfera]
+  prompt: |
+    Trasporta un vettore lungo il parallelo a colatitudine $\theta_0$ su una sfera. Di che angolo è ruotato dopo un giro? Collega il risultato al pendolo di Foucault.
+  answer: |
+    Torna ruotato di $2\pi(1-\cos\theta_0)$, a meno di giri interi: è la curvatura $1/R^2$ per l'area della calotta. Il piano del pendolo è trasportato parallelamente dalla rotazione terrestre, quindi rispetto al suolo ruota in un giorno siderale di $2\pi\sin(\text{latitudine})$.
+  solutions:
+    - label: Equazione del trasporto
+      steps: |
+        Lungo $\varphi$ a $\theta_0$ fisso, nella base normalizzata $a=V^\theta$, $b=\sin\theta_0V^\varphi$, l'equazione $\nabla_\varphi V=0$ diventa
+        $$\frac{da}{d\varphi}=\cos\theta_0\,b,\qquad\frac{db}{d\varphi}=-\cos\theta_0\,a.$$
+        È una rotazione di angolo $\varphi\cos\theta_0$ rispetto alla base $(\hat\theta,\hat\varphi)$. Dopo un giro l'angolo è $2\pi\cos\theta_0$, che modulo $2\pi$ e con il verso opposto è $2\pi(1-\cos\theta_0)$.
+        Area della calotta: $2\pi R^2(1-\cos\theta_0)$; moltiplicata per $K=1/R^2$ dà lo stesso angolo.
+        La base $(\hat\theta,\hat\varphi)$ è fissa al suolo, quindi il pendolo vi ruota di $2\pi\cos\theta_0=2\pi\sin(\text{latitudine})$: un giro completo ai poli, niente all'equatore.
+  applications: |
+    La stessa geometria (olonomia) dà la fase di Berry di uno spin che segue un campo magnetico rotante, e spiega come un gatto che cade si gira pur avendo momento angolare nullo.
+  source: Olonomia in Schuller, Gravity and Light, cap. 8
+
+- id: dg-ex-maxwell
+  field: Geometria differenziale
+  kind: esercizio
+  title: Maxwell con le forme
+  prereq: [dg-d2]
+  prompt: |
+    Con $F=E_x\,dx\wedge dt+E_y\,dy\wedge dt+E_z\,dz\wedge dt+B_x\,dy\wedge dz+B_y\,dz\wedge dx+B_z\,dx\wedge dy$ ($c=1$), mostra che $dF=0$ equivale a due delle equazioni di Maxwell. Quali restano, e quale struttura in più richiedono?
+  answer: |
+    $dF=0$ è $\nabla\cdot\mathbf B=0$ insieme a $\nabla\times\mathbf E+\partial_t\mathbf B=0$. Le altre due, con le sorgenti, sono $d\star F=\star J$ (segno secondo le convenzioni) e richiedono la **metrica**, dentro $\star$.
+  solutions:
+    - label: Componente per componente
+      steps: |
+        Termine $dx\wedge dy\wedge dz$: solo da $\mathbf B$, coefficiente $\partial_xB_x+\partial_yB_y+\partial_zB_z$.
+        Termine $dx\wedge dy\wedge dt$: da $E_y$ viene $\partial_xE_y\,dx\wedge dy\wedge dt$, da $E_x$ viene $\partial_yE_x\,dy\wedge dx\wedge dt=-\partial_yE_x\,dx\wedge dy\wedge dt$, da $B_z$ viene $\partial_tB_z\,dt\wedge dx\wedge dy=\partial_tB_z\,dx\wedge dy\wedge dt$. Totale $(\nabla\times\mathbf E)_z+\partial_tB_z$. Le altre componenti sono uguali per permutazione ciclica.
+  applications: |
+    Le due equazioni senza metrica valgono identiche in ogni coordinata e in spaziotempo curvo. Tutto l'effetto della geometria (o di un materiale) sta in $\star$: è l'idea dell'ottica di trasformazione, con cui si progettano i mantelli dell'invisibilità.

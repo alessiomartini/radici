@@ -9,6 +9,8 @@
   answer: |
     $f$ is holomorphic if at every $z_0\in U$ the limit $f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$ exists, with $h\in\mathbb C$, independent of how $h\to0$.
     As a real map, the differential must be multiplication by a complex number (a rotation composed with a dilation), not an arbitrary $2\times2$ matrix.
+  applications: |
+    Recognizing when the tools of complex analysis can be used: polynomials, exponentials, rational functions and their compositions are holomorphic where they are defined; $\bar z$, $|z|$ and $\mathrm{Re}\,z$ are not.
 
 - id: ca-cr
   field: Complex analysis
@@ -25,7 +27,10 @@
         Then $u_{xx} = v_{yx} = v_{xy} = -u_{yy}$, so $\Delta u = 0$; the same for $v$.
     - label: Derivative with respect to $\bar z$
       steps: |
+        **The idea that simplifies everything**: use $z$ and $\bar z$ as variables instead of $x$ and $y$. Two real equations become one complex one, and the Laplacian factorizes.
         With $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, the Cauchy-Riemann equations are the single equation $\partial_{\bar z}f = 0$: $f$ does not depend on $\bar z$. And $\Delta = 4\,\partial_z\partial_{\bar z}$, so $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$.
+  applications: |
+    Every holomorphic function gives two solutions of the 2D Laplace equation for free: electrostatics, ideal flows, steady-state temperature.
   connections:
     - field: Electromagnetism / fluid dynamics
       note: Real and imaginary parts are the potential and the stream function of an irrotational, divergence-free 2D field (electrostatics in the plane, potential flow).
@@ -40,6 +45,8 @@
   prompt: Compute $\oint_{|z|=r} z^n\,dz$ for every $n\in\mathbb Z$.
   answer: |
     $2\pi i$ if $n=-1$, zero otherwise. With $z = re^{i\theta}$: $\int_0^{2\pi} r^{n+1}\,i\,e^{i(n+1)\theta}d\theta = 2\pi i\,\delta_{n,-1}$.
+  applications: |
+    It is the only integral you need to know by heart: together with the Laurent series it gives the residue theorem, and written in $\theta$ it extracts a Fourier coefficient.
   connections:
     - field: Fourier analysis
       note: It is the orthogonality relation $\int_0^{2\pi}e^{ik\theta}d\theta = 2\pi\delta_{k,0}$.
@@ -72,6 +79,8 @@
     - label: Goursat (no assumption on $f'$)
       steps: |
         One first proves it for triangles: split the triangle into four, one of the four carries at least $1/4$ of the integral, and iterate; near the limit point $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ and the linear terms have zero integral. Then one passes to general curves.
+  applications: |
+    It lets you move a contour to where the integral is easy. It is the first step of almost every residue computation.
   connections:
     - field: Topology
       note: The integral depends only on the homotopy class of the curve; in domains with holes the winding numbers matter.
@@ -92,6 +101,8 @@
         $$\oint\frac{f(z)}{z-z_0}dz = f(z_0)\oint\frac{dz}{z-z_0} + \oint\frac{f(z)-f(z_0)}{z-z_0}dz.$$
         The first term equals $2\pi i f(z_0)$. In the second the integrand is bounded near $z_0$ (it tends to $f'(z_0)$) and the length is $2\pi\epsilon$, so it tends to zero as $\epsilon\to0$.
         The derivatives follow by differentiating under the integral sign with respect to $z_0$.
+  applications: |
+    Computing high-order derivatives or Taylor coefficients as integrals on a circle; numerically, with the FFT on the points of the circle, it is much more stable than finite differences.
   connections:
     - field: Electromagnetism
       note: As for harmonic functions (mean value property), the value inside is fixed by the values on the boundary.
@@ -109,6 +120,8 @@
         From the integral formula on $|z-z_0|=R$:
         $$|f'(z_0)| = \Big|\frac{1}{2\pi i}\oint\frac{f(z)}{(z-z_0)^2}dz\Big| \le \frac{1}{2\pi}\cdot\frac{M}{R^2}\cdot 2\pi R = \frac MR\xrightarrow{R\to\infty}0.$$
         For the fundamental theorem: if $p$ never vanishes, $1/p$ is entire; and $|p(z)|\to\infty$ as $|z|\to\infty$, so $1/p$ is bounded. Then $1/p$ is constant, that is $p$ is constant.
+  applications: |
+    Proving that two expressions are equal: if the difference is entire, bounded and vanishes at infinity, it is zero. This is how one proves identities between elliptic functions and for correlation functions in CFT.
   connections:
     - field: Algebra
       note: The fundamental theorem of algebra, an algebraic statement with an analytic proof; topological proofs also exist (degree of the map $z\mapsto p(z)$ on large circles).
@@ -131,6 +144,8 @@
       uses:
         - field: Complex analysis
           result: Laurent series and the integral of $z^n$ around the circle (card ca-cerchio).
+  applications: |
+    Real integrals over the whole line or over a period, inverse Fourier and Laplace transforms, sums of series such as $\sum1/n^2$ and Matsubara sums at finite temperature.
   connections:
     - field: QFT
       note: It is the tool for frequency integrals of propagators (card ca-ieps).
@@ -161,6 +176,8 @@
       uses:
         - field: Fourier analysis
           result: Fourier inversion formula.
+  applications: |
+    Recognizing the line shape of a resonance: width $\gamma$ in frequency means decay in a time $\sim1/\gamma$.
   connections:
     - field: Probability
       note: $\frac{1}{\pi(1+x^2)}$ is the Cauchy (Lorentzian) density; the computation gives its normalization. It has no mean or variance, hence no central limit theorem.
@@ -194,8 +211,156 @@
       uses:
         - field: Complex analysis
           result: Cauchy's theorem (the contour is rotated without crossing poles).
+  applications: |
+    Reading from the $\pm i\epsilon$ which Green's function is being used: retarded (all poles below), advanced (all above), Feynman (one and one).
   connections:
     - field: Statistical mechanics
       note: After the Wick rotation it is the correlation function of a Gaussian chain (oscillator in imaginary time, partition function).
     - field: Probability
       note: The propagator is the covariance of the Gaussian measure of the free field; this is why Wick's theorem is Isserlis' theorem on Gaussian moments.
+
+# --- Deeper dives born from Alessio's questions (site notes, November 2026) ---
+
+- id: ca-struttura-complessa
+  field: Complex analysis
+  kind: proposizione
+  title: $\mathbb C$ as $\mathbb R^2$ with one more structure
+  prereq: [ca-olomorfa, ca-cr]
+  prompt: |
+    Which structure must be added to $\mathbb R^2$ to obtain $\mathbb C$? Rewrite "holomorphic" as compatibility with this structure and recover the Cauchy-Riemann equations.
+  answer: |
+    A **complex structure**: a linear map $J$ with $J^2=-\mathbb 1$, that is "multiplication by $i$",
+    $$J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.$$
+    A differentiable $f:\mathbb R^2\to\mathbb R^2$ is holomorphic if and only if its differential commutes with $J$: $\;df\circ J=J\circ df$. So yes: holomorphic means differentiable in a way compatible with the complex structure.
+  solutions:
+    - label: Cauchy-Riemann from the commutator
+      steps: |
+        $df=\begin{pmatrix}u_x&u_y\\v_x&v_y\end{pmatrix}$. Then
+        $$df\,J=\begin{pmatrix}u_y&-u_x\\v_y&-v_x\end{pmatrix},\qquad J\,df=\begin{pmatrix}-v_x&-v_y\\u_x&u_y\end{pmatrix}.$$
+        Equating: $u_y=-v_x$ and $u_x=v_y$. The matrix becomes $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$, which is multiplication by $a+ib$.
+  structures: |
+    In layers: a real vector space (to have $df$), then $J$. No metric is needed. In dimension 2, however, giving $J$ is equivalent to giving an orientation and a metric **up to a factor**: $J$ is the rotation by 90° and knows angles, not lengths. This is why holomorphic maps with $f'\ne0$ are the orientation-preserving conformal maps.
+    On an even-dimensional manifold one can put a $J$ point by point (almost complex structure); for it to come from complex coordinates an integrability condition is needed (Newlander-Nirenberg), automatic in real dimension 2.
+  applications: |
+    Recognizing at a glance whether a map of the plane is conformal: check whether the Jacobian matrix has the form $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$. It is used to transport solutions of the Laplace equation from a simple domain to a complicated one.
+  connections:
+    - field: Differential geometry
+      note: A metric $g$, a $J$ and a symplectic form with $\omega(\cdot,\cdot)=g(J\cdot,\cdot)$ that are compatible give a Kähler manifold; any two of the three determine the third.
+    - field: Classical mechanics
+      note: In one degree of freedom $z=q+ip$ unites the two things. $J$ is the rotation by 90° that (up to sign) turns the gradient of $H$ into the Hamiltonian vector field (card cm-poisson-flusso).
+
+- id: ca-deformazione
+  field: Complex analysis
+  kind: teorema
+  title: Why the contour can be deformed
+  prereq: [ca-cauchy, ca-cerchio]
+  prompt: |
+    State precisely when $\oint_{\gamma_0}f\,dz=\oint_{\gamma_1}f\,dz$ and prove it. Use the result to explain why $\oint dz/z$ equals $2\pi i$ on **any** curve that winds once around zero.
+  answer: |
+    If $f$ is holomorphic on the open set $U$ and the two closed curves can be deformed into each other **while staying inside** $U$ (they are homotopic in $U$), the integrals are equal. The contour can be moved anywhere, as long as it does not cross a singularity.
+    $1/z$ is holomorphic in $\mathbb C\setminus\{0\}$, so the curve can be deformed to the unit circle, where the computation is immediate.
+  solutions:
+    - label: Stokes on the swept region
+      steps: |
+        $f\,dz$ is a closed 1-form: $d(f\,dz)=\partial_{\bar z}f\,d\bar z\wedge dz=0$, which are the Cauchy-Riemann equations. If $D$ is the region between the two curves, $\partial D=\gamma_1-\gamma_0$ and
+        $$\oint_{\gamma_1}f\,dz-\oint_{\gamma_0}f\,dz=\int_D d(f\,dz)=0.$$
+        In general $D$ can overlap itself: one does the same computation on the square $[0,1]^2$, pulling back the form with the homotopy $H(s,t)$ (if it is only continuous, one approximates it with a smooth one).
+    - label: Small disks
+      steps: |
+        Without differential forms: split the deformation into many small steps, each contained in disks where $f$ is holomorphic. In a disk Cauchy's theorem holds, so each step leaves the integral unchanged.
+  structures: |
+    Only the topology of $U$ enters, that is where the holes are. The value of the integral depends on how many times the curve winds around each hole, and the contribution of each hole is $2\pi i$ times the residue.
+  applications: |
+    It is the move one always makes in contour integrals: shift the path to where the integrand decays, or rotate it by 90° (Wick), or make it pass through a saddle point in the direction of steepest descent.
+  connections:
+    - field: Topology
+      note: The integral of a closed form depends only on the homology class of the curve; it is the duality between homology and de Rham cohomology.
+    - field: QFT
+      note: Topological operators work in the same way. $Q=\int_\Sigma\star j$ does not change when $\Sigma$ is deformed, as long as no charged operator is crossed; there the Ward identity appears.
+
+- id: ca-witt
+  field: Complex analysis
+  kind: derivazione
+  title: From holomorphic maps to the Virasoro algebra
+  prereq: [ca-struttura-complessa]
+  prompt: |
+    In 2D an infinitesimal conformal transformation is $z\mapsto z+\epsilon(z)$ with $\epsilon$ holomorphic. Find the generators $\ell_n$ and their algebra. Which ones generate global transformations of the sphere? What changes in the quantum theory?
+  answer: |
+    $$\ell_n=-z^{n+1}\partial_z,\qquad[\ell_m,\ell_n]=(m-n)\,\ell_{m+n}\quad\text{(Witt algebra)}.$$
+    Only $\ell_{-1},\ell_0,\ell_1$ are regular on the whole sphere, and they generate $SL(2,\mathbb C)/\mathbb Z_2$. In the quantum theory a central extension appears, the **Virasoro** algebra:
+    $$[L_m,L_n]=(m-n)L_{m+n}+\frac c{12}(m^3-m)\,\delta_{m+n,0}.$$
+  solutions:
+    - label: Commutator and regularity
+      steps: |
+        Expand $\epsilon(z)=-\sum_n\epsilon_nz^{n+1}$ (Laurent), one generator for each power. Then
+        $$[\ell_m,\ell_n]=z^{m+1}(n+1)z^n\partial-z^{n+1}(m+1)z^m\partial=(n-m)z^{m+n+1}\partial=(m-n)\ell_{m+n}.$$
+        At $z=0$, $\ell_n$ is regular if $n\ge-1$. At infinity, with $w=1/z$ and $\partial_z=-w^2\partial_w$, one has $\ell_n=w^{1-n}\partial_w$, regular at $w=0$ if $n\le1$. What remains is $n=-1,0,1$: translations, dilations and rotations, special conformal transformations.
+        The central term vanishes precisely for $m=-1,0,1$, so the global symmetry is not anomalous.
+      uses:
+        - field: Complex analysis
+          result: Laurent series.
+  structures: |
+    Holomorphic vector fields on $\mathbb C\setminus\{0\}$ with the commutator, that is an infinite-dimensional Lie algebra. The central extension adds a generator that commutes with everything; its form $(m^3-m)$ is fixed by Jacobi, up to redefining $L_0$. The number $c$ depends on the theory.
+  applications: |
+    At 2D critical points the algebra fixes the exponents: unitary theories with $c<1$ are a discrete list, and $c=\frac12$ is the Ising model. In practice one measures $c$ in simulations from the correction to the energy of a system on a cylinder, $E_0=-\frac{\pi c}{6L}$ (velocity 1, periodic boundary conditions).
+  source: Di Francesco, Mathieu, Sénéchal, Conformal Field Theory, ch. 5-6
+  connections:
+    - field: CFT
+      note: The $L_n$ are the Laurent coefficients of the energy-momentum tensor, $T(z)=\sum_nL_nz^{-n-2}$; the central term is the coefficient $c/2$ of the fourth-order pole in $T(z)T(w)$.
+    - field: Classical mechanics
+      note: It is an instance of the central extension that can appear between charges, see card cm-poisson-lie.
+
+# --- Exercises: knowing how to use the tools ---
+
+- id: ca-ex-fourier
+  field: Complex analysis
+  kind: esercizio
+  title: Fourier integral with residues
+  prereq: [ca-residui, ca-lorentziana]
+  prompt: Compute $\int_{-\infty}^{\infty}\frac{\cos(ax)}{1+x^2}dx$ with $a$ real. Why can't one close the contour directly with $\cos(az)$?
+  answer: |
+    $\pi e^{-|a|}$. In the upper half-plane $\cos(az)$ grows like $e^{|a|\,\mathrm{Im}z}$, so the arc does not go to zero.
+  solutions:
+    - label: Real part of an exponential
+      steps: |
+        For $a>0$ one computes $\int\frac{e^{iax}}{1+x^2}dx$ closing above, where $|e^{iaz}|=e^{-a\,\mathrm{Im}z}\le1$. Residue at $i$: $\frac{e^{-a}}{2i}$, so the integral equals $\pi e^{-a}$. It is already real. For $a<0$ use the parity of the cosine.
+  applications: |
+    The general rule: $e^{iaz}$ is closed above if $a>0$ and below if $a<0$. It is the same choice that decides the sign of time in propagators.
+
+- id: ca-ex-green
+  field: Complex analysis
+  kind: esercizio
+  title: Green's function of a damped oscillator
+  prereq: [ca-ieps]
+  prompt: |
+    Solve $\ddot G+\gamma\dot G+\omega_0^2G=\delta(t)$ with Fourier and residues, for $0<\gamma<2\omega_0$. How does causality show up in the position of the poles?
+  answer: |
+    $$G(t)=\theta(t)\,e^{-\gamma t/2}\,\frac{\sin\Omega t}{\Omega},\qquad\Omega=\sqrt{\omega_0^2-\gamma^2/4}.$$
+    Both poles lie in the lower half-plane, so for $t<0$ one closes above and picks up nothing: the effect does not precede the cause.
+  solutions:
+    - label: Residues
+      steps: |
+        $G(t)=\int\frac{d\omega}{2\pi}\frac{e^{-i\omega t}}{\omega_0^2-\omega^2-i\gamma\omega}$. The poles solve $\omega^2+i\gamma\omega-\omega_0^2=0$: $\omega_\pm=-\frac{i\gamma}2\pm\Omega$.
+        The denominator is $-(\omega-\omega_+)(\omega-\omega_-)$. For $t>0$ one closes below (factor $-2\pi i$):
+        $$G=-2\pi i\cdot\frac1{2\pi}\cdot(-1)\Big[\frac{e^{-i\omega_+t}}{\omega_+-\omega_-}+\frac{e^{-i\omega_-t}}{\omega_--\omega_+}\Big]=\frac{i\,e^{-\gamma t/2}}{2\Omega}\big(e^{-i\Omega t}-e^{i\Omega t}\big)=e^{-\gamma t/2}\frac{\sin\Omega t}\Omega.$$
+        **Check**: $G(0^+)=0$ and $\dot G(0^+)=1$, as after a kick of unit impulse.
+  applications: |
+    With $G$ one obtains the response to any force, $x(t)=\int G(t-t')F(t')dt'$: RLC circuits, seismographs, suspensions, linear response of a material.
+
+- id: ca-ex-cilindro
+  field: Complex analysis
+  kind: esercizio
+  title: Flow around a cylinder
+  prereq: [ca-cr]
+  prompt: |
+    The complex potential $w(z)=U\big(z+\frac{a^2}z\big)=\phi+i\psi$ describes an ideal fluid around a cylinder of radius $a$. Check that the cylinder is a streamline and find the velocity on the surface. Where is the pressure minimal?
+  answer: |
+    On $|z|=a$, $\psi=0$. The velocity has magnitude $2U|\sin\theta|$: it is zero at the front and back ($\theta=0,\pi$) and maximal, $2U$, at the sides. There, by Bernoulli, the pressure is minimal.
+  solutions:
+    - label: Computation on the circle
+      steps: |
+        With $z=ae^{i\theta}$: $w=Ua(e^{i\theta}+e^{-i\theta})=2Ua\cos\theta$, real, so $\psi=0$.
+        The velocity is $u_x-iu_y=w'(z)=U(1-a^2/z^2)=U(1-e^{-2i\theta})$, with magnitude $U|e^{i\theta}-e^{-i\theta}|=2U|\sin\theta|$. Far from the cylinder $w'\to U$, uniform flow.
+        The pressure is symmetric front and back, so the drag is zero (d'Alembert's paradox): viscosity is missing.
+  applications: |
+    With a conformal map (Joukowski) the cylinder becomes an airfoil, and adding a circulation gives lift. The same computations solve the electrostatics around a conducting wire.

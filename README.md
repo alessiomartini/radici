@@ -17,7 +17,7 @@ Poi apri http://localhost:8770. Controllo del contenuto: `python check.py` (YAML
 
 Una sessione al giorno, 20–30 minuti:
 
-1. **Carte piccole** (definizioni, proposizioni, formule): quelle in scadenza più al massimo 5 nuove.
+1. **Carte piccole** (definizioni, proposizioni, formule, esercizi brevi): quelle in scadenza più al massimo 5 nuove.
 2. **Una carta grande** (teorema o derivazione), a carta e penna, poi confronto con una o più soluzioni.
 
 Dopo ogni carta dai un voto (1 Di nuovo, 2 Difficile, 3 Bene, 4 Facile; tastiera: spazio e 1–4). Il voto va a
@@ -44,7 +44,7 @@ aiuta soprattutto in matematica (Brunmair & Richter 2019).
 ```yaml
 - id: cm-el                 # stabile per sempre: lo storico è legato all'id
   field: Meccanica classica
-  kind: derivazione         # definizione | proposizione | formula | teorema | derivazione (in italiano in tutte le lingue)
+  kind: derivazione         # definizione | proposizione | formula | teorema | derivazione | esercizio (in italiano in tutte le lingue)
   title: Equazioni di Eulero-Lagrange
   prereq: [cm-azione]       # id che devono essere già visti
   prompt: Deriva ...        # testo con matematica $...$ / $$...$$ (KaTeX)
@@ -56,6 +56,9 @@ aiuta soprattutto in matematica (Brunmair & Richter 2019).
       uses:                 # risultati importanti presi da un altro campo
         - field: Analisi
           result: Lemma fondamentale del calcolo delle variazioni
+  structures: ...           # facoltativo: quali strutture matematiche servono e come si usano
+  applications: ...         # facoltativo: a cosa serve in pratica
+  source: ...               # facoltativo: da dove viene (es. Schuller, Mechanik, cap. 18)
   connections:              # ponti verso altri campi
     - field: QFT
       note: ...

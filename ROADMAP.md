@@ -20,13 +20,37 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [ ] Traduzione in spagnolo (`content/es/` + blocco `es` in `app.js`)
 - [ ] Tre settimane di uso quotidiano, poi rivedere limiti (5 nuove/giorno, 1 grande) e formato delle carte
 - [ ] Ampliare il pilota a ~15 carte per campo (meccanica: trasformazioni canoniche, corpo rigido, variabili azione-angolo; complessa: Laurent e singolarità, prolungamento analitico, mappe conformi)
-- [ ] Approfondimenti: o una spiegazione completa o un link (es. Wikipedia), mai a metà (nota dal sito, 2026-11-28, su `cm-hj`)
-- [ ] Dopo le domande di teoria/definizioni, brevi esercizi per fissare i concetti (nota dal sito, 2026-11-28)
-- [ ] Nei temi matematici, dire esplicitamente quali strutture servono e come si usano (insieme, topologia, metrica, forma simplettica, fibrato vettoriale, connessione, G-struttura su fibrato principale...) (nota dal sito, 2026-11-26, su `ca-olomorfa`)
+- [x] Approfondimenti: o una spiegazione completa o un link (es. Wikipedia), mai a metà (nota dal sito, 2026-11-28, su `cm-hj`)
+- [x] Dopo le domande di teoria/definizioni, brevi esercizi (`kind: esercizio`) per fissare i concetti (nota dal sito, 2026-11-28)
+- [x] Nei temi matematici, dire esplicitamente (campo `structures`) quali strutture servono e come si usano (insieme, topologia, metrica, forma simplettica, fibrato vettoriale, connessione, G-struttura su fibrato principale...) (nota dal sito, 2026-11-26, su `ca-olomorfa`)
 - [ ] Sessione: mai la stessa carta due volte nella stessa sessione; almeno all'inizio preferire la varietà, fino ad averle viste tutte (oggi «Di nuovo» la ripropone a fine sessione) (nota dal sito, 2026-11-29)
 - [ ] `ca-cr`: controllare la soluzione 2, il passaggio a u_{z z̄} = 0 non sembra giustificato (nota dal sito, 2026-12-01)
+- [x] Applicazioni pratiche (`applications`) su tutte le carte di teoria: a cosa serve lo strumento e come si usa
+- [ ] Aggiungere `structures` anche alle 19 carte del primo pilota
 
 ## Catalogo
+- [x] Mappa di tutti gli ambiti con ordine, numero di carte e capitoli di Schuller: `docs/mappa-ambiti.md`
+- [x] Geometria differenziale (19 carte, dai corsi di Schuller)
+- [ ] Algebra lineare e analisi funzionale
+- [ ] Meccanica quantistica
+- [ ] Probabilità e processi stocastici
+- [ ] Meccanica statistica
+- [ ] Gruppi, algebre di Lie, rappresentazioni
+- [ ] Elettromagnetismo e relatività ristretta
+- [ ] Equazioni differenziali e Fourier
+- [ ] Relatività generale
+- [ ] Fibrati e teorie di gauge
+- [ ] QFT
+- [ ] Topologia e topologia algebrica
+- [ ] Materia condensata
+- [ ] Informazione, classica e quantistica
+- [ ] Machine learning
+- [ ] Sistemi dinamici, caos, RMT, complessità
+- [ ] Finanza quantitativa ed econofisica
+- [ ] Giochi, economia, moneta
+- [ ] Logica e insiemi
+- [ ] CFT e stringhe
+- [ ] Argomenti di ricerca di Schuller
 - [ ] Elenco dei fondamentali per ogni corso della sezione Education del sito personale (bachelor, master, seminari)
 - [ ] Minimo del fisico teorico da più fonti: Theoretical Minimum di Landau, "How to become a good theoretical physicist" di 't Hooft, The Theoretical Minimum di Susskind, programmi di qualifying exam
 - [ ] Teoremi portanti di ogni campo matematico (perché il campo esiste), con albero dei prerequisiti
@@ -43,17 +67,17 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [ ] Import dei mazzi di `anki-decks` per avere tutto in un posto
 - [ ] Carte di teoria dei giochi (da Hotz, A Short Introduction to Game Theory, in Studio/economia): saper presentare, spiegare e derivare best response, equilibrio di Nash, giochi 2x2, ESS, equazione del replicatore, Falco-Colomba (nota di Alessio nel PDF, 2026-12-17)
 - Domande dalle note del sito (2026-11-26/28), da usare per approfondimenti o carte nuove:
-  - [ ] `cm-ciclica`: la coordinata ciclica è Noether per una simmetria interna (nel target space)? Questi termini hanno senso anche in meccanica classica o solo in QFT?
-  - [ ] `cm-azione`: fuori da R^n serve una metrica nell'integrale (√−g)? Con base 1d forse no; collegare con varietà differenziabili e fibrati: L vive sul fibrato tangente (con metrica), H sul cotangente (con forma simplettica)?
-  - [ ] `cm-el`: Eulero-Lagrange su una varietà generica con topologia non banale, e con L che dipende da derivate più alte di q
-  - [ ] `cm-noether`: simmetrie spaziali; le trasformazioni agiscono sullo spazio delle funzioni o sulle coordinate? Particella vincolata sulla sfera: servono fibrati e almeno due carte?
-  - [ ] `cm-legendre`: capire meglio la trasformata di Legendre: significato geometrico (curva definita dalle tangenti), Legendre-Fenchel per funzioni non convesse, termodinamica (U, H, F, G), grandi deviazioni; nella derivazione fatta mancava la dipendenza dal tempo
-  - [ ] `cm-poisson`: intuizione (non solo derivazione dalla forma simplettica) del perché {f, g} dà la variazione di f lungo il campo hamiltoniano di g; legame con algebre e gruppi di Lie, campi invarianti a sinistra?
-  - [ ] `ca-olomorfa`: C = R^2 con una struttura complessa in più? Olomorfa = differenziabile in modo compatibile con la struttura complessa?
-  - [ ] `ca-cerchio`: ricordare perché si può deformare liberamente il contorno di integrazione
-  - [ ] `ca-cr`: evidenziare le semplificazioni della derivazione 2; ripasso dell'algebra di Virasoro (connessione apprezzata)
-  - [ ] `cm-liouville`: ripasso dei concetti di i_X ω (prodotto interno) e L_X (derivata di Lie); aggiungere applicazioni il più diverse possibile? Qual è una densità sullo spazio delle fasi che si conserva? (2026-11-29)
-  - [ ] `cm-legendre`: la condizione ∂²L/∂q̇² > 0 significa termine cinetico positivo in L, motivato dalla stabilità (energia con un minimo)? La formulazione hamiltoniana è più fondamentale della lagrangiana, o L è solo più comoda per le simmetrie? (2026-12-01)
+  - [x] `cm-ciclica`: la coordinata ciclica è Noether per una simmetria interna (nel target space)? Questi termini hanno senso anche in meccanica classica o solo in QFT? → carte: cm-noether-interna
+  - [x] `cm-azione`: fuori da R^n serve una metrica nell'integrale (√−g)? Con base 1d forse no; collegare con varietà differenziabili e fibrati: L vive sul fibrato tangente (con metrica), H sul cotangente (con forma simplettica)? → carte: cm-azione-strutture
+  - [x] `cm-el`: Eulero-Lagrange su una varietà generica con topologia non banale, e con L che dipende da derivate più alte di q → carte: cm-el-varieta, cm-ostrogradsky
+  - [x] `cm-noether`: simmetrie spaziali; le trasformazioni agiscono sullo spazio delle funzioni o sulle coordinate? Particella vincolata sulla sfera: servono fibrati e almeno due carte? → carte: cm-noether-sfera
+  - [x] `cm-legendre`: capire meglio la trasformata di Legendre: significato geometrico (curva definita dalle tangenti), Legendre-Fenchel per funzioni non convesse, termodinamica (U, H, F, G), grandi deviazioni; nella derivazione fatta mancava la dipendenza dal tempo → carte: cm-legendre-geometria, -fenchel, -termo, -gd, cm-ex-tempo
+  - [x] `cm-poisson`: intuizione (non solo derivazione dalla forma simplettica) del perché {f, g} dà la variazione di f lungo il campo hamiltoniano di g; legame con algebre e gruppi di Lie, campi invarianti a sinistra? → carte: cm-poisson-flusso, cm-poisson-lie
+  - [x] `ca-olomorfa`: C = R^2 con una struttura complessa in più? Olomorfa = differenziabile in modo compatibile con la struttura complessa? → carte: ca-struttura-complessa
+  - [x] `ca-cerchio`: ricordare perché si può deformare liberamente il contorno di integrazione → carte: ca-deformazione
+  - [x] `ca-cr`: evidenziare le semplificazioni della derivazione 2; ripasso dell'algebra di Virasoro (connessione apprezzata) → carte: ca-cr (soluzione 2), ca-witt
+  - [x] `cm-liouville`: ripasso dei concetti di i_X ω (prodotto interno) e L_X (derivata di Lie); aggiungere applicazioni il più diverse possibile? Qual è una densità sullo spazio delle fasi che si conserva? (2026-11-29) → carte: cm-liouville-lie
+  - [x] `cm-legendre`: la condizione ∂²L/∂q̇² > 0 significa termine cinetico positivo in L, motivato dalla stabilità (energia con un minimo)? La formulazione hamiltoniana è più fondamentale della lagrangiana, o L è solo più comoda per le simmetrie? (2026-12-01) → carte: cm-legendre-regolare
 
 ## Decisioni e cose provate
 - Niente Anki a parte: il sito fa anche la ripetizione spaziata, ma lo scheduler è la libreria ufficiale `ts-fsrs` (non riscritto a mano).
@@ -61,9 +85,12 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Prima versione con server Python locale (`fsrs` + `state.json`), sostituita lo stesso giorno: Alessio ha voluto il sito pubblico su GitHub Pages, quindi tutto nel browser. Lo storico in localStorage si perde se si cancellano i dati del browser: per questo Esporta/Importa e l'avviso dopo 7 giorni. Sincronizzazione su D1 rimandata finché il backup a mano basta.
 - Gamification minima (calendario, carte consolidate): l'evidenza sugli effetti è debole e gli streak rotti fanno mollare.
 - Soluzioni da confrontare invece della correzione di Claude: costa troppo uso ogni giorno.
+- Convenzione di segno: `{f,g} = X_g(f)`, così `df/dt = {f,H}`. Schuller in Geometric Anatomy usa il segno opposto; è scritto sulla carta `cm-poisson-flusso`.
+- Un campo per volta (un file, una PR) invece di tutti insieme: le carte nuove entrano a 5 piccole + 1 grande al giorno, e ogni conto va verificato.
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-22: le 11 domande sulle carte sono diventate 26 carte nuove (16 approfondimenti, 10 esercizi); applicazioni sulle carte, campi `structures`/`applications`/`source`, tipo `esercizio`, mappa degli ambiti, geometria differenziale (19 carte da Schuller)
 - 2026-12-22: 4 note dal sito portate nel ROADMAP (carte ripetute in sessione, soluzione 2 di `ca-cr`, domande su Liouville e Legendre)
 - 2026-12-18: idea "carte di teoria dei giochi" (da study-pdfs, nota nel PDF di Hotz)
 - 2026-12-07: sito in italiano e inglese (carte in `content/<lingua>/`, interfaccia tradotta, selettore di lingua); pronto per lo spagnolo
