@@ -6,6 +6,8 @@ Segui il protocollo globale di `ROADMAP.md` (`~/.claude/rules/alessio-preference
   `Projects_Git/.claude/launch.json`). Verifica: `python check.py`, poi la pagina nel browser.
 - Scheduling con `ts-fsrs` (ESM da jsDelivr, versione fissata) in `app.js`; progressi in `localStorage` (`radici-state`).
   Nel browser di Alessio sono il suo storico reale: provare l'interfaccia solo nel browser di anteprima, mai cancellare dati suoi.
+- Alessio lo usa **solo da PC** (2026-12-22): niente verifiche né adattamenti per il telefono.
+- Prima di scrivere o modificare carte leggere `docs/scrivere-carte.md` (contenuto, aspetto, figure, lingue); ordine degli ambiti in `docs/mappa-ambiti.md`.
 - Repo pubblico: niente dati personali nei file.
 - Contenuto (`content/*.yaml`): correttezza prima della quantità, ogni passaggio verificato. Gli `id` non si cambiano mai.
   Ogni carta grande ha, dove esistono, più soluzioni da campi diversi; i risultati presi da un altro campo vanno in `uses`,
