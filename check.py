@@ -29,13 +29,18 @@ def texts(i):
     out = [i["title"], i["prompt"], i["answer"]]
     for s in i.get("solutions", []):
         out += [s["label"], s["steps"]] + [u["result"] for u in s.get("uses", [])]
-    out += [c["note"] for c in i.get("connections", [])]
+    out += [i.get("structures", ""), i.get("applications", "")] + [c["note"] for c in i.get("connections", [])]
     return "\n".join(str(x) for x in out)
+
+
+def math(i):
+    """Le formule, senza ciò che si traduce: parole in \\text{...}, virgola decimale, rot/curl."""
+    return [re.sub(r"\\text\{[^}]*\}", r"\\text{}", m).replace("{,}", ".").replace(r"\mathrm{rot}", r"\mathrm{curl}") for m in MATH.findall(texts(i))]
 
 
 def shape(i):
     return (i["id"], i["kind"], i.get("prereq", []), [len(s.get("uses", [])) for s in i.get("solutions", [])],
-            len(i.get("connections", [])))
+            len(i.get("connections", [])), [k in i for k in ("structures", "applications", "source")])
 
 
 items = load("it")
@@ -44,7 +49,7 @@ assert len(ids) == len(set(ids)), f"id duplicati: {[i for i in ids if ids.count(
 missing = {p for i in items for p in i.get("prereq", []) if p not in ids}
 assert not missing, f"prerequisiti inesistenti: {missing}"
 for i in items:
-    assert i["kind"] in {"definizione", "proposizione", "formula", "teorema", "derivazione"}, i["id"]
+    assert i["kind"] in {"definizione", "proposizione", "formula", "teorema", "derivazione", "esercizio"}, i["id"]
     assert i.get("prompt") and i.get("answer"), i["id"]
 
 for lang in langs:
@@ -54,7 +59,7 @@ for lang in langs:
     assert [i["id"] for i in other] == ids, f"{lang}: id o ordine diversi dall'italiano"
     for a, b in zip(items, other):
         assert shape(a) == shape(b), f"{lang}/{a['id']}: struttura diversa {shape(a)} != {shape(b)}"
-        ma, mb = MATH.findall(texts(a)), MATH.findall(texts(b))
+        ma, mb = math(a), math(b)
         assert ma == mb, f"{lang}/{a['id']}: matematica diversa: {[x for x in ma if x not in mb] or [x for x in mb if x not in ma]}"
 
 print(f"ok: {len(items)} carte, lingue {', '.join(langs)}")

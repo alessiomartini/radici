@@ -2,7 +2,7 @@
 import { fsrs, generatorParameters, createEmptyCard } from "https://cdn.jsdelivr.net/npm/ts-fsrs@6.0.0/+esm";
 import { load as parseYaml } from "https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/+esm";
 
-const CONTENT = ["meccanica-classica.yaml", "analisi-complessa.yaml"];  // un file per campo, in content/<lingua>/
+const CONTENT = ["meccanica-classica.yaml", "analisi-complessa.yaml", "geometria-differenziale.yaml"];  // un file per campo, in content/<lingua>/
 const STORE = "radici-state";
 
 // Lingue: le carte stanno in content/<lingua>/ con gli stessi id (l'italiano è la fonte), i testi dell'interfaccia qui.
@@ -23,7 +23,8 @@ const T = {
     new: "nuova", next: "prossimo ripasso", badFile: "File non valido",
     replace: (a, b) => `Sostituire i progressi attuali (${a} ripassi) con quelli del file (${b} ripassi)?`,
     loadError: "Errore nel caricamento",
-    kind: { definizione: "definizione", proposizione: "proposizione", formula: "formula", teorema: "teorema", derivazione: "derivazione" },
+    kind: { definizione: "definizione", proposizione: "proposizione", formula: "formula", teorema: "teorema", derivazione: "derivazione", esercizio: "esercizio" },
+    structures: "Strutture che servono", applications: "A cosa serve in pratica", source: "Fonte", hintEx: "Carta e penna: fai il conto fino al risultato, poi controlla.",
   },
   en: {
     name: "English", loading: "Loading…", session: "Session", catalog: "Catalog",
@@ -40,7 +41,8 @@ const T = {
     new: "new", next: "next review", badFile: "Invalid file",
     replace: (a, b) => `Replace your current progress (${a} reviews) with the one in the file (${b} reviews)?`,
     loadError: "Loading error",
-    kind: { definizione: "definition", proposizione: "proposition", formula: "formula", teorema: "theorem", derivazione: "derivation" },
+    kind: { definizione: "definition", proposizione: "proposition", formula: "formula", teorema: "theorem", derivazione: "derivation", esercizio: "exercise" },
+    structures: "Structures needed", applications: "What it is for in practice", source: "Source", hintEx: "Pen and paper: carry the computation through, then check.",
   },
 };
 let lang = null; try { lang = localStorage.getItem("radici-lang"); } catch (e) {}
@@ -68,8 +70,8 @@ let items = [], state = { cards: {}, log: [] }, byId = {}, queue = [], current =
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-// Testo dei contenuti: paragrafi separati da riga vuota, **grassetto**, matematica $...$ resa da KaTeX.
-const rich = (t) => esc(t).trim().split(/\n\s*\n/).map(p => `<p>${p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")}</p>`).join("");
+// Testo dei contenuti: paragrafi separati da riga vuota, **grassetto** (non dentro la matematica, dove ** può essere f^{**}), matematica $...$ resa da KaTeX.
+const rich = (t) => esc(t).trim().split(/\n\s*\n/).map(p => `<p>${p.replace(/(\$\$[^$]+\$\$|\$[^$]+\$)|\*\*(.+?)\*\*/g, (_, m, b) => m ?? `<strong>${b}</strong>`).replace(/\n/g, "<br>")}</p>`).join("");
 const dayKey = (d) => { const x = new Date(d); return `${x.getFullYear()}-${x.getMonth() + 1}-${x.getDate()}`; };
 const today = dayKey(Date.now());
 const endOfToday = new Date(new Date().setHours(23, 59, 59, 999));
@@ -130,7 +132,7 @@ function itemHtml(it, revealed) {
   h += `</div><h2>${esc(it.title)}</h2><div class="prompt">${rich(it.prompt)}</div>`;
   if (it.prereq?.length) h += `<p class="hint">${t.prereq}: ${it.prereq.map(link).join(", ")}</p>`;
   if (!revealed) {
-    h += `<p class="hint">${BIG.has(it.kind) ? t.hintBig : t.hintSmall}</p>`;
+    h += `<p class="hint">${BIG.has(it.kind) ? t.hintBig : it.kind === "esercizio" ? t.hintEx : t.hintSmall}</p>`;
     return h + `<div class="rate"><button id="reveal">${t.reveal}</button></div>`;
   }
   h += `<section class="reveal"><h3>${t.answer}</h3>${rich(it.answer)}`;
@@ -139,10 +141,13 @@ function itemHtml(it, revealed) {
     (s.uses || []).forEach(u => { h += `<div class="uses"><span class="tag">⇄ ${t.usesFrom} ${esc(u.field)}</span>${rich(u.result)}</div>`; });
     h += `</details>`;
   });
+  if (it.structures) h += `<h3>${t.structures}</h3>${rich(it.structures)}`;
+  if (it.applications) h += `<h3>${t.applications}</h3>${rich(it.applications)}`;
   if (it.connections?.length) {
     h += `<h3>${t.connections}</h3>`;
     it.connections.forEach(c => { h += `<div class="conn"><span class="tag">⇄ ${esc(c.field)}</span>${rich(c.note)}</div>`; });
   }
+  if (it.source) h += `<p class="hint">${t.source}: ${esc(it.source)}</p>`;
   const after = items.filter(x => (x.prereq || []).includes(it.id));
   if (after.length) h += `<p class="hint">${t.usedFor}: ${after.map(x => link(x.id)).join(", ")}</p>`;
   return h + `</section>`;
@@ -186,7 +191,7 @@ function renderCatalog(openId) {
   window.scrollTo(0, 0);
 }
 
-const VERSION = 3;  // alzare quando cambia il contenuto (cache-busting)
+const VERSION = 4;  // alzare quando cambia il contenuto (cache-busting)
 
 function save() {
   localStorage.setItem(STORE, JSON.stringify(state));

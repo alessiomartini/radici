@@ -9,6 +9,8 @@
   answer: |
     $f$ è olomorfa se in ogni $z_0\in U$ esiste il limite $f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$ con $h\in\mathbb C$, indipendente da come $h\to0$.
     Come mappa reale il differenziale deve essere una moltiplicazione per un numero complesso (una rotazione composta con una dilatazione), non una matrice $2\times2$ qualsiasi.
+  applications: |
+    Riconoscere quando si possono usare gli strumenti dell'analisi complessa: polinomi, esponenziali, funzioni razionali e loro composizioni sono olomorfe dove sono definite; $\bar z$, $|z|$ e $\mathrm{Re}\,z$ no.
 
 - id: ca-cr
   field: Analisi complessa
@@ -25,7 +27,10 @@
         Poi $u_{xx} = v_{yx} = v_{xy} = -u_{yy}$, quindi $\Delta u = 0$; lo stesso per $v$.
     - label: Derivata rispetto a $\bar z$
       steps: |
+        **L'idea che semplifica tutto**: usare $z$ e $\bar z$ come variabili al posto di $x$ e $y$. Due equazioni reali diventano una complessa, e il laplaciano si fattorizza.
         Con $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, le equazioni di Cauchy-Riemann sono la sola $\partial_{\bar z}f = 0$: $f$ non dipende da $\bar z$. E $\Delta = 4\,\partial_z\partial_{\bar z}$, quindi $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$.
+  applications: |
+    Ogni funzione olomorfa dà gratis due soluzioni dell'equazione di Laplace in 2D: elettrostatica, flussi ideali, temperatura stazionaria.
   connections:
     - field: Elettromagnetismo / idrodinamica
       note: Parte reale e immaginaria sono potenziale e funzione di flusso di un campo 2D irrotazionale e solenoidale (elettrostatica nel piano, flussi potenziali).
@@ -40,6 +45,8 @@
   prompt: Calcola $\oint_{|z|=r} z^n\,dz$ per ogni $n\in\mathbb Z$.
   answer: |
     $2\pi i$ se $n=-1$, zero altrimenti. Con $z = re^{i\theta}$: $\int_0^{2\pi} r^{n+1}\,i\,e^{i(n+1)\theta}d\theta = 2\pi i\,\delta_{n,-1}$.
+  applications: |
+    È il solo integrale da sapere a memoria: insieme alla serie di Laurent dà il teorema dei residui, e scritto in $\theta$ estrae un coefficiente di Fourier.
   connections:
     - field: Analisi di Fourier
       note: È l'ortogonalità $\int_0^{2\pi}e^{ik\theta}d\theta = 2\pi\delta_{k,0}$.
@@ -72,6 +79,8 @@
     - label: Goursat (senza ipotesi su $f'$)
       steps: |
         Si dimostra prima per i triangoli: si divide il triangolo in quattro, uno dei quattro porta almeno $1/4$ dell'integrale, si itera; vicino al punto limite $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ e i termini lineari hanno integrale zero. Poi si passa a curve generali.
+  applications: |
+    Permette di spostare un contorno dove l'integrale è facile. È il primo passo di quasi ogni conto con i residui.
   connections:
     - field: Topologia
       note: L'integrale dipende solo dalla classe di omotopia della curva; nei domini con buchi conta il numero di avvolgimenti.
@@ -92,6 +101,8 @@
         $$\oint\frac{f(z)}{z-z_0}dz = f(z_0)\oint\frac{dz}{z-z_0} + \oint\frac{f(z)-f(z_0)}{z-z_0}dz.$$
         Il primo termine vale $2\pi i f(z_0)$. Nel secondo l'integrando è limitato vicino a $z_0$ (tende a $f'(z_0)$) e la lunghezza è $2\pi\epsilon$, quindi tende a zero per $\epsilon\to0$.
         Le derivate si ottengono derivando sotto il segno di integrale rispetto a $z_0$.
+  applications: |
+    Calcolare derivate di ordine alto o coefficienti di Taylor come integrali su un cerchio; al calcolatore, con la FFT sui punti del cerchio, è molto più stabile delle differenze finite.
   connections:
     - field: Elettromagnetismo
       note: Come per le funzioni armoniche (proprietà della media), il valore all'interno è fissato dai valori sul bordo.
@@ -109,6 +120,8 @@
         Dalla formula integrale su $|z-z_0|=R$:
         $$|f'(z_0)| = \Big|\frac{1}{2\pi i}\oint\frac{f(z)}{(z-z_0)^2}dz\Big| \le \frac{1}{2\pi}\cdot\frac{M}{R^2}\cdot 2\pi R = \frac MR\xrightarrow{R\to\infty}0.$$
         Per il teorema fondamentale: se $p$ non si annulla mai, $1/p$ è intera; e $|p(z)|\to\infty$ per $|z|\to\infty$, quindi $1/p$ è limitata. Allora $1/p$ è costante, cioè $p$ è costante.
+  applications: |
+    Dimostrare che due espressioni sono uguali: se la differenza è intera, limitata e nulla all'infinito, è zero. Si usa così per identità fra funzioni ellittiche e per funzioni di correlazione in CFT.
   connections:
     - field: Algebra
       note: Il teorema fondamentale dell'algebra, enunciato algebrico con una dimostrazione analitica; esistono anche prove topologiche (grado della mappa $z\mapsto p(z)$ sui cerchi grandi).
@@ -131,6 +144,8 @@
       uses:
         - field: Analisi complessa
           result: Serie di Laurent e integrale di $z^n$ sul cerchio (carta ca-cerchio).
+  applications: |
+    Integrali reali su tutta la retta o su un periodo, trasformate inverse di Fourier e Laplace, somme di serie come $\sum1/n^2$ e le somme di Matsubara a temperatura finita.
   connections:
     - field: QFT
       note: È lo strumento per gli integrali sulla frequenza dei propagatori (carta ca-ieps).
@@ -161,6 +176,8 @@
       uses:
         - field: Analisi di Fourier
           result: Formula di inversione di Fourier.
+  applications: |
+    Riconoscere la forma di riga di una risonanza: larghezza $\gamma$ in frequenza vuol dire decadimento in un tempo $\sim1/\gamma$.
   connections:
     - field: Probabilità
       note: $\frac{1}{\pi(1+x^2)}$ è la densità di Cauchy (Lorentziana); il calcolo ne dà la normalizzazione. Non ha media né varianza, quindi niente teorema del limite centrale.
@@ -194,8 +211,156 @@
       uses:
         - field: Analisi complessa
           result: Teorema di Cauchy (si ruota il contorno senza attraversare poli).
+  applications: |
+    Leggere dal $\pm i\epsilon$ quale funzione di Green si sta usando: ritardata (tutti i poli sotto), avanzata (tutti sopra), di Feynman (uno e uno).
   connections:
     - field: Meccanica statistica
       note: Dopo la rotazione di Wick è la funzione di correlazione di una catena gaussiana (oscillatore in tempo immaginario, funzione di partizione).
     - field: Probabilità
       note: Il propagatore è la covarianza della misura gaussiana del campo libero; per questo il teorema di Wick è il teorema di Isserlis sui momenti gaussiani.
+
+# --- Approfondimenti nati dalle domande di Alessio (note dal sito, novembre 2026) ---
+
+- id: ca-struttura-complessa
+  field: Analisi complessa
+  kind: proposizione
+  title: $\mathbb C$ come $\mathbb R^2$ con una struttura in più
+  prereq: [ca-olomorfa, ca-cr]
+  prompt: |
+    Quale struttura bisogna aggiungere a $\mathbb R^2$ per ottenere $\mathbb C$? Riscrivi "olomorfa" come compatibilità con questa struttura e ritrova le equazioni di Cauchy-Riemann.
+  answer: |
+    Una **struttura complessa**: una mappa lineare $J$ con $J^2=-\mathbb 1$, cioè "moltiplicare per $i$",
+    $$J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.$$
+    Una $f:\mathbb R^2\to\mathbb R^2$ differenziabile è olomorfa se e solo se il suo differenziale commuta con $J$: $\;df\circ J=J\circ df$. Quindi sì: olomorfa vuol dire differenziabile in modo compatibile con la struttura complessa.
+  solutions:
+    - label: Le Cauchy-Riemann dal commutatore
+      steps: |
+        $df=\begin{pmatrix}u_x&u_y\\v_x&v_y\end{pmatrix}$. Allora
+        $$df\,J=\begin{pmatrix}u_y&-u_x\\v_y&-v_x\end{pmatrix},\qquad J\,df=\begin{pmatrix}-v_x&-v_y\\u_x&u_y\end{pmatrix}.$$
+        Uguagliando: $u_y=-v_x$ e $u_x=v_y$. La matrice diventa $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$, che è la moltiplicazione per $a+ib$.
+  structures: |
+    A strati: spazio vettoriale reale (per avere $df$), poi $J$. Una metrica non serve. In dimensione 2 però dare $J$ equivale a dare un'orientazione e una metrica **a meno di un fattore**: $J$ è la rotazione di 90° e conosce gli angoli, non le lunghezze. Per questo le olomorfe con $f'\ne0$ sono le mappe conformi che conservano l'orientazione.
+    Su una varietà di dimensione pari si può mettere una $J$ punto per punto (struttura quasi complessa); perché venga da coordinate complesse serve una condizione di integrabilità (Newlander-Nirenberg), automatica in dimensione reale 2.
+  applications: |
+    Riconoscere a vista se una mappa del piano è conforme: guarda se la matrice jacobiana ha la forma $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$. Si usa per trasportare soluzioni dell'equazione di Laplace da un dominio semplice a uno complicato.
+  connections:
+    - field: Geometria differenziale
+      note: Una metrica $g$, una $J$ e una forma simplettica con $\omega(\cdot,\cdot)=g(J\cdot,\cdot)$ compatibili danno una varietà di Kähler; due qualsiasi delle tre determinano la terza.
+    - field: Meccanica classica
+      note: In un grado di libertà $z=q+ip$ unisce le due cose. $J$ è la rotazione di 90° che (a meno del segno) trasforma il gradiente di $H$ nel campo hamiltoniano (carta cm-poisson-flusso).
+
+- id: ca-deformazione
+  field: Analisi complessa
+  kind: teorema
+  title: Perché il contorno si può deformare
+  prereq: [ca-cauchy, ca-cerchio]
+  prompt: |
+    Enuncia con precisione quando $\oint_{\gamma_0}f\,dz=\oint_{\gamma_1}f\,dz$ e dimostralo. Usa il risultato per spiegare perché $\oint dz/z$ vale $2\pi i$ su **qualunque** curva che gira una volta attorno a zero.
+  answer: |
+    Se $f$ è olomorfa sull'aperto $U$ e le due curve chiuse si deformano l'una nell'altra **restando dentro** $U$ (sono omotope in $U$), gli integrali sono uguali. Si può spostare il contorno ovunque, purché non attraversi una singolarità.
+    $1/z$ è olomorfa in $\mathbb C\setminus\{0\}$, quindi la curva si deforma al cerchio unitario, dove il conto è immediato.
+  solutions:
+    - label: Stokes sulla regione spazzata
+      steps: |
+        $f\,dz$ è una 1-forma chiusa: $d(f\,dz)=\partial_{\bar z}f\,d\bar z\wedge dz=0$, che sono le Cauchy-Riemann. Se $D$ è la regione fra le due curve, $\partial D=\gamma_1-\gamma_0$ e
+        $$\oint_{\gamma_1}f\,dz-\oint_{\gamma_0}f\,dz=\int_D d(f\,dz)=0.$$
+        In generale $D$ può sovrapporsi a se stessa: si fa lo stesso conto sul quadrato $[0,1]^2$, tirando indietro la forma con l'omotopia $H(s,t)$ (se è solo continua, la si approssima con una liscia).
+    - label: Dischi piccoli
+      steps: |
+        Senza forme differenziali: si divide la deformazione in tanti passi piccoli, ognuno contenuto in dischi dove $f$ è olomorfa. In un disco vale il teorema di Cauchy, quindi ogni passo non cambia l'integrale.
+  structures: |
+    Entra solo la topologia di $U$, cioè dove sono i buchi. Il valore dell'integrale dipende da quante volte la curva gira attorno a ciascun buco, e il contributo di ogni buco è $2\pi i$ per il residuo.
+  applications: |
+    È la mossa che si fa sempre negli integrali di contorno: spostare il cammino dove l'integrando decade, o ruotarlo di 90° (Wick), o farlo passare per un punto di sella nella direzione di massima discesa.
+  connections:
+    - field: Topologia
+      note: L'integrale di una forma chiusa dipende solo dalla classe di omologia della curva; è la dualità fra omologia e coomologia di de Rham.
+    - field: QFT
+      note: Gli operatori topologici funzionano allo stesso modo. $Q=\int_\Sigma\star j$ non cambia deformando $\Sigma$, finché non si attraversa un operatore carico; lì compare l'identità di Ward.
+
+- id: ca-witt
+  field: Analisi complessa
+  kind: derivazione
+  title: Dalle mappe olomorfe all'algebra di Virasoro
+  prereq: [ca-struttura-complessa]
+  prompt: |
+    In 2D una trasformazione conforme infinitesima è $z\mapsto z+\epsilon(z)$ con $\epsilon$ olomorfa. Trova i generatori $\ell_n$ e la loro algebra. Quali generano trasformazioni globali della sfera? Cosa cambia nella teoria quantistica?
+  answer: |
+    $$\ell_n=-z^{n+1}\partial_z,\qquad[\ell_m,\ell_n]=(m-n)\,\ell_{m+n}\quad\text{(algebra di Witt)}.$$
+    Solo $\ell_{-1},\ell_0,\ell_1$ sono regolari su tutta la sfera, e generano $SL(2,\mathbb C)/\mathbb Z_2$. Nella teoria quantistica compare un'estensione centrale, l'algebra di **Virasoro**:
+    $$[L_m,L_n]=(m-n)L_{m+n}+\frac c{12}(m^3-m)\,\delta_{m+n,0}.$$
+  solutions:
+    - label: Commutatore e regolarità
+      steps: |
+        Sviluppo $\epsilon(z)=-\sum_n\epsilon_nz^{n+1}$ (Laurent), un generatore per ogni potenza. Poi
+        $$[\ell_m,\ell_n]=z^{m+1}(n+1)z^n\partial-z^{n+1}(m+1)z^m\partial=(n-m)z^{m+n+1}\partial=(m-n)\ell_{m+n}.$$
+        In $z=0$, $\ell_n$ è regolare se $n\ge-1$. All'infinito, con $w=1/z$ e $\partial_z=-w^2\partial_w$, si ha $\ell_n=w^{1-n}\partial_w$, regolare in $w=0$ se $n\le1$. Restano $n=-1,0,1$: traslazioni, dilatazioni e rotazioni, trasformazioni conformi speciali.
+        Il termine centrale si annulla proprio per $m=-1,0,1$, quindi la simmetria globale non è anomala.
+      uses:
+        - field: Analisi complessa
+          result: Serie di Laurent.
+  structures: |
+    Campi vettoriali olomorfi su $\mathbb C\setminus\{0\}$ con il commutatore, cioè un'algebra di Lie infinito-dimensionale. L'estensione centrale aggiunge un generatore che commuta con tutti; la sua forma $(m^3-m)$ è fissata da Jacobi, a meno di ridefinire $L_0$. Il numero $c$ dipende dalla teoria.
+  applications: |
+    Nei punti critici 2D l'algebra fissa gli esponenti: le teorie unitarie con $c<1$ sono una lista discreta, e $c=\frac12$ è il modello di Ising. In pratica si misura $c$ nelle simulazioni dalla correzione all'energia di un sistema su un cilindro, $E_0=-\frac{\pi c}{6L}$ (velocità 1, condizioni periodiche).
+  source: Di Francesco, Mathieu, Sénéchal, Conformal Field Theory, cap. 5-6
+  connections:
+    - field: CFT
+      note: Le $L_n$ sono i coefficienti di Laurent del tensore energia-impulso, $T(z)=\sum_nL_nz^{-n-2}$; il termine centrale è il coefficiente $c/2$ del polo di ordine 4 in $T(z)T(w)$.
+    - field: Meccanica classica
+      note: È un caso dell'estensione centrale che può comparire fra cariche, vedi carta cm-poisson-lie.
+
+# --- Esercizi: saper usare gli strumenti ---
+
+- id: ca-ex-fourier
+  field: Analisi complessa
+  kind: esercizio
+  title: Integrale di Fourier con i residui
+  prereq: [ca-residui, ca-lorentziana]
+  prompt: Calcola $\int_{-\infty}^{\infty}\frac{\cos(ax)}{1+x^2}dx$ con $a$ reale. Perché non si può chiudere il contorno direttamente con $\cos(az)$?
+  answer: |
+    $\pi e^{-|a|}$. Nel semipiano superiore $\cos(az)$ cresce come $e^{|a|\,\mathrm{Im}z}$, quindi l'arco non va a zero.
+  solutions:
+    - label: Parte reale di un esponenziale
+      steps: |
+        Per $a>0$ si calcola $\int\frac{e^{iax}}{1+x^2}dx$ chiudendo sopra, dove $|e^{iaz}|=e^{-a\,\mathrm{Im}z}\le1$. Residuo in $i$: $\frac{e^{-a}}{2i}$, quindi l'integrale vale $\pi e^{-a}$. È già reale. Per $a<0$ si usa la parità del coseno.
+  applications: |
+    La regola generale: $e^{iaz}$ si chiude sopra se $a>0$ e sotto se $a<0$. È la stessa scelta che decide il segno del tempo nei propagatori.
+
+- id: ca-ex-green
+  field: Analisi complessa
+  kind: esercizio
+  title: Funzione di Green di un oscillatore smorzato
+  prereq: [ca-ieps]
+  prompt: |
+    Risolvi $\ddot G+\gamma\dot G+\omega_0^2G=\delta(t)$ con Fourier e residui, per $0<\gamma<2\omega_0$. Come si vede la causalità dalla posizione dei poli?
+  answer: |
+    $$G(t)=\theta(t)\,e^{-\gamma t/2}\,\frac{\sin\Omega t}{\Omega},\qquad\Omega=\sqrt{\omega_0^2-\gamma^2/4}.$$
+    I poli stanno entrambi nel semipiano inferiore, quindi per $t<0$ si chiude sopra e non si raccoglie nulla: l'effetto non precede la causa.
+  solutions:
+    - label: Residui
+      steps: |
+        $G(t)=\int\frac{d\omega}{2\pi}\frac{e^{-i\omega t}}{\omega_0^2-\omega^2-i\gamma\omega}$. I poli risolvono $\omega^2+i\gamma\omega-\omega_0^2=0$: $\omega_\pm=-\frac{i\gamma}2\pm\Omega$.
+        Il denominatore è $-(\omega-\omega_+)(\omega-\omega_-)$. Per $t>0$ si chiude sotto (fattore $-2\pi i$):
+        $$G=-2\pi i\cdot\frac1{2\pi}\cdot(-1)\Big[\frac{e^{-i\omega_+t}}{\omega_+-\omega_-}+\frac{e^{-i\omega_-t}}{\omega_--\omega_+}\Big]=\frac{i\,e^{-\gamma t/2}}{2\Omega}\big(e^{-i\Omega t}-e^{i\Omega t}\big)=e^{-\gamma t/2}\frac{\sin\Omega t}\Omega.$$
+        **Controllo**: $G(0^+)=0$ e $\dot G(0^+)=1$, come dopo un colpo di impulso unitario.
+  applications: |
+    Con $G$ si ottiene la risposta a qualunque forza, $x(t)=\int G(t-t')F(t')dt'$: circuiti RLC, sismografi, sospensioni, risposta lineare di un materiale.
+
+- id: ca-ex-cilindro
+  field: Analisi complessa
+  kind: esercizio
+  title: Flusso attorno a un cilindro
+  prereq: [ca-cr]
+  prompt: |
+    Il potenziale complesso $w(z)=U\big(z+\frac{a^2}z\big)=\phi+i\psi$ descrive un fluido ideale attorno a un cilindro di raggio $a$. Verifica che il cilindro è una linea di corrente e trova la velocità sulla superficie. Dove la pressione è minima?
+  answer: |
+    Su $|z|=a$, $\psi=0$. La velocità ha modulo $2U|\sin\theta|$: è nulla davanti e dietro ($\theta=0,\pi$) e massima, $2U$, ai lati. Lì, per Bernoulli, la pressione è minima.
+  solutions:
+    - label: Conto sul cerchio
+      steps: |
+        Con $z=ae^{i\theta}$: $w=Ua(e^{i\theta}+e^{-i\theta})=2Ua\cos\theta$, reale, quindi $\psi=0$.
+        La velocità è $u_x-iu_y=w'(z)=U(1-a^2/z^2)=U(1-e^{-2i\theta})$, con modulo $U|e^{i\theta}-e^{-i\theta}|=2U|\sin\theta|$. Lontano dal cilindro $w'\to U$, flusso uniforme.
+        La pressione è simmetrica davanti e dietro, quindi la resistenza è zero (paradosso di d'Alembert): manca la viscosità.
+  applications: |
+    Con una mappa conforme (Joukowski) il cilindro diventa un profilo alare, e aggiungendo una circolazione si ottiene la portanza. Gli stessi conti risolvono l'elettrostatica attorno a un filo conduttore.
