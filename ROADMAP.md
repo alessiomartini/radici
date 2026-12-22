@@ -23,6 +23,8 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [ ] Approfondimenti: o una spiegazione completa o un link (es. Wikipedia), mai a metà (nota dal sito, 2026-11-28, su `cm-hj`)
 - [ ] Dopo le domande di teoria/definizioni, brevi esercizi per fissare i concetti (nota dal sito, 2026-11-28)
 - [ ] Nei temi matematici, dire esplicitamente quali strutture servono e come si usano (insieme, topologia, metrica, forma simplettica, fibrato vettoriale, connessione, G-struttura su fibrato principale...) (nota dal sito, 2026-11-26, su `ca-olomorfa`)
+- [ ] Sessione: mai la stessa carta due volte nella stessa sessione; almeno all'inizio preferire la varietà, fino ad averle viste tutte (oggi «Di nuovo» la ripropone a fine sessione) (nota dal sito, 2026-11-29)
+- [ ] `ca-cr`: controllare la soluzione 2, il passaggio a u_{z z̄} = 0 non sembra giustificato (nota dal sito, 2026-12-01)
 
 ## Catalogo
 - [ ] Elenco dei fondamentali per ogni corso della sezione Education del sito personale (bachelor, master, seminari)
@@ -50,6 +52,8 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
   - [ ] `ca-olomorfa`: C = R^2 con una struttura complessa in più? Olomorfa = differenziabile in modo compatibile con la struttura complessa?
   - [ ] `ca-cerchio`: ricordare perché si può deformare liberamente il contorno di integrazione
   - [ ] `ca-cr`: evidenziare le semplificazioni della derivazione 2; ripasso dell'algebra di Virasoro (connessione apprezzata)
+  - [ ] `cm-liouville`: ripasso dei concetti di i_X ω (prodotto interno) e L_X (derivata di Lie); aggiungere applicazioni il più diverse possibile? Qual è una densità sullo spazio delle fasi che si conserva? (2026-11-29)
+  - [ ] `cm-legendre`: la condizione ∂²L/∂q̇² > 0 significa termine cinetico positivo in L, motivato dalla stabilità (energia con un minimo)? La formulazione hamiltoniana è più fondamentale della lagrangiana, o L è solo più comoda per le simmetrie? (2026-12-01)
 
 ## Decisioni e cose provate
 - Niente Anki a parte: il sito fa anche la ripetizione spaziata, ma lo scheduler è la libreria ufficiale `ts-fsrs` (non riscritto a mano).
@@ -60,6 +64,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-22: 4 note dal sito portate nel ROADMAP (carte ripetute in sessione, soluzione 2 di `ca-cr`, domande su Liouville e Legendre)
 - 2026-12-18: idea "carte di teoria dei giochi" (da study-pdfs, nota nel PDF di Hotz)
 - 2026-12-07: sito in italiano e inglese (carte in `content/<lingua>/`, interfaccia tradotta, selettore di lingua); pronto per lo spagnolo
 - 2026-11-29: 14 note dal sito portate nel ROADMAP (approfondimenti completi o link, esercizi brevi, strutture matematiche esplicite, multipoli, tecniche per EDO, domande sulle carte)
