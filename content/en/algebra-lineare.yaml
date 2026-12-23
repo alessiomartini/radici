@@ -1,0 +1,687 @@
+# Linear algebra and functional analysis. Based on F. P. Schuller's courses (Quantum Theory, Geometric Anatomy). Schema in README.md.
+# Conventions: hbar = 1; inner product antilinear in the first argument.
+
+- id: al-duale
+  field: Linear algebra and functional analysis
+  kind: definizione
+  title: Dual space
+  prereq: []
+  prompt: |
+    Let $V$ be a finite-dimensional vector space over a field $K$.
+
+    1. Define $V^*$ and the dual basis of a basis $e_1,\dots,e_n$.
+    2. $V$ and $V^*$ have the same dimension: so why not identify them once and for all?
+    3. What about $V$ and the double dual $(V^*)^*$?
+  answer: |
+    $V^*$ is the space of linear maps $V\to K$. The **dual basis** $e^1,\dots,e^n$ is defined by
+    $$e^i(e_j)=\delta^i_j .$$
+    The map $e_i\mapsto e^i$ is an isomorphism, but it **changes if you change basis**: it does not depend on $V$ alone. Identifying $V$ with $V^*$ needs one more piece of data, a non-degenerate bilinear form $g$, with $v\mapsto g(v,\cdot)$.
+
+    For the double dual, instead, nothing is chosen: $v\mapsto\big(\omega\mapsto\omega(v)\big)$ is a **canonical** isomorphism in finite dimension.
+  solutions:
+    - label: Rescaling one vector is enough
+      steps: |
+        In $V=\mathbb R$ take the basis $e$, with dual $e^*$: the identification is $e\mapsto e^*$.
+
+        With the basis $e'=2e$ the dual is $e'^*=\tfrac12e^*$, and the new identification sends $2e\mapsto\tfrac12e^*$, that is $e\mapsto\tfrac14e^*$. It is a different map.
+
+        In general $e_i\mapsto e^i$ is $v\mapsto g(v,\cdot)$ with the inner product for which **that** basis is orthonormal: choosing the basis means choosing $g$.
+  structures: |
+    Only the vector space: no inner product. In infinite dimension $V\to(V^*)^*$ (algebraic dual) is injective but not surjective. With a topology one considers the dual of continuous functionals only, and in a Hilbert space an identification comes back (card al-riesz).
+  applications: |
+    Recognizing which object you are facing: a gradient, a momentum, a wave vector are covectors, and become vectors only after a metric has been chosen. In a computation with non-orthonormal bases (a crystal) the reciprocal lattice is precisely the dual basis, times $2\pi$.
+  source: Schuller, Geometric Anatomy, ch. 8; Quantum Theory, ch. 5
+  connections:
+    - field: Differential geometry
+      note: |
+        Point by point this is the pair $T_pM$, $T^*_pM$ (card dg-covettore); the choice of $g$ is the metric.
+    - field: Quantum mechanics
+      note: |
+        Ket and bra are a vector and its functional $\langle\psi|$; the map between them is antilinear.
+
+- id: al-tensori
+  field: Linear algebra and functional analysis
+  kind: proposizione
+  title: Vectors, forms and endomorphisms under a change of basis
+  prereq: [al-duale]
+  prompt: |
+    You change basis with an invertible matrix $P$:
+    $$e'_j=e_i\,P^i{}_j .$$
+    How do the components of a vector, of a covector, of a bilinear form $B$ and of an endomorphism $A$ transform? Which properties of the matrix are then intrinsic for $A$, and which for $B$?
+  answer: |
+    Vector: $v'=P^{-1}v$. Covector (row): $\omega'=\omega P$.
+    $$B'=P^{T}BP,\qquad A'=P^{-1}AP .$$
+    For an **endomorphism** trace, determinant and eigenvalues are intrinsic. For a **bilinear form** they are not: $\det B'=(\det P)^2\det B$. For a real symmetric form rank and signature remain invariant (Sylvester's law of inertia).
+    If only orthonormal bases are used, $P^T=P^{-1}$ and the two laws coincide.
+  solutions:
+    - label: From the arguments the object eats
+      steps: |
+        The vector does not change: $v=e'_jv'^j=e_iP^i{}_jv'^j$, hence $v=Pv'$.
+
+        $B(u,v)$ is a number: $u^TBv=u'^T(P^TBP)v'$. $A$ returns a vector: $(Av)'=P^{-1}APv'$.
+
+        Rule: each lower index takes a factor $P$, each upper index a factor $P^{-1}$. A $(p,q)$-tensor (with $p$ upper and $q$ lower indices) therefore has $p$ factors $P^{-1}$ and $q$ factors $P$.
+  structures: |
+    Same table of numbers, different objects: the matrix alone does not say what it represents. The metric lets you pass from $B_{ij}$ to $A^i{}_j=g^{ik}B_{kj}$, and only then do "the eigenvalues of $B$" make sense.
+  applications: |
+    Recipe before diagonalizing: ask whether the matrix is a map or a form. The inertia tensor and the mass matrix in $T=\frac12\dot q^TM\dot q$ are forms. The small-oscillation problem $Vx=\omega^2Mx$ is the diagonalization of the endomorphism $M^{-1}V$, not of $V$.
+  source: Schuller, Geometric Anatomy, ch. 8
+  connections:
+    - field: Classical mechanics
+      note: |
+        With $T$ and $V$ quadratic forms one diagonalizes both at once (card cm-ex-modi).
+
+- id: al-determinante
+  field: Linear algebra and functional analysis
+  kind: proposizione
+  title: Determinant as a volume factor
+  prereq: [al-tensori]
+  prompt: |
+    Define $\det\Phi$ for an endomorphism $\Phi$ of $V$, with $\dim V=n$, **without** using matrices. Derive $\det(\Phi\Psi)=\det\Phi\,\det\Psi$ from it, and explain why $\Phi$ is invertible if and only if $\det\Phi\ne0$.
+  answer: |
+    The totally antisymmetric $n$-forms (**top forms**) form a space of dimension 1. Having chosen $\omega\ne0$ and any basis,
+    $$\det\Phi=\frac{\omega(\Phi e_1,\dots,\Phi e_n)}{\omega(e_1,\dots,e_n)} .$$
+    It depends neither on $\omega$ nor on the basis. It is the factor by which $\Phi$ multiplies **every** oriented volume: that is why it is multiplicative. It vanishes exactly when the $\Phi e_i$ are dependent, that is, the parallelepiped gets flattened.
+  solutions:
+    - label: Just one dimension
+      steps: |
+        $(u_1,\dots,u_n)\mapsto\omega(\Phi u_1,\dots,\Phi u_n)$ is again a top form, so it is $c\,\omega$ with a number $c$: this is $\det\Phi$, and it does not depend on $\omega$ because changing $\omega$ multiplies both sides by the same constant.
+
+        Applying it twice: $\omega(\Phi\Psi u)=\det\Phi\,\omega(\Psi u)=\det\Phi\det\Psi\,\omega(u)$.
+
+        Antisymmetry and linearity on $\Phi e_j=e_i\Phi^i{}_j$ give the Leibniz formula $\det\Phi=\sum_\sigma\mathrm{sgn}(\sigma)\prod_j\Phi^{\sigma(j)}{}_j$.
+  structures: |
+    No metric and no unit of volume: the **ratio** of volumes is intrinsic, the volume is not. For a bilinear form the determinant is not an intrinsic number (card al-tensori): a volume form is needed.
+  applications: |
+    The Jacobian in changes of variables is this scale factor. In practice one does not use the Leibniz formula ($n!$ terms): one reduces to triangular form (LU, about $n^3$ operations) and multiplies the diagonal. To decide whether a matrix is "almost singular" do not look at the determinant, which depends on units, but at the condition number (card al-svd).
+  source: Schuller, Geometric Anatomy, ch. 8
+  connections:
+    - field: Differential geometry
+      note: |
+        A top form at every point is what gets integrated; with a metric it becomes $\sqrt{|g|}\,d^nx$ (card dg-metrica).
+    - field: Quantum mechanics
+      note: |
+        The Slater determinant is an antisymmetric form evaluated on one-particle states: two fermions in the same state give zero.
+
+- id: al-autovalori
+  field: Linear algebra and functional analysis
+  kind: teorema
+  title: Diagonalizable, normal, and the spectral theorem in finite dimension
+  prereq: [al-tensori]
+  prompt: |
+    Let $A$ be an operator on $\mathbb C^n$.
+
+    1. When is it diagonalizable? Give an example where it is not.
+    2. What does the condition $AA^\dagger=A^\dagger A$ add?
+    3. State the spectral theorem for $A=A^\dagger$ with projectors, and prove that the eigenvalues are real and eigenvectors of different eigenvalues orthogonal.
+  answer: |
+    **Diagonalizable** if there is a basis of eigenvectors: it suffices that the $n$ eigenvalues are distinct; $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ is not, since it has only one eigenvector.
+    **Normal** ($AA^\dagger=A^\dagger A$) if and only if there is an **orthonormal** basis of eigenvectors. Self-adjoint, anti-self-adjoint and unitary operators are normal.
+    For self-adjoint $A$
+    $$A=\sum_{a\in\sigma(A)}a\,P_a,\qquad P_aP_b=\delta_{ab}P_a,\qquad\sum_aP_a=1 .$$
+  solutions:
+    - label: Real and orthogonal
+      steps: |
+        If $Av=av$ with $\|v\|=1$: $a=\langle v,Av\rangle=\langle Av,v\rangle=\bar a$.
+
+        If also $Aw=bw$: $\;b\langle v,w\rangle=\langle v,Aw\rangle=\langle Av,w\rangle=a\langle v,w\rangle$, hence for $a\ne b$ one has $\langle v,w\rangle=0$.
+    - label: Existence of the basis, by induction
+      steps: |
+        Over $\mathbb C$ the characteristic polynomial has a root, so there is an eigenvector $v$. If $w\perp v$, then $\langle v,Aw\rangle=\langle Av,w\rangle=a\langle v,w\rangle=0$: the orthogonal complement of $v$ is invariant.
+
+        $A$ restricted there is still self-adjoint, and one repeats in dimension $n-1$.
+      uses:
+        - field: Complex analysis
+          result: Fundamental theorem of algebra (from Liouville's theorem, card ca-liouville).
+  structures: |
+    "Diagonalizable" needs only the vector space; "self-adjoint" and "normal" need the inner product. Over $\mathbb R$ a rotation has no eigenvalues: one needs an algebraically closed field, or a symmetric $A$.
+  applications: |
+    Functions of a matrix: $f(A)=\sum_af(a)P_a$, for powers, roots, exponentials. Beware of non-normal matrices: eigenvalues saying "stable" do not prevent a large transient growth, as in $\begin{pmatrix}-1&10\\0&-2\end{pmatrix}$, because the eigenvectors are almost parallel. It happens in fluid dynamics and in recurrent networks.
+  source: Schuller, Quantum Theory, ch. 6
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Measuring $A$ gives an eigenvalue $a$ with probability $\langle\psi,P_a\psi\rangle$; the infinite-dimensional version is in card al-pvm.
+    - field: Classical mechanics
+      note: |
+        Normal modes are the eigenvectors of a symmetric matrix (card cm-piccole-osc).
+
+- id: al-ex-ellisse
+  field: Linear algebra and functional analysis
+  kind: esercizio
+  title: Diagonalizing a quadratic form
+  prereq: [al-autovalori]
+  prompt: |
+    Which curve is
+    $$5x^2-4xy+2y^2=6\,?$$
+    Write it with a symmetric matrix, diagonalize, and find directions and lengths of the semi-axes. Draw it.
+  answer: |
+    It is an ellipse. The matrix is $\begin{pmatrix}5&-2\\-2&2\end{pmatrix}$, with eigenvalues $6$ and $1$.
+    Semi-axis $1$ along $(2,-1)/\sqrt5$, semi-axis $\sqrt6$ along $(1,2)/\sqrt5$.
+  figure_answer: The ellipse and its principal axes, along the eigenvectors. The large eigenvalue corresponds to the short axis.
+  solutions:
+    - label: Eigenvalues from trace and determinant
+      steps: |
+        The mixed term $-4xy$ is split in two: $-2$ in each position.
+
+        Trace $7$ and determinant $6$, hence $\lambda=6$ and $\lambda=1$. Eigenvectors: $(2,-1)$ and $(1,2)$, orthogonal.
+
+        In the coordinates $u=(2x-y)/\sqrt5$, $w=(x+2y)/\sqrt5$ the equation is $6u^2+w^2=6$, that is $u^2+w^2/6=1$.
+
+        **Check**: the area of $x^TAx=c$ is $\pi c/\sqrt{\det A}=\pi\sqrt6$, equal to the product of the semi-axes times $\pi$.
+  applications: |
+    The same computation gives principal axes of inertia, principal directions of stress and the level curves of a Gaussian. Signs of the eigenvalues: both positive, ellipse or minimum; opposite, hyperbola or saddle. The ratio between the largest and the smallest tells how much gradient descent will zigzag.
+  connections:
+    - field: Classical mechanics
+      note: |
+        The principal axes of the inertia tensor are the axes about which $L$ is parallel to $\omega$.
+
+- id: al-svd
+  field: Linear algebra and functional analysis
+  kind: teorema
+  title: Singular value decomposition (SVD)
+  prereq: [al-autovalori]
+  prompt: |
+    1. State the SVD of a matrix $A$ of size $m\times n$ and prove its existence starting from $A^\dagger A$.
+    2. What does $A$ do to the unit sphere?
+    3. Compute the SVD of
+    $$A=\begin{pmatrix}3&0\\4&5\end{pmatrix}.$$
+  answer: |
+    $A=U\Sigma V^\dagger$ with $U$ and $V$ unitary and $\Sigma$ (rectangular) diagonal with $\sigma_1\ge\sigma_2\ge\dots\ge0$. Equivalently $Av_i=\sigma_iu_i$: an orthonormal basis goes into vectors that are still **orthogonal**, stretched by $\sigma_i$. The sphere becomes an ellipsoid with semi-axes $\sigma_iu_i$.
+    In the example $\sigma=(3\sqrt5,\sqrt5)$, $v_{1,2}=(1,\pm1)/\sqrt2$, $u_1=(1,3)/\sqrt{10}$, $u_2=(3,-1)/\sqrt{10}$.
+  figure_answer: The unit circle and its image. The orthonormal vectors on the left go into the semi-axes of the ellipse on the right.
+  solutions:
+    - label: From the spectral theorem
+      steps: |
+        $A^\dagger A$ is self-adjoint and $\langle v,A^\dagger Av\rangle=\|Av\|^2\ge0$: it has an orthonormal basis $v_i$ with eigenvalues $\sigma_i^2$.
+
+        For $\sigma_i>0$ set $u_i=Av_i/\sigma_i$; they are orthonormal because $\langle Av_i,Av_j\rangle=\sigma_j^2\delta_{ij}$. Complete them to a basis of $\mathbb C^m$.
+
+        In the example $A^TA=\begin{pmatrix}25&20\\20&25\end{pmatrix}$, eigenvalues $45$ and $5$. **Check**: $\sigma_1\sigma_2=15=\det A$.
+  structures: |
+    Two inner products are needed, one on the source and one on the target. Unlike diagonalization it **always** exists, also for rectangular matrices, and uses two different bases. The $\sigma_i$ are not in general the moduli of the eigenvalues (here the eigenvalues are $3$ and $5$).
+  applications: |
+    **Low-rank approximation** (Eckart-Young): truncating the sum $A=\sum\sigma_iu_iv_i^\dagger$ to the first $k$ terms gives the best matrix of rank $k$. Used to compress data and networks. The **condition number** $\sigma_{\max}/\sigma_{\min}$ tells how much the relative error is amplified when solving $Ax=b$. In code: `numpy.linalg.svd`.
+  source: Trefethen and Bau, Numerical Linear Algebra
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The Schmidt decomposition of a two-system state is the SVD of the coefficient matrix; the $\sigma_i^2$ give the entanglement entropy.
+
+- id: al-minimi-quadrati
+  field: Linear algebra and functional analysis
+  kind: derivazione
+  title: Least squares and pseudoinverse
+  prereq: [al-svd]
+  prompt: |
+    The system $Ax=b$ has no solution. You look for the $x$ that minimizes
+    $$\|Ax-b\|^2 .$$
+    1. Derive the normal equations, geometrically and by differentiating.
+    2. What is the pseudoinverse $A^+$, and which solution does it pick if $x$ is not unique?
+    3. Apply it to the line $y=c+mx$ for the points $(0,1)$, $(1,2)$, $(2,2)$.
+  answer: |
+    $$A^\dagger Ax=A^\dagger b$$
+    The residual $b-Ax$ is **orthogonal to the image** of $A$: $Ax$ is the projection of $b$.
+    With $A=U\Sigma V^\dagger$, $A^+=V\Sigma^+U^\dagger$, where $\Sigma^+$ transposes and inverts only the $\sigma_i\ne0$. $x=A^+b$ is the least-squares solution of **minimum norm**.
+    Line: $c=7/6$, $m=1/2$.
+  figure_answer: The projection of $b$ onto the image of $A$. The residual is perpendicular, so every other point of the image is farther away (Pythagoras).
+  solutions:
+    - label: Pythagoras
+      steps: |
+        Let $p$ be the orthogonal projection of $b$ onto the image of $A$. For every $x$: $\|Ax-b\|^2=\|Ax-p\|^2+\|p-b\|^2$, minimal when $Ax=p$.
+
+        Orthogonality to the whole image: $\langle Ay,b-Ax\rangle=0$ for every $y$, that is $A^\dagger(b-Ax)=0$. If the columns are independent the projector is $A(A^\dagger A)^{-1}A^\dagger$.
+    - label: Derivative
+      steps: |
+        In the real case $\nabla_x\|Ax-b\|^2=2A^T(Ax-b)=0$. The Hessian $2A^TA$ is positive semidefinite, so it is a minimum.
+
+        Line: $A$ has rows $(1,x_k)$, $A^TA=\begin{pmatrix}3&3\\3&5\end{pmatrix}$, $A^Tb=(5,6)^T$. **Check**: the residuals $(-\tfrac16,\tfrac13,-\tfrac16)$ sum to zero and are also orthogonal to $(0,1,2)$.
+  applications: |
+    Linear fits of every kind (polynomials too: linearity is in the coefficients). In practice one does not form $A^TA$, which squares the condition number: use QR or SVD (`numpy.linalg.lstsq`). If there are small $\sigma_i$, **Tikhonov regularization** (ridge) minimizes $\|Ax-b\|^2+\lambda\|x\|^2$ and replaces $1/\sigma_i$ with $\sigma_i/(\sigma_i^2+\lambda)$.
+  source: Trefethen and Bau, Numerical Linear Algebra
+  connections:
+    - field: Statistics
+      note: |
+        With independent Gaussian errors of equal variance least squares is maximum likelihood; ridge is maximum a posteriori with a Gaussian prior.
+    - field: Functional analysis
+      note: |
+        Truncating a Fourier series is the same projection, in $L^2$ (card al-hilbert).
+
+- id: al-ex-pca
+  field: Linear algebra and functional analysis
+  kind: esercizio
+  title: PCA by hand and image compression
+  prereq: [al-svd]
+  prompt: |
+    Two neighboring pixels of an image, after subtracting the mean, have covariance matrix
+    $$C=\begin{pmatrix}5&3\\3&5\end{pmatrix}.$$
+    1. Find the principal components and the fraction of variance of the first one.
+    2. Compress the pair $(3,1)$ keeping a single number, then reconstruct it.
+    3. What is the mean squared error over all pairs?
+  answer: |
+    Eigenvalues $8$ and $2$, with eigenvectors $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$: the first component explains $8/10=0.8$ of the variance.
+    One keeps $y_1=(3+1)/\sqrt2=2\sqrt2$ and reconstructs $(2,2)$.
+    The mean squared error per pair is the discarded eigenvalue, $2$.
+  figure_answer: The covariance ellipse, the principal axes and the pair $(3,1)$ projected onto the first axis.
+  solutions:
+    - label: The variance along a direction
+      steps: |
+        The variance of $n\cdot x$, with $\|n\|=1$, is $n^TCn$: it is maximal on the eigenvector with the largest eigenvalue. By the spectral theorem the other directions are orthogonal and uncorrelated.
+
+        The reconstruction error is $x-(v_1\cdot x)v_1=(v_2\cdot x)v_2$, with mean square $v_2^TCv_2=2$. For the pair $(3,1)$: error $(1,-1)$, square $2$.
+
+        **Check**: trace $10=8+2$, the total variance does not change under rotation.
+  applications: |
+    PCA recipe: subtract the mean, take the SVD of the data matrix $X$ (samples on the rows), the rows of $V^T$ are the components, $\sigma_i^2/(N-1)$ the variances. If units differ, standardize first. JPEG uses a fixed basis (cosine transform) on $8\times8$ blocks, close to PCA for images with strongly correlated pixels; for two pixels it is exactly sum and difference.
+  connections:
+    - field: Statistics
+      note: |
+        PCA is the spectral theorem applied to the covariance matrix; it tells where the variance is, not where the useful information is.
+
+- id: al-esponenziale
+  field: Linear algebra and functional analysis
+  kind: derivazione
+  title: Matrix exponential and linear systems
+  prereq: [al-autovalori]
+  prompt: |
+    Solve the system with constant matrix $A$:
+    $$\dot x=Ax,\qquad x(0)=x_0 .$$
+    1. Show that the solution is $e^{tA}x_0$ and is unique.
+    2. How is $e^{tA}$ computed if $A$ is diagonalizable? And for a Jordan block?
+    3. When do all solutions tend to zero?
+  answer: |
+    $e^{tA}=\sum_{k\ge0}t^kA^k/k!$ always converges. If $A=SDS^{-1}$, $e^{tA}=Se^{tD}S^{-1}$.
+    For a Jordan block $J=\lambda1+N$, with $N^r=0$:
+    $$e^{tJ}=e^{\lambda t}\sum_{m=0}^{r-1}\frac{t^m}{m!}N^m .$$
+    **Powers of $t$** appear. All solutions go to zero if and only if $\mathrm{Re}\,\lambda<0$ for every eigenvalue.
+  solutions:
+    - label: Differentiating the series
+      steps: |
+        Term by term $\frac d{dt}e^{tA}=Ae^{tA}$. Uniqueness: if $\dot x=Ax$, then $\frac d{dt}\big(e^{-tA}x\big)=e^{-tA}(-Ax+Ax)=0$.
+
+        In $J=\lambda1+N$ the two pieces commute, so $e^{tJ}=e^{\lambda t}e^{tN}$ and the series in $N$ stops. Every complex matrix is similar to a block sum of this kind (Jordan form).
+
+        With a forcing term: $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}f(s)\,ds$.
+  structures: |
+    A complete space with a norm is needed: the same series works for **bounded** operators on a Banach space. Not for unbounded ones (card al-stone). $e^{A+B}=e^Ae^B$ holds if $[A,B]=0$, not in general. $\det e^{A}=e^{\mathrm{tr}A}$.
+  applications: |
+    Every linear ODE of order $n$ becomes a first-order system with state $(x,\dot x,\dots)$. Linearizing around an equilibrium, the eigenvalues of the Jacobian give stability and characteristic times. Numerically one uses `scipy.linalg.expm`, not the truncated series nor the Jordan form, which is unstable under small perturbations.
+  source: Schuller, Quantum Theory, ch. 22 for bounded maps
+  connections:
+    - field: Classical mechanics
+      note: |
+        The linear flow multiplies volumes by $e^{t\,\mathrm{tr}A}$; for a Hamiltonian system $\mathrm{tr}A=0$, which is Liouville (card cm-liouville).
+    - field: Quantum mechanics
+      note: |
+        $\psi(t)=e^{-itH}\psi(0)$ in finite dimension is exactly this.
+
+- id: al-ex-smorzato
+  field: Linear algebra and functional analysis
+  kind: esercizio
+  title: Exponential for rotations and the damped oscillator
+  prereq: [al-esponenziale]
+  prompt: |
+    For the underdamped oscillator
+    $$\ddot x+2\gamma\dot x+\omega_0^2x=0,\qquad0\le\gamma<\omega_0,$$
+    write the matrix $A$ for the state $(x,\dot x)$ and compute $e^{tA}$. Check the case $\gamma=0$, $\omega_0=1$, and what happens for $\gamma\to\omega_0$.
+  answer: |
+    $A=\begin{pmatrix}0&1\\-\omega_0^2&-2\gamma\end{pmatrix}$ and, with $\omega=\sqrt{\omega_0^2-\gamma^2}$ and $B=A+\gamma1$,
+    $$e^{tA}=e^{-\gamma t}\Big(\cos\omega t\;1+\frac{\sin\omega t}{\omega}\,B\Big).$$
+    For $\gamma=0$, $\omega_0=1$ it is a rotation. For $\gamma\to\omega_0$ it becomes $e^{-\gamma t}(1+tB)$: a Jordan block.
+  figure_answer: Trajectory in the phase plane for $\gamma=0.15$ and $\omega_0=1$, a clockwise spiral. Dashed, the circle of the undamped case.
+  solutions:
+    - label: The square of B
+      steps: |
+        $B=\begin{pmatrix}\gamma&1\\-\omega_0^2&-\gamma\end{pmatrix}$ satisfies $B^2=(\gamma^2-\omega_0^2)1=-\omega^21$, like $i\omega$.
+
+        The series splits into even and odd terms, as for Euler's formula: $e^{tB}=\cos\omega t+\frac{\sin\omega t}\omega B$. Then $e^{tA}=e^{-\gamma t}e^{tB}$ because $1$ commutes with $B$.
+
+        Case $\gamma=0$, $\omega_0=1$: $\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}$.
+
+        **Check**: $\det e^{tA}=e^{-2\gamma t}=e^{t\,\mathrm{tr}A}$.
+  applications: |
+    Recipe for every $2\times2$ matrix: remove half the trace, what remains has a square proportional to the identity, and you get sines, hyperbolic sines or a term linear in $t$. The same matrix is the exact propagator to use step by step for an RLC circuit or a filter.
+  connections:
+    - field: Complex analysis
+      note: |
+        The eigenvalues $-\gamma\pm i\omega$ are the poles of the response, rotated by $i$ (card ca-ex-green, where the damping is called $\gamma$ instead of $2\gamma$).
+    - field: Quantum mechanics
+      note: |
+        For Pauli matrices it is the same trick, $e^{-i\theta\,n\cdot\sigma/2}=\cos\frac\theta2-i\sin\frac\theta2\,n\cdot\sigma$.
+
+- id: al-ex-pagerank
+  field: Linear algebra and functional analysis
+  kind: esercizio
+  title: Power method and PageRank
+  prereq: [al-autovalori]
+  prompt: |
+    Three pages with links $1\to2$, $1\to3$, $2\to3$, $3\to1$. A surfer follows at random one of the links of the current page.
+
+    1. Write the transition matrix and find the stationary distribution.
+    2. Start from the uniform distribution and do two iterations.
+    3. How fast does the iteration converge?
+  answer: |
+    $$M=\begin{pmatrix}0&0&1\\\tfrac12&0&0\\\tfrac12&1&0\end{pmatrix},\qquad p=\tfrac15(2,1,2)^T .$$
+    Two steps: $(\tfrac13,\tfrac16,\tfrac12)$, then $(\tfrac12,\tfrac16,\tfrac13)$.
+    The error shrinks on average by a factor $|\lambda_2|=1/\sqrt2$ per step.
+  solutions:
+    - label: Eigenvalues
+      steps: |
+        Every column sums to 1, so $1$ is an eigenvalue. $Mp=p$ gives $p_1=p_3$ and $p_2=p_1/2$.
+
+        The characteristic polynomial is $\lambda^3-\tfrac12\lambda-\tfrac12=(\lambda-1)(\lambda^2+\lambda+\tfrac12)$, with $\lambda_{2,3}=(-1\pm i)/2$.
+
+        Writing the initial vector on the eigenvectors, $M^kp_0=p+c_2\lambda_2^kv_2+c_3\lambda_3^kv_3$: only the mode with the largest $|\lambda|$ survives.
+
+        **Check**: every iterate has components summing to $1$.
+  applications: |
+    **PageRank** uses $G=dM+\frac{1-d}{n}J$, with $J$ the all-ones matrix and $d\approx0.85$: it makes the chain irreducible and aperiodic, and the other eigenvalues have modulus at most $d$. The power method costs one sparse matrix-vector product per step, which is why it scales to huge matrices. The same idea, with orthogonalization, is the Lanczos method for the lowest levels of a Hamiltonian.
+  source: Trefethen and Bau, Numerical Linear Algebra, for the power method
+  connections:
+    - field: Probability
+      note: |
+        It is a Markov chain; the relaxation time is set by $|\lambda_2|$.
+    - field: Statistical physics
+      note: |
+        In the transfer matrix, $\lambda_{\max}$ gives the free energy and the ratio $|\lambda_2/\lambda_{\max}|$ the correlation length.
+
+- id: al-hilbert
+  field: Linear algebra and functional analysis
+  kind: definizione
+  title: Hilbert spaces, orthonormal bases and Parseval
+  prereq: [al-autovalori]
+  prompt: |
+    1. What is a Hilbert space? Why is completeness not automatic in infinite dimension?
+    2. What is an orthonormal basis, and in which sense does $\psi=\sum_n\langle e_n,\psi\rangle e_n$ hold?
+    3. State Parseval's identity.
+  answer: |
+    A space with an inner product that is **complete**: every Cauchy sequence converges to an element of the space. Continuous functions with the $L^2$ norm are not: they can approach a step.
+    Orthonormal basis: an orthonormal system $e_n$ (countable in separable spaces) such that the series converges **in norm** to $\psi$; equivalently, only $0$ is orthogonal to all the $e_n$. Then
+    $$\|\psi\|^2=\sum_{n}|\langle e_n,\psi\rangle|^2 .$$
+  solutions:
+    - label: Bessel and Parseval
+      steps: |
+        For $N$ terms, $\psi-\sum_{n\le N}c_ne_n$ with $c_n=\langle e_n,\psi\rangle$ is orthogonal to $e_1,\dots,e_N$, so by Pythagoras
+        $$\|\psi\|^2=\sum_{n\le N}|c_n|^2+\Big\|\psi-\sum_{n\le N}c_ne_n\Big\|^2 .$$
+        Hence Bessel, $\sum|c_n|^2\le\|\psi\|^2$; Parseval is the case where the remainder goes to zero.
+  structures: |
+    A Hamel basis uses only finite sums and is unusable in infinite dimension; a Schauder basis uses series, so it needs a norm. All separable infinite-dimensional Hilbert spaces are unitarily equivalent to $\ell^2$: the map is $\psi\mapsto(c_1,c_2,\dots)$.
+  applications: |
+    Expand in a suitable basis and truncate: Fourier, Hermite and Legendre polynomials, wavelets. A computation with Parseval: for $f(x)=x$ on $[-\pi,\pi]$, with $e_n=e^{inx}/\sqrt{2\pi}$, one has $|c_n|^2=2\pi/n^2$ for $n\ne0$ and $\|f\|^2=2\pi^3/3$, whence $\sum_{n\ge1}1/n^2=\pi^2/6$.
+  source: Schuller, Quantum Theory, ch. 5 and 23
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Parseval is conservation of total probability: the $|c_n|^2$ of a normalized state sum to $1$.
+    - field: Analysis
+      note: |
+        Completeness of $L^2$ requires the Lebesgue integral; with the Riemann one the space has "holes".
+
+- id: al-riesz
+  field: Linear algebra and functional analysis
+  kind: teorema
+  title: Riesz representation theorem
+  prereq: [al-hilbert, al-duale]
+  prompt: |
+    State and prove the Riesz theorem for a continuous linear functional $f$ on a Hilbert space $H$. Where are continuity and completeness needed? Why does it not apply to $\psi\mapsto\psi(0)$?
+  answer: |
+    There is a unique $\lambda\in H$ such that, for every $\psi$,
+    $$f(\psi)=\langle\lambda,\psi\rangle,\qquad\|f\|=\|\lambda\| .$$
+    So $H^*$ is identified with $H$, through an **antilinear** map.
+    $\psi\mapsto\psi(0)$ on $L^2$ is not even well defined (functions count almost everywhere), and on continuous functions it is not bounded in the $L^2$ norm: no $\lambda\in L^2$ plays the role of the "delta".
+  solutions:
+    - label: The vector orthogonal to the kernel
+      steps: |
+        If $f=0$, $\lambda=0$. Otherwise $\ker f$ is a **closed** subspace (continuity) different from $H$, so (**completeness**, via the projection theorem) there is $n\perp\ker f$ with $\|n\|=1$.
+
+        For every $\psi$ the vector $f(n)\psi-f(\psi)n$ lies in the kernel. The inner product with $n$ gives $f(n)\langle n,\psi\rangle-f(\psi)=0$, that is $\lambda=\overline{f(n)}\,n$.
+
+        Uniqueness: if $\langle\lambda-\lambda',\psi\rangle=0$ for every $\psi$, take $\psi=\lambda-\lambda'$. The norm follows from Cauchy-Schwarz, with equality for $\psi=\lambda$.
+  structures: |
+    Inner product and completeness. In a generic Banach space the dual can be very different from the space: the dual of $L^p$ is $L^q$ with $1/p+1/q=1$, for $1<p<\infty$.
+  applications: |
+    It is the step giving **existence of weak solutions** (Lax-Milgram) for equations like Poisson's, and so it underlies finite elements. In machine learning, in a reproducing kernel space evaluation at a point is continuous by definition, and Riesz provides the kernel: $f(x)=\langle k_x,f\rangle$.
+  source: Schuller, Quantum Theory, ch. 24
+  connections:
+    - field: Quantum mechanics
+      note: |
+        It justifies the bras of Dirac notation, but only for bounded functionals: $\langle x|$ is not of this kind (card al-spettro).
+
+- id: al-limitati
+  field: Linear algebra and functional analysis
+  kind: definizione
+  title: Bounded and unbounded operators
+  prereq: [al-hilbert]
+  prompt: |
+    1. What is the norm of an operator, and why is "bounded" equivalent to "continuous"?
+    2. Show that position on $L^2(\mathbb R)$ is unbounded.
+    3. Prove that no pair of bounded operators satisfies $[Q,P]=i$.
+  answer: |
+    $$\|A\|=\sup_{\psi\ne0}\frac{\|A\psi\|}{\|\psi\|}$$
+    If it is finite, $\|A\psi-A\varphi\|\le\|A\|\,\|\psi-\varphi\|$, so $A$ is continuous; and a linear operator continuous at $0$ is bounded.
+    Position is unbounded: moving a normalized wave packet to distance $L$, $\|x\psi\|$ grows like $L$. Its domain cannot be all of $L^2$.
+    Hence in $[Q,P]=i$ at least one of the two is unbounded.
+  solutions:
+    - label: Wintner and Wielandt
+      steps: |
+        From $[Q,P]=i$, by induction, $[Q,P^n]=inP^{n-1}$. If $Q$ and $P$ were bounded:
+        $$n\,\|P^{n-1}\|=\|QP^n-P^nQ\|\le2\,\|Q\|\,\|P\|\,\|P^{n-1}\| .$$
+        $P^{n-1}$ is never zero (otherwise the formula would give $P^{n-2}=0$, and so on down to $1=0$), so $n\le2\|Q\|\|P\|$ for every $n$: absurd.
+    - label: The trace, in finite dimension
+      steps: |
+        $\mathrm{tr}(QP-PQ)=0$ but $\mathrm{tr}(i\,1)=i\,d\ne0$. The canonical commutation relations cannot be realized with matrices.
+  structures: |
+    In finite dimension every linear operator is bounded. A bounded operator defined on a dense subspace extends uniquely to the whole space (BLT theorem). A symmetric operator defined on all of $H$ is necessarily bounded (Hellinger-Toeplitz): for unbounded ones the **domain is part of the definition**.
+  applications: |
+    When an unbounded operator is discretized on a grid of spacing $h$, the norm of the matrix grows ($1/h$ for the first derivative, $1/h^2$ for the Laplacian): this is why explicit schemes for the heat equation require $dt\lesssim h^2$.
+  source: Schuller, Quantum Theory, ch. 22; for Hellinger-Toeplitz Reed and Simon, vol. I
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Position, momentum and energy are unbounded; projectors and evolution operators are bounded.
+
+- id: al-autoaggiunto
+  field: Linear algebra and functional analysis
+  kind: definizione
+  title: Symmetric and self-adjoint, the role of the domain
+  prereq: [al-limitati, al-riesz]
+  prompt: |
+    Let $A$ be defined on a dense domain $D_A\subset H$.
+
+    1. Define the adjoint $A^*$, domain included.
+    2. What is the difference between symmetric, self-adjoint and essentially self-adjoint?
+    3. Why, when $D_A$ is enlarged, does the domain of $A^*$ shrink, and how does one decide whether self-adjoint extensions exist?
+  answer: |
+    $\psi\in D_{A^*}$ if there is $\eta$ with $\langle\psi,A\alpha\rangle=\langle\eta,\alpha\rangle$ for every $\alpha\in D_A$; then $A^*\psi=\eta$.
+    **Symmetric**: $A\subseteq A^*$. **Self-adjoint**: $A=A^*$, same domains. **Essentially** self-adjoint: the closure $A^{**}$ is self-adjoint, and then the self-adjoint extension is unique.
+    A larger $D_A$ imposes more conditions on $\psi$. For symmetric $A$ one counts the **deficiency indices**
+    $$d_\pm=\dim\ker(A^*\mp i).$$
+    Self-adjoint extensions exist if and only if $d_+=d_-$; with $d_\pm=0$ there is exactly one.
+  structures: |
+    $D_A$ must be dense, otherwise $\eta$ is not unique. In finite dimension symmetric and self-adjoint coincide. Only "self-adjoint" guarantees a real spectrum, the spectral theorem and unitary evolution: "symmetric" is not enough.
+  applications: |
+    Recipe for a differential operator: (1) check symmetry by integration by parts; (2) find $D_{A^*}$ by requiring the boundary terms to vanish for every $\alpha\in D_A$; (3) if $D_{A^*}$ is larger, count $d_\pm$. In physics the choice of extension is the choice of **boundary conditions**, that is, one more piece of experimental data.
+  source: Schuller, Quantum Theory, ch. 27
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Observables are self-adjoint operators; textbooks say "Hermitian" and keep quiet about the domain (card al-ex-impulso).
+
+- id: al-ex-impulso
+  field: Linear algebra and functional analysis
+  kind: esercizio
+  title: Momentum on an interval and on a half line
+  prereq: [al-autoaggiunto]
+  prompt: |
+    Consider in $L^2([0,1])$ the operator
+    $$P=-i\frac{d}{dx},\qquad\psi(0)=\psi(1)=0$$
+    (with $\psi$ and $\psi'$ in $L^2$).
+
+    1. Compute the boundary term in $\langle\varphi,P\psi\rangle-\langle P\varphi,\psi\rangle$ and find the domain of $P^*$.
+    2. Find all self-adjoint extensions and their spectra.
+    3. What changes on the half line $[0,\infty)$?
+  answer: |
+    The boundary term is $-i\,\big[\bar\varphi\,\psi\big]_0^1$: with $\psi$ vanishing at the ends it imposes nothing on $\varphi$, so $D_{P^*}$ has no boundary conditions.
+    Self-adjoint extensions: one for each angle $\theta\in[0,2\pi)$,
+    $$\psi(1)=e^{i\theta}\psi(0),\qquad p_n=\theta+2\pi n,\qquad\psi_n=e^{ip_nx}.$$
+    On the half line $(d_+,d_-)=(1,0)$: **no** extension, the momentum observable does not exist.
+  solutions:
+    - label: Boundary term and deficiency indices
+      steps: |
+        By parts: $\langle\varphi,-i\psi'\rangle=-i\,[\bar\varphi\psi]_0^1+\langle-i\varphi',\psi\rangle$.
+
+        Indices: $-i\psi'=\pm i\psi$ gives $\psi=e^{\mp x}$. On $[0,1]$ both are in $L^2$, hence $(1,1)$; on the half line only $e^{-x}$, hence $(1,0)$.
+
+        With $\psi(1)=e^{i\theta}\psi(0)$ the boundary term is $\psi(0)\big(e^{i\theta}\overline{\varphi(1)}-\overline{\varphi(0)}\big)$, which vanishes for every $\psi$ only if $\varphi(1)=e^{i\theta}\varphi(0)$: the domain of the adjoint is the same.
+  applications: |
+    $\theta$ is physics: for a particle on a ring threaded by a magnetic flux it is the Aharonov-Bohm phase, and the spectrum shifts with the flux. The infinite well ($\psi=0$ at the ends) is a self-adjoint extension of $-d^2/dx^2$, but its eigenstates $\sin(n\pi x)$ are not eigenstates of any momentum $P_\theta$.
+  source: Schuller, Quantum Theory, ch. 29
+  connections:
+    - field: Solid state physics
+      note: |
+        The condition $\psi(x+1)=e^{i\theta}\psi(x)$ is Bloch's theorem, with $\theta$ the quasi-momentum.
+
+- id: al-spettro
+  field: Linear algebra and functional analysis
+  kind: definizione
+  title: Spectrum, eigendistributions and rigged Hilbert space
+  prereq: [al-autoaggiunto]
+  prompt: |
+    1. Define the spectrum of a self-adjoint operator, distinguishing point and continuous spectrum.
+    2. Why do $\hat x$ and $\hat p=-i\,d/dx$ on $L^2(\mathbb R)$ have no eigenvectors, although their spectrum is $\mathbb R$?
+    3. Where do $\delta(x-\lambda)$ and $e^{ikx}$ live, then?
+  answer: |
+    $\lambda\in\sigma(A)$ if $A-\lambda$ has no bounded inverse defined on all of $H$. **Point**: $\lambda$ is an eigenvalue. **Continuous** (here in the pure sense): $A-\lambda$ is injective, has a dense but not closed image.
+    $(x-\lambda)\psi=0$ forces $\psi=0$ almost everywhere, and $e^{ikx}$ is not square integrable. There are only **approximate** eigenvectors, $\|\psi_n\|=1$ with $\|(A-\lambda)\psi_n\|\to0$ (Weyl's criterion).
+    They live in the **Gelfand triple**
+    $$\mathcal S\subset L^2\subset\mathcal S^\times,$$
+    with $\mathcal S$ the Schwartz functions and $\mathcal S^\times$ the tempered distributions.
+  solutions:
+    - label: Approximate eigenvectors and generalized equation
+      steps: |
+        For $\hat x$ take $\psi_n=\sqrt n$ on an interval of width $1/n$ centered at $\lambda$: $\|(x-\lambda)\psi_n\|^2=1/(12n^2)\to0$, but $\psi_n$ does not converge in $L^2$.
+
+        To extend $A$ to a distribution $\Phi$ one moves the operator onto the test function by integrating by parts: $(\hat A\Phi)(\varphi)=\Phi(A^T\varphi)$, with $x^T=x$ and $p^T=+i\,d/dx$, $\varphi\in\mathcal S$. Then $\hat x\,\delta_\lambda=\lambda\,\delta_\lambda$ and, for $e_k(\varphi)=\int e^{ikx}\varphi\,dx$, $\hat p\,e_k=k\,e_k$.
+  structures: |
+    The triple requires a dense subspace $\mathcal S$ stable under $A$, with a topology finer than that of $L^2$. The choice of $\mathcal S$ depends on the operator. An eigenvalue can also sit inside the continuous spectrum: the two parts are not necessarily disjoint.
+  applications: |
+    One may use plane waves and $|x\rangle$ without fear, remembering that the coefficients are densities: $\langle k|k'\rangle=2\pi\,\delta(k-k')$ with $\psi_k=e^{ikx}$, and probabilities are obtained only by integrating over an interval. In the hydrogen atom the point spectrum is the bound states, the continuous one is scattering: a complete basis needs both.
+  source: Schuller, Quantum Theory, ch. 8 and 28
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The "delta normalization" of scattering states is the working version of the triple.
+    - field: Complex analysis
+      note: |
+        The spectrum is where the resolvent $(A-z)^{-1}$ is not analytic: poles for isolated eigenvalues, a branch cut for the continuous spectrum (card ca-ieps).
+
+- id: al-pvm
+  field: Linear algebra and functional analysis
+  kind: teorema
+  title: Spectral theorem with projection-valued measures
+  prereq: [al-spettro]
+  prompt: |
+    1. What is a projection-valued measure (PVM)?
+    2. State the spectral theorem for an arbitrary self-adjoint operator, and write $f(A)$.
+    3. What is the PVM in finite dimension and for position $\hat x$?
+  answer: |
+    A PVM assigns to each Borel set $\Omega\subset\mathbb R$ an orthogonal projector $P(\Omega)$, with $P(\mathbb R)=1$ and countable additivity on disjoint sets (in the strong sense, vector by vector).
+    For every self-adjoint $A$ there is a unique PVM with
+    $$A=\int_{\mathbb R}\lambda\,dP(\lambda),\qquad f(A)=\int_{\mathbb R}f(\lambda)\,dP(\lambda).$$
+    The probability of finding the value in $\Omega$ is $\langle\psi,P(\Omega)\psi\rangle$.
+    Finite dimension: $P(\Omega)=\sum_{a\in\Omega}P_a$. Position: $P(\Omega)$ is multiplication by the characteristic function of $\Omega$.
+  solutions:
+    - label: From the resolvent to the PVM
+      steps: |
+        For non-real $z$, $R(z)=(A-z)^{-1}$ is bounded, and $F(z)=\langle\psi,R(z)\psi\rangle$ is analytic with $\mathrm{Im}\,F>0$ in the upper half plane (Herglotz function). Hence $F(z)=\int d\mu_\psi(\lambda)/(\lambda-z)$ for a positive measure $\mu_\psi$.
+
+        The measure is recovered from the jump across the real axis (Stieltjes inversion):
+        $$\mu_\psi\big((a,b]\big)=\lim_{\delta\downarrow0}\lim_{\varepsilon\downarrow0}\frac1\pi\int_{a+\delta}^{b+\delta}\mathrm{Im}\,F(t+i\varepsilon)\,dt .$$
+        Polarization gives the matrix elements, that is $P(\Omega)$.
+      uses:
+        - field: Complex analysis
+          result: Representation of Herglotz functions and Stieltjes inversion (the Lorentzian becoming a delta, card ca-lorentziana).
+  structures: |
+    Hilbert space and self-adjointness: with symmetry alone the theorem is false. Point and continuous spectrum are treated together, as jumps and continuous parts of $\lambda\mapsto P((-\infty,\lambda])$. The spectrum is the support of $P$.
+  applications: |
+    Defining $e^{-itH}$, $\sqrt{-\Delta+m^2}$ or $\theta(E_F-H)$ (projector onto the occupied states). In practice $\mu_\psi$ is the local density of states: $\frac1\pi\mathrm{Im}\,F(E+i\varepsilon)$ with small $\varepsilon$ is what one computes with Green's functions.
+  source: Schuller, Quantum Theory, ch. 30 and 31
+  connections:
+    - field: Quantum mechanics
+      note: |
+        It is the Born rule and the projection postulate written once for every observable.
+    - field: Probability
+      note: |
+        Every state $\psi$ turns the PVM into a probability measure: $A$ becomes a random variable, but non-commuting observables have no common joint distribution.
+
+- id: al-stone
+  field: Linear algebra and functional analysis
+  kind: teorema
+  title: Stone's theorem
+  prereq: [al-pvm, al-esponenziale]
+  prompt: |
+    1. State Stone's theorem for a family $U(t)$ of unitary operators.
+    2. Compute the generator of translations $(U(a)\psi)(x)=\psi(x-a)$ on $L^2(\mathbb R)$.
+    3. Why does it not work on the half line?
+  answer: |
+    If $U(t)U(s)=U(t+s)$ and $t\mapsto U(t)\psi$ is continuous for every $\psi$, there is a unique **self-adjoint** $A$ with $U(t)=e^{-itA}$, and
+    $$A\psi=i\lim_{\varepsilon\to0}\frac{U(\varepsilon)\psi-\psi}{\varepsilon}$$
+    on the domain of the $\psi$ for which the limit exists. The converse holds too.
+    Translations: $A\psi=-i\psi'$, momentum.
+    On the half line translation to the right is not surjective, hence not unitary, and translation to the left loses norm: there is no group, consistently with the indices $(1,0)$.
+  solutions:
+    - label: Idea of the proof
+      steps: |
+        Dense domain: $\psi_\tau=\int_0^\tau U(r)\psi\,dr$ is differentiable in $t$, and $\psi_\tau/\tau\to\psi$.
+
+        $A$ is symmetric because $U(\varepsilon)^\dagger=U(-\varepsilon)$. If $A^*\varphi=\pm i\varphi$, the function $f(t)=\langle\varphi,U(t)\psi\rangle$ satisfies $f'=\mp f$, but it is bounded: so $f=0$, that is $\varphi=0$. Vanishing deficiency indices, $A$ is essentially self-adjoint.
+
+        Finally $U(t)$ coincides with the exponential of the closure of $A$.
+    - label: The converse from the spectral theorem
+      steps: |
+        Given the PVM of $A$, $e^{-itA}=\int e^{-it\lambda}dP(\lambda)$: unitarity comes from $|e^{-it\lambda}|=1$, the group law from the product of exponentials.
+  structures: |
+    **Strong** continuity, not in norm: in norm one would only have it for bounded $A$. The series $\sum(-itA)^k/k!$ does not define $e^{-itA}$ on all of $H$ if $A$ is unbounded. Without unitarity the theory is that of semigroups (Hille-Yosida).
+  applications: |
+    Recipe to build an observable: write the symmetry as a unitary operator and differentiate it. Time translations give $H$, space translations $p$, rotations angular momentum. In simulations, keeping the propagator unitary (Crank-Nicolson, split-step) conserves probability exactly.
+  source: Schuller, Quantum Theory, ch. 32
+  connections:
+    - field: Classical mechanics
+      note: |
+        It is the quantum side of Noether: to a one-parameter group corresponds a generator that is conserved if it commutes with $H$ (card cm-noether).
+    - field: Quantum mechanics
+      note: |
+        Time evolution must be $e^{-itH}$ with self-adjoint $H$: the Schrödinger equation has no alternative.
+
+- id: al-ex-ritz
+  field: Linear algebra and functional analysis
+  kind: esercizio
+  title: Rayleigh-Ritz variational estimate
+  prereq: [al-spettro]
+  prompt: |
+    Estimate the ground state energy of the quartic oscillator
+    $$H=-\frac12\frac{d^2}{dx^2}+x^4$$
+    with the trial function $\psi_\alpha=e^{-\alpha x^2/2}$. Why is the result an upper bound? How would you improve it?
+  answer: |
+    $$E(\alpha)=\frac\alpha4+\frac{3}{4\alpha^2},\qquad\alpha_*=6^{1/3},\qquad E(\alpha_*)=\frac{3\cdot6^{1/3}}{8}\approx0.681 .$$
+    The exact numerical value is about $0.668$: an error of about $2$ percent.
+    It is an upper bound because $\langle\psi,H\psi\rangle/\|\psi\|^2$ is a weighted average of the spectrum, hence $\ge E_0$.
+  solutions:
+    - label: Gaussian moments
+      steps: |
+        $|\psi_\alpha|^2$ is a Gaussian with $\langle x^2\rangle=1/(2\alpha)$, so $\langle x^4\rangle=3\langle x^2\rangle^2=3/(4\alpha^2)$. The kinetic term is $\frac12\|\psi'\|^2/\|\psi\|^2=\alpha/4$.
+
+        $E'(\alpha)=\frac14-\frac{3}{2\alpha^3}=0$.
+
+        **Check** (virial theorem for $V\propto x^4$): $2\langle T\rangle=4\langle V\rangle$, and indeed $\alpha_*/4=2\cdot3/(4\alpha_*^2)$.
+
+        Why $\ge E_0$: on a basis of eigenstates $\langle H\rangle=\sum|c_n|^2E_n\ge E_0\sum|c_n|^2$.
+  applications: |
+    **Rayleigh-Ritz**: choose several functions $\phi_i$, compute $H_{ij}=\langle\phi_i,H\phi_j\rangle$ and $S_{ij}=\langle\phi_i,\phi_j\rangle$, solve $Hc=ESc$ (`scipy.linalg.eigh(H, S)`). The eigenvalues are upper bounds for the lowest levels and go down as functions are added. It is the method of quantum chemistry, of finite elements for eigenfrequencies and of variational Monte Carlo.
+  connections:
+    - field: Classical mechanics
+      note: |
+        $Hc=ESc$ has the same form as the normal mode problem (card cm-ex-modi).
+    - field: Machine learning
+      note: |
+        Using a neural network as trial function and minimizing $E$ by gradient descent is the neural quantum states method.

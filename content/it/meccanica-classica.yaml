@@ -62,9 +62,14 @@
   kind: teorema
   title: Teorema di Noether (meccanica)
   prereq: [cm-el, cm-ciclica]
-  prompt: Enuncia e dimostra il teorema di Noether per una trasformazione infinitesima $\delta q_i = \epsilon K_i(q)$ che cambia $L$ al più di una derivata totale, $\delta L = \epsilon\,\dot F$.
+  prompt: |
+    Considera una trasformazione infinitesima che cambia $L$ al più di una derivata totale:
+    $$\delta q_i = \epsilon K_i(q),\qquad \delta L = \epsilon\,\dot F$$
+    Enuncia e dimostra il teorema di Noether.
   answer: |
-    La carica $Q = \sum_i \frac{\partial L}{\partial \dot q_i}K_i - F$ si conserva lungo le soluzioni delle equazioni del moto.
+    La carica
+    $$Q = \sum_i \frac{\partial L}{\partial \dot q_i}K_i - F$$
+    si conserva lungo le soluzioni delle equazioni del moto.
   solutions:
     - label: Calcolo on-shell
       steps: |
@@ -96,7 +101,12 @@
   prereq: [cm-el]
   prompt: Definisci $H$ con la trasformata di Legendre e deriva le equazioni di Hamilton.
   answer: |
-    $H(q,p,t) = \sum_i p_i\dot q_i - L$ con $p_i = \partial L/\partial\dot q_i$. Allora $\dot q_i = \partial H/\partial p_i$, $\dot p_i = -\partial H/\partial q_i$, $\partial H/\partial t = -\partial L/\partial t$.
+    $H(q,p,t) = \sum_i p_i\dot q_i - L$ con $p_i = \partial L/\partial\dot q_i$.
+
+    Allora
+    $$\dot q_i = \partial H/\partial p_i$$
+    $$\dot p_i = -\partial H/\partial q_i$$
+    $$\partial H/\partial t = -\partial L/\partial t$$
   solutions:
     - label: Differenziale
       steps: |
@@ -138,7 +148,13 @@
   title: Teorema di Liouville
   prereq: [cm-legendre]
   prompt: Enuncia e dimostra il teorema di Liouville sul volume nello spazio delle fasi.
-  answer: Il flusso hamiltoniano conserva il volume nello spazio delle fasi; una densità $\rho(q,p,t)$ trasportata dal flusso soddisfa $\partial_t\rho + \{\rho,H\} = 0$.
+  figure_answer: |-
+    Un disco nel piano delle fasi del pendolo, a tre tempi successivi: la forma si deforma, l'area resta la stessa. La curva tratteggiata è la separatrice.
+  answer: |
+    Il flusso hamiltoniano conserva il volume nello spazio delle fasi.
+
+    Una densità $\rho(q,p,t)$ trasportata dal flusso soddisfa
+    $$\partial_t\rho + \{\rho,H\} = 0$$
   solutions:
     - label: Divergenza nulla
       steps: |
@@ -150,7 +166,11 @@
           result: Formula di Liouville (Jacobi) $\frac{d}{dt}\det J = (\nabla\cdot v)\det J$.
     - label: Forma simplettica
       steps: |
-        Il flusso hamiltoniano conserva $\omega = \sum_i dq_i\wedge dp_i$ : con $X_H = \frac{\partial H}{\partial p}\partial_q - \frac{\partial H}{\partial q}\partial_p$ si ha $\iota_{X_H}\omega = dH$, e per la formula di Cartan $\mathcal L_{X_H}\omega = d\,\iota_{X_H}\omega + \iota_{X_H}d\omega = d\,dH = 0$. Allora conserva anche $\omega^n/n!$, che è la forma di volume.
+        Il flusso hamiltoniano conserva $\omega = \sum_i dq_i\wedge dp_i$ : con
+        $$X_H = \frac{\partial H}{\partial p}\partial_q - \frac{\partial H}{\partial q}\partial_p$$
+        si ha $\iota_{X_H}\omega = dH$, e per la formula di Cartan $\mathcal L_{X_H}\omega = d\,\iota_{X_H}\omega + \iota_{X_H}d\omega = d\,dH = 0$.
+
+        Allora conserva anche $\omega^n/n!$, che è la forma di volume.
       uses:
         - field: Geometria differenziale
           result: Formula magica di Cartan $\mathcal L_X = d\,\iota_X + \iota_X d$.
@@ -168,6 +188,8 @@
   title: Orbite kepleriane (equazione di Binet)
   prereq: [cm-el, cm-noether]
   prompt: Per una forza centrale attrattiva $F(r) = -k/r^2$, trova la forma dell'orbita $r(\theta)$.
+  figure_answer: |-
+    Coniche con lo stesso fuoco (il centro di forza) e lo stesso $L^2/(mk)$, al variare di $e$.
   answer: |
     $$r(\theta) = \frac{L^2/(mk)}{1 + e\cos\theta},$$
     una conica di eccentricità $e$ (ellisse se $e<1$), con $L = mr^2\dot\theta$ conservato.
@@ -200,9 +222,15 @@
   kind: derivazione
   title: Piccole oscillazioni e modi normali
   prereq: [cm-el]
-  prompt: Espandi una lagrangiana $L = \frac12 T_{ij}(q)\dot q_i\dot q_j - V(q)$ attorno a un minimo $q_0$ di $V$ e trova le frequenze dei modi normali.
+  prompt: |
+    Considera la lagrangiana
+    $$L = \frac12 T_{ij}(q)\dot q_i\dot q_j - V(q)$$
+    Espandila attorno a un minimo $q_0$ di $V$ e trova le frequenze dei modi normali.
   answer: |
-    Con $\eta = q - q_0$: $L \approx \frac12 T_{ij}\dot\eta_i\dot\eta_j - \frac12 V_{ij}\eta_i\eta_j$ ($T_{ij} = T_{ij}(q_0)$, $V_{ij} = \partial_i\partial_jV(q_0)$). Le frequenze risolvono $\det(V - \omega^2 T) = 0$.
+    Con $\eta = q - q_0$:
+    $$L \approx \frac12 T_{ij}\dot\eta_i\dot\eta_j - \frac12 V_{ij}\eta_i\eta_j$$
+    ($T_{ij} = T_{ij}(q_0)$, $V_{ij} = \partial_i\partial_jV(q_0)$). Le frequenze risolvono
+    $$\det(V - \omega^2 T) = 0.$$
   solutions:
     - label: Ansatz armonico
       steps: |
@@ -243,7 +271,12 @@
   title: Dove vivono $L$, $H$ e l'azione? Serve una metrica?
   prereq: [cm-azione, cm-legendre]
   prompt: |
-    Lo spazio delle configurazioni è una varietà $Q$ qualsiasi. Su quali spazi sono definite $L$ e $H$? Per scrivere $S=\int L\,dt$ serve una metrica, o un fattore $\sqrt{-g}$? Dove entra davvero la metrica, e dove la forma simplettica?
+    Lo spazio delle configurazioni è una varietà $Q$ qualsiasi e l'azione è
+    $$S=\int L\,dt$$
+
+    1. Su quali spazi sono definite $L$ e $H$?
+    2. Per scrivere $S$ serve una metrica, o un fattore $\sqrt{-g}$?
+    3. Dove entra davvero la metrica, e dove la forma simplettica?
   answer: |
     $L:TQ\times\mathbb R\to\mathbb R$ (posizione e **velocità**, fibrato tangente) e $H:T^*Q\times\mathbb R\to\mathbb R$ (posizione e **momento**, fibrato cotangente).
     L'azione non richiede nessuna metrica: lungo una curva $L$ diventa una funzione di $t$, e la si integra sulla retta del tempo con la misura $dt$.
@@ -251,8 +284,13 @@
     **La metrica** entra solo nella scelta di una particolare $L$: l'energia cinetica $\frac12 m\,g_q(\dot q,\dot q)$ ne ha bisogno, il principio di Hamilton no.
     **La forma simplettica** su $T^*Q$ è gratis: $\omega = dq^i\wedge dp_i$ esiste su ogni fibrato cotangente, senza scegliere nulla. Su $TQ$ invece non c'è una forma canonica, la si ottiene solo tramite $L$.
   structures: |
-    Varietà liscia $Q$ (per derivare), $TQ$ e $T^*Q$ (per velocità e momenti). La trasformata di Legendre $\dot q\mapsto p=\partial L/\partial\dot q$ è la mappa $TQ\to T^*Q$ che li collega; se $L=\frac12 m\,g(\dot q,\dot q)-V$ è l'abbassamento dell'indice, $p_i=m\,g_{ij}\dot q^j$.
-    Perché in teoria dei campi compare $\sqrt{-g}$: lì si integra sullo **spaziotempo**, e $d^4x$ da solo non è invariante per cambio di coordinate; $\sqrt{-g}\,d^4x$ sì. In meccanica la base è la retta del tempo, che ha già il suo $dt$. Il fattore ricompare appena si riparametrizza il tempo: con una metrica $e(\tau)^2d\tau^2$ sulla linea si integra $e\,d\tau$ (einbein).
+    Varietà liscia $Q$ (per derivare), $TQ$ e $T^*Q$ (per velocità e momenti).
+
+    La trasformata di Legendre $\dot q\mapsto p=\partial L/\partial\dot q$ è la mappa $TQ\to T^*Q$ che li collega; se $L=\frac12 m\,g(\dot q,\dot q)-V$ è l'abbassamento dell'indice, $p_i=m\,g_{ij}\dot q^j$.
+
+    Perché in teoria dei campi compare $\sqrt{-g}$: lì si integra sullo **spaziotempo**, e $d^4x$ da solo non è invariante per cambio di coordinate; $\sqrt{-g}\,d^4x$ sì. In meccanica la base è la retta del tempo, che ha già il suo $dt$.
+
+    Il fattore ricompare appena si riparametrizza il tempo: con una metrica $e(\tau)^2d\tau^2$ sulla linea si integra $e\,d\tau$ (einbein).
   applications: |
     Scegliere bene le coordinate: poiché tutto è definito su $TQ$, per un sistema vincolato si scrive $L$ direttamente in coordinate generalizzate (angoli, distanze), senza forze vincolari. È il metodo usato in robotica e nella dinamica dei corpi articolati, dove $g_{ij}(q)$ è la matrice di massa.
   source: Schuller, Mechanik, cap. 13 e 19; Geometric Anatomy, cap. 28
@@ -268,7 +306,11 @@
   title: Eulero-Lagrange su una varietà
   prereq: [cm-el, cm-azione-strutture]
   prompt: |
-    Mostra che le equazioni di Eulero-Lagrange hanno la stessa forma in ogni sistema di coordinate, $q^i = q^i(Q^a)$. Poi: se $Q$ ha topologia non banale (un cerchio, una sfera), cosa cambia nella derivazione e dove si vede la topologia?
+    Prendi un cambio di coordinate sullo spazio delle configurazioni $Q$:
+    $$q^i = q^i(Q^a)$$
+
+    1. Mostra che le equazioni di Eulero-Lagrange hanno la stessa forma in ogni sistema di coordinate.
+    2. Se $Q$ ha topologia non banale (un cerchio, una sfera), cosa cambia nella derivazione e dove si vede la topologia?
   answer: |
     Detto $E_i = \frac{d}{dt}\frac{\partial L}{\partial\dot q^i}-\frac{\partial L}{\partial q^i}$, nelle nuove coordinate $E_a = \frac{\partial q^i}{\partial Q^a}E_i$: è un covettore lungo la curva, quindi $E=0$ non dipende dalla carta.
     La topologia **non** cambia le equazioni, che sono locali. Cambia l'insieme delle soluzioni e, in certi casi, l'esistenza di una $L$ globale.
@@ -305,7 +347,12 @@
   title: Lagrangiane con derivate superiori (Ostrogradsky)
   prereq: [cm-el, cm-legendre]
   prompt: |
-    Deriva l'equazione del moto per $L(q,\dot q,\ddot q)$. Quali condizioni al bordo servono? Costruisci $H$ e spiega perché queste teorie sono di solito instabili.
+    Considera una lagrangiana che contiene anche la derivata seconda:
+    $$L(q,\dot q,\ddot q)$$
+
+    1. Deriva l'equazione del moto.
+    2. Quali condizioni al bordo servono?
+    3. Costruisci $H$ e spiega perché queste teorie sono di solito instabili.
   answer: |
     $$\frac{\partial L}{\partial q}-\frac{d}{dt}\frac{\partial L}{\partial\dot q}+\frac{d^2}{dt^2}\frac{\partial L}{\partial\ddot q}=0,$$
     con $\delta q$ **e** $\delta\dot q$ nulli agli estremi. Se $\partial^2L/\partial\ddot q^2\ne0$ l'equazione è del quarto ordine e $H$ è lineare in uno dei momenti, quindi non è limitata dal basso.
@@ -323,7 +370,11 @@
   structures: |
     Lo spazio giusto non è più $TQ$ ma quello di posizione, velocità e accelerazione (fibrato dei getti di ordine 2). Lo spazio delle fasi ha dimensione $4\dim Q$ invece di $2\dim Q$.
   applications: |
-    Criterio rapido per scartare o correggere teorie efficaci: se compaiono derivate temporali superiori non degeneri c'è un modo di energia negativa. In teoria efficace le si tratta perturbativamente, eliminandole con le equazioni del moto di ordine più basso. Funziona invece senza problemi in statica, dove $x$ sostituisce $t$: la trave elastica ha energia $\frac12EI\,(y'')^2$ ed equazione $EI\,y''''=$ carico.
+    Criterio rapido per scartare o correggere teorie efficaci: se compaiono derivate temporali superiori non degeneri c'è un modo di energia negativa.
+
+    In teoria efficace le si tratta perturbativamente, eliminandole con le equazioni del moto di ordine più basso.
+
+    Funziona invece senza problemi in statica, dove $x$ sostituisce $t$: la trave elastica ha energia $\frac12EI\,(y'')^2$ ed equazione $EI\,y''''=$ carico.
   source: Teorema di Ostrogradsky (non è negli appunti di Schuller)
   connections:
     - field: Relatività generale
@@ -335,7 +386,11 @@
   title: Simmetrie interne e di spaziotempo in meccanica
   prereq: [cm-ciclica, cm-noether]
   prompt: |
-    In QFT si distinguono simmetrie interne (nello spazio target) e di spaziotempo. La distinzione ha senso anche in meccanica? Una coordinata ciclica che simmetria è? E la conservazione dell'energia?
+    In QFT si distinguono simmetrie interne (nello spazio target) e di spaziotempo.
+
+    1. La distinzione ha senso anche in meccanica?
+    2. Una coordinata ciclica che simmetria è?
+    3. E la conservazione dell'energia?
   answer: |
     Sì, se si vede la meccanica come una teoria di campo in $0+1$ dimensioni: la base è la retta del tempo, il campo è $q:\mathbb R\to Q$ e lo spazio target è $Q$.
     Allora **ogni** trasformazione $q\mapsto q+\epsilon K(q)$ a $t$ fissato è interna, comprese le traslazioni e le rotazioni nello spazio fisico. Una coordinata ciclica è il caso $K=\partial/\partial q_k$, $F=0$, con carica $p_k$.
@@ -358,7 +413,11 @@
   title: Noether su una sfera
   prereq: [cm-noether, cm-el-varieta]
   prompt: |
-    Una particella libera di massa $m$ si muove su una sfera di raggio $R$. Trova tutte le cariche di Noether delle rotazioni in coordinate $(\theta,\varphi)$. Le rotazioni agiscono sui punti, sulle coordinate o sulle funzioni? Servono due carte o altri fibrati?
+    Una particella libera di massa $m$ si muove su una sfera di raggio $R$, descritta dalle coordinate $(\theta,\varphi)$.
+
+    1. Trova tutte le cariche di Noether delle rotazioni.
+    2. Le rotazioni agiscono sui punti, sulle coordinate o sulle funzioni?
+    3. Servono due carte o altri fibrati?
   answer: |
     Le tre componenti di $\mathbf L$, in particolare
     $$L_z = mR^2\sin^2\theta\,\dot\varphi,\qquad L_x = mR^2\big(-\sin\varphi\,\dot\theta-\sin\theta\cos\theta\cos\varphi\,\dot\varphi\big).$$
@@ -368,14 +427,20 @@
       steps: |
         $L=\frac12mR^2(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)$, quindi $p_\theta=mR^2\dot\theta$ e $p_\varphi=mR^2\sin^2\theta\,\dot\varphi$.
         Rotazione attorno a $z$: $K_z=\partial_\varphi$, e $\varphi$ è ciclica: $L_z=p_\varphi$.
-        Rotazione attorno a $x$: su $(x,y,z)$ agisce come $\delta y=-z$, $\delta z=y$. Da $z=R\cos\theta$: $-\sin\theta\,\delta\theta = \sin\theta\sin\varphi$, cioè $\delta\theta=-\sin\varphi$. Da $\delta x=0$ con $x=R\sin\theta\cos\varphi$: $\cos\theta\cos\varphi\,\delta\theta=\sin\theta\sin\varphi\,\delta\varphi$, cioè $\delta\varphi=-\cot\theta\cos\varphi$. Quindi
+        Rotazione attorno a $x$: su $(x,y,z)$ agisce come $\delta y=-z$, $\delta z=y$.
+
+        Da $z=R\cos\theta$: $-\sin\theta\,\delta\theta = \sin\theta\sin\varphi$, cioè $\delta\theta=-\sin\varphi$.
+
+        Da $\delta x=0$ con $x=R\sin\theta\cos\varphi$: $\cos\theta\cos\varphi\,\delta\theta=\sin\theta\sin\varphi\,\delta\varphi$, cioè $\delta\varphi=-\cot\theta\cos\varphi$. Quindi
         $$K_x=-\sin\varphi\,\partial_\theta-\cot\theta\cos\varphi\,\partial_\varphi,\qquad L_x=K_x^\theta p_\theta+K_x^\varphi p_\varphi,$$
         che è il risultato. Per $L_y$ basta ruotare $\varphi\to\varphi-\pi/2$.
     - label: Immersione in $\mathbb R^3$
       steps: |
         $\mathbf L=m\,\mathbf r\times\dot{\mathbf r}$ con $|\mathbf r|=R$. La forza vincolare è radiale, quindi il suo momento è zero e $\dot{\mathbf L}=0$. Sostituendo $\mathbf r(\theta,\varphi)$ in $L_x=m(y\dot z-z\dot y)$ si ritrova la stessa espressione.
   structures: |
-    Un gruppo $G$ che agisce sulla varietà, $\Phi_g:Q\to Q$. Da qui tutto il resto è indotto: sulle curve $\gamma\mapsto\Phi_g\circ\gamma$, sulle velocità $v\mapsto d\Phi_g(v)$ (azione su $TQ$), sulle funzioni $f\mapsto f\circ\Phi_g^{-1}$. L'unico fibrato che serve è $TQ$; la metrica $g$ serve per $L$, e la simmetria è che $K$ sia di Killing.
+    Un gruppo $G$ che agisce sulla varietà, $\Phi_g:Q\to Q$. Da qui tutto il resto è indotto: sulle curve $\gamma\mapsto\Phi_g\circ\gamma$, sulle velocità $v\mapsto d\Phi_g(v)$ (azione su $TQ$), sulle funzioni $f\mapsto f\circ\Phi_g^{-1}$.
+
+    L'unico fibrato che serve è $TQ$; la metrica $g$ serve per $L$, e la simmetria è che $K$ sia di Killing.
     Trasformazione attiva (muovo i punti) e passiva (cambio carta) danno le stesse formule in coordinate, ma sono cose diverse: solo la prima è una simmetria del sistema.
   applications: |
     Pendolo sferico, molecola biatomica rigida (rotatore), orientazione di satelliti. Con il potenziale gravitazionale sopravvive solo $L_z$, perché solo la rotazione attorno alla verticale lascia $V$ invariato.
@@ -421,10 +486,16 @@
   title: Legendre-Fenchel per funzioni non convesse
   prereq: [cm-legendre-geometria]
   prompt: |
-    Come si definisce la trasformata se $f$ non è convessa o non è derivabile? Che proprietà ha il risultato, e cosa si ottiene applicandola due volte?
+    Supponi che $f$ non sia convessa o non sia derivabile.
+
+    1. Come si definisce la trasformata?
+    2. Che proprietà ha il risultato?
+    3. Cosa si ottiene applicandola due volte?
   answer: |
     $$f^*(p)=\sup_v\,[\,p\,v-f(v)\,].$$
+
     $f^*$ è **sempre convessa**, perché è un sup di funzioni affini in $p$. Applicandola due volte si ottiene $f^{**}\le f$, l'inviluppo convesso (chiuso) di $f$: la parte non convessa è persa.
+
     Dizionario: un tratto rettilineo di $f$ diventa uno spigolo di $f^*$, e viceversa.
   structures: |
     Spazio vettoriale $V$ e il suo duale; nessuna derivabilità. Per $f$ convessa, derivabile e con $f'$ invertibile si ritrova la trasformata di Legendre, perché il sup è dove $p=f'(v)$.
@@ -442,7 +513,12 @@
   title: I potenziali $U, H, F, G$ come trasformate di Legendre
   prereq: [cm-legendre-geometria]
   prompt: |
-    Parti da $dU = T\,dS-P\,dV$. Costruisci $F$, $H$ e $G$, scrivi i differenziali e di' quando si usa ciascuno. Ricava una relazione di Maxwell.
+    Parti da
+    $$dU = T\,dS-P\,dV$$
+
+    1. Costruisci $F$, $H$ e $G$.
+    2. Scrivi i differenziali e di' quando si usa ciascuno.
+    3. Ricava una relazione di Maxwell.
   answer: |
     $$F=U-TS,\quad dF=-S\,dT-P\,dV\qquad (T,V\text{ fissati})$$
     $$H=U+PV,\quad dH=T\,dS+V\,dP\qquad (S,P\text{ fissati})$$
@@ -466,7 +542,11 @@
   title: Grandi deviazioni e trasformata di Legendre
   prereq: [cm-legendre-fenchel]
   prompt: |
-    Sia $A_n=\frac1n\sum_{i=1}^n X_i$ con $X_i$ indipendenti e identicamente distribuite. Supponi $P(A_n\approx a)\asymp e^{-nI(a)}$ e trova il legame fra $I(a)$ e $\lambda(k)=\ln\langle e^{kX}\rangle$.
+    Considera la media di variabili $X_i$ indipendenti e identicamente distribuite:
+    $$A_n=\frac1n\sum_{i=1}^n X_i$$
+    Supponi $P(A_n\approx a)\asymp e^{-nI(a)}$ e trova il legame fra $I(a)$ e $\lambda(k)=\ln\langle e^{kX}\rangle$.
+  figure_answer: |-
+    Esempio con $X_i$ esponenziali di media $\mu=1$. Vicino alla media la funzione di rate coincide con la parabola gaussiana, lontano no.
   answer: |
     $$\lambda(k)=\sup_a[ka-I(a)],\qquad I(a)=\sup_k[ka-\lambda(k)].$$
     $I\ge0$, e $I=0$ solo nella media $a=\lambda'(0)$: è la legge dei grandi numeri. Sviluppando attorno alla media, $I(a)\approx\frac{(a-\mu)^2}{2\sigma^2}$, che è il teorema del limite centrale.
@@ -495,13 +575,23 @@
   title: Perché $\{f,g\}$ è la variazione di $f$ lungo il flusso di $g$
   prereq: [cm-poisson]
   prompt: |
-    Spiega con un disegno, nel piano $(q,p)$ di un grado di libertà, perché ogni funzione $g$ genera un flusso e perché $\{f,g\}$ misura quanto cambia $f$ lungo quel flusso. Poi scrivi cosa generano $g=p$, $g=L_z$ (una particella nello spazio) e $g=H$.
+    Lavora nel piano $(q,p)$ di un grado di libertà.
+
+    1. Spiega con un disegno perché ogni funzione $g$ genera un flusso.
+    2. Spiega perché $\{f,g\}$ misura quanto cambia $f$ lungo quel flusso.
+    3. Scrivi cosa generano $g=p$, $g=L_z$ (una particella nello spazio) e $g=H$.
+  figure_answer: |-
+    Le curve di livello di $g$. Ruotando $\nabla g$ di 90° si ottiene $X_g$, tangente alle curve; le frecce indicano il verso del flusso.
   answer: |
     Disegna le curve di livello di $g$ e il gradiente, perpendicolare ad esse. **Ruota il gradiente di 90°**: ottieni un campo tangente alle curve di livello,
     $$X_g = \frac{\partial g}{\partial p}\frac{\partial}{\partial q}-\frac{\partial g}{\partial q}\frac{\partial}{\partial p}.$$
     Il flusso scorre lungo le curve di livello, quindi $g$ si conserva da sola. Un'altra funzione $f$ varia con velocità $X_g(f)=\{f,g\}$: è zero se le curve di livello di $f$ e di $g$ coincidono, grande se si incrociano ad angolo retto e sono fitte.
 
-    $g=p$: $\{f,p\}=\partial f/\partial q$, il momento genera le traslazioni. $g=L_z$: genera le rotazioni attorno a $z$. $g=H$: genera l'evoluzione nel tempo, $\dot f=\{f,H\}$.
+    $g=p$: $\{f,p\}=\partial f/\partial q$, il momento genera le traslazioni.
+
+    $g=L_z$: genera le rotazioni attorno a $z$.
+
+    $g=H$: genera l'evoluzione nel tempo, $\dot f=\{f,H\}$.
   structures: |
     La "rotazione di 90°" è la forma simplettica: trasforma il covettore $dg$ nel vettore $X_g$ con $\omega(X_g,\cdot)=dg$, senza bisogno di metrica. In una dimensione $\omega=dq\wedge dp$ è l'area orientata, e $\{f,g\}$ è l'area del parallelogramma formato dai due gradienti.
     **Attenzione ai segni**: qui $\{f,g\}=X_g(f)$, così $\dot f=\{f,H\}$. In Geometric Anatomy Schuller usa $\{f,g\}=X_f(g)$, il segno opposto, e scrive $\dot F=\{H,F\}$. La fisica è la stessa.
@@ -521,7 +611,11 @@
   title: Parentesi di Poisson, algebre di Lie e gruppi di simmetria
   prereq: [cm-poisson-flusso, cm-noether-sfera]
   prompt: |
-    Mostra che le osservabili formano un'algebra di Lie e trova il legame fra $\{f,g\}$ e il commutatore $[X_f,X_g]$. Dove entrano il gruppo di simmetria e i campi invarianti a sinistra?
+    Considera le osservabili sullo spazio delle fasi.
+
+    1. Mostra che formano un'algebra di Lie.
+    2. Trova il legame fra $\{f,g\}$ e il commutatore $[X_f,X_g]$.
+    3. Dove entrano il gruppo di simmetria e i campi invarianti a sinistra?
   answer: |
     La parentesi è bilineare, antisimmetrica e soddisfa Jacobi. Inoltre
     $$[X_f,X_g]=-X_{\{f,g\}}$$
@@ -562,22 +656,41 @@
   title: Prodotto interno, derivata di Lie e densità conservate
   prereq: [cm-liouville, cm-poisson-flusso]
   prompt: |
-    Cosa sono $\iota_X\omega$ e $\mathcal L_X$? Nel piano $(q,p)$, con $\omega=dq\wedge dp$ e $X=a\,\partial_q+b\,\partial_p$, calcola $\mathcal L_X\omega$ con la formula di Cartan. Poi: quali densità sullo spazio delle fasi si conservano?
+    Nel piano $(q,p)$ prendi
+    $$\omega=dq\wedge dp,\qquad X=a\,\partial_q+b\,\partial_p$$
+
+    1. Cosa sono $\iota_X\omega$ e $\mathcal L_X$?
+    2. Calcola $\mathcal L_X\omega$ con la formula di Cartan.
+    3. Quali densità sullo spazio delle fasi si conservano?
   answer: |
     $\iota_X\omega=\omega(X,\cdot)$: riempie il primo posto della forma con $X$ e abbassa il grado di uno. $\mathcal L_XT=\frac{d}{ds}\Phi_s^*T\big|_{s=0}$: quanto cambia $T$ se lo si trascina lungo il flusso di $X$.
     $$\mathcal L_X\omega=(\partial_qa+\partial_pb)\,dq\wedge dp=(\nabla\cdot X)\,\omega.$$
-    Per un flusso hamiltoniano è zero. **Lungo le traiettorie** ogni densità si conserva, $\frac{d\rho}{dt}=\partial_t\rho+\{\rho,H\}=0$. È **stazionaria**, cioè uguale a se stessa in ogni punto fisso, solo se $\{\rho,H\}=0$: per esempio $\rho=f(H)$, come la canonica $e^{-\beta H}/Z$ e la microcanonica $\delta(H-E)$.
+
+    Per un flusso hamiltoniano è zero. **Lungo le traiettorie** ogni densità si conserva, $\frac{d\rho}{dt}=\partial_t\rho+\{\rho,H\}=0$.
+
+    È **stazionaria**, cioè uguale a se stessa in ogni punto fisso, solo se $\{\rho,H\}=0$: per esempio $\rho=f(H)$, come la canonica $e^{-\beta H}/Z$ e la microcanonica $\delta(H-E)$.
   solutions:
     - label: Formula di Cartan nel piano
       steps: |
         $\iota_X(dq\wedge dp)=dq(X)\,dp-dp(X)\,dq=a\,dp-b\,dq$. Poi $d(a\,dp-b\,dq)=\partial_qa\,dq\wedge dp-\partial_pb\,dp\wedge dq=(\partial_qa+\partial_pb)\,dq\wedge dp$. L'altro termine, $\iota_Xd\omega$, è zero.
+
         Con $a=\partial_pH$ e $b=-\partial_qH$ la divergenza si annulla.
+
         Casi da ricordare: $\mathcal L_Xf=X(f)$ sulle funzioni, $\mathcal L_XY=[X,Y]$ sui campi vettoriali.
   structures: |
     Solo struttura liscia: né $\iota_X$ né $\mathcal L_X$ usano una metrica o una connessione. Differenza con la derivata covariante: $\nabla_X$ in un punto dipende solo dal valore di $X$ lì, $\mathcal L_X$ anche dalle derivate di $X$, perché serve tutto il flusso.
   applications: |
     La stessa identità, "divergenza = tasso di variazione del volume", in campi diversi:
-    **Fluidi**: incomprimibile vuol dire $\nabla\cdot v=0$. **Ottica**: l'étendue di un fascio non si può ridurre, quindi nessuna lente concentra la luce oltre la luminosità della sorgente. **Plasmi e galassie**: senza collisioni $\rho$ segue l'equazione di Vlasov. **Machine learning**: nei normalizing flow continui $\frac{d}{dt}\ln\rho=-\nabla\cdot v$ lungo le traiettorie, ed è così che si calcola la verosimiglianza. **Relatività**: $\mathcal L_Kg=0$ definisce una simmetria della metrica.
+
+    **Fluidi**: incomprimibile vuol dire $\nabla\cdot v=0$.
+
+    **Ottica**: l'étendue di un fascio non si può ridurre, quindi nessuna lente concentra la luce oltre la luminosità della sorgente.
+
+    **Plasmi e galassie**: senza collisioni $\rho$ segue l'equazione di Vlasov.
+
+    **Machine learning**: nei normalizing flow continui $\frac{d}{dt}\ln\rho=-\nabla\cdot v$ lungo le traiettorie, ed è così che si calcola la verosimiglianza.
+
+    **Relatività**: $\mathcal L_Kg=0$ definisce una simmetria della metrica.
   source: Schuller, Gravity and Light, cap. 11 (derivata di Lie); Geometric Anatomy, cap. 28
   connections:
     - field: Meccanica statistica
@@ -589,7 +702,12 @@
   title: Cosa vuol dire $\partial^2L/\partial\dot q^2>0$, e quale formulazione è più fondamentale?
   prereq: [cm-legendre-geometria]
   prompt: |
-    La condizione $\frac{\partial^2L}{\partial\dot q^i\partial\dot q^j}>0$ serve per la trasformata di Legendre o per la stabilità? Cosa succede se la matrice è singolare? Fra $L$ e $H$ una è più fondamentale?
+    Considera la condizione
+    $$\frac{\partial^2L}{\partial\dot q^i\partial\dot q^j}>0$$
+
+    1. Serve per la trasformata di Legendre o per la stabilità?
+    2. Cosa succede se la matrice è singolare?
+    3. Fra $L$ e $H$ una è più fondamentale?
   answer: |
     Sono due richieste diverse. Per **ricavare** $\dot q(q,p)$, almeno localmente, basta che la matrice sia invertibile, anche con segni negativi. La **positività** dice che il termine cinetico è positivo: con $V$ limitato dal basso, anche $H=\frac12p^TM^{-1}p+V$ lo è, e il sistema è stabile.
     Se la matrice è **singolare**, i momenti non sono indipendenti: ci sono vincoli $\phi(q,p)=0$. È il caso delle teorie di gauge.
@@ -617,15 +735,28 @@
   title: Pendolo su un carrello libero
   prereq: [cm-ciclica, cm-piccole-osc]
   prompt: |
-    Un carrello di massa $M$ scorre senza attrito su una rotaia orizzontale (coordinata $x$). Vi è appeso un pendolo di massa $m$ e lunghezza $\ell$ (angolo $\theta$ dalla verticale). Scrivi $L$, trova la quantità conservata e la frequenza delle piccole oscillazioni.
+    Un carrello di massa $M$ scorre senza attrito su una rotaia orizzontale (coordinata $x$). Vi è appeso un pendolo di massa $m$ e lunghezza $\ell$ (angolo $\theta$ dalla verticale).
+
+    1. Scrivi $L$.
+    2. Trova la quantità conservata.
+    3. Trova la frequenza delle piccole oscillazioni.
+  figure: |-
+    Il carrello con il pendolo e le due coordinate.
   answer: |
     $$L=\tfrac12(M+m)\dot x^2+\tfrac12m\ell^2\dot\theta^2+m\ell\,\dot x\dot\theta\cos\theta+mg\ell\cos\theta.$$
-    $x$ è ciclica: si conserva $P=(M+m)\dot x+m\ell\,\dot\theta\cos\theta$. Frequenza: $\omega^2=\dfrac g\ell\,\dfrac{M+m}{M}$.
+    $x$ è ciclica: si conserva
+    $$P=(M+m)\dot x+m\ell\,\dot\theta\cos\theta.$$
+    Frequenza:
+    $$\omega^2=\dfrac g\ell\,\dfrac{M+m}{M}.$$
   solutions:
     - label: Passaggi
       steps: |
         La massa sta in $(x+\ell\sin\theta,\,-\ell\cos\theta)$, quindi $v^2=\dot x^2+2\ell\dot x\dot\theta\cos\theta+\ell^2\dot\theta^2$.
-        Nel sistema con $P=0$ e $\theta$ piccolo: $\dot x=-\frac{m\ell}{M+m}\dot\theta$. L'equazione di $\theta$ linearizzata è $m\ell^2\ddot\theta+m\ell\ddot x+mg\ell\theta=0$, cioè $\ell\,\frac{M}{M+m}\ddot\theta+g\theta=0$.
+        Nel sistema con $P=0$ e $\theta$ piccolo: $\dot x=-\frac{m\ell}{M+m}\dot\theta$.
+
+        L'equazione di $\theta$ linearizzata è
+        $$m\ell^2\ddot\theta+m\ell\ddot x+mg\ell\theta=0,$$
+        cioè $\ell\,\frac{M}{M+m}\ddot\theta+g\theta=0$.
         **Controllo dei limiti**: per $M\to\infty$ si ritrova $g/\ell$; per $M\to0$ la frequenza diverge, perché il carrello non oppone inerzia.
   applications: |
     È il modello di una gru a ponte che trasporta un carico e, con il pendolo rovesciato, del problema base di controllo (segway, razzi).
@@ -635,15 +766,22 @@
   kind: esercizio
   title: Hamiltoniana di una particella relativistica
   prereq: [cm-legendre-geometria]
-  prompt: Calcola $H(p)$ per $L=-mc^2\sqrt{1-v^2/c^2}$, seguendo i tre passi della trasformata di Legendre.
+  prompt: |
+    Una particella relativistica ha lagrangiana
+    $$L=-mc^2\sqrt{1-v^2/c^2}$$
+    Calcola $H(p)$ seguendo i tre passi della trasformata di Legendre.
   answer: |
     $$H(p)=\sqrt{p^2c^2+m^2c^4}.$$
   solutions:
     - label: Tre passi
       steps: |
         **Pendenza**: $p=\frac{mv}{\sqrt{1-v^2/c^2}}=\gamma mv$.
-        **Inversione**: $p^2(1-v^2/c^2)=m^2v^2$, quindi $v=\frac{pc^2}{\sqrt{p^2c^2+m^2c^4}}$ e $\gamma=\frac{\sqrt{p^2c^2+m^2c^4}}{mc^2}$.
-        **Definizione**: $H=pv-L=\gamma mv^2+\frac{mc^2}{\gamma}=\gamma mc^2$, cioè $\sqrt{p^2c^2+m^2c^4}$.
+        **Inversione**: $p^2(1-v^2/c^2)=m^2v^2$, quindi
+        $$v=\frac{pc^2}{\sqrt{p^2c^2+m^2c^4}}$$
+        e $\gamma=\frac{\sqrt{p^2c^2+m^2c^4}}{mc^2}$.
+        **Definizione**:
+        $$H=pv-L=\gamma mv^2+\frac{mc^2}{\gamma}=\gamma mc^2,$$
+        cioè $\sqrt{p^2c^2+m^2c^4}$.
         **Controllo**: per $p\ll mc$, $H\approx mc^2+\frac{p^2}{2m}$; e $\partial H/\partial p=v$, come deve essere.
   applications: |
     Con $\mathbf p\to\mathbf p-q\mathbf A$ è l'hamiltoniana usata per progettare acceleratori di particelle.
@@ -654,7 +792,12 @@
   title: Legendre con dipendenza dal tempo (oscillatore smorzato)
   prereq: [cm-legendre-geometria]
   prompt: |
-    Data $L=e^{\gamma t}\big(\frac12m\dot x^2-\frac12kx^2\big)$, trova l'equazione del moto e $H(x,p,t)$. Verifica che $\big(\frac{\partial H}{\partial t}\big)_{x,p}=-\big(\frac{\partial L}{\partial t}\big)_{x,\dot x}$. $H$ è l'energia?
+    Un oscillatore smorzato ha lagrangiana
+    $$L=e^{\gamma t}\big(\frac12m\dot x^2-\frac12kx^2\big)$$
+
+    1. Trova l'equazione del moto e $H(x,p,t)$.
+    2. Verifica che $\big(\frac{\partial H}{\partial t}\big)_{x,p}=-\big(\frac{\partial L}{\partial t}\big)_{x,\dot x}$.
+    3. $H$ è l'energia?
   answer: |
     Moto: $\ddot x+\gamma\dot x+\frac km x=0$. Con $p=e^{\gamma t}m\dot x$:
     $$H=e^{-\gamma t}\frac{p^2}{2m}+e^{\gamma t}\frac12kx^2.$$
@@ -675,7 +818,13 @@
   title: Inviluppo convesso di una doppia buca
   prereq: [cm-legendre-fenchel]
   prompt: |
-    Per $f(v)=(v^2-1)^2$ trova $f^{**}(v)$, senza calcolare $f^*$ esplicitamente. Come si comporta $f^*(p)$ vicino a $p=0$?
+    Considera la doppia buca
+    $$f(v)=(v^2-1)^2$$
+
+    1. Trova $f^{**}(v)$, senza calcolare $f^*$ esplicitamente.
+    2. Come si comporta $f^*(p)$ vicino a $p=0$?
+  figure_answer: |-
+    Nel tratto $|v|\le1$ la tangente comune (tratteggiata) sostituisce la funzione.
   answer: |
     $f^{**}(v)=0$ per $|v|\le1$ e $f^{**}=f$ per $|v|\ge1$. Vicino a $p=0$, $f^*(p)\approx|p|$: ha uno spigolo, con derivate $\pm1$.
   solutions:
@@ -692,7 +841,11 @@
   title: Quanto è rara una moneta che dà il 70% di teste?
   prereq: [cm-legendre-gd]
   prompt: |
-    Per $n$ lanci di una moneta equa calcola la funzione di rate $I(a)$ della frazione di teste, e stima $P(A_n\ge0{,}7)$ per $n=100$. Confronta l'esponente con quello gaussiano.
+    Lancia $n$ volte una moneta equa e guarda la frazione di teste $A_n$.
+
+    1. Calcola la funzione di rate $I(a)$.
+    2. Stima $P(A_n\ge0{,}7)$ per $n=100$.
+    3. Confronta l'esponente con quello gaussiano.
   answer: |
     $$I(a)=\ln2+a\ln a+(1-a)\ln(1-a).$$
     $I(0{,}7)\approx0{,}0823$, quindi $e^{-nI}\approx2{,}7\cdot10^{-4}$. Il valore esatto è $3{,}9\cdot10^{-5}$: l'esponente è giusto, manca il prefattore. L'esponente gaussiano è $\frac{(0{,}2)^2}{2\cdot0{,}25}=0{,}08$.
@@ -710,16 +863,21 @@
   title: Conti con le parentesi di Poisson
   prereq: [cm-poisson-flusso]
   prompt: |
-    Usando solo $\{q_i,p_j\}=\delta_{ij}$, antisimmetria e la regola di Leibniz: calcola $\{L_x,L_y\}$, $\{L_z,x\}$ e $\{L_z,\mathbf p^2\}$. Poi: $L_z$ si conserva per $H=\frac{\mathbf p^2}{2m}+V(\sqrt{x^2+y^2},z)$?
+    Usa solo antisimmetria, regola di Leibniz e
+    $$\{q_i,p_j\}=\delta_{ij}$$
+
+    1. Calcola $\{L_x,L_y\}$, $\{L_z,x\}$ e $\{L_z,\mathbf p^2\}$.
+    2. $L_z$ si conserva per $H=\frac{\mathbf p^2}{2m}+V(\sqrt{x^2+y^2},z)$?
   answer: |
     $\{L_x,L_y\}=L_z$, $\{L_z,x\}=y$, $\{L_z,\mathbf p^2\}=0$. Sì, $L_z$ si conserva.
   solutions:
     - label: Passaggi
       steps: |
         $L_x=yp_z-zp_y$, $L_y=zp_x-xp_z$, $L_z=xp_y-yp_x$.
-        $\{L_x,L_y\}=\{yp_z,zp_x\}+\{zp_y,xp_z\}=y\{p_z,z\}p_x+p_y\{z,p_z\}x=-yp_x+xp_y=L_z$. Gli altri due termini non contengono coppie coniugate.
+        $$\{L_x,L_y\}=\{yp_z,zp_x\}+\{zp_y,xp_z\}=y\{p_z,z\}p_x+p_y\{z,p_z\}x=-yp_x+xp_y=L_z.$$
+        Gli altri due termini non contengono coppie coniugate.
         $\{L_z,x\}=\{-yp_x,x\}=-y\{p_x,x\}=y$.
-        $\{L_z,\mathbf p^2\}=\{xp_y,p_x^2\}-\{yp_x,p_y^2\}=2p_xp_y-2p_yp_x=0$.
+        $$\{L_z,\mathbf p^2\}=\{xp_y,p_x^2\}-\{yp_x,p_y^2\}=2p_xp_y-2p_yp_x=0.$$
         Per il potenziale: $\{L_z,V\}=-x\partial_yV+y\partial_xV=0$ se $V$ dipende da $x,y$ solo tramite $\sqrt{x^2+y^2}$.
   applications: |
     Gli stessi conti, con $i\hbar$ davanti, sono l'algebra dei commutatori in meccanica quantistica: imparati qui, si riusano identici.
@@ -730,14 +888,23 @@
   title: Due masse e tre molle
   prereq: [cm-piccole-osc]
   prompt: |
-    Due masse uguali $m$ su una retta sono legate alle pareti da molle di costante $k$ e fra loro da una molla $k'$. Trova frequenze e modi normali. Cosa succede se $k'\ll k$ e all'inizio si muove solo la prima massa?
+    Due masse uguali $m$ su una retta sono legate alle pareti da molle di costante $k$ e fra loro da una molla $k'$.
+
+    1. Trova frequenze e modi normali.
+    2. Cosa succede se $k'\ll k$ e all'inizio si muove solo la prima massa?
+  figure: |-
+    Le due masse, con gli spostamenti $x_1$, $x_2$ dall'equilibrio.
   answer: |
     Modo simmetrico $(1,1)$: $\omega_+^2=k/m$. Modo antisimmetrico $(1,-1)$: $\omega_-^2=(k+2k')/m$.
     Per $k'\ll k$ ci sono battimenti: l'energia passa tutta alla seconda massa dopo un tempo $\pi/(\omega_--\omega_+)$.
   solutions:
     - label: Matrice $V$
       steps: |
-        $V=\begin{pmatrix}k+k'&-k'\\-k'&k+k'\end{pmatrix}$, $T=m\,\mathbb 1$. Lo scambio delle due masse è una simmetria, quindi gli autovettori sono $(1,\pm1)$ senza calcolare il determinante; gli autovalori sono $k$ e $k+2k'$.
-        Con $x_1(0)=A$ e tutto il resto nullo: $x_1=\frac A2(\cos\omega_+t+\cos\omega_-t)$, $x_2=\frac A2(\cos\omega_+t-\cos\omega_-t)$. L'inviluppo di $x_1$ è $\cos\frac{(\omega_--\omega_+)t}{2}$, che si annulla per $(\omega_--\omega_+)t=\pi$.
+        $$V=\begin{pmatrix}k+k'&-k'\\-k'&k+k'\end{pmatrix},$$
+        $T=m\,\mathbb 1$. Lo scambio delle due masse è una simmetria, quindi gli autovettori sono $(1,\pm1)$ senza calcolare il determinante; gli autovalori sono $k$ e $k+2k'$.
+        Con $x_1(0)=A$ e tutto il resto nullo:
+        $$x_1=\frac A2(\cos\omega_+t+\cos\omega_-t),$$
+        $$x_2=\frac A2(\cos\omega_+t-\cos\omega_-t).$$
+        L'inviluppo di $x_1$ è $\cos\frac{(\omega_--\omega_+)t}{2}$, che si annulla per $(\omega_--\omega_+)t=\pi$.
   applications: |
     Lo stesso metodo, con matrici più grandi, dà le vibrazioni di edifici e ponti e gli spettri infrarossi delle molecole; al calcolatore è un problema agli autovalori generalizzato (`scipy.linalg.eigh(V, T)`).

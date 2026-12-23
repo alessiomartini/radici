@@ -2,7 +2,7 @@
 import { fsrs, generatorParameters, createEmptyCard } from "https://cdn.jsdelivr.net/npm/ts-fsrs@6.0.0/+esm";
 import { load as parseYaml } from "https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/+esm";
 
-const CONTENT = ["meccanica-classica.yaml", "analisi-complessa.yaml", "geometria-differenziale.yaml"];  // un file per campo, in content/<lingua>/
+const CONTENT = ["meccanica-classica.yaml", "analisi-complessa.yaml", "geometria-differenziale.yaml", "algebra-lineare.yaml", "meccanica-quantistica.yaml", "gruppi.yaml"];  // un file per campo, in content/<lingua>/
 const STORE = "radici-state";
 
 // Lingue: le carte stanno in content/<lingua>/ con gli stessi id (l'italiano è la fonte), i testi dell'interfaccia qui.
@@ -72,7 +72,8 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // Testo dei contenuti: paragrafi separati da riga vuota, elenchi ("1. " o "- " a inizio riga), **grassetto** (non dentro la matematica,
 // dove ** può essere f^{**}), matematica $...$ resa da KaTeX. Una formula $$...$$ è un blocco a sé, senza a capo attorno.
-const inline = (s) => s.replace(/(\$\$[^$]+\$\$|\$[^$]+\$)|\*\*(.+?)\*\*/g, (_, m, b) => m ?? `<strong>${b}</strong>`);
+const inline = (s) => s.replace(/(\$\$[^$]+\$\$)|(\$[^$]+)\$([.,;]?)/g, (_, d, m, p) => d ?? `${m}${p}$`)  // la punteggiatura dopo una formula entra nella formula: non va a capo da sola
+  .replace(/(\$\$[^$]+\$\$|\$[^$]+\$)|`([^`]+)`|\*\*(.+?)\*\*/g, (_, m, c, b) => m ?? (c ? `<code>${c}</code>` : `<strong>${b}</strong>`));
 function rich(text) {
   return esc(text).trim().split(/\n\s*\n/).map(par => {
     let html = "", list = null, block = true;  // block: la riga precedente è già un blocco, niente <br>
@@ -212,7 +213,7 @@ function renderCatalog(openId) {
   window.scrollTo(0, 0);
 }
 
-const VERSION = 5;  // alzare quando cambia il contenuto (cache-busting)
+const VERSION = 6;  // alzare quando cambia il contenuto (cache-busting)
 
 function save() {
   localStorage.setItem(STORE, JSON.stringify(state));

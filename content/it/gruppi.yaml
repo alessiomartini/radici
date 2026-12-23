@@ -1,0 +1,849 @@
+# Gruppi, algebre di Lie, rappresentazioni. Base: Schuller, Geometric Anatomy (cap. 13-18, 27); Hall; Fulton-Harris; Georgi.
+# Convenzioni. Matematica: algebra di Lie reale, senza i, X in g e e^{X} in G. Fisica: generatori hermitiani J = i X, U = e^{-i theta n.J}.
+
+- id: gr-azione
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: definizione
+  title: Gruppi, azioni, orbite e stabilizzatori
+  prereq: []
+  prompt: |
+    Cos'è un'**azione** di un gruppo $G$ su un insieme $X$? Definisci orbita e stabilizzatore di un punto, poi dimostra che per un gruppo finito vale
+
+    $$|G|=|G\cdot x|\;|G_x|.$$
+
+    Usalo per contare le rotazioni che portano un cubo in sé.
+  answer: |
+    Un **gruppo** è un insieme con un prodotto associativo, un elemento neutro $e$ e un inverso per ogni elemento. Un'**azione** a sinistra è una mappa $G\times X\to X$ con $e\cdot x=x$ e $g\cdot(h\cdot x)=(gh)\cdot x$.
+
+    **Orbita** $G\cdot x=\{g\cdot x\}$: dove può andare $x$. **Stabilizzatore** $G_x=\{g:g\cdot x=x\}$: cosa lo lascia fermo; è un sottogruppo.
+
+    Il cubo ha $24$ rotazioni: una faccia può andare in $6$ posti, e le rotazioni che la tengono ferma sono $4$.
+  solutions:
+    - label: Contare le classi laterali
+      steps: |
+        La mappa $g\mapsto g\cdot x$ va da $G$ sull'orbita. Due elementi hanno la stessa immagine se e solo se $g^{-1}h\in G_x$, cioè se $h$ sta nella **classe laterale** $gG_x$.
+
+        Quindi i punti dell'orbita sono in corrispondenza con le classi $gG_x$. Tutte le classi hanno $|G_x|$ elementi e partizionano $G$, da cui la formula.
+
+        **Controllo** con i vertici: $8$ posti e $3$ rotazioni attorno alla diagonale, di nuovo $24$.
+  structures: |
+    Servono solo il gruppo e l'insieme. Le orbite partizionano $X$. Un'azione è **transitiva** se c'è una sola orbita, **libera** se tutti gli stabilizzatori sono banali, **fedele** se solo $e$ agisce come l'identità.
+
+    Senza l'ipotesi di finitezza resta la corrispondenza fra orbita e classi laterali, $G\cdot x\cong G/G_x$, che per gruppi di Lie (azione liscia e transitiva) diventa un diffeomorfismo.
+  applications: |
+    **Riconoscere spazi**: $SO(3)$ agisce sulla sfera in modo transitivo e lo stabilizzatore del polo è $SO(2)$, quindi $S^2\cong SO(3)/SO(2)$. **Contare configurazioni distinte**: fattori di simmetria dei diagrammi di Feynman, il $1/N!$ delle particelle identiche, isomeri in chimica.
+  source: Artin, Algebra; Schuller, Geometric Anatomy, cap. 19
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Il fattore di Gibbs $1/N!$ viene dal dividere lo spazio delle fasi per le orbite del gruppo delle permutazioni.
+    - field: Teorie di gauge
+      note: |
+        Le configurazioni fisiche sono le orbite del gruppo di gauge; fissare il gauge vuol dire scegliere un rappresentante per orbita.
+
+- id: gr-quoziente
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: proposizione
+  title: Sottogruppi normali e gruppi quoziente
+  prereq: [gr-azione]
+  prompt: |
+    Dato un sottogruppo $H\subset G$, sulle classi laterali $gH$ si vorrebbe definire il prodotto
+
+    $$(g_1H)(g_2H)=g_1g_2H.$$
+
+    1. Quando è ben definito?
+    2. Che rapporto c'è fra questi sottogruppi e i nuclei degli omomorfismi?
+    3. Fai un esempio di sottogruppo per cui non funziona.
+  answer: |
+    È ben definito se e solo se $H$ è **normale**: $gHg^{-1}=H$ per ogni $g$. Allora $G/H$ è un gruppo.
+
+    I sottogruppi normali sono esattamente i nuclei: $\ker\phi$ è normale, e $H$ normale è il nucleo di $g\mapsto gH$. Vale il **primo teorema di isomorfismo**
+
+    $$G/\ker\phi\cong\mathrm{Im}\,\phi.$$
+
+    In $S_3$ il sottogruppo $\{e,(12)\}$ non è normale: coniugandolo con $(13)$ si ottiene $\{e,(23)\}$.
+  solutions:
+    - label: Indipendenza dal rappresentante
+      steps: |
+        Cambio rappresentanti: $g_1\to g_1h_1$, $g_2\to g_2h_2$. Il nuovo prodotto è $g_1h_1g_2h_2=g_1g_2\,(g_2^{-1}h_1g_2)\,h_2$.
+
+        Sta nella classe $g_1g_2H$ per ogni scelta se e solo se $g_2^{-1}h_1g_2\in H$ per ogni $g_2$ e $h_1$, cioè se $H$ è normale.
+
+        Per il teorema di isomorfismo, la mappa $g\ker\phi\mapsto\phi(g)$ è ben definita, iniettiva e suriettiva sull'immagine.
+  structures: |
+    Senza normalità $G/H$ resta un insieme su cui $G$ agisce (uno spazio omogeneo, come la sfera), ma non è un gruppo. Se $G$ è un gruppo di Lie e $H$ è **chiuso**, $G/H$ è una varietà; se è anche normale è un gruppo di Lie.
+
+    Un gruppo senza sottogruppi normali diversi da $\{e\}$ e da sé stesso è **semplice**. Per i gruppi di Lie "semplice" si riferisce all'algebra, e ammette sottogruppi normali discreti come $\{\pm1\}$ in $SU(2)$.
+  applications: |
+    **Identificare un gruppo**: si trova un omomorfismo suriettivo e il suo nucleo. Così $SU(2)/\{\pm1\}\cong SO(3)$ e $U(n)/SU(n)\cong U(1)$. In fisica un sottogruppo che agisce banalmente sugli stati si quozienta via.
+  source: Artin, Algebra; Hall, Lie Groups, Lie Algebras, and Representations, cap. 1
+  connections:
+    - field: Topologia algebrica
+      note: |
+        Se $\tilde G$ è il rivestimento universale di $G$ connesso, allora $G\cong\tilde G/\Gamma$ con $\Gamma$ discreto e centrale, isomorfo a $\pi_1(G)$.
+    - field: Materia condensata
+      note: |
+        Se la simmetria $G$ si rompe in $H$, i vuoti formano $G/H$, che è lo spazio dei bosoni di Goldstone; $H$ di solito non è normale.
+
+- id: gr-rappresentazione
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: teorema
+  title: Rappresentazioni irriducibili e lemma di Schur
+  prereq: [gr-azione]
+  prompt: |
+    Cos'è una rappresentazione, e quando è irriducibile? Enuncia e dimostra il **lemma di Schur** per un operatore che soddisfa
+
+    $$T\,\rho_1(g)=\rho_2(g)\,T\qquad\text{per ogni }g.$$
+
+    Quali ipotesi servono? Cosa ne segue per un gruppo abeliano?
+  answer: |
+    Una **rappresentazione** è un omomorfismo $\rho:G\to GL(V)$, cioè un'azione lineare. È **irriducibile** se gli unici sottospazi invarianti sono $0$ e $V\neq0$.
+
+    **Schur**: se $\rho_1,\rho_2$ sono irriducibili, $T$ è zero oppure un isomorfismo. Se inoltre $\rho_1=\rho_2$, lo spazio è **complesso** e di dimensione finita, allora $T=\lambda\,\mathbb 1$.
+
+    Quindi le irriducibili complesse di dimensione finita di un gruppo abeliano hanno dimensione $1$.
+  solutions:
+    - label: Nucleo, immagine, autovalore
+      steps: |
+        $\ker T$ è invariante: se $Tv=0$ allora $T\rho_1(g)v=\rho_2(g)Tv=0$. Anche $\mathrm{Im}\,T$ è invariante. Per irriducibilità, $T\neq0$ ha nucleo nullo e immagine tutto lo spazio.
+
+        Su $\mathbb C$, in dimensione finita, $T$ ha un autovalore $\lambda$. Anche $T-\lambda\mathbb 1$ commuta con il gruppo e non è invertibile, quindi è zero.
+
+        Per $G$ abeliano ogni $\rho(h)$ commuta con tutti i $\rho(g)$: è un multiplo dell'identità, quindi ogni retta è invariante.
+
+        **Controesempio su** $\mathbb R$: le rotazioni del piano sono irriducibili ma commutano con la rotazione di $90^\circ$, che non è un multiplo dell'identità.
+    - label: Perché le rappresentazioni si spezzano
+      steps: |
+        Per $G$ finito si media un prodotto scalare qualsiasi:
+
+        $$\langle u,v\rangle_G=\frac1{|G|}\sum_{g\in G}\langle\rho(g)u,\rho(g)v\rangle.$$
+
+        Rispetto a questo $\rho$ è unitaria, quindi l'ortogonale di un sottospazio invariante è invariante, e $V$ si decompone in somma di irriducibili.
+
+        Per $G$ compatto si sostituisce la somma con l'integrale di Haar. Senza compattezza può fallire: $t\mapsto\begin{pmatrix}1&t\\0&1\end{pmatrix}$ ha una retta invariante senza complemento invariante.
+      uses:
+        - field: Analisi
+          result: |
+            Esistenza della misura di Haar, invariante per traslazioni, sui gruppi compatti.
+  structures: |
+    Spazio vettoriale e omomorfismo. La prima parte di Schur vale su ogni campo e in ogni dimensione. La seconda usa l'esistenza di un autovalore: campo algebricamente chiuso e dimensione finita.
+  applications: |
+    **Diagonalizzare a blocchi senza fare conti**: se $H$ commuta con una simmetria, $H$ è un multiplo dell'identità dentro ogni copia di un'irriducibile (quando compare una volta sola) e non mescola irriducibili diverse. La ricetta: decomponi lo spazio in irriducibili, poi diagonalizza solo dentro copie uguali. La degenerazione dei livelli è la dimensione dell'irriducibile.
+  source: Schuller, Geometric Anatomy, cap. 17; Fulton, Harris, Representation Theory, lezione 1
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        La degenerazione $2l+1$ in un potenziale centrale è la dimensione dell'irriducibile di $SO(3)$.
+    - field: Analisi
+      note: |
+        La serie di Fourier è la decomposizione di $L^2(S^1)$ nelle irriducibili $e^{in\theta}$ di $U(1)$.
+
+- id: gr-caratteri
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: formula
+  title: Caratteri e ortogonalità per gruppi finiti
+  prereq: [gr-rappresentazione]
+  prompt: |
+    Il **carattere** di una rappresentazione complessa di un gruppo finito è $\chi(g)=\mathrm{tr}\,\rho(g)$.
+
+    1. Scrivi le relazioni di ortogonalità fra caratteri irriducibili.
+    2. Come si trova quante volte un'irriducibile compare in una rappresentazione data?
+    3. Quante sono le irriducibili, e che vincolo soddisfano le loro dimensioni?
+  answer: |
+    Il carattere è costante sulle classi di coniugazione, e per le irriducibili $i,j$
+
+    $$\frac1{|G|}\sum_{g\in G}\overline{\chi_i(g)}\,\chi_j(g)=\delta_{ij}.$$
+
+    La **molteplicità** dell'irriducibile $i$ in $\rho$ è quindi
+
+    $$n_i=\frac1{|G|}\sum_{g\in G}\overline{\chi_i(g)}\,\chi_\rho(g).$$
+
+    Le irriducibili sono tante quante le classi di coniugazione (i loro caratteri sono una base delle funzioni costanti sulle classi, qui senza dimostrazione), e le dimensioni soddisfano $\sum_id_i^2=|G|$.
+  solutions:
+    - label: Media più Schur
+      steps: |
+        Per ogni matrice $M$, la media $T=\frac1{|G|}\sum_g\rho_j(g)\,M\,\rho_i(g)^{-1}$ intreccia $\rho_i$ e $\rho_j$. Per Schur è zero se $i\neq j$, e $\frac{\mathrm{tr}M}{d_i}\mathbb 1$ se $i=j$.
+
+        Scegliendo per $M$ le matrici con un solo $1$ si ottiene l'ortogonalità degli elementi di matrice, e sommando sulle diagonali quella dei caratteri.
+
+        Il carattere della rappresentazione regolare (il gruppo che permuta sé stesso) vale $|G|$ in $e$ e $0$ altrove. Quindi $n_i=d_i$, e calcolandolo in $e$ si ha $\sum_id_i^2=|G|$.
+      uses:
+        - field: Algebra lineare
+          result: |
+            La traccia è invariante per coniugazione, e quella di una somma diretta è la somma delle tracce.
+  structures: |
+    Gruppo finito e campo $\mathbb C$. Con la media di Haar le stesse formule valgono per gruppi compatti (teorema di Peter-Weyl), con infinite irriducibili. Per gruppi non compatti non bastano.
+  applications: |
+    **Ricetta di decomposizione**: calcola la traccia della tua rappresentazione su un elemento per classe, poi fai il prodotto scalare con le righe della tabella dei caratteri. Si usa per vibrazioni molecolari, orbitali in un campo cristallino, regole di selezione in spettroscopia.
+  source: Fulton, Harris, Representation Theory, lezione 2
+  connections:
+    - field: Analisi
+      note: |
+        Per $U(1)$ i caratteri sono $e^{in\theta}$ e l'ortogonalità è quella delle serie di Fourier.
+    - field: Meccanica statistica
+      note: |
+        Il carattere di $e^{-\beta H}$ è la funzione di partizione; inserendo $\rho(g)$ nella traccia si contano gli stati per settore di simmetria.
+
+- id: gr-ex-s3
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: esercizio
+  title: Caratteri di $S_3$ e vibrazioni di una molecola triangolare
+  prereq: [gr-caratteri, cm-piccole-osc]
+  prompt: |
+    Tre masse uguali $m$ ai vertici di un triangolo equilatero sono collegate da molle di costante $k$ lungo i lati e si muovono nel piano.
+
+    1. Costruisci la tabella dei caratteri di $S_3$.
+    2. Decomponi la rappresentazione sugli spostamenti, di dimensione $6$.
+    3. Togli i moti rigidi e trova frequenze e degenerazioni dei modi.
+  answer: |
+    Classi: identità, due rotazioni di $120^\circ$, tre riflessioni. Irriducibili, con i valori sulle tre classi: banale $(1,1,1)$, segno $(1,1,-1)$, piana $(2,-1,0)$.
+
+    Gli spostamenti hanno carattere $(6,0,0)$, quindi contengono una banale, una segno e due piane. Le traslazioni sono una piana, la rotazione rigida è il segno.
+
+    Restano un modo di **respiro** (banale) con $\omega^2=3k/m$ e una **coppia degenere** (piana) con $\omega^2=3k/2m$.
+  solutions:
+    - label: Caratteri
+      steps: |
+        Le dimensioni soddisfano $1+1+4=6=|S_3|$, quindi le tre irriducibili sono tutte.
+
+        Il carattere sugli spostamenti è (numero di masse ferme) per (traccia dell'operazione sul piano): $3\cdot2$ per l'identità, zero per le rotazioni (nessuna massa ferma), $1\cdot0$ per le riflessioni.
+
+        Con la formula delle molteplicità: banale $\frac{6}{6}=1$, segno $\frac66=1$, piana $\frac{2\cdot6}{6}=2$.
+
+        **Respiro**: ogni massa si sposta radialmente di $r$. Ogni lato si allunga di $\sqrt3\,r$, quindi $V=\frac32k\cdot3r^2$ e $T=\frac32m\dot r^2$, da cui $\omega^2=3k/m$.
+
+        **Coppia**: la traccia di $V/m$ è la somma dei $\omega^2$. Ogni molla contribuisce con $2k/m$, in tutto $6k/m$. Tolti $3k/m$ restano due autovalori uguali, $3k/2m$ ciascuno.
+
+        **Controllo**: tre autovalori nulli (due traslazioni e una rotazione) e tre positivi.
+  figure_answer: |
+    I tre modi: il respiro e due combinazioni indipendenti della coppia degenere.
+  applications: |
+    Stesso schema per $\mathrm{NH_3}$ o per il benzene: si sa quante frequenze distinte aspettarsi e quali sono visibili. Un modo assorbe nell'infrarosso se la sua irriducibile compare nel dipolo (le coordinate), è attivo in Raman se compare nelle forme quadratiche.
+  source: Georgi, Lie Algebras in Particle Physics, cap. 1
+  connections:
+    - field: Meccanica classica
+      note: |
+        È il problema agli autovalori delle piccole oscillazioni (carta cm-ex-modi), con la simmetria che fa quasi tutto il lavoro.
+
+- id: gr-algebra
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: teorema
+  title: Gruppi di Lie e algebra di Lie
+  prereq: [gr-azione, dg-commutatore]
+  prompt: |
+    Sia $G$ un gruppo di Lie e $L_g(h)=gh$ la traslazione a sinistra. Dimostra che i campi vettoriali **invarianti a sinistra**
+
+    $$(L_g)_*X=X$$
+
+    formano un'algebra di Lie isomorfa, come spazio vettoriale, a $T_eG$. Cosa diventa il commutatore per un gruppo di matrici?
+  answer: |
+    Un **gruppo di Lie** è un gruppo che è anche una varietà liscia, con prodotto e inverso lisci. Un campo invariante è fissato dal valore in $e$:
+
+    $$X_g=(L_g)_*X_e.$$
+
+    Il commutatore di due campi invarianti è invariante. Quindi $\mathfrak g=T_eG$ è un'**algebra di Lie** di dimensione $\dim G$: parentesi bilineare, antisimmetrica, con Jacobi.
+
+    Per matrici il campo è $X_g=gA$ e la parentesi è $[A,B]=AB-BA$.
+  solutions:
+    - label: Via geometrica
+      steps: |
+        **Iniettività**: l'invarianza dà $X_g=(L_g)_*X_e$, quindi $X_e=0$ implica $X=0$.
+
+        **Suriettività**: dato $A\in T_eG$, il campo $X_g=(L_g)_*A$ è liscio e, poiché $L_g\circ L_h=L_{gh}$, è invariante.
+
+        **Chiusura**: invarianza significa $X(f\circ L_g)=(Xf)\circ L_g$. Applicandola due volte, $X(Y(f\circ L_g))=(X(Yf))\circ L_g$, e sottraendo lo scambio si ottiene la stessa proprietà per $[X,Y]$.
+      uses:
+        - field: Geometria differenziale
+          result: |
+            Il commutatore di campi vettoriali è un campo vettoriale e soddisfa Jacobi (carta dg-commutatore).
+    - label: Conto per le matrici
+      steps: |
+        Il campo $X_A$ deriva $f(g)$ lungo $g(1+sA)$, cioè $X_Af=\sum(gA)_{ij}\,\partial f/\partial g_{ij}$.
+
+        Su una coordinata, $f=g_{kl}$, si ha $X_AX_Bg_{kl}=X_A(gB)_{kl}=(gAB)_{kl}$. Quindi $[X_A,X_B]=X_{AB-BA}$.
+
+        L'algebra si trova derivando il vincolo nell'identità: $g^Tg=1$ dà $A^T=-A$; $g^\dagger g=1$ dà $A^\dagger=-A$; $\det g=1$ dà $\mathrm{tr}A=0$.
+  structures: |
+    Servono la struttura liscia e la moltiplicazione; nessuna metrica. $T_eG$ da solo è uno spazio vettoriale: la parentesi viene dai campi invarianti, cioè dalla moltiplicazione.
+
+    **Segni**: i campi che generano un'azione a sinistra di $G$ (per esempio le rotazioni sulla sfera) hanno il commutatore con segno opposto, perché sono invarianti a destra sul gruppo. Per questo nella carta dg-commutatore compare $-K_z$.
+  applications: |
+    Un problema non lineare sul gruppo diventa lineare sull'algebra. In robotica e computer vision si ottimizzano le rotazioni scrivendo $R\,e^{A}$ con $A$ antisimmetrica: tre numeri liberi, nessun vincolo da imporre.
+  source: Schuller, Geometric Anatomy, cap. 13; Hall, Lie Groups, Lie Algebras, and Representations, cap. 3
+  connections:
+    - field: Meccanica classica
+      note: |
+        Le cariche di una simmetria realizzano $\mathfrak g$ con le parentesi di Poisson (carta cm-poisson-lie).
+    - field: Meccanica quantistica
+      note: |
+        In fisica si scrive $A=-iT$ con $T$ hermitiano, e $[T_a,T_b]=if_{ab}{}^cT_c$.
+    - field: Analisi complessa
+      note: |
+        L'algebra di Witt è un'algebra di Lie di campi vettoriali di dimensione infinita (carta ca-witt).
+
+- id: gr-esponenziale
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: proposizione
+  title: La mappa esponenziale e quando non è suriettiva
+  prereq: [gr-algebra]
+  prompt: |
+    Definisci $\exp:\mathfrak g\to G$. È sempre suriettiva? Decidi se la matrice seguente, che sta in $SL(2,\mathbb R)$, è l'esponenziale di una matrice reale a traccia nulla:
+
+    $$M=\begin{pmatrix}-2&0\\0&-1/2\end{pmatrix}.$$
+  answer: |
+    $\exp A=\gamma(1)$, dove $\gamma$ è la curva integrale da $e$ del campo invariante di $A$; per matrici $e^A=\sum A^n/n!$. È un diffeomorfismo locale vicino a $0$.
+
+    Se $G$ è **compatto e connesso** è suriettiva. In generale no: in $SL(2,\mathbb R)$ vale sempre $\mathrm{tr}\,e^A\geq-2$, mentre $\mathrm{tr}\,M=-5/2$. Quindi $M$ non è un esponenziale.
+  solutions:
+    - label: Cayley-Hamilton
+      steps: |
+        Per $A$ reale $2\times2$ a traccia nulla, $A^2=-(\det A)\,\mathbb 1$. Ci sono tre casi:
+
+        1. $\det A=-\lambda^2<0$: $e^A=\cosh\lambda+\frac{\sinh\lambda}{\lambda}A$, traccia $2\cosh\lambda\geq2$.
+        2. $\det A=\theta^2>0$: $e^A=\cos\theta+\frac{\sin\theta}{\theta}A$, traccia $2\cos\theta\geq-2$.
+        3. $\det A=0$: $e^A=1+A$, traccia $2$.
+
+        $M$ si raggiunge comunque con due passi: è il prodotto di $-\mathbb 1$ e $\mathrm{diag}(2,1/2)$, entrambi esponenziali.
+    - label: E sui complessi
+      steps: |
+        In $SL(2,\mathbb C)$ la matrice $M$ è un esponenziale, di $\mathrm{diag}(\ln2+i\pi,\,-\ln2-i\pi)$. Ma $\exp$ non è suriettiva neanche lì.
+
+        Si prenda $N=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}$. Se $e^A=N$ con $\mathrm{tr}A=0$, gli autovalori di $A$ sono $\pm\mu$ con $e^{\mu}=-1$, quindi distinti. Allora $A$ è diagonalizzabile e lo sarebbe anche $e^A$, ma $N$ non lo è.
+  structures: |
+    Compattezza e connessione servono entrambe: l'immagine di $\exp$ sta nella componente connessa di $e$. Il prodotto di esponenziali segue la formula di Baker-Campbell-Hausdorff, vicino a $0$:
+
+    $$e^Ae^B=\exp\!\Big(A+B+\tfrac12[A,B]+\tfrac1{12}\big([A,[A,B]]-[B,[A,B]]\big)+\dots\Big).$$
+
+    $\exp$ non è in generale iniettiva: in $U(1)$ si ha $e^{2\pi i}=1$.
+  applications: |
+    Risolvere $\dot x=Ax$ con $A$ costante: $x(t)=e^{tA}x_0$ (`scipy.linalg.expm`). Quando $A$ dipende dal tempo e non commuta a tempi diversi serve l'esponenziale ordinato: in pratica si moltiplicano tanti passi $e^{A(t)\,dt}$, che restano nel gruppo a differenza di un passo di Eulero.
+  source: Schuller, Geometric Anatomy, cap. 18; Hall, Lie Groups, Lie Algebras, and Representations, cap. 2, 3 e 5
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        La formula di Trotter e gli integratori simplettici spezzano $e^{A+B}$ in prodotti, con errori dati dai commutatori.
+
+- id: gr-su2-so3
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: derivazione
+  title: $SU(2)$ copre $SO(3)$ due volte
+  prereq: [gr-rappresentazione, gr-esponenziale, gr-quoziente]
+  prompt: |
+    Costruisci esplicitamente un omomorfismo da $SU(2)$ a $SO(3)$ facendo agire $U$ sulle matrici hermitiane a traccia nulla $\mathbf x\cdot\boldsymbol\sigma$:
+
+    $$\mathbf x\cdot\boldsymbol\sigma\mapsto U\,(\mathbf x\cdot\boldsymbol\sigma)\,U^\dagger.$$
+
+    Trova il nucleo e la rotazione associata a $U=e^{-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2}$. Che forma ha $SO(3)$ come spazio?
+  answer: |
+    $$R(U)_{ab}=\tfrac12\mathrm{tr}\big(\sigma_a\,U\sigma_bU^\dagger\big).$$
+
+    È un omomorfismo suriettivo su $SO(3)$ con nucleo $\{\pm1\}$, quindi $SO(3)\cong SU(2)/\{\pm1\}$. A $U$ corrisponde la rotazione di angolo $\theta$ attorno a $\mathbf n$: $4\pi$ per tornare a $U=1$, $2\pi$ per tornare a $R=1$.
+
+    $SU(2)\cong S^3$, e $SO(3)$ è $S^3$ con i punti antipodali identificati: una palla di raggio $\pi$ con il bordo identificato per antipodi.
+  solutions:
+    - label: Determinante e algebra
+      steps: |
+        $X=\mathbf x\cdot\boldsymbol\sigma$ ha $\det X=-|\mathbf x|^2$. La coniugazione conserva hermiticità, traccia e determinante, quindi è un'isometria di $\mathbb R^3$. $SU(2)$ è connesso, quindi $\det R=1$.
+
+        **Nucleo**: $U$ commuta con le tre $\sigma_a$, quindi per Schur è multiplo di $1$; con $\det U=1$ resta $\pm1$.
+
+        **Angolo**: derivando in $\theta=0$,
+
+        $$\frac d{d\theta}X=-\tfrac i2[\mathbf n\cdot\boldsymbol\sigma,\mathbf x\cdot\boldsymbol\sigma]=(\mathbf n\times\mathbf x)\cdot\boldsymbol\sigma,$$
+
+        che è la rotazione infinitesima attorno a $\mathbf n$. Integrando, la rotazione di angolo $\theta$: per questo è suriettiva.
+      uses:
+        - field: Teoria delle rappresentazioni
+          result: |
+            Lemma di Schur sulla rappresentazione di dimensione 2.
+    - label: Come varietà
+      steps: |
+        $U=a_0-i\,\mathbf a\cdot\boldsymbol\sigma$ con $a_0^2+|\mathbf a|^2=1$: è la sfera $S^3$, i quaternioni unitari, con $a_0=\cos\frac\theta2$ e $\mathbf a=\mathbf n\sin\frac\theta2$.
+
+        In $SO(3)$ si prende $\theta\in[0,\pi]$; a $\theta=\pi$ le rotazioni attorno a $\mathbf n$ e a $-\mathbf n$ coincidono. Un diametro è quindi un cammino chiuso non contraibile, ma percorso due volte diventa contraibile: $\pi_1(SO(3))=\mathbb Z_2$.
+  figure_answer: |
+    $SO(3)$ come palla di raggio $\pi$: il punto a distanza $\theta$ lungo $\mathbf n$ è la rotazione di angolo $\theta$ attorno a $\mathbf n$. Punti antipodali del bordo coincidono.
+  structures: |
+    Le due algebre sono isomorfe, $\mathfrak{su}(2)\cong\mathfrak{so}(3)$, ma i gruppi no: l'algebra vede solo un intorno dell'identità. $SU(2)$ è semplicemente connesso, quindi ogni rappresentazione dell'algebra si integra a $SU(2)$, non sempre a $SO(3)$.
+  applications: |
+    **Quaternioni** in grafica, robotica e assetto dei satelliti: quattro numeri con un solo vincolo, composizione economica, niente blocco cardanico. Ricetta: $q=(\cos\frac\theta2,\mathbf n\sin\frac\theta2)$, si compone moltiplicando e si rinormalizza. Attenzione: $q$ e $-q$ sono la stessa rotazione.
+  source: Schuller, Geometric Anatomy, cap. 27; Hall, Lie Groups, Lie Algebras, and Representations, cap. 1
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Lo spin $1/2$ cambia segno dopo una rotazione di $2\pi$; si osserva nell'interferometria con neutroni.
+    - field: Topologia algebrica
+      note: |
+        È il trucco della cintura: una rotazione di $4\pi$ si può deformare nell'identità, una di $2\pi$ no.
+
+- id: gr-killing
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: definizione
+  title: Costanti di struttura, rappresentazione aggiunta, forma di Killing
+  prereq: [gr-algebra]
+  prompt: |
+    In una base $T_a$ di $\mathfrak g$ si scrive
+
+    $$[T_a,T_b]=f_{ab}{}^cT_c.$$
+
+    1. Definisci la rappresentazione aggiunta e scrivine le matrici.
+    2. Definisci la forma di Killing e la sua proprietà di invarianza.
+    3. Quando l'algebra è semisemplice?
+  answer: |
+    **Aggiunta**: l'algebra agisce su sé stessa, $\mathrm{ad}_X(Y)=[X,Y]$, con matrici $(\mathrm{ad}_{T_a})^c{}_b=f_{ab}{}^c$. Una **rappresentazione di un'algebra di Lie** è una mappa lineare con $\rho([X,Y])=[\rho(X),\rho(Y)]$ (per esempio la derivata in $e$ di una rappresentazione del gruppo); l'aggiunta lo è grazie a Jacobi.
+
+    **Killing**: $\kappa(X,Y)=\mathrm{tr}(\mathrm{ad}_X\,\mathrm{ad}_Y)$, simmetrica e invariante:
+
+    $$\kappa([X,Y],Z)=\kappa(X,[Y,Z]).$$
+
+    **Criterio di Cartan**: $\mathfrak g$ è semisemplice (somma di algebre semplici) se e solo se $\kappa$ non è degenere.
+  solutions:
+    - label: Jacobi e traccia ciclica
+      steps: |
+        Jacobi si riscrive $\mathrm{ad}_{[X,Y]}=\mathrm{ad}_X\mathrm{ad}_Y-\mathrm{ad}_Y\mathrm{ad}_X$: l'aggiunta è un omomorfismo.
+
+        Quindi $\kappa([X,Y],Z)=\mathrm{tr}(XYZ-YXZ)$ e $\kappa(X,[Y,Z])=\mathrm{tr}(XYZ-XZY)$, scrivendo $X$ per $\mathrm{ad}_X$. Per la ciclicità $\mathrm{tr}(YXZ)=\mathrm{tr}(XZY)$.
+
+        In componenti $\kappa_{ab}=f_{ac}{}^df_{bd}{}^c$. Abbassando l'indice, $f_{abc}=f_{ab}{}^d\kappa_{dc}$ è totalmente antisimmetrico.
+  structures: |
+    Algebra di dimensione finita. **Semplice**: non abeliana e senza ideali oltre $0$ e sé stessa (un ideale è il corrispettivo del sottogruppo normale). Se c'è un ideale abeliano, $\kappa$ è degenere: per un'algebra abeliana $\kappa=0$.
+
+    Il gruppo agisce sull'algebra per coniugazione, $\mathrm{Ad}_g X=gXg^{-1}$, e la sua derivata in $e$ è $\mathrm{ad}$.
+  applications: |
+    In pratica: si scrivono le matrici $\mathrm{ad}$ dalle costanti di struttura, si calcola $\kappa_{ab}$ e si guardano determinante e segni. Nelle teorie di Yang-Mills i bosoni di gauge stanno nell'aggiunta, e $\kappa$ definisce il termine cinetico.
+  source: Schuller, Geometric Anatomy, cap. 14 e 17; Fulton, Harris, Representation Theory, lezione 14
+  connections:
+    - field: Teorie di gauge
+      note: |
+        Il termine $-\frac14F^a_{\mu\nu}F^{a\,\mu\nu}$ ha energia positiva solo se $-\kappa$ è definita positiva, cioè per gruppi compatti.
+    - field: Geometria differenziale
+      note: |
+        Su un gruppo compatto semisemplice $-\kappa$ traslata dà una metrica invariante, le cui geodetiche per $e$ sono gli esponenziali.
+
+- id: gr-ex-killing
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: esercizio
+  title: Forma di Killing di $\mathfrak{su}(2)$ e $\mathfrak{sl}(2,\mathbb R)$
+  prereq: [gr-killing]
+  prompt: |
+    Calcola la forma di Killing in queste due basi:
+
+    $$T_a=-\tfrac i2\sigma_a,\qquad H=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\;E=\begin{pmatrix}0&1\\0&0\end{pmatrix},\;F=\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
+
+    Le due algebre reali sono isomorfe? E le loro complessificate?
+  answer: |
+    Per $\mathfrak{su}(2)$: $\kappa_{ab}=-2\,\delta_{ab}$, definita negativa (gruppo **compatto**).
+
+    Per $\mathfrak{sl}(2,\mathbb R)$: $\kappa(H,H)=8$, $\kappa(E,F)=4$, il resto zero. Segnatura: due segni più e uno meno (**non compatta**).
+
+    Non sono isomorfe su $\mathbb R$, perché un isomorfismo conserva la segnatura di $\kappa$. Su $\mathbb C$ diventano entrambe $\mathfrak{sl}(2,\mathbb C)$.
+  solutions:
+    - label: Matrici aggiunte
+      steps: |
+        Da $[T_a,T_b]=\epsilon_{abc}T_c$ si ha $(\mathrm{ad}_{T_a})_{cb}=\epsilon_{abc}$, e $\mathrm{tr}(\mathrm{ad}_{T_a}\mathrm{ad}_{T_b})=-\epsilon_{acd}\epsilon_{bcd}=-2\delta_{ab}$.
+
+        Per l'altra: $[H,E]=2E$, $[H,F]=-2F$, $[E,F]=H$. Quindi $\mathrm{ad}_H=\mathrm{diag}(0,2,-2)$ nella base $(H,E,F)$ e $\kappa(H,H)=8$. Per $\kappa(E,F)$: $\mathrm{ad}_E\mathrm{ad}_F$ manda $H\mapsto2H$, $E\mapsto2E$, $F\mapsto0$.
+
+        La direzione negativa è la rotazione: $\kappa(E-F,E-F)=-8$, mentre $\kappa(E+F,E+F)=8$.
+
+        **Controllo**: in entrambi i casi $\kappa(X,Y)=4\,\mathrm{tr}(XY)$, con le matrici $2\times2$.
+  applications: |
+    Il segno di $\kappa$ distingue subito rotazioni (direzioni compatte, parametro periodico) e boost (non compatte, parametro illimitato). $\mathfrak{sl}(2,\mathbb R)$ è l'algebra di Lorentz in $2+1$ dimensioni e la simmetria delle trasformazioni simplettiche di un grado di libertà (ottica gaussiana, squeezing).
+  source: Schuller, Geometric Anatomy, cap. 16
+
+- id: gr-sl2
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: derivazione
+  title: Rappresentazioni di $\mathfrak{sl}(2,\mathbb C)$ e pesi
+  prereq: [gr-rappresentazione, gr-killing]
+  prompt: |
+    Classifica le rappresentazioni irriducibili di dimensione finita di $\mathfrak{sl}(2,\mathbb C)$:
+
+    $$[H,E]=2E,\qquad[H,F]=-2F,\qquad[E,F]=H.$$
+
+    Parti da un autovettore di $H$. Quali autovalori (pesi) compaiono? Collega il risultato allo spin.
+  answer: |
+    Ce n'è una per ogni intero $n\geq0$, di dimensione $n+1$, con **pesi**
+
+    $$n,\;n-2,\;\dots,\;-n,$$
+
+    ciascuno una volta. $E$ alza il peso di $2$, $F$ lo abbassa di $2$.
+
+    In fisica $J_z=H/2$, $J_+=E$, $J_-=F$ (dopo aver normalizzato la base) e $j=n/2$: gli spin semi-interi vengono dall'algebra, senza ipotesi aggiuntive.
+  solutions:
+    - label: Peso più alto
+      steps: |
+        Su $\mathbb C$ e in dimensione finita $H$ ha un autovettore. Poiché $HEv=(\lambda+2)Ev$ e gli autovalori sono finiti, esiste $v_0\neq0$ con $Ev_0=0$ e $Hv_0=\lambda v_0$.
+
+        Si pone $v_k=F^kv_0$. Allora $Hv_k=(\lambda-2k)v_k$, e per induzione da $[E,F]=H$
+
+        $$Ev_k=k(\lambda-k+1)\,v_{k-1}.$$
+
+        La catena deve finire: sia $v_{n+1}=0$ con $v_n\neq0$. Allora $0=Ev_{n+1}=(n+1)(\lambda-n)v_n$, quindi $\lambda=n$.
+
+        I $v_0,\dots,v_n$ generano un sottospazio invariante, che per irriducibilità è tutto.
+    - label: Polinomi omogenei
+      steps: |
+        $SL(2,\mathbb C)$ agisce sui polinomi omogenei di grado $n$ in $(x,y)$. L'algebra diventa $H=x\partial_x-y\partial_y$, $E=x\partial_y$, $F=y\partial_x$.
+
+        I monomi $x^{n-k}y^k$ hanno peso $n-2k$: la stessa rappresentazione, costruita invece che dedotta.
+  figure_answer: |
+    I pesi della rappresentazione con $n=3$ (spin $3/2$), con le azioni di $E$ e $F$ sulla base $v_k$.
+  structures: |
+    Spazio complesso di dimensione finita. Togliendo la finitezza compaiono i moduli di Verma e, per il gruppo non compatto, rappresentazioni unitarie di dimensione infinita. Per $\mathfrak{su}(2)$ unitaria $H$ è hermitiano e $F=E^\dagger$; la norma dei $v_k$ fissa $J_\pm|j,m\rangle=\sqrt{(j\mp m)(j\pm m+1)}\,|j,m\pm1\rangle$.
+
+    Per completa riducibilità (teorema di Weyl) ogni rappresentazione di dimensione finita è somma di queste.
+  applications: |
+    **Ricetta per decomporre**: elenca gli autovalori di $H$ con molteplicità, prendi il più grande $n$, togli la scaletta $n,n-2,\dots,-n$, ripeti. La stessa algebra compare nell'oscillatore isotropo, nel quasi-spin e nel formalismo di Schwinger con due bosoni.
+  source: Fulton, Harris, Representation Theory, lezione 11; Schuller, Geometric Anatomy, cap. 16-17
+  connections:
+    - field: Analisi complessa
+      note: |
+        Nell'algebra di Witt $\ell_{-1},\ell_0,\ell_1$ formano questa algebra, con $H=-2\ell_0$, $E=\ell_1$, $F=-\ell_{-1}$ (carta ca-witt).
+    - field: Meccanica quantistica
+      note: |
+        È lo stesso conto degli operatori a scala del momento angolare.
+
+- id: gr-casimir
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: proposizione
+  title: Operatore di Casimir
+  prereq: [gr-sl2]
+  prompt: |
+    Per $\mathfrak g$ semisemplice, con $\kappa^{ab}$ l'inversa della forma di Killing, considera
+
+    $$C=\kappa^{ab}\,\rho(T_a)\,\rho(T_b).$$
+
+    Mostra che commuta con la rappresentazione. Quanto vale sullo spin $j$, e che rapporto ha con $\mathbf J^2$?
+  answer: |
+    $[C,\rho(X)]=0$ per ogni $X$, quindi su un'irriducibile complessa $C$ è un numero, che la etichetta.
+
+    Nella base con $[T_a,T_b]=\epsilon_{abc}T_c$, con $J_a=i\rho(T_a)$ hermitiani si ha $\mathbf J^2=j(j+1)$. Con la normalizzazione di Killing $\kappa^{ab}=-\frac12\delta^{ab}$, quindi
+
+    $$C=\tfrac12\mathbf J^2=\tfrac12j(j+1).$$
+
+    Sull'aggiunta ($j=1$) vale $1$. La normalizzazione è una scelta: conviene sempre dichiararla.
+  solutions:
+    - label: Invarianza
+      steps: |
+        Scrivo $T^a=\kappa^{ab}T_b$, la base duale. Allora $[C,X]=\sum_a\big([T_a,X]\,T^a+T_a\,[T^a,X]\big)$.
+
+        L'invarianza di $\kappa$ dice che la matrice di $\mathrm{ad}_X$ nella base duale è l'opposta della trasposta di quella nella base $T_a$. I due termini quindi si cancellano.
+
+        Su un'irriducibile si applica Schur.
+      uses:
+        - field: Teoria delle rappresentazioni
+          result: |
+            Lemma di Schur (carta gr-rappresentazione).
+    - label: La versione di Schuller
+      steps: |
+        Si usa la forma $\kappa_\rho(X,Y)=\mathrm{tr}(\rho(X)\rho(Y))$ della rappresentazione stessa. La traccia di $C_\rho$ è allora $\dim\mathfrak g$, e su un'irriducibile con $\kappa_\rho$ non degenere
+
+        $$C_\rho=\frac{\dim\mathfrak g}{\dim V}\,\mathbb 1.$$
+
+        Per $\mathfrak{su}(2)$: $3/2$ sullo spin $1/2$ e $1$ sullo spin $1$. È un altro numero, perché $\kappa_\rho$ cambia con $\rho$.
+  structures: |
+    Serve $\kappa$ non degenere. $C$ sta nell'algebra inviluppante, non in $\mathfrak g$: è un prodotto di operatori, non un commutatore. Ci sono tanti Casimir indipendenti quanto il **rango** (dimensione della sottoalgebra di Cartan).
+  applications: |
+    **Calcolare accoppiamenti senza diagonalizzare**:
+
+    $$\mathbf J_1\cdot\mathbf J_2=\tfrac12\big(\mathbf J^2-\mathbf J_1^2-\mathbf J_2^2\big).$$
+
+    È la ricetta per spin-orbita e struttura iperfine. In QCD i fattori di colore sono Casimir di $SU(3)$. Per il gruppo di Poincaré (non semisemplice) gli analoghi sono massa e spin.
+  source: Schuller, Geometric Anatomy, cap. 17; Fulton, Harris, Representation Theory, lezione 25
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Sulla sfera $\mathbf J^2$ è meno il laplaciano, e gli autospazi sono le armoniche sferiche.
+    - field: Meccanica quantistica
+      note: |
+        Nell'idrogeno l'algebra $so(4)$ di $\mathbf L$ e Runge-Lenz ha un Casimir legato a $H$, da cui $E_n\propto-1/n^2$.
+
+- id: gr-tensore
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: formula
+  title: Prodotti tensoriali e decomposizione
+  prereq: [gr-sl2, gr-caratteri]
+  prompt: |
+    Come agiscono un gruppo e la sua algebra di Lie su $V\otimes W$? Cosa succede a caratteri e pesi? Scrivi la decomposizione per due spin $j_1$ e $j_2$.
+  answer: |
+    Il gruppo agisce con $g\otimes g$; derivando, l'algebra agisce con
+
+    $$\rho(X)=\rho_V(X)\otimes1+1\otimes\rho_W(X).$$
+
+    I **caratteri si moltiplicano**, i **pesi si sommano**. Per $SU(2)$, con $V_j$ lo spin $j$:
+
+    $$V_{j_1}\otimes V_{j_2}=\bigoplus_{j=|j_1-j_2|}^{j_1+j_2}V_j,$$
+
+    ogni $j$ a passi di $1$ e una volta sola.
+  solutions:
+    - label: Contare i pesi
+      steps: |
+        I pesi $m=m_1+m_2$: il massimo è $j_1+j_2$, con molteplicità $1$. Ogni passo in giù aumenta la molteplicità di $1$, fino a $m=|j_1-j_2|$, poi resta costante.
+
+        Togliendo una scaletta alla volta si ottiene un $V_j$ per ogni $j$ fra $|j_1-j_2|$ e $j_1+j_2$.
+
+        **Controllo** sulle dimensioni: $\sum_j(2j+1)=(2j_1+1)(2j_2+1)$.
+
+        I coefficienti di Clebsch-Gordan sono il cambio di base: si parte da $|j_1j_1\rangle|j_2j_2\rangle$, si applica $J_-$ e si ortogonalizza.
+  structures: |
+    Il prodotto tensoriale di irriducibili in generale è riducibile. $V\otimes V$ si spezza sempre in parte simmetrica e antisimmetrica: per due spin $1/2$, tripletto simmetrico e singoletto antisimmetrico.
+  applications: |
+    Composizione di momenti angolari, regole di selezione, multipletti di quark: per $SU(3)$, $3\otimes\bar3=8\oplus1$ (mesoni) e $3\otimes3\otimes3=10\oplus8\oplus8\oplus1$ (barioni). In machine learning le reti equivarianti per rotazioni (per esempio per le molecole) combinano le feature con i coefficienti di Clebsch-Gordan.
+  source: Georgi, Lie Algebras in Particle Physics, cap. 3; Fulton, Harris, Representation Theory, lezione 11
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Lo spazio di due sistemi è il prodotto tensoriale; il singoletto di due spin $1/2$ è uno stato entangled invariante per rotazioni.
+
+- id: gr-ex-tre-spin
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: esercizio
+  title: Tre spin un mezzo
+  prereq: [gr-tensore, gr-casimir, gr-ex-s3]
+  prompt: |
+    Decomponi $\tfrac12\otimes\tfrac12\otimes\tfrac12$. Poi trova i livelli, con le degenerazioni, di
+
+    $$H=A\,(\mathbf S_1\cdot\mathbf S_2+\mathbf S_2\cdot\mathbf S_3+\mathbf S_3\cdot\mathbf S_1),\qquad\hbar=1.$$
+  answer: |
+    $$\tfrac12\otimes\tfrac12\otimes\tfrac12=\tfrac32\oplus\tfrac12\oplus\tfrac12,\qquad8=4+2+2.$$
+
+    Livelli: $E=+\frac34A$ per $S=3/2$ (degenerazione $4$) ed $E=-\frac34A$ per $S=1/2$ (degenerazione $4$, due doppietti).
+  solutions:
+    - label: Due alla volta, poi il Casimir
+      steps: |
+        $\frac12\otimes\frac12=1\oplus0$. Poi $1\otimes\frac12=\frac32\oplus\frac12$ e $0\otimes\frac12=\frac12$.
+
+        Con $\mathbf S=\sum_i\mathbf S_i$ e $\mathbf S_i^2=\frac34$:
+
+        $$H=\tfrac A2\Big(S(S+1)-\tfrac94\Big).$$
+
+        **Controllo**: $\mathrm{tr}\,H=4\cdot\frac34A-4\cdot\frac34A=0$, come deve perché ogni $\mathbf S_i$ ha traccia nulla.
+    - label: Il ruolo delle permutazioni
+      steps: |
+        Le permutazioni dei tre spin commutano con le rotazioni. Il quartetto è totalmente simmetrico (rappresentazione banale di $S_3$).
+
+        I due doppietti formano insieme la rappresentazione piana di $S_3$ (una copia per ogni valore di $S_z$): è la loro simmetria a rendere degeneri i quattro stati quando i tre accoppiamenti sono uguali. Niente stato totalmente antisimmetrico, perché servirebbero tre stati indipendenti per particella.
+      uses:
+        - field: Teoria dei gruppi finiti
+          result: |
+            La tabella dei caratteri di $S_3$ (carta gr-ex-s3).
+  applications: |
+    È il triangolo di spin antiferromagnetico ($A>0$), esempio minimo di **frustrazione**: lo stato fondamentale è quattro volte degenere. La coppia prodotto tensoriale e permutazioni (dualità di Schur-Weyl) si usa per costruire le funzioni d'onda dei barioni.
+  source: Georgi, Lie Algebras in Particle Physics, cap. 3
+
+- id: gr-ex-dipolo
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: esercizio
+  title: Regole di selezione di dipolo
+  prereq: [gr-tensore]
+  prompt: |
+    Per un elettrone in un potenziale centrale (senza spin), quando può essere diverso da zero l'elemento di matrice seguente?
+
+    $$\langle n'l'm'|\,\mathbf r\,|n\,l\,m\rangle$$
+
+    Ricava le regole su $l$ e $m$ usando rotazioni e parità.
+  answer: |
+    Servono $\Delta l=\pm1$ e $\Delta m=0,\pm1$.
+
+    Le componenti di $\mathbf r$ formano uno spin $1$, quindi $\mathbf r|nlm\rangle$ contiene solo momenti $l'\in\{l-1,l,l+1\}$ (per $l=0$ solo $l'=1$). La parità esclude $l'=l$.
+
+    La componente $z$ dà $\Delta m=0$, le combinazioni $x\pm iy$ danno $\Delta m=\pm1$.
+  solutions:
+    - label: Prodotto tensoriale e parità
+      steps: |
+        $\mathbf r$ si trasforma come un vettore, quindi gli stati $r_q|nlm\rangle$ si trasformano come $1\otimes l=(l+1)\oplus l\oplus(l-1)$. Per ortogonalità di irriducibili diverse, la sovrapposizione con $l'$ è zero fuori da questi valori.
+
+        $J_z$ somma i pesi: $m'=m+q$ con $q=0,\pm1$, dove $r_0=z$ e $r_{\pm1}=\mp(x\pm iy)/\sqrt2$.
+
+        **Parità**: $\mathbf r$ è dispari e $|nlm\rangle$ ha parità $(-1)^l$, quindi serve $(-1)^{l'+l+1}=1$: $l'-l$ dispari.
+      uses:
+        - field: Meccanica quantistica
+          result: |
+            La parità delle armoniche sferiche è $(-1)^l$.
+  structures: |
+    Il **teorema di Wigner-Eckart** dice di più: tutta la dipendenza da $m,q,m'$ è in un coefficiente di Clebsch-Gordan, moltiplicato per un solo elemento di matrice ridotto. Per il momento angolare totale vale $\Delta j=0,\pm1$, escluso $0\to0$.
+  applications: |
+    Dice quali righe compaiono in uno spettro e con che polarizzazione. In idrogeno $2s\to1s$ è vietata in dipolo, per questo il livello $2s$ è metastabile. La stessa ricetta vale per quadrupolo (spin $2$, parità pari).
+  source: Georgi, Lie Algebras in Particle Physics, cap. 4
+  connections:
+    - field: Elettromagnetismo
+      note: |
+        La regola $0\to0$ vietato riflette che il fotone porta momento angolare: non esiste radiazione di monopolo.
+
+- id: gr-radici
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: teorema
+  title: Radici, gruppo di Weyl e diagrammi di Dynkin
+  prereq: [gr-sl2]
+  prompt: |
+    Sia $\mathfrak g$ complessa semisemplice e $\mathfrak h$ una sottoalgebra di Cartan. Le **radici** sono i pesi non nulli dell'aggiunta, $[h,E_\alpha]=\alpha(h)E_\alpha$. Usando che per ogni radici $\alpha,\beta$
+
+    $$\frac{2(\alpha,\beta)}{(\alpha,\alpha)}\in\mathbb Z,$$
+
+    quali angoli e rapporti di lunghezza sono possibili? Classifica i diagrammi con uno o due nodi e conta le dimensioni.
+  answer: |
+    Il prodotto dei due interi è $4\cos^2\theta\in\{0,1,2,3\}$ per radici non proporzionali.
+
+    Fra radici **semplici** l'angolo è $90^\circ,120^\circ,135^\circ$ o $150^\circ$, con $0,1,2,3$ linee nel diagramma e rapporto fra i quadrati delle lunghezze (se le linee ci sono) $1,2,3$; la freccia punta alla più corta.
+
+    Si ottengono $A_1$ (dimensione $3$), $A_1\times A_1$ ($6$), $A_2$ ($8$), $B_2$ ($10$), $G_2$ ($14$). La dimensione è rango più numero di radici.
+
+    Il **gruppo di Weyl** è generato dalle riflessioni $s_\alpha(\beta)=\beta-\frac{2(\alpha,\beta)}{(\alpha,\alpha)}\alpha$, che permutano le radici.
+  solutions:
+    - label: Da dove vengono gli interi
+      steps: |
+        Per ogni radice $\alpha$ i tre elementi $E_\alpha,E_{-\alpha},H_\alpha\propto[E_\alpha,E_{-\alpha}]$ formano una copia di $\mathfrak{sl}(2,\mathbb C)$, con $\beta(H_\alpha)=\frac{2(\alpha,\beta)}{(\alpha,\alpha)}$.
+
+        $\mathfrak g$ è una sua rappresentazione di dimensione finita: i pesi di $H_\alpha$ sono interi e simmetrici, da cui sia l'interezza sia le riflessioni.
+
+        Il prodotto dei due interi è $4\cos^2\theta$, che per radici non proporzionali è minore di $4$. Se vale $2$ o $3$, i due interi sono $1$ e $2$ (o $3$), e il loro rapporto è quello fra $|\alpha|^2$ e $|\beta|^2$.
+
+        Le radici semplici sono una base in cui ogni radice ha coefficienti tutti dello stesso segno; perciò la differenza di due semplici non è una radice e l'angolo fra loro non è acuto.
+      uses:
+        - field: Teoria delle rappresentazioni
+          result: |
+            I pesi di una rappresentazione di dimensione finita di $\mathfrak{sl}(2,\mathbb C)$ sono interi e simmetrici (carta gr-sl2).
+        - field: Algebra lineare
+          result: |
+            Sullo spazio reale delle radici la forma duale di Killing è un prodotto scalare.
+  figure_answer: |
+    Radici di $A_2$, $B_2$ e $G_2$ con i loro diagrammi di Dynkin; in colore le due radici semplici.
+  structures: |
+    Algebra **complessa** semisemplice di dimensione finita. La matrice di Cartan $C_{ij}=2(\alpha_i,\alpha_j)/(\alpha_i,\alpha_i)$ ricostruisce l'algebra (alcuni testi usano la trasposta). La classificazione delle semplici: serie $A_l,B_l,C_l,D_l$ ed eccezionali $E_6,E_7,E_8,F_4,G_2$.
+  applications: |
+    **Ricetta**: dal diagramma si scrive la matrice di Cartan, si generano le radici riflettendo quelle semplici, si conta la dimensione. Si usa per le teorie di grande unificazione ($SU(5)$ è $A_4$, $SO(10)$ è $D_5$) e per i modelli integrabili.
+  source: Schuller, Geometric Anatomy, cap. 14 e 16; Fulton, Harris, Representation Theory, lezione 21
+  connections:
+    - field: Matematica
+      note: |
+        I diagrammi a legami semplici $A,D,E$ classificano anche i sottogruppi finiti di $SU(2)$ e le singolarità semplici.
+    - field: Teorie di gauge
+      note: |
+        Le radici sono le cariche dei bosoni di gauge rispetto ai campi che commutano (Cartan).
+
+- id: gr-ex-a2
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: esercizio
+  title: Costruire $A_2$ dal diagramma di Dynkin
+  prereq: [gr-radici]
+  prompt: |
+    Parti dal diagramma di Dynkin $A_2$: due nodi uniti da una linea. Scrivi la matrice di Cartan, trova tutte le radici e la dimensione dell'algebra. Quale algebra di matrici è?
+  answer: |
+    $$C=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.$$
+
+    Due radici semplici della stessa lunghezza a $120^\circ$. Le radici sono sei, $\pm\alpha_1$, $\pm\alpha_2$, $\pm(\alpha_1+\alpha_2)$, e la dimensione è $2+6=8$: è $\mathfrak{sl}(3,\mathbb C)$, la complessificata di $\mathfrak{su}(3)$.
+  solutions:
+    - label: Riflessioni
+      steps: |
+        $s_1(\alpha_1)=-\alpha_1$ e $s_1(\alpha_2)=\alpha_2-C_{12}\alpha_1=\alpha_1+\alpha_2$, e allo stesso modo con $s_2$. Riflettendo ancora non esce nulla di nuovo: un esagono.
+
+        Il gruppo di Weyl ha $6$ elementi ed è $S_3$.
+    - label: Con le matrici
+      steps: |
+        In $\mathfrak{sl}(3,\mathbb C)$ prendo $E_1=e_{12}$, $E_2=e_{23}$, $H_1=\mathrm{diag}(1,-1,0)$, $H_2=\mathrm{diag}(0,1,-1)$. Allora $[H_i,E_j]=C_{ij}E_j$.
+
+        $[E_1,E_2]=e_{13}$ è il generatore di $\alpha_1+\alpha_2$, mentre $[E_1,[E_1,E_2]]=0$: $2\alpha_1+\alpha_2$ non è una radice (relazione di Serre).
+  applications: |
+    L'ottetto di mesoni e barioni leggeri è questo diagramma: sei stati sui vertici dell'esagono e due al centro, con assi isospin e ipercarica. In QCD sono gli otto gluoni.
+  source: Schuller, Geometric Anatomy, cap. 16
+
+- id: gr-lorentz
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: derivazione
+  title: Gruppo di Lorentz, $SL(2,\mathbb C)$ e spinori
+  prereq: [gr-su2-so3, gr-sl2]
+  prompt: |
+    Con $X=x^0\,1+\mathbf x\cdot\boldsymbol\sigma$ e $A\in SL(2,\mathbb C)$ considera
+
+    $$X\mapsto A\,X\,A^\dagger.$$
+
+    1. Perché è una trasformazione di Lorentz, e qual è il nucleo?
+    2. Scrivi l'algebra di rotazioni $J_i$ e boost $K_i$ e mostra che si separa in due.
+    3. Cosa sono gli spinori sinistri e destri?
+  answer: |
+    $\det X=(x^0)^2-|\mathbf x|^2$ è conservato. L'immagine è la componente connessa $SO^+(1,3)$, con nucleo $\{\pm1\}$.
+
+    Con generatori reali (senza $i$):
+
+    $$[J_i,J_j]=\epsilon_{ijk}J_k,\quad[J_i,K_j]=\epsilon_{ijk}K_k,\quad[K_i,K_j]=-\epsilon_{ijk}J_k.$$
+
+    Le combinazioni complesse $A_i=\frac12(J_i+iK_i)$ e $B_i=\frac12(J_i-iK_i)$ commutano fra loro, e ciascuna chiude come $\mathfrak{su}(2)$. Le irriducibili di dimensione finita sono quindi etichettate da due spin $(j_A,j_B)$.
+
+    **Sinistro** $(\frac12,0)$ e **destro** $(0,\frac12)$ si trasformano uguale sotto rotazioni e in modo opposto sotto boost: $K=\mp\sigma/2$, con $J=-i\sigma/2$.
+  solutions:
+    - label: Il rivestimento
+      steps: |
+        $X$ è hermitiana e resta tale; $\det(AXA^\dagger)=|\det A|^2\det X=\det X$. $SL(2,\mathbb C)$ è connesso, quindi l'immagine sta nella componente dell'identità.
+
+        **Nucleo**: se $AXA^\dagger=X$ per ogni $X$, allora $X=1$ dà $AA^\dagger=1$. Quindi $A$ commuta con le $\sigma_a$, e per Schur e $\det A=1$ si ha $A=\pm1$. Il nucleo è discreto, quindi l'immagine ha dimensione $6$ ed è tutta la componente dell'identità.
+
+        $A=e^{-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2}$ è unitaria e ruota $\mathbf x$. $A=e^{\eta\,\mathbf n\cdot\boldsymbol\sigma/2}$ è hermitiana e dà il boost di rapidità $\eta$ lungo $\mathbf n$.
+
+        Il commutatore di due boost è una rotazione con il segno meno: è la differenza rispetto a $\mathfrak{so}(4)$.
+    - label: Le due chiralità
+      steps: |
+        Lo spinore che si trasforma con $A$ ha $K=+\sigma/2$; quello che si trasforma con $(A^\dagger)^{-1}$ ha $K=-\sigma/2$.
+
+        Nel primo caso $A_i=0$, quindi è $(0,\frac12)$, il destro. Nel secondo $B_i=0$, quindi è il sinistro (convenzione di Peskin, segnatura $+,-,-,-$).
+
+        La parità cambia segno a $K$ e non a $J$: scambia i due. Lo spinore di Dirac è la loro somma.
+      uses:
+        - field: Teoria delle rappresentazioni
+          result: |
+            Classificazione delle irriducibili di $\mathfrak{sl}(2,\mathbb C)$ (carta gr-sl2).
+  structures: |
+    La separazione richiede di **complessificare** l'algebra. Il gruppo non è compatto, quindi le rappresentazioni di dimensione finita non banali non sono unitarie: le particelle stanno in rappresentazioni unitarie di dimensione infinita del gruppo di Poincaré.
+  applications: |
+    Scrivere lagrangiane relativistiche: si combinano campi in modo da ottenere $(0,0)$. Il quadrivettore è $(\frac12,\frac12)$, il campo elettromagnetico $F_{\mu\nu}$ è $(1,0)\oplus(0,1)$. L'interazione debole accoppia solo i fermioni sinistri.
+  source: Schuller, Geometric Anatomy, cap. 18 e 27; Peskin, Schroeder, An Introduction to QFT, cap. 3
+  connections:
+    - field: Analisi complessa
+      note: |
+        $SL(2,\mathbb C)/\{\pm1\}$ è anche il gruppo delle trasformazioni di Möbius (carta ca-witt): i boost deformano la sfera celeste in modo conforme.
+    - field: Relatività generale
+      note: |
+        Per definire spinori su uno spaziotempo curvo serve sollevare il fibrato dei riferimenti a questo rivestimento doppio (struttura di spin).
+
+- id: gr-ex-boost
+  field: Gruppi, algebre di Lie, rappresentazioni
+  kind: esercizio
+  title: Esponenziare un boost e comporre rapidità
+  prereq: [gr-lorentz]
+  prompt: |
+    Nel piano $(t,x)$, con $c=1$, il generatore del boost è
+
+    $$K=\begin{pmatrix}0&1\\1&0\end{pmatrix}.$$
+
+    Calcola $e^{\eta K}$, collega $\eta$ alla velocità e ricava la legge di composizione delle velocità. Cosa cambia per due boost in direzioni diverse?
+  answer: |
+    $$e^{\eta K}=\begin{pmatrix}\cosh\eta&\sinh\eta\\\sinh\eta&\cosh\eta\end{pmatrix},\qquad v=\tanh\eta,\quad\gamma=\cosh\eta.$$
+
+    Le rapidità si sommano, quindi
+
+    $$v_{12}=\frac{v_1+v_2}{1+v_1v_2}.$$
+
+    Boost non collineari non commutano e il loro prodotto è un boost per una **rotazione** (di Wigner).
+  solutions:
+    - label: Serie di potenze
+      steps: |
+        $K^2=1$, quindi le potenze pari sono $1$ e le dispari $K$: $e^{\eta K}=\cosh\eta+K\sinh\eta$.
+
+        L'origine del sistema fermo, $(t,0)$, va in $t(\cosh\eta,\sinh\eta)$: si muove con $v=\tanh\eta$ (boost attivo).
+
+        $e^{\eta_1K}e^{\eta_2K}=e^{(\eta_1+\eta_2)K}$ perché è lo stesso generatore; poi la formula di addizione della tangente iperbolica.
+
+        **Controlli**: per velocità piccole $v_{12}\approx v_1+v_2$; con $v_1=1$ si ottiene $v_{12}=1$.
+
+        Per direzioni diverse $[K_x,K_y]=-J_z$: la formula di Baker-Campbell-Hausdorff produce un termine di rotazione.
+      uses:
+        - field: Teoria dei gruppi di Lie
+          result: |
+            Formula di Baker-Campbell-Hausdorff (carta gr-esponenziale).
+  applications: |
+    In fisica delle particelle la rapidità lungo il fascio si trasla di una costante sotto boost longitudinali, quindi le differenze di rapidità sono invarianti: per questo si usa nei rivelatori. La rotazione di Wigner è l'origine della precessione di Thomas, il fattore $1/2$ nello spin-orbita.
+  source: Jackson, Classical Electrodynamics, cap. 11
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Le velocità relativistiche formano uno spazio iperbolico, in cui la rapidità è la distanza.

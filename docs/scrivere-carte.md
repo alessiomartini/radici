@@ -21,6 +21,7 @@ Schema dei campi in `README.md`. Modello di stile e di profondità: `content/it/
 - Più richieste = elenco numerato (`1. `, `2. ` a inizio riga). Righe vuote fra i blocchi (danno i paragrafi).
 - Niente formule lunghe dentro una frase. `$$...$$` sta tutto su una riga del YAML e non si spezza.
 - Lo stesso vale per risposte e soluzioni: un'idea per paragrafo, **grassetto** solo per i termini chiave.
+- Codice fra apici inversi (`numpy.linalg.svd`). In YAML un valore su una riga che contiene `: ` va scritto con `|`.
 - Nella matematica niente `%` e niente comandi non supportati da KaTeX.
 
 ## Figure
@@ -28,9 +29,18 @@ Schema dei campi in `README.md`. Modello di stile e di profondità: `content/it/
 - `figure: didascalia` la mostra nella domanda e legge `img/<id>.svg`; `figure_answer: didascalia` nella risposta e legge `img/<id>-r.svg`.
   Se la figura svela la risposta, va in `figure_answer`.
 - Si generano con uno script per campo, `tools/figure_<campo>.py`, che usa `tools/fig.py` (stile, colori, regole). Dopo averle generate, guardarle.
+  Didascalie: frase intera, con la maiuscola. Le etichette non toccano le linee.
 
 ## Lingue
 - L'italiano si scrive per primo; poi l'inglese con gli stessi id, struttura e formule, nello stesso commit.
 - Parole dentro la matematica solo in `\text{...}` (si traducono). Virgola decimale `{,}` in italiano, punto in inglese.
 - Nomi dei campi in inglese: quelli già usati in `content/en/`. Ortografia americana.
 - Italiano semplice e diretto: niente calchi dall'inglese, niente trattini lunghi.
+
+## Scrivere un campo intero
+- File `content/it/<campo>.yaml` e `content/en/<campo>.yaml`, `tools/figure_<campo>.py`, `img/<prefisso>-*.svg`. Nient'altro: `app.js` e `ROADMAP.md` li aggiorna chi rilegge.
+- Più agenti lavorano nella stessa cartella: niente commit, niente cambio di branch, niente file di altri campi.
+- Prima di scrivere, elencare gli id esistenti (`grep -h "^- id:" content/it/*.yaml`) e non ripetere una carta che c'è già: citarla e metterla in `prereq`.
+- Si ricontrollano al computer anche i segni nelle dimostrazioni e gli ordini di grandezza (i due errori sfuggiti finora).
+- Fatto = `python check.py <campo>` stampa ok e le figure sono state guardate in PNG (cartella temporanea).
+- Rapporto finale breve: id, esito del controllo, cosa è stato verificato al computer, cosa resta incerto.
