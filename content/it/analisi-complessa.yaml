@@ -5,9 +5,16 @@
   kind: definizione
   title: Funzione olomorfa
   prereq: []
-  prompt: Quando una funzione $f:U\to\mathbb C$ ($U$ aperto) si dice olomorfa? Che differenza c'è con "differenziabile come mappa $\mathbb R^2\to\mathbb R^2$"?
+  prompt: |
+    Sia $U$ aperto e
+    $$f:U\to\mathbb C$$
+
+    1. Quando $f$ si dice olomorfa?
+    2. Che differenza c'è con "differenziabile come mappa $\mathbb R^2\to\mathbb R^2$"?
   answer: |
-    $f$ è olomorfa se in ogni $z_0\in U$ esiste il limite $f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$ con $h\in\mathbb C$, indipendente da come $h\to0$.
+    $f$ è olomorfa se in ogni $z_0\in U$ esiste il limite
+    $$f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$$
+    con $h\in\mathbb C$, indipendente da come $h\to0$.
     Come mappa reale il differenziale deve essere una moltiplicazione per un numero complesso (una rotazione composta con una dilatazione), non una matrice $2\times2$ qualsiasi.
   applications: |
     Riconoscere quando si possono usare gli strumenti dell'analisi complessa: polinomi, esponenziali, funzioni razionali e loro composizioni sono olomorfe dove sono definite; $\bar z$, $|z|$ e $\mathrm{Re}\,z$ no.
@@ -78,7 +85,9 @@
           result: Lemma di Poincaré; su $U$ semplicemente connesso $H^1_{dR}(U) = 0$.
     - label: Goursat (senza ipotesi su $f'$)
       steps: |
-        Si dimostra prima per i triangoli: si divide il triangolo in quattro, uno dei quattro porta almeno $1/4$ dell'integrale, si itera; vicino al punto limite $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ e i termini lineari hanno integrale zero. Poi si passa a curve generali.
+        Si dimostra prima per i triangoli: si divide il triangolo in quattro, uno dei quattro porta almeno $1/4$ dell'integrale, si itera. Vicino al punto limite $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ e i termini lineari hanno integrale zero.
+
+        Poi si passa a curve generali.
   applications: |
     Permette di spostare un contorno dove l'integrale è facile. È il primo passo di quasi ogni conto con i residui.
   connections:
@@ -133,10 +142,16 @@
   kind: teorema
   title: Teorema dei residui
   prereq: [ca-cauchy, ca-cerchio]
-  prompt: Enuncia il teorema dei residui, dimostralo e dai la formula del residuo in un polo semplice e in un polo di ordine $m$.
+  prompt: |
+    Considera gli integrali di contorno di funzioni con singolarità isolate.
+
+    1. Enuncia il teorema dei residui.
+    2. Dimostralo.
+    3. Dai la formula del residuo in un polo semplice e in un polo di ordine $m$.
   answer: |
     $$\oint_\gamma f\,dz = 2\pi i\sum_k \mathrm{Res}_{z_k}f$$
-    (curva percorsa in senso antiorario, una volta attorno a ogni $z_k$). Polo semplice: $\mathrm{Res} = \lim_{z\to z_k}(z-z_k)f(z)$. Ordine $m$: $\frac{1}{(m-1)!}\lim\frac{d^{m-1}}{dz^{m-1}}[(z-z_k)^mf]$.
+    (curva percorsa in senso antiorario, una volta attorno a ogni $z_k$). Polo semplice: $\mathrm{Res} = \lim_{z\to z_k}(z-z_k)f(z)$. Ordine $m$:
+    $$\frac{1}{(m-1)!}\lim\frac{d^{m-1}}{dz^{m-1}}[(z-z_k)^mf].$$
   solutions:
     - label: Laurent + cerchio
       steps: |
@@ -191,13 +206,19 @@
   kind: derivazione
   title: Prescrizione $i\epsilon$ e propagatore di Feynman
   prereq: [ca-residui, ca-lorentziana]
-  prompt: Calcola $\displaystyle G(t) = \int_{-\infty}^{\infty}\frac{dk_0}{2\pi}\,\frac{i\,e^{-ik_0t}}{k_0^2-\omega^2+i\epsilon}$ con $\omega>0$, $\epsilon\to0^+$.
+  prompt: |
+    Calcola l'integrale
+    $$\displaystyle G(t) = \int_{-\infty}^{\infty}\frac{dk_0}{2\pi}\,\frac{i\,e^{-ik_0t}}{k_0^2-\omega^2+i\epsilon}$$
+    con $\omega>0$, $\epsilon\to0^+$.
+  figure_answer: |-
+    I due poli e il contorno per $t>0$ (chiuso sotto) e per $t<0$ (chiuso sopra). In rosso il polo racchiuso.
   answer: $G(t) = \dfrac{e^{-i\omega|t|}}{2\omega}$, il propagatore di Feynman (ordinato nel tempo) di un oscillatore di massa 1.
   solutions:
     - label: Residui
       steps: |
         Poli: $k_0^2 = \omega^2 - i\epsilon$, cioè $k_0 = \pm(\omega - i\epsilon')$. Il polo in $+\omega$ sta sotto l'asse reale, quello in $-\omega$ sopra.
-        **$t>0$**: $e^{-ik_0t}$ decade per $\mathrm{Im}\,k_0<0$, quindi chiudo sotto (verso orario, fattore $-2\pi i$). Residuo in $k_0=\omega$: $\frac{1}{2\pi}\frac{i\,e^{-i\omega t}}{2\omega}$. Risultato: $-2\pi i\cdot\frac{i\,e^{-i\omega t}}{4\pi\omega} = \frac{e^{-i\omega t}}{2\omega}$.
+        **$t>0$**: $e^{-ik_0t}$ decade per $\mathrm{Im}\,k_0<0$, quindi chiudo sotto (verso orario, fattore $-2\pi i$). Residuo in $k_0=\omega$: $\frac{1}{2\pi}\frac{i\,e^{-i\omega t}}{2\omega}$. Risultato:
+        $$-2\pi i\cdot\frac{i\,e^{-i\omega t}}{4\pi\omega} = \frac{e^{-i\omega t}}{2\omega}.$$
         **$t<0$**: chiudo sopra (antiorario, $+2\pi i$), polo in $-\omega$ con residuo $\frac{1}{2\pi}\frac{i\,e^{i\omega t}}{-2\omega}$. Risultato: $\frac{e^{i\omega t}}{2\omega}$.
         Insieme: $\frac{e^{-i\omega|t|}}{2\omega}$. La scelta dei poli è ciò che produce l'ordinamento temporale.
       uses:
@@ -227,10 +248,14 @@
   title: $\mathbb C$ come $\mathbb R^2$ con una struttura in più
   prereq: [ca-olomorfa, ca-cr]
   prompt: |
-    Quale struttura bisogna aggiungere a $\mathbb R^2$ per ottenere $\mathbb C$? Riscrivi "olomorfa" come compatibilità con questa struttura e ritrova le equazioni di Cauchy-Riemann.
+    Si può vedere $\mathbb C$ come $\mathbb R^2$ con qualcosa in più.
+
+    1. Quale struttura bisogna aggiungere a $\mathbb R^2$ per ottenere $\mathbb C$?
+    2. Riscrivi "olomorfa" come compatibilità con questa struttura e ritrova le equazioni di Cauchy-Riemann.
   answer: |
     Una **struttura complessa**: una mappa lineare $J$ con $J^2=-\mathbb 1$, cioè "moltiplicare per $i$",
     $$J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.$$
+
     Una $f:\mathbb R^2\to\mathbb R^2$ differenziabile è olomorfa se e solo se il suo differenziale commuta con $J$: $\;df\circ J=J\circ df$. Quindi sì: olomorfa vuol dire differenziabile in modo compatibile con la struttura complessa.
   solutions:
     - label: Le Cauchy-Riemann dal commutatore
@@ -239,7 +264,10 @@
         $$df\,J=\begin{pmatrix}u_y&-u_x\\v_y&-v_x\end{pmatrix},\qquad J\,df=\begin{pmatrix}-v_x&-v_y\\u_x&u_y\end{pmatrix}.$$
         Uguagliando: $u_y=-v_x$ e $u_x=v_y$. La matrice diventa $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$, che è la moltiplicazione per $a+ib$.
   structures: |
-    A strati: spazio vettoriale reale (per avere $df$), poi $J$. Una metrica non serve. In dimensione 2 però dare $J$ equivale a dare un'orientazione e una metrica **a meno di un fattore**: $J$ è la rotazione di 90° e conosce gli angoli, non le lunghezze. Per questo le olomorfe con $f'\ne0$ sono le mappe conformi che conservano l'orientazione.
+    A strati: spazio vettoriale reale (per avere $df$), poi $J$. Una metrica non serve.
+
+    In dimensione 2 però dare $J$ equivale a dare un'orientazione e una metrica **a meno di un fattore**: $J$ è la rotazione di 90° e conosce gli angoli, non le lunghezze. Per questo le olomorfe con $f'\ne0$ sono le mappe conformi che conservano l'orientazione.
+
     Su una varietà di dimensione pari si può mettere una $J$ punto per punto (struttura quasi complessa); perché venga da coordinate complesse serve una condizione di integrabilità (Newlander-Nirenberg), automatica in dimensione reale 2.
   applications: |
     Riconoscere a vista se una mappa del piano è conforme: guarda se la matrice jacobiana ha la forma $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$. Si usa per trasportare soluzioni dell'equazione di Laplace da un dominio semplice a uno complicato.
@@ -255,7 +283,13 @@
   title: Perché il contorno si può deformare
   prereq: [ca-cauchy, ca-cerchio]
   prompt: |
-    Enuncia con precisione quando $\oint_{\gamma_0}f\,dz=\oint_{\gamma_1}f\,dz$ e dimostralo. Usa il risultato per spiegare perché $\oint dz/z$ vale $2\pi i$ su **qualunque** curva che gira una volta attorno a zero.
+    Considera l'uguaglianza fra due integrali di contorno
+    $$\oint_{\gamma_0}f\,dz=\oint_{\gamma_1}f\,dz$$
+
+    1. Enuncia con precisione quando vale e dimostralo.
+    2. Usa il risultato per spiegare perché $\oint dz/z$ vale $2\pi i$ su **qualunque** curva che gira una volta attorno a zero.
+  figure_answer: |-
+    $D$ è la regione fra le due curve: non contiene la singolarità, quindi i due integrali sono uguali.
   answer: |
     Se $f$ è olomorfa sull'aperto $U$ e le due curve chiuse si deformano l'una nell'altra **restando dentro** $U$ (sono omotope in $U$), gli integrali sono uguali. Si può spostare il contorno ovunque, purché non attraversi una singolarità.
     $1/z$ è olomorfa in $\mathbb C\setminus\{0\}$, quindi la curva si deforma al cerchio unitario, dove il conto è immediato.
@@ -284,7 +318,12 @@
   title: Dalle mappe olomorfe all'algebra di Virasoro
   prereq: [ca-struttura-complessa]
   prompt: |
-    In 2D una trasformazione conforme infinitesima è $z\mapsto z+\epsilon(z)$ con $\epsilon$ olomorfa. Trova i generatori $\ell_n$ e la loro algebra. Quali generano trasformazioni globali della sfera? Cosa cambia nella teoria quantistica?
+    In 2D una trasformazione conforme infinitesima, con $\epsilon$ olomorfa, è
+    $$z\mapsto z+\epsilon(z)$$
+
+    1. Trova i generatori $\ell_n$ e la loro algebra.
+    2. Quali generano trasformazioni globali della sfera?
+    3. Cosa cambia nella teoria quantistica?
   answer: |
     $$\ell_n=-z^{n+1}\partial_z,\qquad[\ell_m,\ell_n]=(m-n)\,\ell_{m+n}\quad\text{(algebra di Witt)}.$$
     Solo $\ell_{-1},\ell_0,\ell_1$ sono regolari su tutta la sfera, e generano $SL(2,\mathbb C)/\mathbb Z_2$. Nella teoria quantistica compare un'estensione centrale, l'algebra di **Virasoro**:
@@ -300,9 +339,13 @@
         - field: Analisi complessa
           result: Serie di Laurent.
   structures: |
-    Campi vettoriali olomorfi su $\mathbb C\setminus\{0\}$ con il commutatore, cioè un'algebra di Lie infinito-dimensionale. L'estensione centrale aggiunge un generatore che commuta con tutti; la sua forma $(m^3-m)$ è fissata da Jacobi, a meno di ridefinire $L_0$. Il numero $c$ dipende dalla teoria.
+    Campi vettoriali olomorfi su $\mathbb C\setminus\{0\}$ con il commutatore, cioè un'algebra di Lie infinito-dimensionale.
+
+    L'estensione centrale aggiunge un generatore che commuta con tutti; la sua forma $(m^3-m)$ è fissata da Jacobi, a meno di ridefinire $L_0$. Il numero $c$ dipende dalla teoria.
   applications: |
-    Nei punti critici 2D l'algebra fissa gli esponenti: le teorie unitarie con $c<1$ sono una lista discreta, e $c=\frac12$ è il modello di Ising. In pratica si misura $c$ nelle simulazioni dalla correzione all'energia di un sistema su un cilindro, $E_0=-\frac{\pi c}{6L}$ (velocità 1, condizioni periodiche).
+    Nei punti critici 2D l'algebra fissa gli esponenti: le teorie unitarie con $c<1$ sono una lista discreta, e $c=\frac12$ è il modello di Ising.
+
+    In pratica si misura $c$ nelle simulazioni dalla correzione all'energia di un sistema su un cilindro, $E_0=-\frac{\pi c}{6L}$ (velocità 1, condizioni periodiche).
   source: Di Francesco, Mathieu, Sénéchal, Conformal Field Theory, cap. 5-6
   connections:
     - field: CFT
@@ -317,7 +360,12 @@
   kind: esercizio
   title: Integrale di Fourier con i residui
   prereq: [ca-residui, ca-lorentziana]
-  prompt: Calcola $\int_{-\infty}^{\infty}\frac{\cos(ax)}{1+x^2}dx$ con $a$ reale. Perché non si può chiudere il contorno direttamente con $\cos(az)$?
+  prompt: |
+    Considera l'integrale, con $a$ reale,
+    $$\int_{-\infty}^{\infty}\frac{\cos(ax)}{1+x^2}dx$$
+
+    1. Calcolalo.
+    2. Perché non si può chiudere il contorno direttamente con $\cos(az)$?
   answer: |
     $\pi e^{-|a|}$. Nel semipiano superiore $\cos(az)$ cresce come $e^{|a|\,\mathrm{Im}z}$, quindi l'arco non va a zero.
   solutions:
@@ -333,7 +381,11 @@
   title: Funzione di Green di un oscillatore smorzato
   prereq: [ca-ieps]
   prompt: |
-    Risolvi $\ddot G+\gamma\dot G+\omega_0^2G=\delta(t)$ con Fourier e residui, per $0<\gamma<2\omega_0$. Come si vede la causalità dalla posizione dei poli?
+    Un oscillatore smorzato riceve un impulso, con $0<\gamma<2\omega_0$:
+    $$\ddot G+\gamma\dot G+\omega_0^2G=\delta(t)$$
+
+    1. Risolvi con Fourier e residui.
+    2. Come si vede la causalità dalla posizione dei poli?
   answer: |
     $$G(t)=\theta(t)\,e^{-\gamma t/2}\,\frac{\sin\Omega t}{\Omega},\qquad\Omega=\sqrt{\omega_0^2-\gamma^2/4}.$$
     I poli stanno entrambi nel semipiano inferiore, quindi per $t<0$ si chiude sopra e non si raccoglie nulla: l'effetto non precede la causa.
@@ -353,7 +405,14 @@
   title: Flusso attorno a un cilindro
   prereq: [ca-cr]
   prompt: |
-    Il potenziale complesso $w(z)=U\big(z+\frac{a^2}z\big)=\phi+i\psi$ descrive un fluido ideale attorno a un cilindro di raggio $a$. Verifica che il cilindro è una linea di corrente e trova la velocità sulla superficie. Dove la pressione è minima?
+    Il potenziale complesso di un fluido ideale attorno a un cilindro di raggio $a$ è
+    $$w(z)=U\big(z+\frac{a^2}z\big)=\phi+i\psi$$
+
+    1. Verifica che il cilindro è una linea di corrente.
+    2. Trova la velocità sulla superficie.
+    3. Dove la pressione è minima?
+  figure_answer: |-
+    Linee di corrente. La velocità è nulla davanti e dietro e vale $2U$ ai lati.
   answer: |
     Su $|z|=a$, $\psi=0$. La velocità ha modulo $2U|\sin\theta|$: è nulla davanti e dietro ($\theta=0,\pi$) e massima, $2U$, ai lati. Lì, per Bernoulli, la pressione è minima.
   solutions:

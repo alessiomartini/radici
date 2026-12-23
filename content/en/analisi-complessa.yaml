@@ -5,9 +5,16 @@
   kind: definizione
   title: Holomorphic function
   prereq: []
-  prompt: When is a function $f:U\to\mathbb C$ ($U$ open) called holomorphic? How does this differ from "differentiable as a map $\mathbb R^2\to\mathbb R^2$"?
+  prompt: |
+    Let $U$ be open and
+    $$f:U\to\mathbb C$$
+
+    1. When is $f$ called holomorphic?
+    2. How does this differ from "differentiable as a map $\mathbb R^2\to\mathbb R^2$"?
   answer: |
-    $f$ is holomorphic if at every $z_0\in U$ the limit $f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$ exists, with $h\in\mathbb C$, independent of how $h\to0$.
+    $f$ is holomorphic if at every $z_0\in U$ the limit
+    $$f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$$
+    exists, with $h\in\mathbb C$, independent of how $h\to0$.
     As a real map, the differential must be multiplication by a complex number (a rotation composed with a dilation), not an arbitrary $2\times2$ matrix.
   applications: |
     Recognizing when the tools of complex analysis can be used: polynomials, exponentials, rational functions and their compositions are holomorphic where they are defined; $\bar z$, $|z|$ and $\mathrm{Re}\,z$ are not.
@@ -78,7 +85,9 @@
           result: Poincaré lemma; on a simply connected $U$, $H^1_{dR}(U) = 0$.
     - label: Goursat (no assumption on $f'$)
       steps: |
-        One first proves it for triangles: split the triangle into four, one of the four carries at least $1/4$ of the integral, and iterate; near the limit point $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ and the linear terms have zero integral. Then one passes to general curves.
+        One first proves it for triangles: split the triangle into four, one of the four carries at least $1/4$ of the integral, and iterate. Near the limit point $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ and the linear terms have zero integral.
+
+        Then one passes to general curves.
   applications: |
     It lets you move a contour to where the integral is easy. It is the first step of almost every residue computation.
   connections:
@@ -133,10 +142,16 @@
   kind: teorema
   title: Residue theorem
   prereq: [ca-cauchy, ca-cerchio]
-  prompt: State the residue theorem, prove it, and give the residue formula at a simple pole and at a pole of order $m$.
+  prompt: |
+    Consider contour integrals of functions with isolated singularities.
+
+    1. State the residue theorem.
+    2. Prove it.
+    3. Give the residue formula at a simple pole and at a pole of order $m$.
   answer: |
     $$\oint_\gamma f\,dz = 2\pi i\sum_k \mathrm{Res}_{z_k}f$$
-    (curve traversed counterclockwise, once around each $z_k$). Simple pole: $\mathrm{Res} = \lim_{z\to z_k}(z-z_k)f(z)$. Order $m$: $\frac{1}{(m-1)!}\lim\frac{d^{m-1}}{dz^{m-1}}[(z-z_k)^mf]$.
+    (curve traversed counterclockwise, once around each $z_k$). Simple pole: $\mathrm{Res} = \lim_{z\to z_k}(z-z_k)f(z)$. Order $m$:
+    $$\frac{1}{(m-1)!}\lim\frac{d^{m-1}}{dz^{m-1}}[(z-z_k)^mf].$$
   solutions:
     - label: Laurent + circle
       steps: |
@@ -191,13 +206,19 @@
   kind: derivazione
   title: "$i\\epsilon$ prescription and the Feynman propagator"
   prereq: [ca-residui, ca-lorentziana]
-  prompt: Compute $\displaystyle G(t) = \int_{-\infty}^{\infty}\frac{dk_0}{2\pi}\,\frac{i\,e^{-ik_0t}}{k_0^2-\omega^2+i\epsilon}$ with $\omega>0$, $\epsilon\to0^+$.
+  prompt: |
+    Compute the integral
+    $$\displaystyle G(t) = \int_{-\infty}^{\infty}\frac{dk_0}{2\pi}\,\frac{i\,e^{-ik_0t}}{k_0^2-\omega^2+i\epsilon}$$
+    with $\omega>0$, $\epsilon\to0^+$.
+  figure_answer: |-
+    The two poles and the contour for $t>0$ (closed below) and for $t<0$ (closed above). The enclosed pole is in red.
   answer: $G(t) = \dfrac{e^{-i\omega|t|}}{2\omega}$, the Feynman (time-ordered) propagator of a unit-mass oscillator.
   solutions:
     - label: Residues
       steps: |
         Poles: $k_0^2 = \omega^2 - i\epsilon$, that is $k_0 = \pm(\omega - i\epsilon')$. The pole at $+\omega$ lies below the real axis, the one at $-\omega$ above.
-        **$t>0$**: $e^{-ik_0t}$ decays for $\mathrm{Im}\,k_0<0$, so close below (clockwise, factor $-2\pi i$). Residue at $k_0=\omega$: $\frac{1}{2\pi}\frac{i\,e^{-i\omega t}}{2\omega}$. Result: $-2\pi i\cdot\frac{i\,e^{-i\omega t}}{4\pi\omega} = \frac{e^{-i\omega t}}{2\omega}$.
+        **$t>0$**: $e^{-ik_0t}$ decays for $\mathrm{Im}\,k_0<0$, so close below (clockwise, factor $-2\pi i$). Residue at $k_0=\omega$: $\frac{1}{2\pi}\frac{i\,e^{-i\omega t}}{2\omega}$. Result:
+        $$-2\pi i\cdot\frac{i\,e^{-i\omega t}}{4\pi\omega} = \frac{e^{-i\omega t}}{2\omega}.$$
         **$t<0$**: close above (counterclockwise, $+2\pi i$), pole at $-\omega$ with residue $\frac{1}{2\pi}\frac{i\,e^{i\omega t}}{-2\omega}$. Result: $\frac{e^{i\omega t}}{2\omega}$.
         Together: $\frac{e^{-i\omega|t|}}{2\omega}$. The choice of poles is what produces the time ordering.
       uses:
@@ -227,10 +248,14 @@
   title: $\mathbb C$ as $\mathbb R^2$ with one more structure
   prereq: [ca-olomorfa, ca-cr]
   prompt: |
-    Which structure must be added to $\mathbb R^2$ to obtain $\mathbb C$? Rewrite "holomorphic" as compatibility with this structure and recover the Cauchy-Riemann equations.
+    One can see $\mathbb C$ as $\mathbb R^2$ with something more.
+
+    1. Which structure must be added to $\mathbb R^2$ to obtain $\mathbb C$?
+    2. Rewrite "holomorphic" as compatibility with this structure and recover the Cauchy-Riemann equations.
   answer: |
     A **complex structure**: a linear map $J$ with $J^2=-\mathbb 1$, that is "multiplication by $i$",
     $$J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.$$
+
     A differentiable $f:\mathbb R^2\to\mathbb R^2$ is holomorphic if and only if its differential commutes with $J$: $\;df\circ J=J\circ df$. So yes: holomorphic means differentiable in a way compatible with the complex structure.
   solutions:
     - label: Cauchy-Riemann from the commutator
@@ -239,7 +264,10 @@
         $$df\,J=\begin{pmatrix}u_y&-u_x\\v_y&-v_x\end{pmatrix},\qquad J\,df=\begin{pmatrix}-v_x&-v_y\\u_x&u_y\end{pmatrix}.$$
         Equating: $u_y=-v_x$ and $u_x=v_y$. The matrix becomes $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$, which is multiplication by $a+ib$.
   structures: |
-    In layers: a real vector space (to have $df$), then $J$. No metric is needed. In dimension 2, however, giving $J$ is equivalent to giving an orientation and a metric **up to a factor**: $J$ is the rotation by 90° and knows angles, not lengths. This is why holomorphic maps with $f'\ne0$ are the orientation-preserving conformal maps.
+    In layers: a real vector space (to have $df$), then $J$. No metric is needed.
+
+    In dimension 2, however, giving $J$ is equivalent to giving an orientation and a metric **up to a factor**: $J$ is the rotation by 90° and knows angles, not lengths. This is why holomorphic maps with $f'\ne0$ are the orientation-preserving conformal maps.
+
     On an even-dimensional manifold one can put a $J$ point by point (almost complex structure); for it to come from complex coordinates an integrability condition is needed (Newlander-Nirenberg), automatic in real dimension 2.
   applications: |
     Recognizing at a glance whether a map of the plane is conformal: check whether the Jacobian matrix has the form $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$. It is used to transport solutions of the Laplace equation from a simple domain to a complicated one.
@@ -255,7 +283,13 @@
   title: Why the contour can be deformed
   prereq: [ca-cauchy, ca-cerchio]
   prompt: |
-    State precisely when $\oint_{\gamma_0}f\,dz=\oint_{\gamma_1}f\,dz$ and prove it. Use the result to explain why $\oint dz/z$ equals $2\pi i$ on **any** curve that winds once around zero.
+    Consider the equality of two contour integrals
+    $$\oint_{\gamma_0}f\,dz=\oint_{\gamma_1}f\,dz$$
+
+    1. State precisely when it holds and prove it.
+    2. Use the result to explain why $\oint dz/z$ equals $2\pi i$ on **any** curve that winds once around zero.
+  figure_answer: |-
+    $D$ is the region between the two curves: it does not contain the singularity, so the two integrals are equal.
   answer: |
     If $f$ is holomorphic on the open set $U$ and the two closed curves can be deformed into each other **while staying inside** $U$ (they are homotopic in $U$), the integrals are equal. The contour can be moved anywhere, as long as it does not cross a singularity.
     $1/z$ is holomorphic in $\mathbb C\setminus\{0\}$, so the curve can be deformed to the unit circle, where the computation is immediate.
@@ -284,7 +318,12 @@
   title: From holomorphic maps to the Virasoro algebra
   prereq: [ca-struttura-complessa]
   prompt: |
-    In 2D an infinitesimal conformal transformation is $z\mapsto z+\epsilon(z)$ with $\epsilon$ holomorphic. Find the generators $\ell_n$ and their algebra. Which ones generate global transformations of the sphere? What changes in the quantum theory?
+    In 2D an infinitesimal conformal transformation, with $\epsilon$ holomorphic, is
+    $$z\mapsto z+\epsilon(z)$$
+
+    1. Find the generators $\ell_n$ and their algebra.
+    2. Which ones generate global transformations of the sphere?
+    3. What changes in the quantum theory?
   answer: |
     $$\ell_n=-z^{n+1}\partial_z,\qquad[\ell_m,\ell_n]=(m-n)\,\ell_{m+n}\quad\text{(Witt algebra)}.$$
     Only $\ell_{-1},\ell_0,\ell_1$ are regular on the whole sphere, and they generate $SL(2,\mathbb C)/\mathbb Z_2$. In the quantum theory a central extension appears, the **Virasoro** algebra:
@@ -300,9 +339,13 @@
         - field: Complex analysis
           result: Laurent series.
   structures: |
-    Holomorphic vector fields on $\mathbb C\setminus\{0\}$ with the commutator, that is an infinite-dimensional Lie algebra. The central extension adds a generator that commutes with everything; its form $(m^3-m)$ is fixed by Jacobi, up to redefining $L_0$. The number $c$ depends on the theory.
+    Holomorphic vector fields on $\mathbb C\setminus\{0\}$ with the commutator, that is an infinite-dimensional Lie algebra.
+
+    The central extension adds a generator that commutes with everything; its form $(m^3-m)$ is fixed by Jacobi, up to redefining $L_0$. The number $c$ depends on the theory.
   applications: |
-    At 2D critical points the algebra fixes the exponents: unitary theories with $c<1$ are a discrete list, and $c=\frac12$ is the Ising model. In practice one measures $c$ in simulations from the correction to the energy of a system on a cylinder, $E_0=-\frac{\pi c}{6L}$ (velocity 1, periodic boundary conditions).
+    At 2D critical points the algebra fixes the exponents: unitary theories with $c<1$ are a discrete list, and $c=\frac12$ is the Ising model.
+
+    In practice one measures $c$ in simulations from the correction to the energy of a system on a cylinder, $E_0=-\frac{\pi c}{6L}$ (velocity 1, periodic boundary conditions).
   source: Di Francesco, Mathieu, Sénéchal, Conformal Field Theory, ch. 5-6
   connections:
     - field: CFT
@@ -317,7 +360,12 @@
   kind: esercizio
   title: Fourier integral with residues
   prereq: [ca-residui, ca-lorentziana]
-  prompt: Compute $\int_{-\infty}^{\infty}\frac{\cos(ax)}{1+x^2}dx$ with $a$ real. Why can't one close the contour directly with $\cos(az)$?
+  prompt: |
+    Consider the integral, with $a$ real,
+    $$\int_{-\infty}^{\infty}\frac{\cos(ax)}{1+x^2}dx$$
+
+    1. Compute it.
+    2. Why can't one close the contour directly with $\cos(az)$?
   answer: |
     $\pi e^{-|a|}$. In the upper half-plane $\cos(az)$ grows like $e^{|a|\,\mathrm{Im}z}$, so the arc does not go to zero.
   solutions:
@@ -333,7 +381,11 @@
   title: Green's function of a damped oscillator
   prereq: [ca-ieps]
   prompt: |
-    Solve $\ddot G+\gamma\dot G+\omega_0^2G=\delta(t)$ with Fourier and residues, for $0<\gamma<2\omega_0$. How does causality show up in the position of the poles?
+    A damped oscillator receives an impulse, with $0<\gamma<2\omega_0$:
+    $$\ddot G+\gamma\dot G+\omega_0^2G=\delta(t)$$
+
+    1. Solve with Fourier and residues.
+    2. How does causality show up in the position of the poles?
   answer: |
     $$G(t)=\theta(t)\,e^{-\gamma t/2}\,\frac{\sin\Omega t}{\Omega},\qquad\Omega=\sqrt{\omega_0^2-\gamma^2/4}.$$
     Both poles lie in the lower half-plane, so for $t<0$ one closes above and picks up nothing: the effect does not precede the cause.
@@ -353,7 +405,14 @@
   title: Flow around a cylinder
   prereq: [ca-cr]
   prompt: |
-    The complex potential $w(z)=U\big(z+\frac{a^2}z\big)=\phi+i\psi$ describes an ideal fluid around a cylinder of radius $a$. Check that the cylinder is a streamline and find the velocity on the surface. Where is the pressure minimal?
+    The complex potential of an ideal fluid around a cylinder of radius $a$ is
+    $$w(z)=U\big(z+\frac{a^2}z\big)=\phi+i\psi$$
+
+    1. Check that the cylinder is a streamline.
+    2. Find the velocity on the surface.
+    3. Where is the pressure minimal?
+  figure_answer: |-
+    Streamlines. The velocity vanishes at the front and back and equals $2U$ at the sides.
   answer: |
     On $|z|=a$, $\psi=0$. The velocity has magnitude $2U|\sin\theta|$: it is zero at the front and back ($\theta=0,\pi$) and maximal, $2U$, at the sides. There, by Bernoulli, the pressure is minimal.
   solutions:

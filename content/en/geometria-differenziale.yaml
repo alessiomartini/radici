@@ -6,12 +6,22 @@
   title: Smooth manifold
   prereq: []
   prompt: |
-    What is a smooth manifold of dimension $d$? List the layers of structure, from the set upwards, and say what each one is for. Why does smoothness live in the transition maps and not in the charts?
+    Consider a smooth manifold of dimension $d$.
+
+    1. What is it?
+    2. List the layers of structure, from the set upwards, and say what each one is for.
+    3. Why does smoothness live in the transition maps and not in the charts?
+  figure_answer: |-
+    Two overlapping charts. The transition map goes from one open set of $\mathbb R^d$ to another (in gray the image of $U\cap V$).
   answer: |
     A set $M$, with a **topology** (Hausdorff and second countable), locally homeomorphic to $\mathbb R^d$ through **charts** $(U,x)$, and with an **atlas** in which all transition maps $y\circ x^{-1}:x(U\cap V)\to y(U\cap V)$ are $C^\infty$.
     On $M$ alone "differentiable" has no meaning, because points cannot be subtracted. Transition maps, instead, go from one open set of $\mathbb R^d$ to another, where we know how to differentiate; if they are smooth, "$f$ is smooth" does not depend on the chosen chart.
   structures: |
-    **Set**: the points. **Topology**: continuity, convergence, connectedness. **Smooth atlas**: derivatives, vectors, differential equations. **Metric** (not included): lengths and angles. **Connection** (not included): comparing vectors at different points.
+    - **Set**: the points.
+    - **Topology**: continuity, convergence, connectedness.
+    - **Smooth atlas**: derivatives, vectors, differential equations.
+    - **Metric** (not included): lengths and angles.
+    - **Connection** (not included): comparing vectors at different points.
     Every further layer has to be chosen, and the physics almost always lies in which layer is added.
   applications: |
     Recognizing manifolds in concrete problems: configurations of a robot arm (torus), orientations of a rigid body ($SO(3)$), equilibrium states of a gas, spacetime. Where coordinates "go crazy" (poles of the sphere, gimbal lock of Euler angles) it is the chart that breaks, not the space: you change chart.
@@ -26,7 +36,10 @@
   title: Tangent vector as a derivation
   prereq: [dg-varieta]
   prompt: |
-    Define a tangent vector at $p\in M$ without embedding $M$ in a larger space. What are its components in a chart, and how do they change from one chart to another?
+    A tangent vector at $p\in M$ can be defined without embedding $M$ in a larger space.
+
+    1. Define it.
+    2. What are its components in a chart, and how do they change from one chart to another?
   answer: |
     The velocity of a curve $\gamma$ with $\gamma(0)=p$ is the operator that differentiates functions along it: $v(f)=\frac{d}{ds}f(\gamma(s))\big|_{0}$. $T_pM$ is the space of these operators; it has dimension $\dim M$ and basis $\frac{\partial}{\partial x^i}\big|_p$.
     $$v=v^i\frac{\partial}{\partial x^i},\qquad v^i=\dot\gamma^i(0),\qquad \tilde v^j=\frac{\partial\tilde x^j}{\partial x^i}v^i.$$
@@ -53,7 +66,11 @@
   title: Vectors in polar coordinates
   prereq: [dg-vettore]
   prompt: |
-    In the plane, write $\partial_r$ and $\partial_\theta$ in terms of $\partial_x$ and $\partial_y$. Then find the polar components of the field $V=\partial_x$. Are its components constant?
+    Work in the plane, in polar coordinates.
+
+    1. Write $\partial_r$ and $\partial_\theta$ in terms of $\partial_x$ and $\partial_y$.
+    2. Find the polar components of the field $V=\partial_x$.
+    3. Are its components constant?
   answer: |
     $\partial_r=\cos\theta\,\partial_x+\sin\theta\,\partial_y$, $\;\partial_\theta=-r\sin\theta\,\partial_x+r\cos\theta\,\partial_y=x\,\partial_y-y\,\partial_x$.
     $\partial_x=\cos\theta\,\partial_r-\frac{\sin\theta}r\,\partial_\theta$: the field is uniform, its polar components are not.
@@ -71,7 +88,11 @@
   title: Covectors, differential and gradient
   prereq: [dg-vettore]
   prompt: |
-    What is a covector? Why is the differential $df$ a covector and not a vector? What is needed to turn it into the "gradient" that points in the direction of steepest ascent?
+    The differential $df$ is a covector.
+
+    1. What is a covector?
+    2. Why is the differential $df$ a covector and not a vector?
+    3. What is needed to turn it into the "gradient" that points in the direction of steepest ascent?
   answer: |
     A covector is a linear map $T_pM\to\mathbb R$, an element of $T^*_pM$. The differential is $df(v)=v(f)$: it eats a direction and returns the rate of change. In a chart $df=\partial_if\,dx^i$, with $dx^i(\partial_j)=\delta^i_j$, and the components transform with the inverse of the matrix used for vectors.
     To get a vector you need a **metric**: $(\nabla f)^i=g^{ij}\partial_jf$.
@@ -93,7 +114,12 @@
   title: Push-forward and pull-back
   prereq: [dg-covettore]
   prompt: |
-    Given a smooth map $\phi:M\to N$, what can be carried forwards and what backwards? Write both operations, also in coordinates. Why can a vector field in general not be pushed forward?
+    Take a smooth map
+    $$\phi:M\to N$$
+
+    1. What can be carried forwards and what backwards?
+    2. Write both operations, also in coordinates.
+    3. Why can a vector field in general not be pushed forward?
   answer: |
     **Vectors forwards**: $(\phi_*v)(f)=v(f\circ\phi)$, components $\frac{\partial\phi^a}{\partial x^i}v^i$ (the Jacobian).
     **Functions and covectors backwards**: $\phi^*f=f\circ\phi$ and $(\phi^*\omega)(v)=\omega(\phi_*v)$, components $\frac{\partial\phi^a}{\partial x^i}\omega_a$.
@@ -115,7 +141,13 @@
   title: Commutator of vector fields
   prereq: [dg-vettore]
   prompt: |
-    Define $[X,Y]$ and show that it is still a vector field. What does it measure geometrically? When can two fields be the $\partial_1$ and $\partial_2$ of a coordinate system?
+    Consider two vector fields $X$ and $Y$.
+
+    1. Define $[X,Y]$ and show that it is still a vector field.
+    2. What does it measure geometrically?
+    3. When can two fields be the $\partial_1$ and $\partial_2$ of a coordinate system?
+  figure_answer: |-
+    With $X=\partial_x$ and $Y=x\,\partial_y$ the quadrilateral does not close: the gap is $\epsilon^2[X,Y]=\epsilon^2\partial_y$.
   answer: |
     $[X,Y]f=X(Yf)-Y(Xf)$, in coordinates $[X,Y]^i=X^j\partial_jY^i-Y^j\partial_jX^i$. The second derivatives of $f$ cancel, so what remains is a first-order operator.
     It measures how much the quadrilateral fails to close: following $X$, then $Y$, then $-X$, then $-Y$, each for a time $\epsilon$, one returns to the starting point up to $\epsilon^2[X,Y]$.
@@ -135,11 +167,17 @@
   title: Differential forms, wedge product and exterior derivative
   prereq: [dg-covettore]
   prompt: |
-    What is an $n$-form? Define $\wedge$ and $d$, and write $d$ of a 1-form in components. Why are these exactly the objects that get integrated?
+    Differential forms are the objects that get integrated.
+
+    1. What is an $n$-form?
+    2. Define $\wedge$ and $d$, and write $d$ of a 1-form in components.
+    3. Why are these exactly the objects that get integrated?
   answer: |
     An $n$-form is a tensor that eats $n$ vectors and is totally antisymmetric. $dx\wedge dy(u,v)=u^xv^y-u^yv^x$ is the oriented area of the parallelogram; $\alpha\wedge\beta=(-1)^{nm}\beta\wedge\alpha$ for degrees $n$ and $m$.
+
     $d$ raises the degree by one: $d(f\,dx^{i_1}\wedge\dots)=df\wedge dx^{i_1}\wedge\dots$, with $d(\alpha\wedge\beta)=d\alpha\wedge\beta+(-1)^n\alpha\wedge d\beta$. For $A=A_i\,dx^i$:
     $$dA=\tfrac12(\partial_iA_j-\partial_jA_i)\,dx^i\wedge dx^j.$$
+
     Forms are what gets integrated because, under a change of coordinates, antisymmetry produces the Jacobian determinant by itself.
   structures: |
     Smooth structure, plus an orientation in order to integrate. Neither metric nor connection: this is why $d$ exists canonically on every manifold, whereas the covariant derivative has to be chosen.
@@ -158,13 +196,18 @@
   title: $d^2=0$ and the identities of grad, curl and div
   prereq: [dg-forme]
   prompt: |
-    Prove that $d^2=0$. Then show that in $\mathbb R^3$ it contains $\mathrm{curl}\,\mathrm{grad}=0$ and $\mathrm{div}\,\mathrm{curl}=0$.
+    The exterior derivative satisfies
+    $$d^2=0$$
+
+    1. Prove it.
+    2. Show that in $\mathbb R^3$ it contains $\mathrm{curl}\,\mathrm{grad}=0$ and $\mathrm{div}\,\mathrm{curl}=0$.
   answer: |
     $d(d\omega)=0$ for every form, because partial derivatives commute while $\wedge$ is antisymmetric. In $\mathbb R^3$ grad, curl and div are the same $d$ applied to 0-, 1- and 2-forms.
   solutions:
     - label: Symmetric derivatives against antisymmetric product
       steps: |
         For a function $d(df)=\partial_i\partial_jf\,dx^i\wedge dx^j=0$: contraction of a symmetric object with an antisymmetric one. For $\omega=f\,dx^{I}$, $d\omega=df\wedge dx^I$ and, by the Leibniz rule, $d^2\omega=d(df)\wedge dx^I-df\wedge d(dx^I)=0$.
+
         In $\mathbb R^3$ one identifies $\mathbf A$ with the 1-form $A_xdx+A_ydy+A_zdz$, and $\mathbf B$ with the 2-form $B_x\,dy\wedge dz+B_y\,dz\wedge dx+B_z\,dx\wedge dy$. Then
         $$df\leftrightarrow\mathrm{grad}f,\qquad dA\leftrightarrow\mathrm{curl}\,\mathbf A,\qquad dB=\mathrm{div}\,\mathbf B\;dx\wedge dy\wedge dz,$$
         and $d^2=0$ on 0-forms and on 1-forms gives the two identities.
@@ -185,10 +228,17 @@
   title: Stokes' theorem
   prereq: [dg-d2]
   prompt: |
-    State Stokes' theorem for forms and prove it on a cube. Which well-known theorems does it contain?
+    Consider Stokes' theorem for forms.
+
+    1. State it.
+    2. Prove it on a cube.
+    3. Which well-known theorems does it contain?
+  figure_answer: |-
+    The inner edges are traversed twice in opposite directions and cancel: only the boundary is left.
   answer: |
     $$\int_Dd\omega=\int_{\partial D}\omega$$
     for $D$ oriented and compact of dimension $n$, with boundary $\partial D$ oriented accordingly, and $\omega$ a smooth $(n-1)$-form.
+
     It contains: the fundamental theorem of calculus ($n=1$), Green ($n=2$ in the plane), the curl theorem (surfaces in $\mathbb R^3$), the divergence theorem ($n=3$ in $\mathbb R^3$).
   solutions:
     - label: On a square, then glue
@@ -217,9 +267,15 @@
   title: Closed forms, exact forms and de Rham cohomology
   prereq: [dg-stokes]
   prompt: |
-    Is every closed form exact? Find a counterexample on $\mathbb R^2\setminus\{0\}$, state the Poincaré lemma and explain what $H^n_{dR}(M)$ counts.
+    Consider differential forms on a manifold $M$.
+
+    1. Is every closed form exact? Find a counterexample on $\mathbb R^2\setminus\{0\}$.
+    2. State the Poincaré lemma.
+    3. Explain what $H^n_{dR}(M)$ counts.
   answer: |
-    No. $\omega=\frac{x\,dy-y\,dx}{x^2+y^2}$ is closed, but $\oint\omega=2\pi$ on the unit circle; if we had $\omega=df$, the integral over a closed curve would be zero.
+    No.
+    $$\omega=\frac{x\,dy-y\,dx}{x^2+y^2}$$
+    is closed, but $\oint\omega=2\pi$ on the unit circle; if we had $\omega=df$, the integral over a closed curve would be zero.
     **Poincaré**: on a contractible open set, such as a ball, every closed form of degree $\ge1$ is exact.
     $H^n_{dR}(M)=\{\text{closed}\}/\{\text{exact}\}$ counts the global obstructions, that is the "holes": $H^1(\mathbb R^2\setminus0)=\mathbb R$, $H^2(S^2)=\mathbb R$, $H^0=\mathbb R^{\text{connected components}}$.
   structures: |
@@ -239,11 +295,17 @@
   title: Metric and volume form
   prereq: [dg-forme, dg-push-pull]
   prompt: |
-    Define a metric and say what it allows you to do. How do you compute the induced metric on a surface and the volume element? Why does $\sqrt{|g|}$ appear?
+    Consider a manifold with a metric $g$.
+
+    1. Define a metric and say what it allows you to do.
+    2. How do you compute the induced metric on a surface and the volume element?
+    3. Why does $\sqrt{|g|}$ appear?
   answer: |
     $g$ assigns to every point a symmetric, non-degenerate bilinear form on $T_pM$. If it is positive definite it is Riemannian, with signature $(1,3)$ or $(3,1)$ it is Lorentzian. It gives lengths, angles, the isomorphism $T_pM\cong T^*_pM$ (raising and lowering indices) and a volume,
     $$\mathrm{vol}=\sqrt{|\det g_{ij}|}\;dx^1\wedge\dots\wedge dx^d.$$
+
     The square root is needed because $dx^1\wedge\dots\wedge dx^d$ gets multiplied by $\det J^{-1}$ under an orientation-preserving change of chart, while $\sqrt{|\det g|}$ gets multiplied by $\det J$: the product is invariant ($J=\partial x/\partial\tilde x$).
+
     Induced metric: pull back that of the ambient space, $g_{ab}=\partial_a\mathbf r\cdot\partial_b\mathbf r$.
   structures: |
     The metric is an extra choice on top of the smooth structure; a Riemannian one always exists (partition of unity), a Lorentzian one does not: on the sphere $S^2$, for instance, there is none.
@@ -260,7 +322,11 @@
   title: Laplacian in arbitrary coordinates
   prereq: [dg-metrica]
   prompt: |
-    Use $\Delta f=\frac1{\sqrt g}\partial_i\big(\sqrt g\,g^{ij}\partial_jf\big)$ to derive the Laplacian in spherical coordinates in $\mathbb R^3$. Where does the formula come from?
+    Start from the formula for the Laplacian in arbitrary coordinates:
+    $$\Delta f=\frac1{\sqrt g}\partial_i\big(\sqrt g\,g^{ij}\partial_jf\big)$$
+
+    1. Derive the Laplacian in spherical coordinates in $\mathbb R^3$.
+    2. Where does the formula come from?
   answer: |
     $$\Delta f=\frac1{r^2}\partial_r(r^2\partial_rf)+\frac1{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta f)+\frac1{r^2\sin^2\theta}\partial_\varphi^2f.$$
   solutions:
@@ -277,11 +343,17 @@
   title: Covariant derivative and parallel transport
   prereq: [dg-commutatore]
   prompt: |
-    Why is $\partial_iV^j$ not a tensor? What does a connection $\nabla$ add, and what does it mean to parallel transport a vector?
+    Differentiating a vector field in coordinates requires something more than $\partial_i$.
+
+    1. Why is $\partial_iV^j$ not a tensor?
+    2. What does a connection $\nabla$ add?
+    3. What does it mean to parallel transport a vector?
   answer: |
     Under a change of chart, $\partial_i$ also acts on the Jacobian and a term with second derivatives appears. The geometric reason: one is subtracting vectors that live in different tangent spaces.
+
     A connection is a rule for comparing them, $\nabla_XY$, linear in $X$ over functions and obeying the Leibniz rule in $Y$. In coordinates
     $$\nabla_iV^j=\partial_iV^j+\Gamma^j{}_{ik}V^k,\qquad\nabla_i\omega_j=\partial_i\omega_j-\Gamma^k{}_{ij}\omega_k.$$
+
     $V$ is parallel transported along $\gamma$ if $\nabla_{\dot\gamma}V=0$: it is a linear first-order equation, so $V$ at the end is determined by $V$ at the start **and by the path**.
   structures: |
     The connection is an extra structure, independent of the metric. The $\Gamma$ are not a tensor (they vanish at a point in suitable coordinates), but the difference of two connections is.
@@ -302,7 +374,10 @@
   title: Levi-Civita connection
   prereq: [dg-connessione, dg-metrica]
   prompt: |
-    Prove that there is exactly one torsion-free, metric-compatible connection, and derive the Christoffel symbols.
+    Ask a connection to be torsion-free and metric-compatible.
+
+    1. Prove that there is exactly one.
+    2. Derive the Christoffel symbols.
   answer: |
     $$\Gamma^k{}_{ij}=\tfrac12g^{kl}\big(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\big).$$
   solutions:
@@ -333,7 +408,11 @@
   title: Geodesics
   prereq: [dg-levi-civita]
   prompt: |
-    Define geodesics in two ways ("straightest" curve and curve of stationary length) and show that they coincide. Are they always the shortest path?
+    Geodesics can be defined in two ways: "straightest" curve and curve of stationary length.
+
+    1. Define them in both ways.
+    2. Show that the two definitions coincide.
+    3. Are they always the shortest path?
   answer: |
     $$\ddot x^k+\Gamma^k{}_{ij}\dot x^i\dot x^j=0.$$
     **Straightest**: it parallel transports its own velocity, $\nabla_{\dot\gamma}\dot\gamma=0$; only a connection is needed. **Stationary length**: the metric is needed. They coincide for the Levi-Civita connection.
@@ -362,13 +441,21 @@
   title: Riemann curvature
   prereq: [dg-levi-civita, dg-commutatore]
   prompt: |
-    Define the Riemann tensor and explain what it measures in terms of parallel transport. How many independent components does it have in 2, 3 and 4 dimensions? When does it vanish?
+    Curvature is described by the Riemann tensor.
+
+    1. Define the Riemann tensor and explain what it measures in terms of parallel transport.
+    2. How many independent components does it have in 2, 3 and 4 dimensions?
+    3. When does it vanish?
   answer: |
     $$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z.$$
+
     Transporting $Z$ around a small parallelogram with sides $\epsilon X$, $\epsilon Y$, the vector comes back changed by $\mp\epsilon^2R(X,Y)Z$ (the sign depends on the direction of travel). It is zero on an open set if and only if there are coordinates there in which $g_{ij}$ is constant: the space is flat.
+
     For Levi-Civita the number of independent components is $\frac{d^2(d^2-1)}{12}$: 1, 6 and 20.
   structures: |
-    A connection is enough. The term $\nabla_{[X,Y]}$ is what makes $R$ a tensor, linear over functions in all its arguments. Contracting: Ricci $R_{ij}=R^k{}_{ikj}$; with the metric, the scalar curvature $R=g^{ij}R_{ij}$. In 2D there is only the Gaussian curvature $K=R/2$.
+    A connection is enough. The term $\nabla_{[X,Y]}$ is what makes $R$ a tensor, linear over functions in all its arguments.
+
+    Contracting: Ricci $R_{ij}=R^k{}_{ikj}$; with the metric, the scalar curvature $R=g^{ij}R_{ij}$. In 2D there is only the Gaussian curvature $K=R/2$.
   applications: |
     A test to tell true curvature from strange coordinates: the metric $dr^2+r^2d\theta^2$ looks complicated but has $R=0$. A sphere does not have $R=0$ in any chart, and this is why every flat map of the Earth distorts something (Gauss).
   source: Schuller, Gravity and Light, ch. 8 and 10; Geometric Anatomy, ch. 24
@@ -384,7 +471,12 @@
   title: Christoffel symbols and curvature of the sphere
   prereq: [dg-curvatura, dg-geodetiche]
   prompt: |
-    For $ds^2=R^2(d\theta^2+\sin^2\theta\,d\varphi^2)$ find the $\Gamma$ from the Euler-Lagrange equations, check that meridians are geodesics and parallels are not (except the equator), and compute the Gaussian curvature.
+    On the sphere of radius $R$ the metric is
+    $$ds^2=R^2(d\theta^2+\sin^2\theta\,d\varphi^2)$$
+
+    1. Find the $\Gamma$ from the Euler-Lagrange equations.
+    2. Check that meridians are geodesics and parallels are not (except the equator).
+    3. Compute the Gaussian curvature.
   answer: |
     $\Gamma^\theta{}_{\varphi\varphi}=-\sin\theta\cos\theta$, $\Gamma^\varphi{}_{\theta\varphi}=\cot\theta$, the others are zero. $K=1/R^2$.
   solutions:
@@ -392,7 +484,9 @@
       steps: |
         $L=\frac12R^2(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)$ gives $\ddot\theta-\sin\theta\cos\theta\,\dot\varphi^2=0$ and $\ddot\varphi+2\cot\theta\,\dot\theta\dot\varphi=0$, hence the $\Gamma$ (the 2 is the one of the mixed terms).
         Meridian: $\dot\varphi=0$, $\ddot\theta=0$, it works. Parallel: constant $\theta$ requires $\sin\theta\cos\theta\,\dot\varphi^2=0$, only at the equator.
-        Curvature: for a metric $E\,d\theta^2+G\,d\varphi^2$ with $E$ constant, $K=-\frac1{\sqrt{EG}}\partial_\theta\Big(\frac{\partial_\theta\sqrt G}{\sqrt E}\Big)$. With $\sqrt E=R$ and $\sqrt G=R\sin\theta$: $K=-\frac1{R^2\sin\theta}\partial_\theta(\cos\theta)=\frac1{R^2}$.
+        Curvature: for a metric $E\,d\theta^2+G\,d\varphi^2$ with $E$ constant,
+        $$K=-\frac1{\sqrt{EG}}\partial_\theta\Big(\frac{\partial_\theta\sqrt G}{\sqrt E}\Big).$$
+        With $\sqrt E=R$ and $\sqrt G=R\sin\theta$: $K=-\frac1{R^2\sin\theta}\partial_\theta(\cos\theta)=\frac1{R^2}$.
   applications: |
     An alternative check, with no computations: a triangle on the sphere with three right angles has angular excess $\pi/2$ and area $\frac{4\pi R^2}8$, and $K=$ excess/area $=1/R^2$ (Gauss-Bonnet).
 
@@ -402,7 +496,12 @@
   title: Parallel transport and the Foucault pendulum
   prereq: [dg-ex-sfera]
   prompt: |
-    Transport a vector along the parallel at colatitude $\theta_0$ on a sphere. By what angle is it rotated after one loop? Connect the result to the Foucault pendulum.
+    On the sphere, take the parallel at colatitude $\theta_0$.
+
+    1. Parallel transport a vector along the parallel: by what angle is it rotated after one loop?
+    2. Connect the result to the Foucault pendulum.
+  figure_answer: |-
+    One loop along the parallel, seen from above: the vector starts pointing south (ochre) and comes back rotated (red).
   answer: |
     It comes back rotated by $2\pi(1-\cos\theta_0)$, up to whole turns: this is the curvature $1/R^2$ times the area of the spherical cap. The plane of the pendulum is parallel transported by the Earth's rotation, so relative to the ground it rotates in one sidereal day by $2\pi\sin(\text{latitude})$.
   solutions:
@@ -423,7 +522,11 @@
   title: Maxwell with forms
   prereq: [dg-d2]
   prompt: |
-    With $F=E_x\,dx\wedge dt+E_y\,dy\wedge dt+E_z\,dz\wedge dt+B_x\,dy\wedge dz+B_y\,dz\wedge dx+B_z\,dx\wedge dy$ ($c=1$), show that $dF=0$ is equivalent to two of Maxwell's equations. Which ones are left, and what extra structure do they require?
+    With $c=1$, consider the 2-form
+    $$F=E_x\,dx\wedge dt+E_y\,dy\wedge dt+E_z\,dz\wedge dt+B_x\,dy\wedge dz+B_y\,dz\wedge dx+B_z\,dx\wedge dy$$
+
+    1. Show that $dF=0$ is equivalent to two of Maxwell's equations.
+    2. Which ones are left, and what extra structure do they require?
   answer: |
     $dF=0$ is $\nabla\cdot\mathbf B=0$ together with $\nabla\times\mathbf E+\partial_t\mathbf B=0$. The other two, with the sources, are $d\star F=\star J$ (sign depending on conventions) and require the **metric**, inside $\star$.
   solutions:

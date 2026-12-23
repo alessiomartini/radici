@@ -62,9 +62,14 @@
   kind: teorema
   title: Noether's theorem (mechanics)
   prereq: [cm-el, cm-ciclica]
-  prompt: State and prove Noether's theorem for an infinitesimal transformation $\delta q_i = \epsilon K_i(q)$ that changes $L$ by at most a total derivative, $\delta L = \epsilon\,\dot F$.
+  prompt: |
+    Consider an infinitesimal transformation that changes $L$ by at most a total derivative:
+    $$\delta q_i = \epsilon K_i(q),\qquad \delta L = \epsilon\,\dot F$$
+    State and prove Noether's theorem.
   answer: |
-    The charge $Q = \sum_i \frac{\partial L}{\partial \dot q_i}K_i - F$ is conserved along solutions of the equations of motion.
+    The charge
+    $$Q = \sum_i \frac{\partial L}{\partial \dot q_i}K_i - F$$
+    is conserved along solutions of the equations of motion.
   solutions:
     - label: On-shell computation
       steps: |
@@ -96,7 +101,12 @@
   prereq: [cm-el]
   prompt: Define $H$ via the Legendre transform and derive Hamilton's equations.
   answer: |
-    $H(q,p,t) = \sum_i p_i\dot q_i - L$ with $p_i = \partial L/\partial\dot q_i$. Then $\dot q_i = \partial H/\partial p_i$, $\dot p_i = -\partial H/\partial q_i$, $\partial H/\partial t = -\partial L/\partial t$.
+    $H(q,p,t) = \sum_i p_i\dot q_i - L$ with $p_i = \partial L/\partial\dot q_i$.
+
+    Then
+    $$\dot q_i = \partial H/\partial p_i$$
+    $$\dot p_i = -\partial H/\partial q_i$$
+    $$\partial H/\partial t = -\partial L/\partial t$$
   solutions:
     - label: Differential
       steps: |
@@ -138,7 +148,13 @@
   title: Liouville's theorem
   prereq: [cm-legendre]
   prompt: State and prove Liouville's theorem on phase-space volume.
-  answer: Hamiltonian flow preserves phase-space volume; a density $\rho(q,p,t)$ transported by the flow satisfies $\partial_t\rho + \{\rho,H\} = 0$.
+  figure_answer: |-
+    A disk in the phase plane of the pendulum at three successive times: the shape deforms, the area stays the same. The dashed curve is the separatrix.
+  answer: |
+    Hamiltonian flow preserves phase-space volume.
+
+    A density $\rho(q,p,t)$ transported by the flow satisfies
+    $$\partial_t\rho + \{\rho,H\} = 0$$
   solutions:
     - label: Zero divergence
       steps: |
@@ -150,7 +166,11 @@
           result: Liouville (Jacobi) formula $\frac{d}{dt}\det J = (\nabla\cdot v)\det J$.
     - label: Symplectic form
       steps: |
-        Hamiltonian flow preserves $\omega = \sum_i dq_i\wedge dp_i$ : with $X_H = \frac{\partial H}{\partial p}\partial_q - \frac{\partial H}{\partial q}\partial_p$ one has $\iota_{X_H}\omega = dH$, and by Cartan's formula $\mathcal L_{X_H}\omega = d\,\iota_{X_H}\omega + \iota_{X_H}d\omega = d\,dH = 0$. Hence it also preserves $\omega^n/n!$, which is the volume form.
+        Hamiltonian flow preserves $\omega = \sum_i dq_i\wedge dp_i$ : with
+        $$X_H = \frac{\partial H}{\partial p}\partial_q - \frac{\partial H}{\partial q}\partial_p$$
+        one has $\iota_{X_H}\omega = dH$, and by Cartan's formula $\mathcal L_{X_H}\omega = d\,\iota_{X_H}\omega + \iota_{X_H}d\omega = d\,dH = 0$.
+
+        Hence it also preserves $\omega^n/n!$, which is the volume form.
       uses:
         - field: Differential geometry
           result: Cartan's magic formula $\mathcal L_X = d\,\iota_X + \iota_X d$.
@@ -168,6 +188,8 @@
   title: Keplerian orbits (Binet equation)
   prereq: [cm-el, cm-noether]
   prompt: For an attractive central force $F(r) = -k/r^2$, find the shape of the orbit $r(\theta)$.
+  figure_answer: |-
+    Conics with the same focus (the center of force) and the same $L^2/(mk)$, for different $e$.
   answer: |
     $$r(\theta) = \frac{L^2/(mk)}{1 + e\cos\theta},$$
     a conic of eccentricity $e$ (an ellipse if $e<1$), with $L = mr^2\dot\theta$ conserved.
@@ -200,9 +222,15 @@
   kind: derivazione
   title: Small oscillations and normal modes
   prereq: [cm-el]
-  prompt: Expand a Lagrangian $L = \frac12 T_{ij}(q)\dot q_i\dot q_j - V(q)$ around a minimum $q_0$ of $V$ and find the normal-mode frequencies.
+  prompt: |
+    Consider the Lagrangian
+    $$L = \frac12 T_{ij}(q)\dot q_i\dot q_j - V(q)$$
+    Expand it around a minimum $q_0$ of $V$ and find the normal-mode frequencies.
   answer: |
-    With $\eta = q - q_0$: $L \approx \frac12 T_{ij}\dot\eta_i\dot\eta_j - \frac12 V_{ij}\eta_i\eta_j$ ($T_{ij} = T_{ij}(q_0)$, $V_{ij} = \partial_i\partial_jV(q_0)$). The frequencies solve $\det(V - \omega^2 T) = 0$.
+    With $\eta = q - q_0$:
+    $$L \approx \frac12 T_{ij}\dot\eta_i\dot\eta_j - \frac12 V_{ij}\eta_i\eta_j$$
+    ($T_{ij} = T_{ij}(q_0)$, $V_{ij} = \partial_i\partial_jV(q_0)$). The frequencies solve
+    $$\det(V - \omega^2 T) = 0.$$
   solutions:
     - label: Harmonic ansatz
       steps: |
@@ -243,7 +271,12 @@
   title: Where do $L$, $H$ and the action live? Is a metric needed?
   prereq: [cm-azione, cm-legendre]
   prompt: |
-    Configuration space is an arbitrary manifold $Q$. On which spaces are $L$ and $H$ defined? To write $S=\int L\,dt$ does one need a metric, or a factor $\sqrt{-g}$? Where does the metric really enter, and where the symplectic form?
+    Configuration space is an arbitrary manifold $Q$ and the action is
+    $$S=\int L\,dt$$
+
+    1. On which spaces are $L$ and $H$ defined?
+    2. To write $S$ does one need a metric, or a factor $\sqrt{-g}$?
+    3. Where does the metric really enter, and where the symplectic form?
   answer: |
     $L:TQ\times\mathbb R\to\mathbb R$ (position and **velocity**, tangent bundle) and $H:T^*Q\times\mathbb R\to\mathbb R$ (position and **momentum**, cotangent bundle).
     The action requires no metric: along a curve $L$ becomes a function of $t$, and it is integrated on the time line with the measure $dt$.
@@ -251,8 +284,13 @@
     **The metric** enters only in the choice of a particular $L$: the kinetic energy $\frac12 m\,g_q(\dot q,\dot q)$ needs it, Hamilton's principle does not.
     **The symplectic form** on $T^*Q$ comes for free: $\omega = dq^i\wedge dp_i$ exists on every cotangent bundle, without choosing anything. On $TQ$ instead there is no canonical form, one obtains it only through $L$.
   structures: |
-    Smooth manifold $Q$ (to differentiate), $TQ$ and $T^*Q$ (for velocities and momenta). The Legendre transform $\dot q\mapsto p=\partial L/\partial\dot q$ is the map $TQ\to T^*Q$ that connects them; if $L=\frac12 m\,g(\dot q,\dot q)-V$ it is the lowering of the index, $p_i=m\,g_{ij}\dot q^j$.
-    Why $\sqrt{-g}$ appears in field theory: there one integrates over **spacetime**, and $d^4x$ alone is not invariant under changes of coordinates; $\sqrt{-g}\,d^4x$ is. In mechanics the base is the time line, which already has its $dt$. The factor reappears as soon as time is reparametrized: with a metric $e(\tau)^2d\tau^2$ on the line one integrates $e\,d\tau$ (einbein).
+    Smooth manifold $Q$ (to differentiate), $TQ$ and $T^*Q$ (for velocities and momenta).
+
+    The Legendre transform $\dot q\mapsto p=\partial L/\partial\dot q$ is the map $TQ\to T^*Q$ that connects them; if $L=\frac12 m\,g(\dot q,\dot q)-V$ it is the lowering of the index, $p_i=m\,g_{ij}\dot q^j$.
+
+    Why $\sqrt{-g}$ appears in field theory: there one integrates over **spacetime**, and $d^4x$ alone is not invariant under changes of coordinates; $\sqrt{-g}\,d^4x$ is. In mechanics the base is the time line, which already has its $dt$.
+
+    The factor reappears as soon as time is reparametrized: with a metric $e(\tau)^2d\tau^2$ on the line one integrates $e\,d\tau$ (einbein).
   applications: |
     Choosing coordinates well: since everything is defined on $TQ$, for a constrained system one writes $L$ directly in generalized coordinates (angles, distances), without constraint forces. It is the method used in robotics and articulated-body dynamics, where $g_{ij}(q)$ is the mass matrix.
   source: Schuller, Mechanik, ch. 13 and 19; Geometric Anatomy, ch. 28
@@ -268,7 +306,11 @@
   title: Euler-Lagrange on a manifold
   prereq: [cm-el, cm-azione-strutture]
   prompt: |
-    Show that the Euler-Lagrange equations have the same form in every coordinate system, $q^i = q^i(Q^a)$. Then: if $Q$ has non-trivial topology (a circle, a sphere), what changes in the derivation and where does the topology show up?
+    Take a change of coordinates on configuration space $Q$:
+    $$q^i = q^i(Q^a)$$
+
+    1. Show that the Euler-Lagrange equations have the same form in every coordinate system.
+    2. If $Q$ has non-trivial topology (a circle, a sphere), what changes in the derivation and where does the topology show up?
   answer: |
     Setting $E_i = \frac{d}{dt}\frac{\partial L}{\partial\dot q^i}-\frac{\partial L}{\partial q^i}$, in the new coordinates $E_a = \frac{\partial q^i}{\partial Q^a}E_i$: it is a covector along the curve, so $E=0$ does not depend on the chart.
     Topology does **not** change the equations, which are local. It changes the set of solutions and, in certain cases, the existence of a global $L$.
@@ -305,7 +347,12 @@
   title: Lagrangians with higher derivatives (Ostrogradsky)
   prereq: [cm-el, cm-legendre]
   prompt: |
-    Derive the equation of motion for $L(q,\dot q,\ddot q)$. Which boundary conditions are needed? Construct $H$ and explain why these theories are usually unstable.
+    Consider a Lagrangian that also contains the second derivative:
+    $$L(q,\dot q,\ddot q)$$
+
+    1. Derive the equation of motion.
+    2. Which boundary conditions are needed?
+    3. Construct $H$ and explain why these theories are usually unstable.
   answer: |
     $$\frac{\partial L}{\partial q}-\frac{d}{dt}\frac{\partial L}{\partial\dot q}+\frac{d^2}{dt^2}\frac{\partial L}{\partial\ddot q}=0,$$
     with $\delta q$ **and** $\delta\dot q$ vanishing at the endpoints. If $\partial^2L/\partial\ddot q^2\ne0$ the equation is of fourth order and $H$ is linear in one of the momenta, so it is not bounded from below.
@@ -323,7 +370,11 @@
   structures: |
     The right space is no longer $TQ$ but that of position, velocity and acceleration (jet bundle of order 2). Phase space has dimension $4\dim Q$ instead of $2\dim Q$.
   applications: |
-    A quick criterion to discard or fix effective theories: if non-degenerate higher time derivatives appear there is a negative-energy mode. In effective theory they are treated perturbatively, eliminating them with the lowest-order equations of motion. In statics, by contrast, it causes no problems: there $x$ replaces $t$, and the elastic beam has energy $\frac12EI\,(y'')^2$ and equation $EI\,y''''=$ load.
+    A quick criterion to discard or fix effective theories: if non-degenerate higher time derivatives appear there is a negative-energy mode.
+
+    In effective theory they are treated perturbatively, eliminating them with the lowest-order equations of motion.
+
+    In statics, by contrast, it causes no problems: there $x$ replaces $t$, and the elastic beam has energy $\frac12EI\,(y'')^2$ and equation $EI\,y''''=$ load.
   source: Ostrogradsky's theorem (not in Schuller's notes)
   connections:
     - field: General relativity
@@ -335,7 +386,11 @@
   title: Internal and spacetime symmetries in mechanics
   prereq: [cm-ciclica, cm-noether]
   prompt: |
-    In QFT one distinguishes internal symmetries (in target space) from spacetime symmetries. Does the distinction make sense in mechanics too? What kind of symmetry is a cyclic coordinate? And conservation of energy?
+    In QFT one distinguishes internal symmetries (in target space) from spacetime symmetries.
+
+    1. Does the distinction make sense in mechanics too?
+    2. What kind of symmetry is a cyclic coordinate?
+    3. And conservation of energy?
   answer: |
     Yes, if one sees mechanics as a field theory in $0+1$ dimensions: the base is the time line, the field is $q:\mathbb R\to Q$ and the target space is $Q$.
     Then **every** transformation $q\mapsto q+\epsilon K(q)$ at fixed $t$ is internal, including translations and rotations in physical space. A cyclic coordinate is the case $K=\partial/\partial q_k$, $F=0$, with charge $p_k$.
@@ -358,7 +413,11 @@
   title: Noether on a sphere
   prereq: [cm-noether, cm-el-varieta]
   prompt: |
-    A free particle of mass $m$ moves on a sphere of radius $R$. Find all the Noether charges of the rotations in coordinates $(\theta,\varphi)$. Do rotations act on points, on coordinates or on functions? Are two charts or other bundles needed?
+    A free particle of mass $m$ moves on a sphere of radius $R$, described by the coordinates $(\theta,\varphi)$.
+
+    1. Find all the Noether charges of the rotations.
+    2. Do rotations act on points, on coordinates or on functions?
+    3. Are two charts or other bundles needed?
   answer: |
     The three components of $\mathbf L$, in particular
     $$L_z = mR^2\sin^2\theta\,\dot\varphi,\qquad L_x = mR^2\big(-\sin\varphi\,\dot\theta-\sin\theta\cos\theta\cos\varphi\,\dot\varphi\big).$$
@@ -368,14 +427,20 @@
       steps: |
         $L=\frac12mR^2(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)$, so $p_\theta=mR^2\dot\theta$ and $p_\varphi=mR^2\sin^2\theta\,\dot\varphi$.
         Rotation about $z$: $K_z=\partial_\varphi$, and $\varphi$ is cyclic: $L_z=p_\varphi$.
-        Rotation about $x$: on $(x,y,z)$ it acts as $\delta y=-z$, $\delta z=y$. From $z=R\cos\theta$: $-\sin\theta\,\delta\theta = \sin\theta\sin\varphi$, that is $\delta\theta=-\sin\varphi$. From $\delta x=0$ with $x=R\sin\theta\cos\varphi$: $\cos\theta\cos\varphi\,\delta\theta=\sin\theta\sin\varphi\,\delta\varphi$, that is $\delta\varphi=-\cot\theta\cos\varphi$. So
+        Rotation about $x$: on $(x,y,z)$ it acts as $\delta y=-z$, $\delta z=y$.
+
+        From $z=R\cos\theta$: $-\sin\theta\,\delta\theta = \sin\theta\sin\varphi$, that is $\delta\theta=-\sin\varphi$.
+
+        From $\delta x=0$ with $x=R\sin\theta\cos\varphi$: $\cos\theta\cos\varphi\,\delta\theta=\sin\theta\sin\varphi\,\delta\varphi$, that is $\delta\varphi=-\cot\theta\cos\varphi$. So
         $$K_x=-\sin\varphi\,\partial_\theta-\cot\theta\cos\varphi\,\partial_\varphi,\qquad L_x=K_x^\theta p_\theta+K_x^\varphi p_\varphi,$$
         which is the result. For $L_y$ it is enough to rotate $\varphi\to\varphi-\pi/2$.
     - label: Embedding in $\mathbb R^3$
       steps: |
         $\mathbf L=m\,\mathbf r\times\dot{\mathbf r}$ with $|\mathbf r|=R$. The constraint force is radial, so its torque is zero and $\dot{\mathbf L}=0$. Substituting $\mathbf r(\theta,\varphi)$ into $L_x=m(y\dot z-z\dot y)$ one finds the same expression.
   structures: |
-    A group $G$ acting on the manifold, $\Phi_g:Q\to Q$. From here everything else is induced: on curves $\gamma\mapsto\Phi_g\circ\gamma$, on velocities $v\mapsto d\Phi_g(v)$ (action on $TQ$), on functions $f\mapsto f\circ\Phi_g^{-1}$. The only bundle needed is $TQ$; the metric $g$ is needed for $L$, and the symmetry is that $K$ is a Killing field.
+    A group $G$ acting on the manifold, $\Phi_g:Q\to Q$. From here everything else is induced: on curves $\gamma\mapsto\Phi_g\circ\gamma$, on velocities $v\mapsto d\Phi_g(v)$ (action on $TQ$), on functions $f\mapsto f\circ\Phi_g^{-1}$.
+
+    The only bundle needed is $TQ$; the metric $g$ is needed for $L$, and the symmetry is that $K$ is a Killing field.
     Active transformation (I move the points) and passive one (I change chart) give the same formulas in coordinates, but they are different things: only the first is a symmetry of the system.
   applications: |
     Spherical pendulum, rigid diatomic molecule (rotator), orientation of satellites. With the gravitational potential only $L_z$ survives, because only rotation about the vertical leaves $V$ invariant.
@@ -421,10 +486,16 @@
   title: Legendre-Fenchel for non-convex functions
   prereq: [cm-legendre-geometria]
   prompt: |
-    How is the transform defined if $f$ is not convex or not differentiable? What property does the result have, and what does one get by applying it twice?
+    Suppose that $f$ is not convex or not differentiable.
+
+    1. How is the transform defined?
+    2. What properties does the result have?
+    3. What do you get by applying it twice?
   answer: |
     $$f^*(p)=\sup_v\,[\,p\,v-f(v)\,].$$
+
     $f^*$ is **always convex**, because it is a sup of functions affine in $p$. Applying it twice gives $f^{**}\le f$, the (closed) convex envelope of $f$: the non-convex part is lost.
+
     Dictionary: a straight segment of $f$ becomes a kink of $f^*$, and vice versa.
   structures: |
     A vector space $V$ and its dual; no differentiability. For $f$ convex, differentiable and with invertible $f'$ one recovers the Legendre transform, because the sup is where $p=f'(v)$.
@@ -442,7 +513,12 @@
   title: The potentials $U, H, F, G$ as Legendre transforms
   prereq: [cm-legendre-geometria]
   prompt: |
-    Start from $dU = T\,dS-P\,dV$. Construct $F$, $H$ and $G$, write their differentials and say when each is used. Derive a Maxwell relation.
+    Start from
+    $$dU = T\,dS-P\,dV$$
+
+    1. Construct $F$, $H$ and $G$.
+    2. Write their differentials and say when each one is used.
+    3. Derive a Maxwell relation.
   answer: |
     $$F=U-TS,\quad dF=-S\,dT-P\,dV\qquad (T,V\text{ fixed})$$
     $$H=U+PV,\quad dH=T\,dS+V\,dP\qquad (S,P\text{ fixed})$$
@@ -466,7 +542,11 @@
   title: Large deviations and the Legendre transform
   prereq: [cm-legendre-fenchel]
   prompt: |
-    Let $A_n=\frac1n\sum_{i=1}^n X_i$ with $X_i$ independent and identically distributed. Assume $P(A_n\approx a)\asymp e^{-nI(a)}$ and find the relation between $I(a)$ and $\lambda(k)=\ln\langle e^{kX}\rangle$.
+    Consider the average of independent, identically distributed variables $X_i$:
+    $$A_n=\frac1n\sum_{i=1}^n X_i$$
+    Assume $P(A_n\approx a)\asymp e^{-nI(a)}$ and find the relation between $I(a)$ and $\lambda(k)=\ln\langle e^{kX}\rangle$.
+  figure_answer: |-
+    Example with exponential $X_i$ of mean $\mu=1$. Near the mean the rate function agrees with the Gaussian parabola, far from it it does not.
   answer: |
     $$\lambda(k)=\sup_a[ka-I(a)],\qquad I(a)=\sup_k[ka-\lambda(k)].$$
     $I\ge0$, and $I=0$ only at the mean $a=\lambda'(0)$: this is the law of large numbers. Expanding around the mean, $I(a)\approx\frac{(a-\mu)^2}{2\sigma^2}$, which is the central limit theorem.
@@ -495,13 +575,23 @@
   title: Why $\{f,g\}$ is the rate of change of $f$ along the flow of $g$
   prereq: [cm-poisson]
   prompt: |
-    Explain with a drawing, in the $(q,p)$ plane of one degree of freedom, why every function $g$ generates a flow and why $\{f,g\}$ measures how much $f$ changes along that flow. Then write what $g=p$, $g=L_z$ (a particle in space) and $g=H$ generate.
+    Work in the $(q,p)$ plane of one degree of freedom.
+
+    1. Explain with a drawing why every function $g$ generates a flow.
+    2. Explain why $\{f,g\}$ measures how much $f$ changes along that flow.
+    3. Write what $g=p$, $g=L_z$ (a particle in space) and $g=H$ generate.
+  figure_answer: |-
+    The level curves of $g$. Rotating $\nabla g$ by 90° gives $X_g$, tangent to the curves; the arrows show the direction of the flow.
   answer: |
     Draw the level sets of $g$ and the gradient, perpendicular to them. **Rotate the gradient by 90°**: you get a field tangent to the level sets,
     $$X_g = \frac{\partial g}{\partial p}\frac{\partial}{\partial q}-\frac{\partial g}{\partial q}\frac{\partial}{\partial p}.$$
     The flow runs along the level sets, so $g$ is automatically conserved. Another function $f$ varies at rate $X_g(f)=\{f,g\}$: it is zero if the level sets of $f$ and $g$ coincide, large if they cross at right angles and are closely spaced.
 
-    $g=p$: $\{f,p\}=\partial f/\partial q$, momentum generates translations. $g=L_z$: generates rotations about $z$. $g=H$: generates time evolution, $\dot f=\{f,H\}$.
+    $g=p$: $\{f,p\}=\partial f/\partial q$, momentum generates translations.
+
+    $g=L_z$: generates rotations about $z$.
+
+    $g=H$: generates time evolution, $\dot f=\{f,H\}$.
   structures: |
     The "rotation by 90°" is the symplectic form: it turns the covector $dg$ into the vector $X_g$ with $\omega(X_g,\cdot)=dg$, with no need for a metric. In one dimension $\omega=dq\wedge dp$ is the oriented area, and $\{f,g\}$ is the area of the parallelogram formed by the two gradients.
     **Watch the signs**: here $\{f,g\}=X_g(f)$, so that $\dot f=\{f,H\}$. In Geometric Anatomy Schuller uses $\{f,g\}=X_f(g)$, the opposite sign, and writes $\dot F=\{H,F\}$. The physics is the same.
@@ -521,7 +611,11 @@
   title: Poisson brackets, Lie algebras and symmetry groups
   prereq: [cm-poisson-flusso, cm-noether-sfera]
   prompt: |
-    Show that the observables form a Lie algebra and find the relation between $\{f,g\}$ and the commutator $[X_f,X_g]$. Where do the symmetry group and the left-invariant vector fields come in?
+    Consider the observables on phase space.
+
+    1. Show that they form a Lie algebra.
+    2. Find the relation between $\{f,g\}$ and the commutator $[X_f,X_g]$.
+    3. Where do the symmetry group and the left-invariant fields come in?
   answer: |
     The bracket is bilinear, antisymmetric and satisfies Jacobi. Moreover
     $$[X_f,X_g]=-X_{\{f,g\}}$$
@@ -562,22 +656,41 @@
   title: Interior product, Lie derivative and conserved densities
   prereq: [cm-liouville, cm-poisson-flusso]
   prompt: |
-    What are $\iota_X\omega$ and $\mathcal L_X$? In the $(q,p)$ plane, with $\omega=dq\wedge dp$ and $X=a\,\partial_q+b\,\partial_p$, compute $\mathcal L_X\omega$ with Cartan's formula. Then: which densities on phase space are conserved?
+    In the $(q,p)$ plane take
+    $$\omega=dq\wedge dp,\qquad X=a\,\partial_q+b\,\partial_p$$
+
+    1. What are $\iota_X\omega$ and $\mathcal L_X$?
+    2. Compute $\mathcal L_X\omega$ with Cartan's formula.
+    3. Which densities on phase space are conserved?
   answer: |
     $\iota_X\omega=\omega(X,\cdot)$: it fills the first slot of the form with $X$ and lowers the degree by one. $\mathcal L_XT=\frac{d}{ds}\Phi_s^*T\big|_{s=0}$: how much $T$ changes when dragged along the flow of $X$.
     $$\mathcal L_X\omega=(\partial_qa+\partial_pb)\,dq\wedge dp=(\nabla\cdot X)\,\omega.$$
-    For a Hamiltonian flow it is zero. **Along trajectories** every density is conserved, $\frac{d\rho}{dt}=\partial_t\rho+\{\rho,H\}=0$. It is **stationary**, i.e. constant in time at every fixed point of space, only if $\{\rho,H\}=0$: for example $\rho=f(H)$, such as the canonical $e^{-\beta H}/Z$ and the microcanonical $\delta(H-E)$.
+
+    For a Hamiltonian flow it is zero. **Along trajectories** every density is conserved, $\frac{d\rho}{dt}=\partial_t\rho+\{\rho,H\}=0$.
+
+    It is **stationary**, i.e. constant in time at every fixed point of space, only if $\{\rho,H\}=0$: for example $\rho=f(H)$, such as the canonical $e^{-\beta H}/Z$ and the microcanonical $\delta(H-E)$.
   solutions:
     - label: Cartan's formula in the plane
       steps: |
         $\iota_X(dq\wedge dp)=dq(X)\,dp-dp(X)\,dq=a\,dp-b\,dq$. Then $d(a\,dp-b\,dq)=\partial_qa\,dq\wedge dp-\partial_pb\,dp\wedge dq=(\partial_qa+\partial_pb)\,dq\wedge dp$. The other term, $\iota_Xd\omega$, is zero.
+
         With $a=\partial_pH$ and $b=-\partial_qH$ the divergence vanishes.
+
         Cases to remember: $\mathcal L_Xf=X(f)$ on functions, $\mathcal L_XY=[X,Y]$ on vector fields.
   structures: |
     Only the smooth structure: neither $\iota_X$ nor $\mathcal L_X$ uses a metric or a connection. Difference from the covariant derivative: $\nabla_X$ at a point depends only on the value of $X$ there, $\mathcal L_X$ also on the derivatives of $X$, because it needs the whole flow.
   applications: |
     The same identity, "divergence = rate of change of volume", in different fields:
-    **Fluids**: incompressible means $\nabla\cdot v=0$. **Optics**: the étendue of a beam cannot be reduced, so no lens concentrates light beyond the radiance of the source. **Plasmas and galaxies**: without collisions $\rho$ follows the Vlasov equation. **Machine learning**: in continuous normalizing flows $\frac{d}{dt}\ln\rho=-\nabla\cdot v$ along trajectories, which is how the likelihood is computed. **Relativity**: $\mathcal L_Kg=0$ defines a symmetry of the metric.
+
+    **Fluids**: incompressible means $\nabla\cdot v=0$.
+
+    **Optics**: the étendue of a beam cannot be reduced, so no lens concentrates light beyond the radiance of the source.
+
+    **Plasmas and galaxies**: without collisions $\rho$ follows the Vlasov equation.
+
+    **Machine learning**: in continuous normalizing flows $\frac{d}{dt}\ln\rho=-\nabla\cdot v$ along trajectories, which is how the likelihood is computed.
+
+    **Relativity**: $\mathcal L_Kg=0$ defines a symmetry of the metric.
   source: Schuller, Gravity and Light, ch. 11 (Lie derivative); Geometric Anatomy, ch. 28
   connections:
     - field: Statistical mechanics
@@ -589,7 +702,12 @@
   title: What does $\partial^2L/\partial\dot q^2>0$ mean, and which formulation is more fundamental?
   prereq: [cm-legendre-geometria]
   prompt: |
-    Is the condition $\frac{\partial^2L}{\partial\dot q^i\partial\dot q^j}>0$ needed for the Legendre transform or for stability? What happens if the matrix is singular? Between $L$ and $H$, is one more fundamental?
+    Consider the condition
+    $$\frac{\partial^2L}{\partial\dot q^i\partial\dot q^j}>0$$
+
+    1. Is it needed for the Legendre transform or for stability?
+    2. What happens if the matrix is singular?
+    3. Is one of $L$ and $H$ more fundamental?
   answer: |
     They are two different requirements. To **solve for** $\dot q(q,p)$, at least locally, it is enough that the matrix is invertible, even with negative signs. **Positivity** says that the kinetic term is positive: with $V$ bounded below, $H=\frac12p^TM^{-1}p+V$ is too, and the system is stable.
     If the matrix is **singular**, the momenta are not independent: there are constraints $\phi(q,p)=0$. This is the case of gauge theories.
@@ -617,15 +735,28 @@
   title: Pendulum on a free cart
   prereq: [cm-ciclica, cm-piccole-osc]
   prompt: |
-    A cart of mass $M$ slides without friction on a horizontal rail (coordinate $x$). A pendulum of mass $m$ and length $\ell$ hangs from it (angle $\theta$ from the vertical). Write $L$, find the conserved quantity and the frequency of small oscillations.
+    A cart of mass $M$ slides without friction on a horizontal rail (coordinate $x$). A pendulum of mass $m$ and length $\ell$ hangs from it (angle $\theta$ from the vertical).
+
+    1. Write $L$.
+    2. Find the conserved quantity.
+    3. Find the frequency of small oscillations.
+  figure: |-
+    The cart with the pendulum and the two coordinates.
   answer: |
     $$L=\tfrac12(M+m)\dot x^2+\tfrac12m\ell^2\dot\theta^2+m\ell\,\dot x\dot\theta\cos\theta+mg\ell\cos\theta.$$
-    $x$ is cyclic: $P=(M+m)\dot x+m\ell\,\dot\theta\cos\theta$ is conserved. Frequency: $\omega^2=\dfrac g\ell\,\dfrac{M+m}{M}$.
+    $x$ is cyclic, so the conserved quantity is
+    $$P=(M+m)\dot x+m\ell\,\dot\theta\cos\theta.$$
+    Frequency:
+    $$\omega^2=\dfrac g\ell\,\dfrac{M+m}{M}.$$
   solutions:
     - label: Steps
       steps: |
         The mass is at $(x+\ell\sin\theta,\,-\ell\cos\theta)$, so $v^2=\dot x^2+2\ell\dot x\dot\theta\cos\theta+\ell^2\dot\theta^2$.
-        In the frame with $P=0$ and small $\theta$: $\dot x=-\frac{m\ell}{M+m}\dot\theta$. The linearized equation for $\theta$ is $m\ell^2\ddot\theta+m\ell\ddot x+mg\ell\theta=0$, that is $\ell\,\frac{M}{M+m}\ddot\theta+g\theta=0$.
+        In the frame with $P=0$ and small $\theta$: $\dot x=-\frac{m\ell}{M+m}\dot\theta$.
+
+        The linearized equation for $\theta$ is
+        $$m\ell^2\ddot\theta+m\ell\ddot x+mg\ell\theta=0,$$
+        that is $\ell\,\frac{M}{M+m}\ddot\theta+g\theta=0$.
         **Check of the limits**: as $M\to\infty$ one recovers $g/\ell$; as $M\to0$ the frequency diverges, because the cart offers no inertia.
   applications: |
     It is the model of an overhead crane carrying a load and, with the pendulum inverted, of the basic control problem (segway, rockets).
@@ -635,15 +766,22 @@
   kind: esercizio
   title: Hamiltonian of a relativistic particle
   prereq: [cm-legendre-geometria]
-  prompt: Compute $H(p)$ for $L=-mc^2\sqrt{1-v^2/c^2}$, following the three steps of the Legendre transform.
+  prompt: |
+    A relativistic particle has Lagrangian
+    $$L=-mc^2\sqrt{1-v^2/c^2}$$
+    Compute $H(p)$ following the three steps of the Legendre transform.
   answer: |
     $$H(p)=\sqrt{p^2c^2+m^2c^4}.$$
   solutions:
     - label: Three steps
       steps: |
         **Slope**: $p=\frac{mv}{\sqrt{1-v^2/c^2}}=\gamma mv$.
-        **Inversion**: $p^2(1-v^2/c^2)=m^2v^2$, so $v=\frac{pc^2}{\sqrt{p^2c^2+m^2c^4}}$ and $\gamma=\frac{\sqrt{p^2c^2+m^2c^4}}{mc^2}$.
-        **Definition**: $H=pv-L=\gamma mv^2+\frac{mc^2}{\gamma}=\gamma mc^2$, that is $\sqrt{p^2c^2+m^2c^4}$.
+        **Inversion**: $p^2(1-v^2/c^2)=m^2v^2$, so
+        $$v=\frac{pc^2}{\sqrt{p^2c^2+m^2c^4}}$$
+        and $\gamma=\frac{\sqrt{p^2c^2+m^2c^4}}{mc^2}$.
+        **Definition**:
+        $$H=pv-L=\gamma mv^2+\frac{mc^2}{\gamma}=\gamma mc^2,$$
+        that is $\sqrt{p^2c^2+m^2c^4}$.
         **Check**: for $p\ll mc$, $H\approx mc^2+\frac{p^2}{2m}$; and $\partial H/\partial p=v$, as it must be.
   applications: |
     With $\mathbf p\to\mathbf p-q\mathbf A$ it is the Hamiltonian used to design particle accelerators.
@@ -654,7 +792,12 @@
   title: Legendre with time dependence (damped oscillator)
   prereq: [cm-legendre-geometria]
   prompt: |
-    Given $L=e^{\gamma t}\big(\frac12m\dot x^2-\frac12kx^2\big)$, find the equation of motion and $H(x,p,t)$. Check that $\big(\frac{\partial H}{\partial t}\big)_{x,p}=-\big(\frac{\partial L}{\partial t}\big)_{x,\dot x}$. Is $H$ the energy?
+    A damped oscillator has Lagrangian
+    $$L=e^{\gamma t}\big(\frac12m\dot x^2-\frac12kx^2\big)$$
+
+    1. Find the equation of motion and $H(x,p,t)$.
+    2. Check that $\big(\frac{\partial H}{\partial t}\big)_{x,p}=-\big(\frac{\partial L}{\partial t}\big)_{x,\dot x}$.
+    3. Is $H$ the energy?
   answer: |
     Motion: $\ddot x+\gamma\dot x+\frac km x=0$. With $p=e^{\gamma t}m\dot x$:
     $$H=e^{-\gamma t}\frac{p^2}{2m}+e^{\gamma t}\frac12kx^2.$$
@@ -675,7 +818,13 @@
   title: Convex envelope of a double well
   prereq: [cm-legendre-fenchel]
   prompt: |
-    For $f(v)=(v^2-1)^2$ find $f^{**}(v)$, without computing $f^*$ explicitly. How does $f^*(p)$ behave near $p=0$?
+    Consider the double well
+    $$f(v)=(v^2-1)^2$$
+
+    1. Find $f^{**}(v)$, without computing $f^*$ explicitly.
+    2. How does $f^*(p)$ behave near $p=0$?
+  figure_answer: |-
+    On the interval $|v|\le1$ the common tangent (dashed) replaces the function.
   answer: |
     $f^{**}(v)=0$ for $|v|\le1$ and $f^{**}=f$ for $|v|\ge1$. Near $p=0$, $f^*(p)\approx|p|$: it has a kink, with derivatives $\pm1$.
   solutions:
@@ -692,7 +841,11 @@
   title: How rare is a coin that gives 70% heads?
   prereq: [cm-legendre-gd]
   prompt: |
-    For $n$ tosses of a fair coin compute the rate function $I(a)$ of the fraction of heads, and estimate $P(A_n\ge0.7)$ for $n=100$. Compare the exponent with the Gaussian one.
+    Toss a fair coin $n$ times and look at the fraction of heads $A_n$.
+
+    1. Compute the rate function $I(a)$.
+    2. Estimate $P(A_n\ge0.7)$ for $n=100$.
+    3. Compare the exponent with the Gaussian one.
   answer: |
     $$I(a)=\ln2+a\ln a+(1-a)\ln(1-a).$$
     $I(0.7)\approx0.0823$, so $e^{-nI}\approx2.7\cdot10^{-4}$. The exact value is $3.9\cdot10^{-5}$: the exponent is right, the prefactor is missing. The Gaussian exponent is $\frac{(0.2)^2}{2\cdot0.25}=0.08$.
@@ -710,16 +863,21 @@
   title: Computations with Poisson brackets
   prereq: [cm-poisson-flusso]
   prompt: |
-    Using only $\{q_i,p_j\}=\delta_{ij}$, antisymmetry and the Leibniz rule: compute $\{L_x,L_y\}$, $\{L_z,x\}$ and $\{L_z,\mathbf p^2\}$. Then: is $L_z$ conserved for $H=\frac{\mathbf p^2}{2m}+V(\sqrt{x^2+y^2},z)$?
+    Use only antisymmetry, the Leibniz rule and
+    $$\{q_i,p_j\}=\delta_{ij}$$
+
+    1. Compute $\{L_x,L_y\}$, $\{L_z,x\}$ and $\{L_z,\mathbf p^2\}$.
+    2. Is $L_z$ conserved for $H=\frac{\mathbf p^2}{2m}+V(\sqrt{x^2+y^2},z)$?
   answer: |
     $\{L_x,L_y\}=L_z$, $\{L_z,x\}=y$, $\{L_z,\mathbf p^2\}=0$. Yes, $L_z$ is conserved.
   solutions:
     - label: Steps
       steps: |
         $L_x=yp_z-zp_y$, $L_y=zp_x-xp_z$, $L_z=xp_y-yp_x$.
-        $\{L_x,L_y\}=\{yp_z,zp_x\}+\{zp_y,xp_z\}=y\{p_z,z\}p_x+p_y\{z,p_z\}x=-yp_x+xp_y=L_z$. The other two terms contain no conjugate pairs.
+        $$\{L_x,L_y\}=\{yp_z,zp_x\}+\{zp_y,xp_z\}=y\{p_z,z\}p_x+p_y\{z,p_z\}x=-yp_x+xp_y=L_z.$$
+        The other two terms contain no conjugate pairs.
         $\{L_z,x\}=\{-yp_x,x\}=-y\{p_x,x\}=y$.
-        $\{L_z,\mathbf p^2\}=\{xp_y,p_x^2\}-\{yp_x,p_y^2\}=2p_xp_y-2p_yp_x=0$.
+        $$\{L_z,\mathbf p^2\}=\{xp_y,p_x^2\}-\{yp_x,p_y^2\}=2p_xp_y-2p_yp_x=0.$$
         For the potential: $\{L_z,V\}=-x\partial_yV+y\partial_xV=0$ if $V$ depends on $x,y$ only through $\sqrt{x^2+y^2}$.
   applications: |
     The same computations, with $i\hbar$ in front, are the algebra of commutators in quantum mechanics: learned here, they are reused identically.
@@ -730,14 +888,23 @@
   title: Two masses and three springs
   prereq: [cm-piccole-osc]
   prompt: |
-    Two equal masses $m$ on a line are tied to the walls by springs of constant $k$ and to each other by a spring $k'$. Find the frequencies and normal modes. What happens if $k'\ll k$ and initially only the first mass moves?
+    Two equal masses $m$ on a line are tied to the walls by springs of constant $k$ and to each other by a spring $k'$.
+
+    1. Find the frequencies and normal modes.
+    2. What happens if $k'\ll k$ and initially only the first mass moves?
+  figure: |-
+    The two masses, with displacements $x_1$, $x_2$ from equilibrium.
   answer: |
     Symmetric mode $(1,1)$: $\omega_+^2=k/m$. Antisymmetric mode $(1,-1)$: $\omega_-^2=(k+2k')/m$.
     For $k'\ll k$ there are beats: the energy passes entirely to the second mass after a time $\pi/(\omega_--\omega_+)$.
   solutions:
     - label: Matrix $V$
       steps: |
-        $V=\begin{pmatrix}k+k'&-k'\\-k'&k+k'\end{pmatrix}$, $T=m\,\mathbb 1$. Exchanging the two masses is a symmetry, so the eigenvectors are $(1,\pm1)$ without computing the determinant; the eigenvalues are $k$ and $k+2k'$.
-        With $x_1(0)=A$ and everything else zero: $x_1=\frac A2(\cos\omega_+t+\cos\omega_-t)$, $x_2=\frac A2(\cos\omega_+t-\cos\omega_-t)$. The envelope of $x_1$ is $\cos\frac{(\omega_--\omega_+)t}{2}$, which vanishes for $(\omega_--\omega_+)t=\pi$.
+        $$V=\begin{pmatrix}k+k'&-k'\\-k'&k+k'\end{pmatrix},$$
+        $T=m\,\mathbb 1$. Exchanging the two masses is a symmetry, so the eigenvectors are $(1,\pm1)$ without computing the determinant; the eigenvalues are $k$ and $k+2k'$.
+        With $x_1(0)=A$ and everything else zero:
+        $$x_1=\frac A2(\cos\omega_+t+\cos\omega_-t),$$
+        $$x_2=\frac A2(\cos\omega_+t-\cos\omega_-t).$$
+        The envelope of $x_1$ is $\cos\frac{(\omega_--\omega_+)t}{2}$, which vanishes for $(\omega_--\omega_+)t=\pi$.
   applications: |
     The same method, with larger matrices, gives the vibrations of buildings and bridges and the infrared spectra of molecules; on a computer it is a generalized eigenvalue problem (`scipy.linalg.eigh(V, T)`).
