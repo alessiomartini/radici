@@ -1,0 +1,796 @@
+# Fibrati e teorie di gauge. Base: F. P. Schuller, Geometric Anatomy, cap. 19-27; Nakahara; Baez e Muniain. Schema in README.md.
+# Convenzioni: A è una 1-forma a valori nell'algebra di Lie (antihermitiana per gruppi unitari), D = d + A, F = dA + A∧A.
+# Cambio di sezione sigma' = sigma·g: A' = g^-1 A g + g^-1 dg, F' = g^-1 F g, psi' = g^-1 psi.
+# Dizionario con la convenzione dei fisici: A = -i g_c A^a T^a, con [T^a,T^b] = i f^{abc} T^c. Trasporto: U = P exp(-∫A).
+
+- id: fg-fibrato
+  field: Fibrati e teorie di gauge
+  kind: definizione
+  title: Fibrati, sezioni e funzioni di transizione
+  prereq: [dg-varieta]
+  prompt: |
+    Un campo su uno spaziotempo è "localmente una funzione", ma globalmente può non esserlo.
+
+    1. Cos'è un fibrato $\pi:E\to M$ con fibra tipica $F$, e cos'è una sua sezione?
+    2. Cosa sono le funzioni di transizione, e quale condizione soddisfano sulle triple intersezioni?
+    3. Dai un esempio di fibrato che non è un prodotto.
+  answer: |
+    Un **fibrato** è una mappa suriettiva $\pi:E\to M$ tale che ogni punto di $M$ ha un intorno $U_i$ con un diffeomorfismo $\phi_i:\pi^{-1}(U_i)\to U_i\times F$ che rispetta la proiezione (**banalizzazione locale**). Una **sezione** è una $s:M\to E$ con $\pi\circ s=\mathrm{id}_M$: sceglie un punto in ogni fibra.
+
+    Sulle intersezioni le due banalizzazioni differiscono per una **funzione di transizione** $t_{ij}:U_i\cap U_j\to G$, con $G$ un gruppo che agisce su $F$:
+    $$\phi_i\circ\phi_j^{-1}(x,f)=(x,\,t_{ij}(x)\,f).$$
+
+    Devono valere $t_{ii}=1$ e la **condizione di cociclo**
+    $$t_{ij}\,t_{jk}=t_{ik}\quad\text{su }U_i\cap U_j\cap U_k.$$
+
+    Il nastro di Möbius è un fibrato su $S^1$ con fibra un intervallo, diverso dal cilindro $S^1\times[-1,1]$.
+  figure_answer: Cilindro e nastro di Möbius. Le fibre sono i segmenti; nel Möbius dopo un giro il verso della fibra è rovesciato.
+  solutions:
+    - label: Ricostruire il fibrato dalle transizioni
+      steps: |
+        Dati un ricoprimento $U_i$ e funzioni $t_{ij}$ con il cociclo, si prende l'unione disgiunta dei pezzi $U_i\times F$ e si identifica $(x,f)_j$ con $(x,t_{ij}(x)f)_i$. Il cociclo è esattamente ciò che rende questa una relazione di equivalenza.
+
+        Due sistemi di transizioni danno fibrati isomorfi se $t'_{ij}=h_i^{-1}t_{ij}h_j$ con $h_i:U_i\to G$: è un cambio di banalizzazione.
+
+        **Möbius**: copri $S^1$ con due archi, che si intersecano in due pezzi. Scegli $t=1$ su un pezzo e $t=-1$ sull'altro. Il segno non si può togliere con $h_i$ continue a valori in $\{\pm1\}$: ogni $h_i$ è costante sul suo arco.
+    - label: Sezioni in pratica
+      steps: |
+        Una sezione è una famiglia di funzioni $s_i:U_i\to F$ con
+        $$s_i=t_{ij}\,s_j.$$
+
+        Nel Möbius (fibra $\mathbb R$) una sezione è una funzione **antiperiodica**, $s(\theta+2\pi)=-s(\theta)$: se è continua si annulla almeno una volta.
+  structures: |
+    Serve la struttura liscia di $M$ e di $F$ e un gruppo $G$ (il **gruppo di struttura**). Un fibrato vettoriale ha fibra spazio vettoriale e $t_{ij}$ lineari: ha sempre la sezione nulla. Un fibrato generico può non avere nessuna sezione globale.
+  applications: |
+    Quando una grandezza è definita solo a meno di una scelta locale (base, fase, segno), l'oggetto giusto è una sezione. Ricetta: copri $M$ con carte, scrivi le regole di incollamento, controlla il cociclo. Per esempio le funzioni di Bloch di una banda sul toro dei quasi-impulsi formano un fibrato, che può non avere una base globale liscia (isolanti di Chern).
+  source: Schuller, Geometric Anatomy, cap. 6 e 19; Nakahara, cap. 9
+  connections:
+    - field: Geometria differenziale
+      note: Il fibrato tangente ha come funzioni di transizione le jacobiane dei cambi di carta (carta dg-vettore).
+
+
+- id: fg-principale
+  field: Fibrati e teorie di gauge
+  kind: teorema
+  title: Fibrati principali e sezioni globali
+  prereq: [fg-fibrato, gr-azione, gr-quoziente]
+  prompt: |
+    1. Cos'è un $G$-fibrato principale $\pi:P\to M$? Perché il fibrato dei riferimenti ne è un esempio?
+    2. Dimostra che $P$ è banale se e solo se ha una sezione globale.
+    3. Il fibrato dei riferimenti di $S^2$ è banale?
+  answer: |
+    È un fibrato con un'azione **destra** di $G$ su $P$, **libera**, le cui orbite sono esattamente le fibre, con banalizzazioni locali equivarianti. Ogni fibra è una copia di $G$ **senza un'identità privilegiata**.
+
+    Il **fibrato dei riferimenti** $LM$ ha per punti le basi $(e_1,\dots,e_d)$ di $T_xM$, con $G=GL(d,\mathbb R)$ che agisce per $(e\cdot g)_b=e_a\,g^a{}_b$: due basi differiscono per una sola matrice.
+
+    **Teorema**: $P\cong M\times G$ se e solo se esiste una sezione liscia $\sigma:M\to P$.
+
+    $LS^2$ **non** è banale: una sezione darebbe due campi vettoriali mai nulli su $S^2$, impossibili (teorema della palla pelosa).
+  solutions:
+    - label: Dalla sezione alla banalizzazione
+      steps: |
+        Se $P=M\times G$, $\sigma(x)=(x,1)$ è una sezione.
+
+        Viceversa sia $\sigma$ data. Per ogni $p$ i punti $p$ e $\sigma(\pi(p))$ stanno nella stessa fibra: esiste **un solo** $h(p)\in G$ con
+        $$p=\sigma(\pi(p))\cdot h(p),$$
+        perché l'azione è libera e transitiva sulle fibre.
+
+        Da $p\cdot g=\sigma(\pi(p))\cdot(h(p)g)$ segue $h(pg)=h(p)g$. Quindi $p\mapsto(\pi(p),h(p))$ è un isomorfismo equivariante, con inversa $(x,g)\mapsto\sigma(x)\cdot g$.
+    - label: Cambiare sezione
+      steps: |
+        Due sezioni locali sono legate da un'unica $g:U\cap U'\to G$:
+        $$\sigma'(x)=\sigma(x)\cdot g(x).$$
+
+        Questa è la **trasformazione di gauge**. Con un punto $p=\sigma h=\sigma'h'$ le coordinate di fibra si trasformano da sinistra, $h=g\,h'$.
+  structures: |
+    Contrasto con i fibrati vettoriali: lì la sezione nulla esiste sempre, qui una sola sezione globale banalizza tutto. "Fissare il gauge" globalmente vuol dire trovare una sezione, e se il fibrato non è banale non si può.
+  applications: |
+    Un potenziale $A$ definito ovunque esiste solo se si ha una sezione globale: su $S^2$ attorno a un monopolo servono due carte (carta fg-ex-monopolo). Lo stesso ostacolo compare nelle teorie non abeliane come **ambiguità di Gribov**: il gauge di Coulomb non sceglie una sola configurazione per orbita.
+  source: Schuller, Geometric Anatomy, cap. 19; Nakahara, cap. 9
+  connections:
+    - field: Gruppi, algebre di Lie, rappresentazioni
+      note: |
+        $G\to G/H$ è un $H$-fibrato principale; per esempio $SU(2)\to S^2$ con fibra $U(1)$ (fibrato di Hopf).
+
+
+- id: fg-associato
+  field: Fibrati e teorie di gauge
+  kind: teorema
+  title: Fibrati associati e campi di materia
+  prereq: [fg-principale, gr-rappresentazione]
+  prompt: |
+    Dati un $G$-fibrato principale $P\to M$ e una rappresentazione $\rho:G\to GL(V)$:
+
+    1. Costruisci il fibrato associato $P\times_\rho V$. Che fibrato si ottiene da $LM$ con $V=\mathbb R^d$?
+    2. Dimostra che le sue sezioni sono le funzioni equivarianti su $P$.
+    3. Perché i campi di materia sono sezioni e non funzioni?
+  answer: |
+    $P\times_\rho V$ è il quoziente di $P\times V$ per $(p,v)\sim(p\cdot g,\rho(g)^{-1}v)$. La fibra è $V$, le transizioni sono $\rho(g_{ij})$. Da $LM$ e $V=\mathbb R^d$ si ottiene $TM$: la coppia (base, componenti) è il vettore $e_av^a$.
+
+    **Teorema**: sezioni di $P\times_\rho V$ e funzioni $\Phi:P\to V$ **equivarianti** sono in biiezione,
+    $$\Phi(p\cdot g)=\rho(g)^{-1}\Phi(p).$$
+
+    In una sezione locale $\sigma$ il campo è $\psi=\Phi\circ\sigma:U\to V$, e con $\sigma'=\sigma\cdot g$ diventa
+    $$\psi'=\rho(g)^{-1}\psi.$$
+
+    Un campo di materia carico non ha una fase (o base interna) assoluta: ciò che è definito è la classe $[p,v]$, quindi la sezione.
+  solutions:
+    - label: La biiezione
+      steps: |
+        Data $\Phi$, si pone $s(x)=[p,\Phi(p)]$ con $p$ qualunque nella fibra su $x$. Non dipende da $p$:
+        $$[pg,\Phi(pg)]=[pg,\rho(g)^{-1}\Phi(p)]=[p,\Phi(p)].$$
+
+        Data $s$, per ogni $p$ c'è un solo $v$ con $s(\pi(p))=[p,v]$, perché l'azione è libera; si pone $\Phi(p)=v$. Le due costruzioni sono inverse.
+    - label: Il caso dei vettori
+      steps: |
+        $\Phi(e)$ sono le componenti del vettore nella base $e$. Cambiando base $e\to e\cdot g$ diventano $g^{-1}v$: l'equivarianza è la solita legge "un vettore è ciò le cui componenti si trasformano così" (carta al-tensori).
+  structures: |
+    Scegliendo $\rho$ si scelgono i tipi di campo: rappresentazione duale per i covettori, prodotto tensoriale per i tensori, $\det(g)^w$ per le densità. La rappresentazione aggiunta dà il fibrato $\mathrm{ad}\,P$, dove vivono $F$ e le differenze di connessioni.
+  applications: |
+    Ricetta per costruire un modello di gauge: scegli $G$ (il gruppo), poi per ogni campo una rappresentazione. Nel modello standard un doppietto di quark sinistri sta nella $(3,2)$ di $SU(3)\times SU(2)$ con ipercarica $1/6$. Gli invarianti della rappresentazione dicono quali termini di massa e di accoppiamento sono permessi.
+  source: Schuller, Geometric Anatomy, cap. 20 e 25
+  connections:
+    - field: Meccanica quantistica
+      note: La funzione d'onda di una particella carica è una sezione di un fibrato in rette complesse, non una funzione; la si scrive come funzione solo dopo aver scelto il gauge.
+
+
+- id: fg-connessione
+  field: Fibrati e teorie di gauge
+  kind: definizione
+  title: Connessione di Ehresmann e 1-forma di connessione
+  prereq: [fg-principale, gr-algebra, dg-forme]
+  prompt: |
+    Su un fibrato principale $P$ non si sa, da soli, confrontare punti di fibre diverse.
+
+    1. Cosa sono il sottospazio verticale e una connessione di Ehresmann?
+    2. Quali proprietà ha la 1-forma di connessione $\omega$, e perché equivale alla connessione?
+  answer: |
+    Il **verticale** $V_p=\ker\pi_*$ è tangente alla fibra. Per $\xi\in\mathfrak g$ il campo $X^\xi_p=\frac{d}{dt}\big|_0\,p\cdot e^{t\xi}$ dà un isomorfismo $\mathfrak g\cong V_p$: è canonico.
+
+    Una **connessione** è la scelta, liscia, di un complemento **orizzontale** $H_p$ tale che
+    $$T_pP=V_p\oplus H_p,\qquad (R_g)_*H_p=H_{p\cdot g}.$$
+
+    La **1-forma** $\omega\in\Omega^1(P,\mathfrak g)$ è la proiezione sul verticale, letta in $\mathfrak g$:
+    $$\omega(X^\xi)=\xi,\qquad R_g^*\omega=g^{-1}\omega\,g.$$
+
+    Allora $H_p=\ker\omega_p$. Una $\omega$ con queste due proprietà definisce una connessione, e viceversa.
+  figure_answer: |
+    Il sollevamento orizzontale di un cammino chiuso $\gamma$ in $M$ si muove in $P$ restando tangente agli $H_p$; in generale non si chiude, e lo scarto nella fibra è l'olonomia.
+  solutions:
+    - label: Le due proprietà
+      steps: |
+        $\omega_p(X)$ è il $\xi$ con $X^\xi_p$ uguale alla parte verticale di $X$, quindi $\omega(X^\xi)=\xi$ e $\ker\omega=H$.
+
+        Per un campo verticale: $(R_g)_*X^\xi_p$ è la derivata di $p\,e^{t\xi}g=pg\,(g^{-1}e^{t\xi}g)$, cioè $X^{g^{-1}\xi g}_{pg}$. Per un vettore orizzontale $(R_g)_*$ resta orizzontale, per l'invarianza di $H$. Sommando i due casi si ha $R_g^*\omega=g^{-1}\omega g$.
+
+        Viceversa, data $\omega$, $H=\ker\omega$ ha la dimensione giusta perché $\omega$ è suriettiva su $\mathfrak g$, e l'equivarianza di $\omega$ dà l'invarianza di $H$.
+  structures: |
+    La connessione è un dato **in più** rispetto al fibrato. Lo spazio delle connessioni è affine: la differenza $\omega-\omega'$ si annulla sui verticali ed è una 1-forma su $M$ a valori in $\mathrm{ad}\,P$. Non esiste una connessione "zero" senza aver scelto una banalizzazione.
+  applications: |
+    È il modo di dire "muoversi senza cambiare la parte interna". Il caso del gatto che cade: lo spazio delle forme è $M$, l'orientazione è la fibra $SO(3)$, e la connessione è "momento angolare totale nullo"; un ciclo di forme produce una rotazione netta.
+  source: Schuller, Geometric Anatomy, cap. 21; Nakahara, cap. 10
+  connections:
+    - field: Equazioni differenziali
+      note: Gli $H_p$ sono una distribuzione; si integrano in foglie orizzontali solo se è chiusa rispetto al commutatore (teorema di integrabilità di Frobenius, carta dg-commutatore), cioè se la curvatura è nulla.
+
+
+- id: fg-potenziale
+  field: Fibrati e teorie di gauge
+  kind: derivazione
+  title: Potenziale di gauge e sua legge di trasformazione
+  prereq: [fg-connessione]
+  prompt: |
+    Scegli una sezione locale $\sigma:U\to P$ e definisci il potenziale (campo di Yang-Mills) $A=\sigma^*\omega$. Per un'altra sezione $\sigma'=\sigma\cdot g$, con $g:U\to G$:
+
+    1. Ricava $A'$ in funzione di $A$ e $g$ (gruppo di matrici).
+    2. Specializza a $U(1)$ con $g=e^{i\alpha}$.
+    3. Traduci nella convenzione dei fisici $A_\mu=-ig_c\,A^a_\mu T^a$ con la trasformazione $\psi\to V\psi$.
+  answer: |
+    $$A'=g^{-1}A\,g+g^{-1}dg.$$
+
+    Per $U(1)$, con $g=e^{i\alpha}$: $A'=A+i\,d\alpha$ e $\psi'=e^{-i\alpha}\psi$.
+
+    Il primo termine è l'azione aggiunta, il secondo (forma di Maurer-Cartan tirata indietro) non dipende da $A$: **$A$ non è un tensore**.
+
+    I fisici scrivono $\psi'=V\psi$ con $V=g^{-1}$:
+    $$A'=V A V^{-1}-(dV)\,V^{-1}.$$
+
+    Con $A_\mu=-ig_c\,\mathsf A_\mu$, dove $\mathsf A_\mu=A^a_\mu T^a$:
+    $$\mathsf A'_\mu=V\mathsf A_\mu V^{-1}-\frac{i}{g_c}(\partial_\mu V)V^{-1}.$$
+
+    Qui $g_c$ è la costante di accoppiamento; $g$ è l'elemento del gruppo.
+  solutions:
+    - label: Derivare la sezione trasformata
+      steps: |
+        Sia $v=\dot x(0)$. Deriva $\sigma'(x(t))=\sigma(x(t))\cdot g(x(t))$ con la regola di Leibniz:
+        $$\sigma'_*v=(R_g)_*\,\sigma_*v+X^{g^{-1}dg(v)}.$$
+
+        Il secondo pezzo è verticale: viene dalla variazione di $g$ lungo la fibra, $g(x(t))=g\,(1+t\,g^{-1}dg(v)+\dots)$.
+
+        Applica $\omega$, usando le due proprietà: $\omega((R_g)_*\sigma_*v)=g^{-1}A(v)\,g$ e $\omega(X^\xi)=\xi$.
+    - label: Dalla covarianza di D
+      steps: |
+        Chiedi che $D\psi=d\psi+A\psi$ si trasformi come $\psi$, cioè $D'(g^{-1}\psi)=g^{-1}D\psi$ per ogni $\psi$.
+
+        Con $d(g^{-1})=-g^{-1}dg\,g^{-1}$ il primo membro è
+        $$-g^{-1}dg\,g^{-1}\psi+g^{-1}d\psi+A'g^{-1}\psi.$$
+
+        Uguagliando a $g^{-1}(d\psi+A\psi)$ si ricava $A'g^{-1}=g^{-1}A+g^{-1}dg\,g^{-1}$, la stessa legge.
+  structures: |
+    $\omega$ è globale su $P$; $A$ esiste solo dove esiste $\sigma$. Sulle intersezioni le $A_i$ sono incollate da questa legge con $g=g_{ij}$. Sapere tutte le $A_i$ e le $g_{ij}$ equivale a sapere fibrato e connessione.
+
+    Carica elettrica $q$: la parte spaziale è $A=-\tfrac{iq}{\hbar}\,\mathbf A_{em}\cdot d\mathbf x$, con $\mathbf A_{em}$ il potenziale vettore. In segnatura $(+,-,-,-)$ $A^{em}_\mu dx^\mu$ contiene $-\mathbf A_{em}\cdot d\mathbf x$, quindi la stessa connessione si scrive $A=+\tfrac{iq}{\hbar}A^{em}_\mu dx^\mu$.
+  applications: |
+    Prima di confrontare risultati di libri diversi, controlla tre cose: il segno in $D$, se $\psi$ va in $V\psi$ o $V^{-1}\psi$, e se i generatori sono hermitiani. Test rapido: $D'\psi'$ deve essere uguale a $V D\psi$.
+  source: Schuller, Geometric Anatomy, cap. 22; Baez e Muniain, parte II
+  connections:
+    - field: Geometria differenziale
+      note: Per $LM$ questa è la legge non tensoriale dei simboli di Christoffel (carta fg-ex-levi-civita).
+
+
+- id: fg-curvatura
+  field: Fibrati e teorie di gauge
+  kind: derivazione
+  title: Curvatura, equazione di struttura e identità di Bianchi
+  prereq: [fg-potenziale, dg-d2]
+  prompt: |
+    La curvatura di una connessione è $\Omega(X,Y)=d\omega(X_H,Y_H)$, dove $X_H$ è la parte orizzontale di $X$.
+
+    1. Dimostra l'equazione di struttura $\Omega=d\omega+\omega\wedge\omega$, con $(\omega\wedge\omega)(X,Y)=[\omega(X),\omega(Y)]$.
+    2. Scrivi $F=\sigma^*\Omega$ in componenti e la sua legge sotto $\sigma\to\sigma\cdot g$.
+    3. Ricava l'identità di Bianchi. Cosa misura $\Omega$ geometricamente?
+  answer: |
+    $$F=dA+A\wedge A,\qquad F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu+[A_\mu,A_\nu],$$
+    $$F'=g^{-1}F\,g.$$
+
+    **Bianchi**:
+    $$dF+A\wedge F-F\wedge A=0,\qquad D_{[\lambda}F_{\mu\nu]}=0.$$
+
+    Per $X,Y$ orizzontali $\Omega(X,Y)=-\omega([X,Y])$: la curvatura è la parte **verticale** del commutatore, cioè ciò che impedisce di integrare gli orizzontali. Per $G$ abeliano $F=dA$ è invariante e Bianchi è $dF=0$.
+  solutions:
+    - label: Equazione di struttura, tre casi
+      steps: |
+        Basta verificare su coppie di vettori verticali o orizzontali, usando $d\omega(X,Y)=X\omega(Y)-Y\omega(X)-\omega([X,Y])$.
+
+        **Orizzontali**: $\omega$ si annulla, resta $d\omega(X,Y)$, che è la definizione.
+
+        **Verticali**, $X^\xi$ e $X^\eta$: $\Omega=0$. A destra $d\omega=-\omega([X^\xi,X^\eta])=-[\xi,\eta]$, e $[\omega,\omega]=[\xi,\eta]$: si cancellano.
+
+        **Misti**, $X^\xi$ e $Y$ orizzontale: $\Omega=0$ e $\omega(Y)=0$. $[X^\xi,Y]$ è orizzontale, perché $X^\xi$ genera le $R_g$ che conservano $H$; quindi anche $d\omega=0$.
+    - label: Covarianza di F dal commutatore
+      steps: |
+        $[D_\mu,D_\nu]\psi=F_{\mu\nu}\psi$. Poiché $D'(g^{-1}\psi)=g^{-1}D\psi$, anche il commutatore è covariante: $F'g^{-1}\psi=g^{-1}F\psi$.
+    - label: Bianchi
+      steps: |
+        $d$ di $F=dA+A\wedge A$ dà $dF=dA\wedge A-A\wedge dA$. D'altra parte $F\wedge A-A\wedge F=dA\wedge A-A\wedge dA$, perché i termini cubici si cancellano. Qui $A\wedge A$ è il prodotto di matrici di forme.
+
+        Equivale all'identità di Jacobi per $D_\lambda,D_\mu,D_\nu$.
+  structures: |
+    $\Omega$ è orizzontale ed equivariante: perciò scende a una 2-forma su $M$ a valori in $\mathrm{ad}\,P$. $A$ invece no.
+
+    $F=0$ su un aperto semplicemente connesso se e solo se $A=g^{-1}dg$ (**puro gauge**).
+  applications: |
+    Test per sapere se un potenziale complicato è fisico: calcola $F$. Se è zero e il dominio è semplicemente connesso, si può eliminare con un cambio di gauge. In un dominio con buchi no (carta fg-ex-aharonov-bohm).
+  source: Schuller, Geometric Anatomy, cap. 24; Nakahara, cap. 10
+  connections:
+    - field: Geometria differenziale
+      note: Con $G=GL(d)$ e $A=\Gamma$ si ottiene il tensore di Riemann (carta dg-curvatura).
+    - field: Elettromagnetismo
+      note: Per $U(1)$, in segnatura $(+,-,-,-)$, $F_{\mu\nu}=\tfrac{iq}{\hbar}F^{em}_{\mu\nu}$ con $F^{em}$ il tensore elettromagnetico, e Bianchi sono le due equazioni di Maxwell senza sorgenti.
+
+
+- id: fg-ex-su2
+  field: Fibrati e teorie di gauge
+  kind: esercizio
+  title: Trasformazione di gauge esplicita per SU(2)
+  prereq: [fg-curvatura]
+  prompt: |
+    Nel piano considera il potenziale di $SU(2)$ a componenti **costanti**, con $a,b,\lambda$ reali,
+    $$A_x=-\frac{ia}{2}\sigma_1,\qquad A_y=-\frac{ib}{2}\sigma_2.$$
+
+    1. Calcola $F_{xy}$.
+    2. Trasforma con $g=e^{-i\lambda x\sigma_3/2}$ e ricalcola $F'_{xy}$ direttamente da $A'$. Verifica che sia $g^{-1}F_{xy}\,g$.
+    3. Scrivi $F^a_{xy}$ nella convenzione dei fisici.
+  answer: |
+    $$F_{xy}=[A_x,A_y]=-\frac{iab}{2}\sigma_3.$$
+
+    Potenziali costanti danno un campo non nullo: è un effetto puramente **non abeliano**.
+
+    Con $c=\cos\lambda x$, $s=\sin\lambda x$:
+    $$A'_x=-\frac{ia}{2}(c\,\sigma_1-s\,\sigma_2)-\frac{i\lambda}{2}\sigma_3,\qquad A'_y=-\frac{ib}{2}(c\,\sigma_2+s\,\sigma_1).$$
+
+    Risulta $F'_{xy}=F_{xy}$, coerente con $g^{-1}\sigma_3g=\sigma_3$.
+
+    Con $A_\mu=-ig_cA^a_\mu\sigma_a/2$: $g_cA^1_x=a$, $g_cA^2_y=b$, $F^3_{xy}=g_c\,A^1_xA^2_y=ab/g_c$.
+  solutions:
+    - label: Conto completo
+      steps: |
+        $[\sigma_1,\sigma_2]=2i\sigma_3$, quindi $[A_x,A_y]=-\frac{ab}{4}\,2i\sigma_3$.
+
+        $g^{-1}\sigma_1g=c\,\sigma_1-s\,\sigma_2$ e $g^{-1}\sigma_2g=c\,\sigma_2+s\,\sigma_1$; inoltre $g^{-1}\partial_xg=-\frac{i\lambda}{2}\sigma_3$.
+
+        Derivata:
+        $$\partial_xA'_y=-\frac{ib\lambda}{2}(c\,\sigma_1-s\,\sigma_2),\qquad\partial_yA'_x=0.$$
+
+        Commutatore:
+        $$[A'_x,A'_y]=-\frac{iab}{2}\sigma_3+\frac{ib\lambda}{2}(c\,\sigma_1-s\,\sigma_2).$$
+
+        I termini in $\lambda$ si cancellano nella somma. **Controllo**: con $b=0$ si ha $F=0$ sia prima sia dopo.
+  applications: |
+    È il test da fare su ogni codice di teorie di gauge: trasforma i campi con una $g(x)$ a caso e controlla che le quantità fisiche ($\mathrm{tr}F^2$, loop di Wilson) non cambino. Campi $SU(2)$ uniformi di questo tipo si realizzano con atomi freddi e nell'accoppiamento spin-orbita dei semiconduttori (Rashba).
+
+
+- id: fg-trasporto
+  field: Fibrati e teorie di gauge
+  kind: derivazione
+  title: Trasporto parallelo, olonomia e loop di Wilson
+  prereq: [fg-potenziale, dg-connessione]
+  prompt: |
+    Un campo $\psi$ è trasportato parallelamente lungo $x(t)$, $t\in[0,1]$, se
+
+    $$\frac{d\psi}{dt}+A_\mu(x(t))\,\dot x^\mu\,\psi=0.$$
+
+    1. Risolvi per $\psi(1)=U\,\psi(0)$ con $A$ non abeliano.
+    2. Come si trasforma $U$ sotto $\psi'=g^{-1}\psi$?
+    3. Cos'è l'olonomia, e cosa è gauge invariante per un cammino chiuso?
+  answer: |
+    $$U=\mathcal P\exp\Big(-\int_\gamma A\Big),$$
+    dove $\mathcal P$ ordina i fattori con i **tempi più tardi a sinistra**. Per $U(1)$ l'ordine non conta.
+
+    $$U'=g(x(1))^{-1}\,U\,g(x(0)).$$
+
+    Per un cammino chiuso con base $x$ l'**olonomia** è $U_\gamma\in G$; tutte insieme formano il gruppo di olonomia. Si trasforma per coniugazione, quindi sono invarianti i suoi autovalori e il **loop di Wilson**
+    $$W(\gamma)=\mathrm{tr}_\rho\,\mathcal P\exp\Big(-\oint_\gamma A\Big).$$
+  solutions:
+    - label: Iterazione di Picard
+      steps: |
+        Sia $a(t)=A_\mu\dot x^\mu$. Si scrive $U(t)=1-\int_0^ta(t_1)U(t_1)\,dt_1$ e si sostituisce la formula in sé stessa:
+        $$U(t)=1-\int_0^t a(t_1)\,dt_1+\int_0^t dt_1\int_0^{t_1}dt_2\,a(t_1)\,a(t_2)-\dots$$
+
+        Il termine $n$ è integrato su $t>t_1>\dots>t_n>0$. Allargando al cubo si divide per $n!$, a patto di riordinare i fattori: è la definizione di $\mathcal P\exp$.
+      uses:
+        - field: Equazioni differenziali
+          result: Esistenza, unicità e iterazione di Picard (carta ed-picard).
+    - label: Legge di trasformazione
+      steps: |
+        $\tilde\psi(t)=g(x(t))^{-1}\psi(t)$ risolve l'equazione con $A'$, per la covarianza di $D$. Quindi $\tilde\psi(1)=g(x(1))^{-1}U\,g(x(0))\,\tilde\psi(0)$.
+
+        Per un prodotto di cammini $U_{\gamma_2\gamma_1}=U_{\gamma_2}U_{\gamma_1}$, dove si percorre prima $\gamma_1$.
+    - label: Cammino piccolo
+      steps: |
+        Per un quadratino di lato $\epsilon$ nel piano $\mu\nu$, percorso prima lungo $\mu$, $U=1-\epsilon^2F_{\mu\nu}+O(\epsilon^3)$ (carta fg-ex-placchetta): la curvatura è l'olonomia infinitesima.
+  structures: |
+    Sul fibrato principale il trasporto è il **sollevamento orizzontale** del cammino. **Ambrose-Singer**: l'algebra di Lie del gruppo di olonomia è generata dai valori di $\Omega$ nei punti raggiungibili con cammini orizzontali.
+  applications: |
+    Ricetta numerica: $U\approx\prod_k\exp(-a(t_k)\,\Delta t)$, con i $t_k$ nel punto medio e i fattori nuovi a sinistra; resta esattamente nel gruppo. In QCD il loop di Wilson rettangolare $R\times T$ dà il potenziale fra quark statici, $W\sim e^{-V(R)T}$: la **legge dell'area** è il segnale di confinamento.
+  source: Schuller, Geometric Anatomy, cap. 23; Nakahara, cap. 10
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        È la stessa serie di Dyson dell'evoluzione con $H(t)$, con l'ordinamento temporale: $a(t)=iH(t)/\hbar$.
+
+
+- id: fg-covariante
+  field: Fibrati e teorie di gauge
+  kind: proposizione
+  title: Derivata covariante sui fibrati associati
+  prereq: [fg-associato, fg-curvatura]
+  prompt: |
+    1. Come agisce $D$ su un campo $\psi$ nella rappresentazione $\rho$? E su $\bar\psi$ (duale) e su un campo nell'aggiunta?
+    2. Calcola $[D_\mu,D_\nu]$.
+    3. Da dove viene la formula, se $\psi$ è una funzione equivariante su $P$?
+  answer: |
+    $$D_\mu\psi=\partial_\mu\psi+\rho_*(A_\mu)\,\psi,$$
+    con $\rho_*$ la rappresentazione dell'algebra di Lie. Sul duale $D_\mu\bar\psi=\partial_\mu\bar\psi-\bar\psi\,\rho_*(A_\mu)$; sull'aggiunta
+    $$D_\mu\chi=\partial_\mu\chi+[A_\mu,\chi].$$
+
+    $$[D_\mu,D_\nu]\psi=\rho_*(F_{\mu\nu})\,\psi.$$
+
+    $D$ è la derivata di $\Phi$ lungo le direzioni **orizzontali**, letta nella sezione $\sigma$.
+  solutions:
+    - label: Dalle funzioni equivarianti
+      steps: |
+        Il vettore $\sigma_*v$ ha parte verticale $X^{A(v)}$. Quindi la parte orizzontale è $\sigma_*v-X^{A(v)}$.
+
+        Dall'equivarianza, $X^\xi\Phi=\frac d{dt}\big|_0\rho(e^{-t\xi})\Phi=-\rho_*(\xi)\Phi$.
+
+        Allora
+        $$d\Phi(\sigma_*v-X^{A(v)})=d\psi(v)+\rho_*(A(v))\,\psi.$$
+    - label: Il commutatore
+      steps: |
+        Con $\rho_*$ sottinteso, $D_\mu D_\nu\psi$ contiene $\partial_\mu\partial_\nu\psi+(\partial_\mu A_\nu)\psi+A_\nu\partial_\mu\psi+A_\mu\partial_\nu\psi+A_\mu A_\nu\psi$. Antisimmetrizzando restano $\partial_\mu A_\nu-\partial_\nu A_\mu+[A_\mu,A_\nu]$, e $\rho_*$ conserva i commutatori.
+
+        Su $\bar\psi$: si richiede $\partial(\bar\psi\psi)=(D\bar\psi)\psi+\bar\psi D\psi$, perché $\bar\psi\psi$ è uno scalare.
+  structures: |
+    Una sola connessione su $P$ dà la derivata covariante su **tutti** i fibrati associati, compatibile con prodotti tensoriali e contrazioni. Con $\rho$ unitaria $D$ rispetta il prodotto scalare: $\partial(\psi^\dagger\chi)=(D\psi)^\dagger\chi+\psi^\dagger D\chi$.
+  applications: |
+    **Accoppiamento minimo**: in una lagrangiana con simmetria globale $G$ sostituisci $\partial\to D$ per renderla locale. La rappresentazione fissa le cariche: con $D_\mu=\partial_\mu+\tfrac{iq}{\hbar}A^{em}_\mu$ (segnatura $(+,-,-,-)$) due campi di carica diversa vedono lo stesso $A^{em}$ con intensità diverse.
+  source: Schuller, Geometric Anatomy, cap. 25
+  connections:
+    - field: Geometria differenziale
+      note: |
+        $\nabla V$ e $\nabla\omega$, con il segno opposto sui covettori, sono i casi fondamentale e duale (carta dg-connessione).
+
+
+- id: fg-ex-levi-civita
+  field: Fibrati e teorie di gauge
+  kind: esercizio
+  title: Christoffel come potenziale di gauge
+  prereq: [fg-potenziale, dg-levi-civita]
+  prompt: |
+    Su $LM$ la sezione data dalle coordinate è $e_i=\partial/\partial x^i$, e il potenziale è la matrice di 1-forme
+    $$A^i{}_j=\Gamma^i{}_{\mu j}\,dx^\mu,$$
+    con l'indice di derivazione $\mu$ per primo.
+
+    1. Passa alle coordinate $y$ e ricava la legge di trasformazione dei $\Gamma$ da $A'=g^{-1}Ag+g^{-1}dg$.
+    2. Sul piano in polari calcola $A$, poi passa alla base ortonormale $(\partial_r,\partial_\theta/r)$. Che gruppo compare?
+  answer: |
+    $g^i{}_b=\partial x^i/\partial y^b$, e
+    $$\Gamma'^a{}_{\mu b}=\frac{\partial y^a}{\partial x^i}\frac{\partial x^j}{\partial y^b}\frac{\partial x^k}{\partial y^\mu}\,\Gamma^i{}_{kj}+\frac{\partial y^a}{\partial x^i}\frac{\partial^2x^i}{\partial y^\mu\partial y^b}.$$
+
+    Il termine non tensoriale è $g^{-1}dg$.
+
+    Nella base coordinata polare
+    $$A=\begin{pmatrix}0&-r\,d\theta\\d\theta/r&dr/r\end{pmatrix},$$
+    e in quella ortonormale
+    $$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}d\theta.$$
+
+    È antisimmetrica: $A\in\mathfrak{so}(2)$. La compatibilità con la metrica riduce $GL(2)$ a $SO(2)$.
+  solutions:
+    - label: La trasformazione generale
+      steps: |
+        La nuova base è $\partial/\partial y^b=\partial_i\,g^i{}_b$: è $\sigma'=\sigma\cdot g$, con $g^{-1}$ uguale a $\partial y/\partial x$.
+
+        $g^{-1}dg$ ha elementi $\frac{\partial y^a}{\partial x^i}\partial_\mu\frac{\partial x^i}{\partial y^b}\,dy^\mu$.
+
+        In $g^{-1}Ag$ si riscrive anche la **forma**: $dx^k=\frac{\partial x^k}{\partial y^\mu}dy^\mu$. Sono due operazioni diverse: cambiare base della fibra e cambiare coordinate sulla base.
+    - label: Il piano
+      steps: |
+        Partendo da $A=0$ in cartesiane, $A_{pol}=J^{-1}dJ$ con $J$ la jacobiana: si leggono $\Gamma^r{}_{\theta\theta}=-r$ e $\Gamma^\theta{}_{r\theta}=\Gamma^\theta{}_{\theta r}=1/r$.
+
+        Con $g=\mathrm{diag}(1,1/r)$ si ottiene la matrice antisimmetrica.
+
+        **Controllo**: $F=dA+A\wedge A=0$, perché il piano è piatto. Eppure $A\neq0$: è puro gauge in ogni aperto semplicemente connesso dove è definito.
+  applications: |
+    La base ortonormale (**tetrade**) è ciò che serve per mettere spinori in spazio curvo (carta fg-spin). Per le curvature a mano è più veloce delle componenti: sulla sfera $A$ è $\cos\theta\,d\varphi$ per la stessa matrice, $F=-\sin\theta\,d\theta\wedge d\varphi$ per la stessa matrice, e l'olonomia su un parallelo ridà l'angolo della carta dg-ex-foucault.
+  source: Schuller, Geometric Anatomy, cap. 22; Nakahara, cap. 7
+
+
+- id: fg-ex-aharonov-bohm
+  field: Fibrati e teorie di gauge
+  kind: esercizio
+  title: Aharonov-Bohm come olonomia
+  prereq: [fg-trasporto, dg-derham]
+  prompt: |
+    Un solenoide infinito di flusso $\Phi$ attraversa il piano; fuori $\mathbf B=0$. Elettroni di carica $q$ passano ai due lati e interferiscono.
+
+    1. Scrivi $\mathbf A$ fuori dal solenoide e l'olonomia su un giro.
+    2. Come cambia l'intensità? Quando il solenoide è invisibile?
+    3. Perché il potenziale non si elimina, anche se $F=0$?
+    4. In un anello di raggio $0{,}5\ \mu\mathrm m$, con che periodo in $B$ oscilla la conduttanza?
+  answer: |
+    $\mathbf A=\dfrac{\Phi}{2\pi r}\hat\varphi$, e con $A=-\tfrac{iq}{\hbar}\mathbf A\cdot d\mathbf x$
+    $$U=\exp\Big(-\oint A\Big)=e^{iq\Phi/\hbar}.$$
+
+    In un punto dello schermo, con ampiezze uguali sui due cammini, l'intensità è
+    $$I\propto\cos^2\Big(\frac{\delta_0+q\Phi/\hbar}{2}\Big),$$
+    con $\delta_0$ la differenza di fase in quel punto senza flusso (il segno davanti a $\Phi$ dipende da quale cammino si sottrae). È periodica in $\Phi$ con periodo $h/|q|$: per $\Phi=n\,h/q$ il solenoide non si vede.
+
+    $F=0$ ma il dominio non è semplicemente connesso: il fibrato è banale, la connessione è piatta, l'olonomia no.
+
+    Periodo: $\Delta B=\dfrac{h}{e\,\pi R^2}\approx5{,}3\ \mathrm{mT}$.
+  solutions:
+    - label: Gauge locale
+      steps: |
+        In un aperto semplicemente connesso $\mathbf A=\nabla\chi$ con $\chi=\Phi\varphi/2\pi$, e la soluzione è $\psi=e^{iq\chi/\hbar}\psi_0$, con $\psi_0$ soluzione senza campo.
+
+        Lungo i due cammini $\chi$ differisce di $\Phi$: è la fase relativa. $\chi$ non è a un sol valore, quindi il gauge non è globale.
+
+        Lo diventa solo se $e^{iq\chi/\hbar}$ è a un sol valore, cioè $q\Phi/h\in\mathbb Z$.
+      uses:
+        - field: Meccanica quantistica
+          result: |
+            Somma delle ampiezze sui due cammini (carta qm-doppia-fenditura).
+    - label: Coomologia
+      steps: |
+        $\mathbf A\cdot d\mathbf x=\frac{\Phi}{2\pi}d\varphi$ è chiusa ma non esatta sul piano bucato, con $H^1=\mathbb R$ (carta dg-derham). Le connessioni piatte modulo gauge sono etichettate dall'olonomia $e^{iq\Phi/\hbar}\in U(1)$, non da $F$.
+
+        **Controllo**: la fase $q\Phi/\hbar$ è adimensionale, e invertendo $\Phi$ o $q$ le frange si spostano dall'altra parte.
+  applications: |
+    Visto con elettroni attorno a magneti toroidali schermati (Tonomura 1986) e come oscillazioni $h/e$ della conduttanza in anelli d'oro (Webb e coll. 1985). La stessa periodicità in flusso dà le correnti persistenti e, con $q=2e$, il funzionamento dello SQUID. In un reticolo il flusso entra come fase sui legami (sostituzione di Peierls).
+  source: Aharonov e Bohm, Phys. Rev. 115, 485 (1959); Baez e Muniain, parte I
+  connections:
+    - field: Meccanica quantistica
+      note: Le condizioni al bordo "twisted" di un anello sono un flusso di Aharonov-Bohm, e spostano i livelli dentro la banda (carta qm-bloch).
+
+
+- id: fg-ex-placchetta
+  field: Fibrati e teorie di gauge
+  kind: esercizio
+  title: La placchetta e l'azione di Wilson
+  prereq: [fg-trasporto, fg-curvatura]
+  prompt: |
+    Su un reticolo di passo $a$ a ogni legame si associa il trasporto $U_x(n)=e^{-aA_x(n+a\hat x/2)}$ da $n$ a $n+a\hat x$. Percorri un quadratino prima lungo $x$, poi $y$, poi indietro:
+
+    $$U_P=U_y(n)^{-1}\,U_x(n+a\hat y)^{-1}\,U_y(n+a\hat x)\,U_x(n).$$
+
+    1. Come si trasforma $U_P$?
+    2. Sviluppa fino all'ordine $a^2$.
+    3. Con $SU(N)$, mostra che $\mathrm{Re\,tr}(1-U_P)$ dà il lagrangiano di Yang-Mills.
+  figure: Una placchetta del reticolo. Le variabili di gauge stanno sui legami, le trasformazioni sui vertici.
+  answer: |
+    $U_P\to g(n)^{-1}U_P\,g(n)$: la traccia è invariante **esattamente**, anche a passo finito.
+
+    $$U_P=1-a^2F_{xy}+O(a^3).$$
+
+    Poiché $U_P$ è unitaria e $F$ antihermitiana,
+    $$\mathrm{Re\,tr}(1-U_P)=-\frac{a^4}{2}\mathrm{tr}(F_{xy}^2)+\dots=\frac{a^4g_c^2}{4}\sum_b(F^b_{xy})^2.$$
+
+    L'**azione di Wilson** $S=\frac{2N}{g_c^2}\sum_P\big(1-\tfrac1N\mathrm{Re\,tr}\,U_P\big)$ tende a $\int d^4x\,\tfrac14F^a_{\mu\nu}F^a_{\mu\nu}$ (euclidea).
+  solutions:
+    - label: Baker-Campbell-Hausdorff
+      steps: |
+        A meno di $a^3$, $e^{X}e^{Y}=e^{X+Y+[X,Y]/2}$. In $U_P$ i quattro esponenti sono, da destra, $-aA_x(n+a\hat x/2)$, $-aA_y(n+a\hat x+a\hat y/2)$, $+aA_x(n+a\hat y+a\hat x/2)$, $+aA_y(n+a\hat y/2)$.
+
+        La somma è $a^2(\partial_yA_x-\partial_xA_y)$.
+
+        I commutatori, con il fattore $1/2$ e nell'ordine dei fattori, danno $-a^2[A_x,A_y]$. Totale: $-a^2F_{xy}$.
+
+        **Controllo**: per $U(1)$ è $e^{-\oint A}$, e Stokes dà il flusso nel quadratino.
+    - label: La traccia
+      steps: |
+        Scrivi $U_P=e^{-a^2\mathcal F}$ con $\mathcal F=F+O(a)$ antihermitiana. $\mathrm{Re\,tr}$ elimina il termine lineare (la traccia di un'antihermitiana è immaginaria), e resta $-\tfrac{a^4}{2}\mathrm{tr}\,\mathcal F^2$.
+
+        Con $F=-ig_cF^aT^a$ e $\mathrm{tr}(T^aT^b)=\delta^{ab}/2$ si ha $-\mathrm{tr}F^2=g_c^2F^aF^a/2$. La somma sulle placchette conta ogni coppia $\mu<\nu$ una volta, da cui $\tfrac14\sum_{\mu\nu}$.
+  applications: |
+    È la base della **QCD su reticolo**: l'integrale sui $U\in SU(N)$ (misura di Haar, compatta) si fa con Monte Carlo senza fissare il gauge. Le reti neurali gauge equivarianti usano le stesse placchette come ingredienti.
+  source: Wilson, Phys. Rev. D 10, 2445 (1974)
+  connections:
+    - field: Meccanica statistica
+      note: È un modello statistico con spin sui legami e $\beta=2N/g_c^2$; accoppiamento forte vuol dire alta temperatura.
+
+
+- id: fg-yang-mills
+  field: Fibrati e teorie di gauge
+  kind: derivazione
+  title: Azione di Yang-Mills ed equazioni del moto
+  prereq: [fg-covariante, cm-el]
+  prompt: |
+    In Minkowski, segnatura $(+,-,-,-)$, considera
+    $$S=\frac{1}{2g_c^2}\int d^4x\,\mathrm{tr}\big(F_{\mu\nu}F^{\mu\nu}\big).$$
+
+    1. Perché è gauge invariante? Riscrivila in componenti.
+    2. Ricava le equazioni del moto.
+    3. Aggiungendo materia con $S_m=g_c\int d^4x\,A^a_\mu j^{a\mu}$, cosa deve soddisfare la corrente?
+  answer: |
+    $F\to g^{-1}Fg$ e la traccia è ciclica. Con $A=-ig_cA^aT^a$:
+    $$S=-\frac14\int d^4x\,F^a_{\mu\nu}F^{a\,\mu\nu},\qquad F^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+g_cf^{abc}A^b_\mu A^c_\nu.$$
+
+    Variando:
+    $$D_\mu F^{\mu\nu}=\partial_\mu F^{\mu\nu}+[A_\mu,F^{\mu\nu}]=0,$$
+    e con la materia
+    $$(D_\mu F^{\mu\nu})^a=-g_c\,j^{a\nu}.$$
+
+    La corrente deve essere **covariantemente** conservata, $D_\nu j^\nu=0$, non conservata nel senso ordinario: il campo di gauge porta carica.
+  solutions:
+    - label: La variazione
+      steps: |
+        $\delta F_{\mu\nu}=D_\mu\delta A_\nu-D_\nu\delta A_\mu$, con $\delta A$ nell'aggiunta. Quindi
+        $$\delta S=\frac{2}{g_c^2}\int\mathrm{tr}\big(F^{\mu\nu}D_\mu\delta A_\nu\big)=-\frac{2}{g_c^2}\int\mathrm{tr}\big((D_\mu F^{\mu\nu})\,\delta A_\nu\big).$$
+
+        L'integrazione per parti è lecita perché $\mathrm{tr}$ è invariante: $\mathrm{tr}(X[A,Y])=-\mathrm{tr}([A,X]Y)$.
+
+        Con la materia: $\delta S=\int\delta A^a_\nu\big((D_\mu F^{\mu\nu})^a+g_cj^{a\nu}\big)$.
+    - label: La conservazione
+      steps: |
+        $D_\nu D_\mu F^{\mu\nu}=\tfrac12[D_\nu,D_\mu]F^{\mu\nu}=\tfrac12[F_{\nu\mu},F^{\mu\nu}]=0$, perché ogni componente commuta con sé stessa.
+
+        È l'identità di Noether associata all'invarianza locale.
+    - label: Con le forme
+      steps: |
+        $S$ è proporzionale a $\int\mathrm{tr}(F\wedge\star F)$, e le equazioni sono $D\star F=0$, accanto a Bianchi $DF=0$. La metrica entra solo in $\star$.
+
+        Si può aggiungere $\theta\int\mathrm{tr}(F\wedge F)$: non usa la metrica, è localmente una derivata totale (Chern-Simons) e non cambia le equazioni.
+  structures: |
+    Serve una forma bilineare invariante e non degenere sull'algebra di Lie (meno la forma di Killing per gruppi compatti semisemplici, carta gr-killing) e una metrica su $M$. In 4 dimensioni l'azione è invariante conforme.
+  applications: |
+    Le equazioni sono **non lineari** anche senza materia: i gluoni interagiscono fra loro (vertici a tre e quattro corpi), da cui la libertà asintotica. Per simulazioni classiche si lavora sul reticolo, dove la legge di Gauss resta conservata esattamente.
+  source: Baez e Muniain, parte II; Nakahara, cap. 10
+  connections:
+    - field: Meccanica classica
+      note: |
+        $A_0$ non ha impulso coniugato: è un moltiplicatore di Lagrange, e la sua equazione è il vincolo di Gauss, generatore delle trasformazioni di gauge.
+    - field: Elettromagnetismo
+      note: Con $G=U(1)$ i commutatori spariscono e restano le equazioni di Maxwell.
+
+
+- id: fg-ex-monopolo
+  field: Fibrati e teorie di gauge
+  kind: esercizio
+  title: Monopolo di Dirac e fibrato di Hopf
+  prereq: [fg-potenziale, dg-derham]
+  prompt: |
+    Attorno a un monopolo di flusso totale $\Phi$ il campo è $\mathbf B=\Phi\,\hat r/4\pi r^2$. Su $S^2$ usa
+
+    $$\mathbf A_N=\frac{\Phi}{4\pi}(1-\cos\theta)\,\nabla\varphi,\qquad\mathbf A_S=-\frac{\Phi}{4\pi}(1+\cos\theta)\,\nabla\varphi.$$
+
+    1. Perché non basta un solo potenziale?
+    2. Con $A=-\tfrac{iq}{\hbar}\mathbf A\cdot d\mathbf x$ trova la funzione di transizione $g_{NS}$, con $\sigma_S=\sigma_N\,g_{NS}$. Cosa impone?
+    3. Che fibrato è per il minimo valore non nullo di $|\Phi|$?
+  answer: |
+    Se $\mathbf A$ fosse globale, Stokes su $S^2$ (senza bordo) darebbe flusso zero. $\mathbf A_N$ è singolare al polo sud, $\mathbf A_S$ al polo nord.
+
+    $$g_{NS}=e^{in\varphi},\qquad n=\frac{q\Phi}{h}.$$
+
+    $g_{NS}$ deve essere a un sol valore sull'equatore, quindi $n\in\mathbb Z$: è la **quantizzazione di Dirac**, $q\Phi=nh$. Un solo monopolo nell'universo renderebbe quantizzata la carica elettrica.
+
+    Per $|n|=1$ lo spazio totale è $S^3$: il **fibrato di Hopf** $S^3\to S^2$ con fibra $U(1)$.
+  figure_answer: Le due carte sulla sfera, ciascuna regolare nel proprio polo. Sull'equatore i due potenziali differiscono per una trasformazione di gauge che si avvolge $n$ volte.
+  solutions:
+    - label: Incollare i potenziali
+      steps: |
+        $\mathbf A_N-\mathbf A_S=\frac{\Phi}{2\pi}\nabla\varphi$. Allora $g^{-1}dg=A_S-A_N=\frac{iq\Phi}{h}d\varphi$, con $\frac{q}{\hbar}\frac{\Phi}{2\pi}=\frac{q\Phi}{h}$.
+
+        La funzione d'onda si incolla con $\psi_S=e^{-in\varphi}\psi_N$.
+
+        **Controllo**: $\nabla\times\mathbf A_N=\nabla\times\mathbf A_S=\mathbf B$ e il flusso è $\int_{S^2}\mathbf B\cdot d\mathbf S=\Phi$.
+    - label: Hopf
+      steps: |
+        $S^3=\{z\in\mathbb C^2:|z|=1\}$, proiezione $z\mapsto n^a=z^\dagger\sigma_az$, fibra $z\mapsto ze^{i\alpha}$. La connessione canonica è $\omega=z^\dagger dz$.
+
+        Con le sezioni $z_N=(\cos\frac\theta2,\,e^{i\varphi}\sin\frac\theta2)$ e $z_S=e^{-i\varphi}z_N$ si ha $z_N^\dagger dz_N=\frac i2(1-\cos\theta)\,d\varphi$ e $g_{NS}=e^{-i\varphi}$.
+
+        Quindi con queste convenzioni di azione e orientazione è $n=-1$; la coniugazione complessa dà $n=+1$.
+      uses:
+        - field: Gruppi, algebre di Lie, rappresentazioni
+          result: $SU(2)\cong S^3$ e il suo quoziente per $U(1)$ è $S^2$ (carta gr-su2-so3).
+    - label: Momento angolare
+      steps: |
+        Carica e monopolo hanno nel campo un momento angolare diretto lungo la congiungente, di modulo $|q\Phi|/4\pi$. Imporre che sia un multiplo intero di $\hbar/2$ ridà $q\Phi=nh$.
+      uses:
+        - field: Meccanica quantistica
+          result: Il momento angolare è quantizzato in multipli di $\hbar/2$ (carta qm-momento-angolare).
+  applications: |
+    Non si è mai visto un monopolo, ma il fibrato compare ogni volta che un parametro vive su una sfera: la fase di Berry di uno spin (carta fg-ex-berry) e i punti di Weyl nei cristalli hanno un monopolo nello spazio dei parametri. Nel "ghiaccio di spin" ci sono monopoli emergenti.
+  source: Nakahara, cap. 9 e 10; Dirac, Proc. R. Soc. A 133, 60 (1931)
+  connections:
+    - field: Geometria differenziale
+      note: $F$ è chiusa ma non esatta, $H^2(S^2)=\mathbb R$ (carta dg-derham).
+
+
+- id: fg-chern
+  field: Fibrati e teorie di gauge
+  kind: teorema
+  title: Primo numero di Chern e quantizzazione del flusso
+  prereq: [fg-ex-monopolo, fg-curvatura]
+  prompt: |
+    Sia $A$ una connessione $U(1)$ su una superficie chiusa orientata $M$.
+
+    1. Definisci il primo numero di Chern.
+    2. Dimostra che è un intero e non dipende dalla connessione.
+    3. Cosa dice sul flusso magnetico?
+  answer: |
+    $$c_1=\frac{i}{2\pi}\int_MF\in\mathbb Z.$$
+
+    È il numero di avvolgimento della funzione di transizione: dipende solo dal **fibrato**, e due $U(1)$-fibrati su $M$ con lo stesso $c_1$ sono isomorfi.
+
+    Con $F=-\tfrac{iq}{\hbar}F_{em}$, dove $F_{em}=d(\mathbf A\cdot d\mathbf x)=\mathbf B\cdot d\mathbf S$ è la 2-forma del campo magnetico:
+    $$c_1=\frac{q}{h}\int_MF_{em},\qquad\Phi=c_1\,\frac hq.$$
+
+    Sul toro, per un elettrone, il flusso è un multiplo di $h/e\approx4{,}14\times10^{-15}\ \mathrm{Wb}$.
+  solutions:
+    - label: Due pezzi
+      steps: |
+        Sulla sfera, emisferi $N$ e $S$ con bordo l'equatore $C$, orientato come bordo di $N$. Stokes dà
+        $$\int_MF=\oint_CA_N-\oint_CA_S=-\oint_Cg_{NS}^{-1}dg_{NS}.$$
+
+        Con $g_{NS}=e^{i\lambda}$ il membro destro è $-i\,\Delta\lambda=-2\pi in$, e $c_1=n$.
+
+        Su una superficie generica si toglie un disco $D$: sul resto il fibrato è banale, e si ripete con $C=\partial D$.
+    - label: Indipendenza dalla connessione
+      steps: |
+        Se $A$ e $\tilde A$ stanno sullo stesso fibrato, $a=\tilde A-A$ è una 1-forma **globale** (i termini $g^{-1}dg$ si cancellano). Quindi $\tilde F-F=da$, e $\int_Mda=0$.
+
+        $F$ definisce una classe di de Rham (carta dg-derham) che non vede la connessione.
+  structures: |
+    Per $U(n)$ si usa $c_1=\frac{i}{2\pi}\int\mathrm{tr}F$. Per $SU(N)$ si ha $\mathrm{tr}F=0$, e il primo invariante interessante in 4 dimensioni è quello con $\mathrm{tr}(F\wedge F)$ (numero di istantoni).
+  applications: |
+    **Effetto Hall quantistico**: la conduttanza di un isolante a bande è $\sigma_{xy}=C\,e^2/h$, con $C$ il numero di Chern (con il segno fissato dalle convenzioni) del fibrato di Bloch sul toro di Brillouin (TKNN). In un anello superconduttore la fase dell'ordine è a un sol valore e il flusso vale multipli di $h/2e\approx2{,}07\times10^{-15}\ \mathrm{Wb}$. In numerica si calcola $C$ con le olonomie sulle placchette (metodo di Fukui-Hatsugai-Suzuki), intero esatto.
+  source: Nakahara, cap. 11; Baez e Muniain, parte II
+  connections:
+    - field: Geometria differenziale
+      note: Gauss-Bonnet è l'analogo per $TM$; l'integrale della curvatura di Gauss diviso $2\pi$ è la caratteristica di Eulero.
+    - field: Analisi complessa
+      note: |
+        $\frac1{2\pi i}\oint g^{-1}dg$ è il numero di avvolgimento, lo stesso del principio dell'argomento (carta ca-residui).
+
+
+- id: fg-ex-berry
+  field: Fibrati e teorie di gauge
+  kind: esercizio
+  title: Fase di Berry di uno spin 1/2
+  prereq: [fg-trasporto, qm-spin]
+  prompt: |
+    Uno spin ha $H=-\mu\,\mathbf n(t)\cdot\boldsymbol\sigma$, con $\mu>0$; il versore $\mathbf n$ percorre lentamente una curva chiusa sulla sfera. Lo spin parte allineato con $\mathbf n$.
+
+    1. Che fase ha alla fine, oltre a quella dinamica?
+    2. Calcola connessione e curvatura di Berry, e il numero di Chern sulla sfera.
+  answer: |
+    $$\gamma=-\frac{\Omega}{2},$$
+    con $\Omega$ l'angolo solido orientato racchiuso dalla curva. Per un parallelo a colatitudine $\theta$: $\gamma=-\pi(1-\cos\theta)$. Lo stato antiallineato prende $+\Omega/2$.
+
+    La connessione è $A=\langle n|dn\rangle=\frac i2(1-\cos\theta)\,d\varphi$, e
+    $$F=\frac i2\sin\theta\,d\theta\wedge d\varphi,\qquad c_1=-1.$$
+
+    È un monopolo nello spazio delle direzioni.
+  solutions:
+    - label: Limite adiabatico
+      steps: |
+        Per il teorema adiabatico $\psi(t)\approx c(t)\,e^{i\mu t/\hbar}|n(t)\rangle$. Proiettando Schrödinger su $\langle n|$:
+        $$\dot c+\langle n|\dot n\rangle\,c=0.$$
+
+        È il trasporto parallelo con $A=\langle n|dn\rangle$, immaginaria perché $\langle n|n\rangle=1$. Quindi $c=e^{-\oint A}c(0)$ e $\gamma=i\oint A$.
+
+        Con $|n\rangle=(\cos\frac\theta2,\,e^{i\varphi}\sin\frac\theta2)$: $\langle n|dn\rangle=i\sin^2\frac\theta2\,d\varphi$, da cui $\gamma=-2\pi\sin^2\frac\theta2$.
+      uses:
+        - field: Meccanica quantistica
+          result: Teorema adiabatico per un livello non degenere.
+    - label: Gauge e flusso
+      steps: |
+        Cambiando fase $|n\rangle\to e^{i\alpha(n)}|n\rangle$, $A$ va in $A+i\,d\alpha$, ma $\oint A$ cambia solo di multipli di $2\pi i$: la fase è fisica.
+
+        $F=dA$ integrata sulla calotta dà $i\Omega/2$. **Controllo**: scegliendo la calotta complementare l'angolo cambia di $4\pi$ e la fase di $2\pi$, cioè niente.
+
+        È il fibrato di Hopf della carta fg-ex-monopolo.
+  applications: |
+    Porte geometriche sui qubit, poco sensibili alla velocità con cui si percorre il cammino. Nei cristalli la curvatura di Berry dà una velocità anomala agli elettroni (effetto Hall anomalo). La formula pratica senza derivare gli stati, valida anche numericamente, è la somma sugli altri livelli $m$ di $\langle n|\partial H|m\rangle\langle m|\partial H|n\rangle/(E_n-E_m)^2$, antisimmetrizzata nelle due derivate (a meno del fattore $i$).
+  source: Berry, Proc. R. Soc. A 392, 45 (1984); Nakahara, cap. 10
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Sulla sfera il trasporto di un vettore tangente ruota di $\Omega$ (carta dg-ex-foucault), lo spinore prende la metà.
+
+
+- id: fg-spin
+  field: Fibrati e teorie di gauge
+  kind: definizione
+  title: Strutture di spin
+  prereq: [fg-associato, gr-su2-so3]
+  prompt: |
+    Su una varietà riemanniana orientata $M$ di dimensione $d$ vuoi definire campi spinoriali.
+
+    1. Perché non si possono costruire come fibrato associato ai riferimenti ortonormali?
+    2. Definisci una struttura di spin e di' qual è l'ostruzione.
+    3. Come si scrive la derivata covariante di uno spinore?
+  answer: |
+    La rappresentazione spinoriale non è una rappresentazione di $SO(d)$: un giro di $2\pi$ vale $-1$ (carta qm-spin). È una rappresentazione del doppio ricoprimento $\mathrm{Spin}(d)$.
+
+    Una **struttura di spin** è un $\mathrm{Spin}(d)$-fibrato principale $P$ con una mappa sul fibrato dei riferimenti ortonormali, compatibile con $\mathrm{Spin}(d)\to SO(d)$. Gli spinori sono le sezioni del fibrato associato a $P$.
+
+    Esiste se e solo se la seconda classe di Stiefel-Whitney si annulla, $w_2(M)=0$. Se esiste, le scelte non equivalenti sono contate da $H^1(M,\mathbb Z_2)$.
+
+    Con $\{\gamma^a,\gamma^b\}=2\delta^{ab}$ e $A_{ab}$ il potenziale in $\mathfrak{so}(d)$:
+    $$D\psi=d\psi+\tfrac14A_{ab}\,\gamma^a\gamma^b\,\psi.$$
+  solutions:
+    - label: Sollevare le transizioni
+      steps: |
+        Le transizioni $g_{ij}\in SO(d)$ dei riferimenti si sollevano (su intersezioni semplici) a $\tilde g_{ij}\in\mathrm{Spin}(d)$, ciascuna con un segno libero.
+
+        Sulle triple si ha $\tilde g_{ij}\tilde g_{jk}\tilde g_{ki}=\pm1$. Serve $+1$ ovunque, scegliendo bene i segni: la classe di questi segni è $w_2$.
+
+        Le soluzioni diverse differiscono per un cociclo in $\mathbb Z_2$: sul toro $T^d$ sono $2^d$, cioè spinori periodici o antiperiodici lungo ogni ciclo.
+    - label: Il coefficiente 1/4
+      steps: |
+        Serve che $\tfrac14A_{ab}\gamma^a\gamma^b$ agisca sulle $\gamma$ come $A$ agisce sui vettori. Per $A_{ab}$ antisimmetrica:
+        $$\big[\tfrac14A_{ab}\gamma^a\gamma^b,\;\gamma^c\big]=\gamma^a\,A_{ac}.$$
+
+        È la base trasformata da $A$, quindi $\bar\psi\gamma^\mu\psi$ si deriva come un vettore.
+  structures: |
+    Servono orientazione e metrica (per i riferimenti ortonormali) e la condizione topologica $w_2=0$. Ogni varietà orientabile di dimensione al più 3 ha una struttura di spin; in dimensione 4 il piano proiettivo complesso $\mathbb{CP}^2$ non ne ha. In segnatura lorentziana il gruppo è $SL(2,\mathbb C)\to SO^+(1,3)$ (carta gr-lorentz).
+  applications: |
+    Equazione di Dirac in spaziotempo curvo e in coordinate curvilinee (grafene deformato, fermioni attorno a buchi neri). Nelle teorie su spazi compatti la scelta di segni al bordo fa parte della definizione: in teoria di campo termica i fermioni sono antiperiodici nel tempo euclideo.
+  source: Schuller, Geometric Anatomy, cap. 27; Nakahara, cap. 11
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Frequenze di Matsubara fermioniche $(2n+1)\pi T$: è la condizione antiperiodica.

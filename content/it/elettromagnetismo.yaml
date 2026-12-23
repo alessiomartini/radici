@@ -1,0 +1,808 @@
+# Elettromagnetismo e relatività ristretta. Schema in README.md.
+# Convenzioni: unità SI; segnatura (+,-,-,-); x^0 = ct; A^mu = (phi/c, A), quindi A_mu = (phi/c, -A);
+# F_{mu nu} = d_mu A_nu - d_nu A_mu, quindi F_{0i} = E_i/c e F_{ij} = -eps_{ijk} B_k; J^mu = (c rho, j).
+
+- id: em-maxwell
+  field: Elettromagnetismo e relatività ristretta
+  kind: proposizione
+  title: Equazioni di Maxwell, carica e corrente di spostamento
+  prereq: []
+  prompt: |
+    Nel vuoto, in unità SI, con densità di carica $\rho$ e di corrente $\mathbf j$:
+
+    1. Scrivi le quattro equazioni di Maxwell, locali e integrali, e di' cosa afferma ciascuna.
+    2. Mostra che senza il termine con $\partial_t\mathbf E$ nella legge di Ampère si arriva a una contraddizione.
+    3. Che vincolo mettono le equazioni sulle sorgenti?
+  answer: |
+    $$\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0},\qquad\nabla\cdot\mathbf B=0$$
+    $$\nabla\times\mathbf E=-\partial_t\mathbf B,\qquad\nabla\times\mathbf B=\mu_0\mathbf j+\mu_0\varepsilon_0\,\partial_t\mathbf E$$
+    **Gauss**: il flusso di $\mathbf E$ da una superficie chiusa è la carica interna divisa per $\varepsilon_0$. **Assenza di monopoli**: il flusso di $\mathbf B$ è zero, le linee non hanno inizio né fine. **Faraday**: la circuitazione di $\mathbf E$ è meno la derivata del flusso di $\mathbf B$. **Ampère-Maxwell**: la circuitazione di $\mathbf B$ viene dalla corrente e dalla variazione del flusso di $\mathbf E$.
+
+    La divergenza dell'ultima impone la **conservazione della carica**
+    $$\partial_t\rho+\nabla\cdot\mathbf j=0 .$$
+  solutions:
+    - label: Perché serve la corrente di spostamento
+      steps: |
+        La divergenza di un rotore è zero. Con $\nabla\times\mathbf B=\mu_0\mathbf j$ si avrebbe $\nabla\cdot\mathbf j=0$ sempre, falso mentre un condensatore si carica.
+
+        Aggiungendo il termine,
+        $$0=\mu_0\nabla\cdot\mathbf j+\mu_0\varepsilon_0\,\partial_t\nabla\cdot\mathbf E=\mu_0\big(\nabla\cdot\mathbf j+\partial_t\rho\big).$$
+
+        Forma integrale: due superfici con lo stesso bordo, una attraverso il filo e una fra le armature. La prima vede la corrente $I$, la seconda $\varepsilon_0\,d\Phi_E/dt$, con $\Phi_E=Q/\varepsilon_0$: i due numeri coincidono.
+    - label: Vincoli ed evoluzione
+      steps: |
+        Le due equazioni con il rotore evolvono i campi; le due con la divergenza sono **vincoli** sul dato iniziale.
+
+        Se la carica è conservata, i vincoli si propagano da soli:
+        $$\partial_t\Big(\nabla\cdot\mathbf E-\frac{\rho}{\varepsilon_0}\Big)=-\frac{1}{\varepsilon_0}\big(\nabla\cdot\mathbf j+\partial_t\rho\big)=0,\qquad\partial_t\nabla\cdot\mathbf B=0 .$$
+  applications: |
+    Ricetta per i problemi con simmetria (sfera, filo, piano, solenoide): scegli la superficie o il circuito su cui il campo è costante e usa la forma integrale. Nei simulatori nel tempo (metodo FDTD) si evolvono solo le due equazioni con il rotore, su griglie sfalsate che conservano i vincoli. La corrente di spostamento è ciò che permette le onde: senza, niente radio e niente luce, con $c=1/\sqrt{\mu_0\varepsilon_0}$.
+  source: Griffiths, Introduction to Electrodynamics, cap. 7; Jackson, Classical Electrodynamics, cap. 6
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Le forme integrali sono il teorema di Stokes (carta dg-stokes); la compatibilità con la carica è $d^2=0$ (carta dg-d2).
+    - field: Fisica dei fluidi
+      note: |
+        $\partial_t\rho+\nabla\cdot\mathbf j=0$ è l'equazione di continuità: la stessa per massa, probabilità quantistica, calore.
+
+- id: em-potenziali
+  field: Elettromagnetismo e relatività ristretta
+  kind: derivazione
+  title: Potenziali e libertà di gauge
+  prereq: [em-maxwell]
+  prompt: |
+    1. Introduci $\phi$ e $\mathbf A$: quali equazioni di Maxwell risolvono, e sotto quale ipotesi sul dominio?
+    2. Quali trasformazioni di $(\phi,\mathbf A)$ lasciano invariati i campi?
+    3. Scrivi le equazioni per i potenziali nella gauge di Lorenz e in quella di Coulomb.
+  answer: |
+    $$\mathbf B=\nabla\times\mathbf A,\qquad\mathbf E=-\nabla\phi-\partial_t\mathbf A$$
+    risolvono le due equazioni senza sorgenti. La **gauge** è
+    $$\mathbf A\to\mathbf A+\nabla\chi,\qquad\phi\to\phi-\partial_t\chi .$$
+    Con $\Box=\frac1{c^2}\partial_t^2-\nabla^2$:
+
+    **Lorenz**, $\nabla\cdot\mathbf A+\frac1{c^2}\partial_t\phi=0$: $\;\Box\phi=\rho/\varepsilon_0$, $\;\Box\mathbf A=\mu_0\mathbf j$.
+
+    **Coulomb**, $\nabla\cdot\mathbf A=0$: $\;\nabla^2\phi=-\rho/\varepsilon_0$, $\;\Box\mathbf A+\frac1{c^2}\nabla\partial_t\phi=\mu_0\mathbf j$.
+  solutions:
+    - label: Dalle equazioni con le sorgenti
+      steps: |
+        $\nabla\cdot\mathbf B=0$ dà $\mathbf B=\nabla\times\mathbf A$; allora Faraday dice $\nabla\times(\mathbf E+\partial_t\mathbf A)=0$, quindi quel campo è $-\nabla\phi$.
+
+        Sostituendo nelle altre due:
+        $$-\nabla^2\phi-\partial_t\nabla\cdot\mathbf A=\frac{\rho}{\varepsilon_0},\qquad\Box\mathbf A+\nabla\Big(\nabla\cdot\mathbf A+\frac1{c^2}\partial_t\phi\Big)=\mu_0\mathbf j .$$
+
+        La parentesi è ciò che si annulla nella gauge di Lorenz. Ci si arriva sempre risolvendo un'equazione delle onde per $\chi$; resta libero $\chi$ con $\Box\chi=0$.
+    - label: Il paradosso di Coulomb
+      steps: |
+        Nella gauge di Coulomb $\phi$ è il potenziale **istantaneo** delle cariche. Non viola la causalità: $\phi$ non si misura, e il termine $\partial_t\mathbf A$ cancella in $\mathbf E$ la parte istantanea.
+
+        È la gauge naturale quando non ci sono sorgenti ($\phi=0$): restano le due polarizzazioni trasverse.
+  structures: |
+    Il passaggio da $\nabla\cdot\mathbf B=0$ a un $\mathbf A$ globale richiede che il secondo gruppo di coomologia del dominio sia banale (carta dg-derham). Con un monopolo nell'origine servono due potenziali, su due carte, legati da una trasformazione di gauge.
+  applications: |
+    Scelta pratica: Lorenz per radiazione e calcoli covarianti (quattro equazioni delle onde disaccoppiate), Coulomb per atomi e ottica quantistica. In magnetostatica si risolve $\nabla^2\mathbf A=-\mu_0\mathbf j$ come tre problemi di Poisson. L'effetto **Aharonov-Bohm** mostra che la circuitazione di $\mathbf A$ è osservabile anche dove $\mathbf B=0$.
+  source: Jackson, Classical Electrodynamics, cap. 6
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        La gauge agisce anche sulla funzione d'onda, con una fase $e^{iq\chi/\hbar}$: chiedere che la fase sia locale obbliga a introdurre $A$.
+    - field: Geometria differenziale
+      note: |
+        $A$ è una connessione, $F$ la sua curvatura (carta dg-connessione).
+
+- id: em-trasformazioni
+  field: Elettromagnetismo e relatività ristretta
+  kind: derivazione
+  title: Postulati e trasformazioni di Lorentz
+  prereq: []
+  prompt: |
+    Due sistemi inerziali, con $S'$ in moto a velocità $v$ lungo $x$ rispetto a $S$.
+
+    1. Enuncia i postulati, compresi quelli che si usano senza dirlo.
+    2. Deriva le trasformazioni fra $(t,x,y,z)$ e $(t',x',y',z')$.
+    3. Cosa si ottiene se non si postula l'invarianza di $c$?
+  answer: |
+    Postulati: **relatività** (nessun sistema inerziale è privilegiato), **$c$ invariante**; inoltre omogeneità e isotropia.
+    $$x'=\gamma(x-vt),\qquad t'=\gamma\Big(t-\frac{vx}{c^2}\Big),\qquad y'=y,\quad z'=z,\qquad\gamma=\frac{1}{\sqrt{1-v^2/c^2}} .$$
+    Senza il postulato su $c$ resta una famiglia con una costante universale $K$: $K=0$ è Galileo, $K=1/c^2$ è Lorentz.
+  solutions:
+    - label: Con un lampo di luce
+      steps: |
+        Omogeneità: la mappa è lineare. L'origine di $S'$ ha $x=vt$, quindi $x'=a(x-vt)$.
+
+        Relatività e isotropia: l'inversa ha la stessa forma con $v\to-v$ e lo stesso fattore, $x=a(x'+vt')$.
+
+        Un segnale luminoso ha $x=ct$ e $x'=ct'$:
+        $$ct'=a(c-v)t,\qquad ct=a(c+v)t'.$$
+        Moltiplicando, $c^2=a^2(c^2-v^2)$, quindi $a=\gamma$. Poi $t'$ si ricava da $x=\gamma(x'+vt')$.
+
+        $y'=y$ perché un eventuale fattore $\kappa(v)$ deve valere anche per l'inversa e non dipende dal verso: $\kappa^2=1$.
+
+        **Controllo**: per $v\ll c$ si ritrova $x'=x-vt$, $t'=t$.
+    - label: Senza la luce (Ignatowski)
+      steps: |
+        Linearità, isotropia, relatività e il fatto che le trasformazioni formano un gruppo danno
+        $$x'=\gamma(x-vt),\qquad t'=\gamma(t-Kvx),\qquad\gamma=\frac{1}{\sqrt{1-Kv^2}},$$
+        con $K$ uguale per tutti: comporre due boost con $K$ diversi non darebbe di nuovo un boost.
+
+        $K<0$ dà rotazioni euclidee del piano $(t,x)$: componendo velocità positive si può passare per l'infinito e cambiare segno, e non c'è un ordine causale invariante. Si scarta.
+
+        $K>0$ implica una velocità limite $1/\sqrt K$ invariante. Il suo valore si misura.
+      uses:
+        - field: Teoria dei gruppi
+          result: Chiusura per composizione di una famiglia a un parametro di trasformazioni (carta gr-ex-boost).
+  structures: |
+    Serve un gruppo di trasformazioni lineari di $\mathbb R^4$ che lascia invariata la forma quadratica $c^2t^2-|\mathbf x|^2$. Se si toglie l'omogeneità la linearità cade: è la porta della relatività generale, dove i sistemi inerziali esistono solo localmente.
+  applications: |
+    Ricetta per un problema cinematico: dai un nome agli **eventi**, scrivi le loro coordinate in un sistema, trasforma. Quasi tutti i paradossi nascono dal confondere "simultanei in $S$" con "simultanei in $S'$": due eventi con $\Delta t=0$ hanno $\Delta t'=-\gamma v\,\Delta x/c^2$.
+  source: Jackson, Classical Electrodynamics, cap. 11; Landau, Lifšits, Teoria dei campi, cap. 1
+  connections:
+    - field: Gruppi e algebre di Lie
+      note: |
+        Con rotazioni e boost si ottiene il gruppo di Lorentz (carta gr-lorentz); le rapidità si sommano (carta gr-ex-boost).
+
+- id: em-minkowski
+  field: Elettromagnetismo e relatività ristretta
+  kind: definizione
+  title: Geometria di Minkowski, tempo proprio e gemelli
+  prereq: [em-trasformazioni]
+  prompt: |
+    Sia l'intervallo fra due eventi
+    $$\Delta s^2=c^2\Delta t^2-|\Delta\mathbf x|^2 .$$
+    1. Classifica gli intervalli. Per quali l'ordine temporale è assoluto?
+    2. Definisci il tempo proprio e ricava dilatazione dei tempi e contrazione delle lunghezze.
+    3. Gemelli: uno resta, l'altro va e torna a $0{,}8\,c$, e a casa passano 10 anni. Perché la situazione non è simmetrica?
+  answer: |
+    $\Delta s^2>0$ **tipo tempo**, $=0$ **tipo luce**, $<0$ **tipo spazio**. Per i primi due l'ordine è lo stesso per tutti (causalità); per il terzo dipende dal sistema.
+
+    **Tempo proprio**, quello segnato da un orologio che percorre la linea di universo:
+    $$\tau=\int\sqrt{1-v^2/c^2}\;dt .$$
+    Quindi $\Delta t=\gamma\,\Delta\tau$; una lunghezza, misurata a tempi simultanei, è $L=L_0/\gamma$.
+
+    Il gemello in viaggio invecchia di 6 anni. La sua linea è una spezzata: cambia sistema inerziale, l'altro no. Fra due eventi la retta è la linea di **massimo** tempo proprio.
+  figure_answer: Diagramma dei gemelli. Le linee tratteggiate sono i simultanei del viaggiatore subito prima e subito dopo l'inversione, e a casa saltano dall'anno 1,8 all'anno 8,2.
+  solutions:
+    - label: Disuguaglianza triangolare rovesciata
+      steps: |
+        Ogni tratto del viaggio dura 5 anni a casa: $\tau=5\sqrt{1-0{,}64}=3$ anni, in tutto $6$.
+
+        Per vettori tipo tempo rivolti al futuro $|u+v|\ge|u|+|v|$: il segno meno nella metrica rovescia la disuguaglianza. Nel sistema a riposo di $u+v$ (quello di casa) è evidente, perché $\sqrt{1-v^2/c^2}\le1$.
+
+        L'accelerazione non "causa" la differenza: dice solo quale delle due linee è piegata.
+    - label: Dove stanno gli anni mancanti
+      steps: |
+        In andata il viaggiatore vede l'orologio di casa rallentato: al momento dell'inversione, simultaneo per lui è l'anno $3/\gamma=1{,}8$.
+
+        Subito dopo, con la nuova velocità, è l'anno $8{,}2$. La simultaneità ha saltato $6{,}4$ anni.
+
+        **Controllo**: $1{,}8+6{,}4+1{,}8=10$.
+  structures: |
+    Uno spazio affine con una forma bilineare di segnatura $(+,-,-,-)$: non è una distanza (può essere nulla o negativa). Serve anche un'orientazione temporale per distinguere passato e futuro. La formula del tempo proprio vale identica con $g_{\mu\nu}(x)$: è il postulato degli orologi in relatività generale.
+  applications: |
+    I muoni cosmici con energia di 3 GeV hanno $\gamma\approx28$: percorrono in media circa $19$ km invece dei $660$ m senza dilatazione, e arrivano a terra. Gli orologi GPS vanno corretti: circa $-7\,\mu\text{s}$ al giorno per la velocità e $+45\,\mu\text{s}$ per la gravità.
+  source: Schuller, Theoretische Mechanik, cap. 22; Landau, Lifšits, Teoria dei campi, cap. 1
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Le linee di massimo tempo proprio sono le geodetiche (carta dg-geodetiche).
+    - field: Analisi
+      note: |
+        La forma indefinita rende iperbolica l'equazione delle onde: il dato si propaga dentro il cono di luce.
+
+- id: em-quadrimpulso
+  field: Elettromagnetismo e relatività ristretta
+  kind: formula
+  title: Quadrimpulso ed energia-impulso
+  prereq: [em-minkowski]
+  prompt: |
+    1. Definisci quadrivelocità e quadrimpulso, con segnatura $(+,-,-,-)$.
+    2. Ricava
+    $$E^2=p^2c^2+m^2c^4$$
+    e discuti i limiti $p\ll mc$ e $m=0$.
+    3. La massa di un sistema è la somma delle masse?
+  answer: |
+    $u^\mu=dx^\mu/d\tau=\gamma(c,\mathbf v)$, con $u^\mu u_\mu=c^2$. $p^\mu=mu^\mu=(E/c,\mathbf p)$, cioè
+    $$E=\gamma mc^2,\qquad\mathbf p=\gamma m\mathbf v .$$
+    $p^\mu p_\mu=m^2c^2$ dà la relazione. Per $p\ll mc$: $E\approx mc^2+p^2/2m$. Per $m=0$: $E=pc$ e la velocità è $c$.
+
+    No. La **massa invariante** è $M^2c^2=\big(\sum p^\mu\big)\big(\sum p_\mu\big)$: due fotoni di energia $E$ in versi opposti hanno $M=2E/c^2$.
+  solutions:
+    - label: Perché proprio questo quadrivettore
+      steps: |
+        $d\tau$ è invariante e $dx^\mu$ è un quadrivettore, quindi lo è $u^\mu$. La norma si calcola nel sistema a riposo, $u=(c,0)$.
+
+        Una legge di conservazione $\sum p^\mu$ scritta con quadrivettori vale in tutti i sistemi. Con $m\mathbf v$ non sarebbe così.
+
+        $v=pc^2/E$ in ogni caso, da cui $v=c$ se $m=0$.
+    - label: Dall'azione
+      steps: |
+        Con $L=-mc^2\sqrt{1-v^2/c^2}$ si ha $\mathbf p=\partial L/\partial\mathbf v=\gamma m\mathbf v$ e $H=\gamma mc^2$ (carta cm-ex-relativistica).
+
+        $E$ e $\mathbf p$ sono le cariche di Noether delle traslazioni nel tempo e nello spazio (carta cm-noether).
+  applications: |
+    In cinematica delle particelle si lavora con invarianti: scrivi la conservazione di $p^\mu$, isola ciò che non ti interessa e quadra. La massa di una particella instabile si ricostruisce dai prodotti di decadimento (così si è visto il bosone di Higgs in due fotoni). La massa del protone è per lo più energia dei suoi costituenti, non somma delle masse dei quark.
+  source: Jackson, Classical Electrodynamics, cap. 11
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Con $p^\mu\to i\hbar\,\partial^\mu$ la relazione diventa l'equazione di Klein-Gordon.
+
+- id: em-ex-compton
+  field: Elettromagnetismo e relatività ristretta
+  kind: esercizio
+  title: Effetto Compton ed energia di soglia
+  prereq: [em-quadrimpulso]
+  prompt: |
+    1. Un fotone di energia $E$ urta un elettrone fermo ed esce ad angolo $\theta$. Trova $E'$, poi i valori numerici per $E=661{,}7$ keV e $\theta=180^\circ$.
+    2. Qual è l'energia cinetica minima di un protone su un protone fermo per la reazione
+    $$p+p\to p+p+p+\bar p\;?$$
+    E se i due protoni si urtano frontalmente?
+  answer: |
+    $$\frac1{E'}-\frac1E=\frac{1-\cos\theta}{m_ec^2},\qquad\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta),$$
+    con $h/m_ec\approx2{,}43$ pm. A $180^\circ$: $E'\approx184$ keV, all'elettrone vanno $477$ keV.
+
+    Bersaglio fisso: $T_{\min}=6\,m_pc^2\approx5{,}63$ GeV. Fasci contrapposti: $m_pc^2\approx0{,}94$ GeV per protone.
+  solutions:
+    - label: Quadrare il quadrimpulso
+      steps: |
+        Siano $k,k'$ i quadrimpulsi del fotone e $p,p'$ dell'elettrone. Si isola quello che non si misura: $p'=p+k-k'$.
+
+        Quadrando, con $p'^2=p^2$ e $k^2=k'^2=0$:
+        $$p\cdot(k-k')=k\cdot k' .$$
+        Con $p=(m_ec,0)$: $m_e(E-E')=EE'(1-\cos\theta)/c^2$.
+
+        **Controllo**: a $\theta=0$ è $E'=E$; per $E\ll m_ec^2$ è $E'\approx E$ (Thomson).
+    - label: La soglia
+      steps: |
+        Alla soglia le quattro particelle finali sono ferme nel centro di massa: massa invariante $4m_p$.
+
+        Bersaglio fisso, $E$ energia totale del proiettile:
+        $$(E+m_pc^2)^2-p^2c^2=2m_p^2c^4+2m_pc^2E\ge16\,m_p^2c^4,$$
+        quindi $E\ge7m_pc^2$.
+
+        In collisione frontale l'impulso totale è zero e tutta l'energia è disponibile: $2E\ge4m_pc^2$.
+  applications: |
+    Il **bordo Compton** a $477$ keV si vede negli spettri dei rivelatori gamma con una sorgente di cesio 137. Il Bevatron di Berkeley fu dimensionato sopra $5{,}6$ GeV proprio per produrre antiprotoni. Il guadagno dei collisori spiega perché quasi tutti gli acceleratori di frontiera sono a fasci contrapposti.
+  source: Jackson, Classical Electrodynamics, cap. 11
+  connections:
+    - field: Astrofisica
+      note: |
+        Stesso conto per la soglia GZK: protoni cosmici ultraenergetici producono pioni sui fotoni del fondo a microonde.
+
+- id: em-covarianza
+  field: Elettromagnetismo e relatività ristretta
+  kind: derivazione
+  title: Come si trasformano E e B, e gli invarianti
+  prereq: [em-potenziali, em-minkowski]
+  prompt: |
+    Con $A_\mu=(\phi/c,-\mathbf A)$ e
+    $$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$$
+    (segnatura $(+,-,-,-)$)
+
+    1. Scrivi le componenti di $F$ in termini di $\mathbf E$ e $\mathbf B$.
+    2. Ricava come cambiano i campi per un boost di velocità $v$ lungo $x$.
+    3. Quali combinazioni sono invarianti, e cosa implicano?
+  answer: |
+    $F_{0i}=E_i/c$, $F_{ij}=-\epsilon_{ijk}B_k$. Per il boost:
+    $$E'_x=E_x,\qquad E'_y=\gamma(E_y-vB_z),\qquad E'_z=\gamma(E_z+vB_y)$$
+    $$B'_x=B_x,\qquad B'_y=\gamma\Big(B_y+\frac{v}{c^2}E_z\Big),\qquad B'_z=\gamma\Big(B_z-\frac{v}{c^2}E_y\Big)$$
+    Invarianti: $|\mathbf E|^2-c^2|\mathbf B|^2$ e $\mathbf E\cdot\mathbf B$. Un'onda piana (entrambi zero) è un'onda piana per tutti. Se $\mathbf E\cdot\mathbf B=0$ e $E<cB$ esiste un sistema senza $\mathbf E$; se $E>cB$ uno senza $\mathbf B$.
+  solutions:
+    - label: Trasformare un tensore
+      steps: |
+        $F'^{\mu\nu}=\Lambda^\mu{}_\alpha\Lambda^\nu{}_\beta F^{\alpha\beta}$, cioè in matrici $F'=\Lambda F\Lambda^T$ con gli indici in alto.
+
+        Le componenti $01$ e $23$ sono invarianti (il blocco del boost ha determinante 1); $02,12$ si mescolano fra loro, e così $03,13$.
+
+        **Controllo**: per $v\ll c$, $\mathbf E'\approx\mathbf E+\mathbf v\times\mathbf B$: è la forza di Lorentz vista dalla carica.
+    - label: Invarianti come contrazioni
+      steps: |
+        $$F_{\mu\nu}F^{\mu\nu}=2\Big(|\mathbf B|^2-\frac{|\mathbf E|^2}{c^2}\Big),\qquad\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}\propto\frac{\mathbf E\cdot\mathbf B}{c}.$$
+        Il secondo cambia segno sotto parità: è uno **pseudoscalare**.
+
+        Sistema senza $\mathbf E$: velocità $\mathbf v=\mathbf E\times\mathbf B/B^2$, di modulo $E/B<c$ se i campi sono ortogonali.
+  applications: |
+    **Il magnetismo di un filo** è un effetto relativistico: nel sistema della carica che corre parallela, il filo neutro appare carico e la forza $q\mathbf v\times\mathbf B$ diventa elettrica. In campi incrociati la particella deriva con $\mathbf E\times\mathbf B/B^2$ qualunque sia la sua carica (plasmi, magnetron, selettori di velocità).
+  source: Jackson, Classical Electrodynamics, cap. 11; Schuller, Theoretische Mechanik, cap. 23
+  connections:
+    - field: Gruppi e algebre di Lie
+      note: |
+        $F$ sta in $(1,0)\oplus(0,1)$: $\mathbf E\pm ic\mathbf B$ si trasforma con una rotazione complessa (carta gr-lorentz), e il suo quadrato dà insieme i due invarianti.
+
+- id: em-ex-carica-moto
+  field: Elettromagnetismo e relatività ristretta
+  kind: esercizio
+  title: Campo di una carica in moto uniforme
+  prereq: [em-covarianza]
+  prompt: |
+    Una carica $q$ si muove con velocità costante $v=\beta c$ lungo $x$.
+
+    1. Trova $\mathbf E$ e $\mathbf B$ con un boost del campo coulombiano.
+    2. Verso dove punta $\mathbf E$? Quanto vale lungo il moto e di traverso, alla stessa distanza?
+    3. Controlla il flusso attraverso una sfera.
+  answer: |
+    Con $r$ e $\theta$ misurati dalla posizione **presente** della carica:
+    $$\mathbf E=\frac{q}{4\pi\varepsilon_0r^2}\,\frac{1-\beta^2}{(1-\beta^2\sin^2\theta)^{3/2}}\,\hat{\mathbf r},\qquad\mathbf B=\frac{\mathbf v\times\mathbf E}{c^2}.$$
+    $\mathbf E$ è radiale dalla posizione presente. Rispetto a Coulomb, lungo il moto è ridotto di $1/\gamma^2$, di traverso aumentato di $\gamma$. Il flusso è $q/\varepsilon_0$.
+  figure_answer: Linee di campo di una carica ferma e di una con velocità 0,9 c. In moto si addensano nel piano trasverso.
+  solutions:
+    - label: Boost
+      steps: |
+        Nel sistema a riposo $\mathbf E'=q\mathbf r'/4\pi\varepsilon_0r'^3$ e $\mathbf B'=0$. All'indietro: $E_x=E'_x$, $E_{y,z}=\gamma E'_{y,z}$, con $x'=\gamma(x-vt)$, $y'=y$, $z'=z$:
+        $$\mathbf E=\frac{q\gamma}{4\pi\varepsilon_0}\,\frac{(x-vt,\,y,\,z)}{[\gamma^2(x-vt)^2+y^2+z^2]^{3/2}} .$$
+        Il denominatore è $\gamma^3r^3(1-\beta^2\sin^2\theta)^{3/2}$.
+
+        Il campo viene dal passato (ritardo), ma per moto uniforme "estrapola" esattamente la posizione attuale.
+    - label: Il flusso
+      steps: |
+        Con $\mu=\cos\theta$:
+        $$\frac{q}{2\varepsilon_0}(1-\beta^2)\int_{-1}^{1}\frac{d\mu}{(1-\beta^2+\beta^2\mu^2)^{3/2}}=\frac{q}{\varepsilon_0},$$
+        usando la primitiva $\mu/\big[(1-\beta^2)\sqrt{1-\beta^2+\beta^2\mu^2}\big]$.
+
+        **Controllo**: per $\beta\to0$ è Coulomb. La carica è invariante: la stessa a ogni velocità.
+  applications: |
+    Per $\gamma\gg1$ un osservatore di lato vede un impulso trasverso breve, di durata circa $b/\gamma v$: è come un lampo di fotoni quasi reali (**Weizsäcker-Williams**), usato per stimare sezioni d'urto in collisioni di ioni pesanti e la perdita di energia nella materia.
+  source: Jackson, Classical Electrodynamics, cap. 11; Griffiths, cap. 12
+  connections:
+    - field: QFT
+      note: |
+        L'approssimazione dei fotoni equivalenti è l'antenata delle funzioni di distribuzione dei partoni.
+
+- id: em-forme
+  field: Elettromagnetismo e relatività ristretta
+  kind: proposizione
+  title: Maxwell con le forme e il ruolo della metrica
+  prereq: [dg-ex-maxwell, dg-metrica, em-covarianza]
+  prompt: |
+    Con $A=A_\mu dx^\mu$, $F=dA$ e la corrente $J=J_\mu dx^\mu$:
+
+    1. Scrivi le equazioni di Maxwell in due righe.
+    2. Dove entra la metrica, e quanta ne serve davvero?
+    3. Ricava la conservazione della carica.
+  answer: |
+    $$dF=0,\qquad d\star F=-\mu_0\star J$$
+    La prima è automatica da $F=dA$ e non usa la metrica. La seconda la usa in $\star$. Sulle 2-forme in 4 dimensioni $\star$ non cambia se $g\to\Omega^2g$: nel vuoto basta la classe **conforme**, cioè i coni di luce.
+
+    $d^2=0$ dà $d\star J=0$, che è $\partial_\mu J^\mu=0$.
+
+    Convenzioni: $\alpha\wedge\star\beta=g(\alpha,\beta)\,\mathrm{vol}$, $\mathrm{vol}=dx^0\wedge dx^1\wedge dx^2\wedge dx^3$, segnatura $(+,-,-,-)$. In queste, $F$ ha segno **opposto** a quello della carta dg-ex-maxwell.
+  solutions:
+    - label: Segni e componenti
+      steps: |
+        $$F=E_x\,dt\wedge dx+E_y\,dt\wedge dy+E_z\,dt\wedge dz-B_x\,dy\wedge dz-B_y\,dz\wedge dx-B_z\,dx\wedge dy$$
+        e $J=\rho c^2\,dt-\mathbf j\cdot d\mathbf x$. $dF=0$ non sente il segno globale di $F$; l'equazione con le sorgenti sì.
+
+        In componenti la seconda è $\partial_\mu F^{\mu\nu}=\mu_0J^\nu$; per $\nu=0$ è Gauss.
+    - label: Perché conforme
+      steps: |
+        $(\star F)_{\mu\nu}$ è proporzionale a $\sqrt{|g|}\,\epsilon_{\mu\nu\rho\sigma}g^{\rho\alpha}g^{\sigma\beta}F_{\alpha\beta}$. Con $g\to\Omega^2g$: $\sqrt{|g|}$ prende $\Omega^4$, le due inverse $\Omega^{-4}$.
+
+        La 3-forma $\star J$ si può considerare primaria (le cariche si contano, senza metrica). Allora $g$ sta solo nella **relazione costitutiva** $H=\star F/\mu_0$, con $dH$ uguale alla sorgente (segno secondo le convenzioni).
+      uses:
+        - field: Geometria differenziale
+          result: Stella di Hodge e forma di volume (carta dg-metrica).
+  structures: |
+    Per $dF=0$: solo la struttura liscia. Per l'altra: orientazione, una metrica (o una relazione $H(F)$, per esempio di un mezzo). Se il dominio ha coomologia non banale, $dF=0$ non implica $F=dA$ (monopolo, carta dg-derham).
+  applications: |
+    Invarianza conforme: la luce segue le stesse traiettorie in metriche conformi, quindi un universo in espansione a sezioni piatte non mescola le onde, le diluisce e le sposta verso il rosso. Nei metodi numerici (calcolo esterno discreto, elementi di spigolo) $E$ vive sugli spigoli e $B$ sulle facce, e i vincoli sono esatti.
+  source: Jackson, Classical Electrodynamics, cap. 11 per le componenti; Schuller, Gravity and Light, cap. 14
+  connections:
+    - field: Teorie di gauge
+      note: |
+        Con un gruppo non abeliano $F=dA+A\wedge A$ e le equazioni diventano $D F=0$, $D\star F\propto\star J$: Yang-Mills.
+
+- id: em-azione
+  field: Elettromagnetismo e relatività ristretta
+  kind: derivazione
+  title: Azione, equazioni di Maxwell e forza di Lorentz
+  prereq: [cm-azione, cm-el, em-covarianza]
+  prompt: |
+    Considera
+    $$S=-mc\int ds-q\int A_\mu\,dx^\mu-\frac{1}{4\mu_0}\int F_{\mu\nu}F^{\mu\nu}\,d^3x\,dt$$
+    in unità SI e segnatura $(+,-,-,-)$.
+
+    1. Variando la linea di universo, ricava la forza di Lorentz.
+    2. Variando $A_\mu$, ricava le equazioni di Maxwell con sorgenti.
+    3. Dov'è l'invarianza di gauge, e cosa richiede?
+  answer: |
+    $$m\frac{du_\mu}{d\tau}=qF_{\mu\nu}u^\nu,$$
+    cioè $\frac{d}{dt}(\gamma m\mathbf v)=q(\mathbf E+\mathbf v\times\mathbf B)$ e $\frac{d}{dt}(\gamma mc^2)=q\,\mathbf E\cdot\mathbf v$.
+    $$\partial_\mu F^{\mu\nu}=\mu_0J^\nu .$$
+    Con $A_\mu\to A_\mu-\partial_\mu\chi$ il termine di accoppiamento cambia di $\int J^\mu\partial_\mu\chi$, un termine di bordo **se e solo se** $\partial_\mu J^\mu=0$.
+  solutions:
+    - label: La particella
+      steps: |
+        Parte libera: $\delta(-mc\int ds)=\int m\,\frac{du_\mu}{d\tau}\,\delta x^\mu\,d\tau$ (una integrazione per parti).
+
+        Accoppiamento:
+        $$\delta\Big(-q\int A_\nu dx^\nu\Big)=-q\int(\partial_\mu A_\nu-\partial_\nu A_\mu)\,u^\nu\,\delta x^\mu\,d\tau .$$
+        La somma deve annullarsi per ogni $\delta x^\mu$. La componente spaziale ha $F_{i0}u^0+F_{ij}u^j=-\gamma(\mathbf E+\mathbf v\times\mathbf B)_i$ e $u_i=-\gamma v_i$.
+    - label: Il campo
+      steps: |
+        Per una particella $J^\mu=q\,(c,\mathbf v)\,\delta^3(\mathbf x-\mathbf x(t))$, e l'accoppiamento diventa $-\int J^\mu A_\mu\,d^3x\,dt$. La lagrangiana di campo è $\varepsilon_0E^2/2-B^2/2\mu_0$.
+        $$\delta S=\int\delta A_\nu\Big(\frac1{\mu_0}\partial_\mu F^{\mu\nu}-J^\nu\Big)d^3x\,dt .$$
+        Si varia $A$, non $\mathbf E$ e $\mathbf B$: variando i campi come indipendenti si troverebbe che sono nulli.
+      uses:
+        - field: Calcolo delle variazioni
+          result: Lemma fondamentale, dopo aver integrato per parti (carta cm-el).
+  structures: |
+    Scelte che fissano l'azione: invarianza di Lorentz e di gauge, al più derivate prime di $A$, campo lineare (azione quadratica). Resta possibile $\epsilon FF$, ma è una derivata totale. Togliendo la gauge si può aggiungere $A_\mu A^\mu$: un fotone con massa (Proca).
+  applications: |
+    Ricetta per accoppiare una particella a un campo: $\mathbf p\to\mathbf p-q\mathbf A$ e aggiungi $q\phi$. Da qui l'hamiltoniana per acceleratori e per l'atomo in un campo. Il campo magnetico non compie lavoro: l'energia cambia solo per $\mathbf E$.
+  source: Landau, Lifšits, Teoria dei campi, cap. 3-4; Schuller, Gravity and Light, cap. 14
+  connections:
+    - field: Relatività generale
+      note: |
+        Con $\sqrt{-g}\,g^{\mu\alpha}g^{\nu\beta}$ l'azione vale in spaziotempo curvo; variandola rispetto alla metrica si ottiene il tensore energia-impulso.
+    - field: QFT
+      note: |
+        È l'azione dell'elettrodinamica quantistica, con il campo di Dirac al posto della particella.
+
+- id: em-poynting
+  field: Elettromagnetismo e relatività ristretta
+  kind: teorema
+  title: Teorema di Poynting e tensore energia-impulso
+  prereq: [em-azione, cm-noether]
+  prompt: |
+    1. Ricava da Maxwell il bilancio locale dell'energia del campo.
+    2. Raccogli energia, flusso e sforzi in un tensore $T^{\mu\nu}$ e scrivi la sua legge di bilancio (segnatura $(+,-,-,-)$).
+    3. Cosa dà il teorema di Noether per le traslazioni, e perché non è subito $T^{\mu\nu}$?
+  answer: |
+    $$\partial_t u+\nabla\cdot\mathbf S=-\mathbf j\cdot\mathbf E,\qquad u=\frac{\varepsilon_0E^2}{2}+\frac{B^2}{2\mu_0},\qquad\mathbf S=\frac{\mathbf E\times\mathbf B}{\mu_0}.$$
+    $$T^{\mu\nu}=\frac1{\mu_0}\Big(F^{\mu\alpha}F_\alpha{}^\nu+\frac14\eta^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\Big),\qquad\partial_\mu T^{\mu\nu}=-F^{\nu\alpha}J_\alpha .$$
+    $T^{00}=u$, $T^{0i}=S_i/c$ (cioè $c$ volte la densità di impulso $\mathbf S/c^2$), $T^{ij}$ è meno il tensore degli sforzi di Maxwell. È simmetrico, a traccia nulla.
+
+    Noether dà il tensore **canonico**, né simmetrico né gauge invariante: differisce da $T$ per una divergenza identicamente conservata.
+  solutions:
+    - label: Due righe di analisi vettoriale
+      steps: |
+        $\nabla\cdot(\mathbf E\times\mathbf B)=\mathbf B\cdot\nabla\times\mathbf E-\mathbf E\cdot\nabla\times\mathbf B$. Si sostituiscono Faraday e Ampère-Maxwell:
+        $$\nabla\cdot(\mathbf E\times\mathbf B)=-\mathbf B\cdot\partial_t\mathbf B-\mu_0\,\mathbf j\cdot\mathbf E-\mu_0\varepsilon_0\,\mathbf E\cdot\partial_t\mathbf E .$$
+        $-\mathbf j\cdot\mathbf E$ è il lavoro tolto al campo: con la materia, l'energia totale si conserva.
+
+        Per l'impulso, con $g_i=S_i/c^2$ e $\sigma_{ij}=\varepsilon_0(E_iE_j-\frac12\delta_{ij}E^2)+\frac1{\mu_0}(B_iB_j-\frac12\delta_{ij}B^2)$:
+        $$\partial_t g_i-\partial_j\sigma_{ij}=-(\rho\mathbf E+\mathbf j\times\mathbf B)_i .$$
+    - label: Noether e correzione di Belinfante
+      steps: |
+        Nel vuoto, per le traslazioni (carta cm-noether, versione per campi):
+        $$\Theta^\mu{}_\nu=-\frac1{\mu_0}F^{\mu\alpha}\partial_\nu A_\alpha+\frac1{4\mu_0}\delta^\mu_\nu F^2 .$$
+        Scrivendo $\partial_\nu A_\alpha=F_{\nu\alpha}+\partial_\alpha A_\nu$ e usando $\partial_\alpha F^{\mu\alpha}=0$:
+        $$T^\mu{}_\nu=\Theta^\mu{}_\nu+\frac1{\mu_0}\partial_\alpha\big(F^{\mu\alpha}A_\nu\big).$$
+        Il termine aggiunto ha divergenza nulla perché $F^{\mu\alpha}$ è antisimmetrico, e non cambia le cariche totali se i campi decadono.
+  applications: |
+    In un cavo in corrente continua l'energia non viaggia dentro il rame: scorre nello spazio attorno, lungo i fili, ed entra lateralmente per dare l'effetto Joule. La **pressione di radiazione** della luce solare assorbita è $I/c\approx4{,}5\,\mu\text{Pa}$ (vele solari). Gli sforzi di Maxwell danno la forza su un conduttore integrando solo sulla superficie.
+  source: Jackson, Classical Electrodynamics, cap. 6 e 12; Schuller, Gravity and Light, cap. 14
+  connections:
+    - field: Relatività generale
+      note: |
+        $T_{\mu\nu}$ definito variando la metrica esce già simmetrico e gauge invariante, ed è la sorgente delle equazioni di Einstein.
+    - field: Cosmologia
+      note: |
+        La traccia nulla significa pressione pari a un terzo della densità di energia: l'equazione di stato della radiazione.
+
+- id: em-immagini
+  field: Elettromagnetismo e relatività ristretta
+  kind: derivazione
+  title: Problemi al contorno e cariche immagine
+  prereq: [em-potenziali]
+  prompt: |
+    Una carica $q$ sta a distanza $d$ da un piano conduttore a terra.
+
+    1. Perché la soluzione di $\nabla^2\phi=-\rho/\varepsilon_0$ con $\phi$ dato sul bordo è unica?
+    2. Trova $\phi$, la carica indotta, la forza sulla carica e l'energia.
+    3. E per una sfera a terra di raggio $R$, con la carica a distanza $D>R$ dal centro?
+  answer: |
+    Si mette una carica **immagine** $-q$ nel punto speculare: nel semispazio della carica $\phi$ soddisfa equazione e bordo, quindi è la soluzione.
+    $$\sigma(r)=-\frac{qd}{2\pi(r^2+d^2)^{3/2}},\qquad F=\frac{q^2}{16\pi\varepsilon_0d^2},\qquad U=-\frac{q^2}{16\pi\varepsilon_0d}.$$
+    La carica indotta totale è $-q$, la forza è attrattiva, l'energia è **metà** di quella di due cariche vere. Sfera: immagine $q'=-qR/D$ a distanza $R^2/D$ dal centro.
+  figure_answer: Linee di campo della carica e, tratteggiate, della sua immagine. Arrivano sul piano perpendicolarmente.
+  solutions:
+    - label: Unicità
+      steps: |
+        La differenza $w$ di due soluzioni ha $\nabla^2w=0$ e $w=0$ sul bordo:
+        $$\int_V|\nabla w|^2=\oint w\,\partial_nw-\int_Vw\,\nabla^2w=0,$$
+        quindi $w$ è costante, cioè zero. Con $\partial_nw=0$ (Neumann) la soluzione è unica a meno di una costante.
+    - label: Il piano e la sfera
+      steps: |
+        $$\phi=\frac{q}{4\pi\varepsilon_0}\Big(\frac1{\sqrt{r^2+(z-d)^2}}-\frac1{\sqrt{r^2+(z+d)^2}}\Big),\qquad\sigma=-\varepsilon_0\,\partial_z\phi\big|_{z=0}.$$
+        L'energia è il lavoro per portare la carica da infinito: l'immagine si muove anch'essa, $U=-\int_d^\infty F\,dz$. Il fattore $1/2$: il campo esiste solo in metà spazio.
+
+        Sfera: sulla superficie la distanza dall'immagine è $R/D$ volte quella dalla carica, a ogni angolo (triangoli simili).
+      uses:
+        - field: Geometria
+          result: La sfera è il luogo dei punti con rapporto fisso delle distanze da due punti (cerchio di Apollonio).
+  applications: |
+    Elettroni vicino a una superficie metallica (effetto Schottky), antenne sopra un piano di massa, dipoli in biofisica vicino a un'interfaccia dielettrica. Per geometrie generiche: separazione delle variabili (serie di armoniche), funzione di Green, oppure numericamente con elementi finiti o rilassamento.
+  source: Jackson, Classical Electrodynamics, cap. 1-2
+  connections:
+    - field: Analisi complessa
+      note: |
+        In due dimensioni le mappe conformi trasformano il contorno difficile in uno facile (carta ca-ex-cilindro).
+    - field: Probabilità
+      note: |
+        Il metodo delle immagini per il calore e il principio di riflessione del moto browniano sono lo stesso conto (carta pr-browniano).
+
+- id: em-multipoli
+  field: Elettromagnetismo e relatività ristretta
+  kind: derivazione
+  title: Espansione in multipoli
+  prereq: [em-potenziali]
+  prompt: |
+    Cariche localizzate in una regione di raggio $a$, osservate a distanza $r\gg a$.
+
+    1. Sviluppa il potenziale fino al termine di quadrupolo.
+    2. Cosa dicono monopolo, dipolo e quadrupolo sulla distribuzione? Come decadono i campi?
+    3. Come cambiano $q$, $\mathbf p$, $Q_{ij}$ se sposti l'origine di $\mathbf d$?
+  answer: |
+    $$\phi=\frac1{4\pi\varepsilon_0}\Big(\frac qr+\frac{\mathbf p\cdot\hat{\mathbf n}}{r^2}+\frac{Q_{ij}n_in_j}{2r^3}+\dots\Big)$$
+    $$q=\int\rho,\qquad\mathbf p=\int\mathbf x\,\rho,\qquad Q_{ij}=\int\big(3x_ix_j-|\mathbf x|^2\delta_{ij}\big)\rho .$$
+    **Monopolo**: la carica totale, ciò che si vede da lontanissimo. **Dipolo**: separazione fra il positivo e il negativo. **Quadrupolo**: scostamento dalla simmetria sferica (allungata o schiacciata), o due dipoli opposti affiancati. Il campo del termine $l$ va come $1/r^{l+2}$.
+
+    Nuova origine in $\mathbf d$:
+    $$q'=q,\qquad\mathbf p'=\mathbf p-q\,\mathbf d,$$
+    $$Q'_{ij}=Q_{ij}-3(d_ip_j+p_id_j)+2(\mathbf d\cdot\mathbf p)\delta_{ij}+q(3d_id_j-d^2\delta_{ij}).$$
+    Solo il **primo momento non nullo** è indipendente dall'origine.
+  figure_answer: Equipotenziali in un piano per monopolo, dipolo e quadrupolo lineare. Il rosso è positivo, il blu negativo.
+  solutions:
+    - label: Taylor
+      steps: |
+        $$\frac1{|\mathbf x-\mathbf x'|}=\frac1r+\frac{\hat{\mathbf n}\cdot\mathbf x'}{r^2}+\frac{3(\hat{\mathbf n}\cdot\mathbf x')^2-r'^2}{2r^3}+O\Big(\frac{r'^3}{r^4}\Big)$$
+        Si integra contro $\rho(\mathbf x')$. Il termine $-r'^2$ si scrive $-r'^2\delta_{ij}n_in_j$: per questo $Q$ è a traccia nulla, con $5$ componenti indipendenti.
+
+        Per l'origine: $\mathbf x\to\mathbf x-\mathbf d$ dentro le definizioni e si espande.
+
+        Se $q\ne0$, l'origine $\mathbf d=\mathbf p/q$ (centro di carica) annulla il dipolo.
+    - label: Armoniche sferiche
+      steps: |
+        $$\phi=\frac1{\varepsilon_0}\sum_{l,m}\frac{q_{lm}}{2l+1}\frac{Y_{lm}(\theta,\varphi)}{r^{l+1}},\qquad q_{lm}=\int r^l\,Y_{lm}^*\,\rho .$$
+        L'ordine $l$ ha $2l+1$ componenti: $1,3,5$. Sono le rappresentazioni irriducibili di $SO(3)$, per questo ruotando non si mescolano ordini diversi.
+      uses:
+        - field: Teoria delle rappresentazioni
+          result: Le armoniche di grado fissato formano la rappresentazione irriducibile di spin $l$ (carta qm-momento-angolare).
+  structures: |
+    La serie converge per $r$ maggiore del raggio di una sfera che contiene tutte le cariche. Dentro un vuoto circondato da cariche si usa lo sviluppo interno, in $r^l$ (campo locale, gradiente, ...).
+  applications: |
+    In un campo esterno lento l'energia è $U=q\phi-\mathbf p\cdot\mathbf E-\frac16Q_{ij}\partial_iE_j$. La CO$_2$ non ha dipolo ma ha un quadrupolo, che ne governa l'interazione a lunga distanza. I nuclei deformati si riconoscono dal quadrupolo. Il **fast multipole method** usa lo sviluppo per sommare $N$ interazioni in circa $N$ operazioni.
+  source: Jackson, Classical Electrodynamics, cap. 4; Griffiths, cap. 3
+  connections:
+    - field: Gravitazione
+      note: |
+        La massa non ha segno: scegliendo il centro di massa il dipolo è zero. Per questo le onde gravitazionali partono dal quadrupolo.
+    - field: Meccanica quantistica
+      note: |
+        Le regole di selezione delle transizioni multipolari vengono dalla composizione dei momenti angolari (carta gr-ex-dipolo).
+
+- id: em-ex-multipoli
+  field: Elettromagnetismo e relatività ristretta
+  kind: esercizio
+  title: Multipoli di tre cariche
+  prereq: [em-multipoli]
+  prompt: |
+    Tre cariche: $+2q$ in $(0,0,a)$, $-q$ in $(a,0,0)$, $-q$ in $(-a,0,0)$.
+
+    1. Calcola $q_{\text{tot}}$, $\mathbf p$, $Q_{ij}$.
+    2. Scrivi il potenziale lontano fino a $1/r^3$ e il campo del termine dominante.
+    3. Con $q=1$ nC e $a=1$ cm, quanto vale $\phi$ sull'asse $z$ a $1$ m?
+    4. Si può scegliere l'origine sull'asse $z$ in modo da rendere $Q$ a simmetria assiale?
+  answer: |
+    $q_{\text{tot}}=0$, $\mathbf p=2qa\,\hat{\mathbf z}$, $Q=qa^2\,\mathrm{diag}(-6,0,6)$.
+    $$\phi\approx\frac1{4\pi\varepsilon_0}\Big[\frac{2qa\cos\theta}{r^2}+\frac{3qa^2(\cos^2\theta-\sin^2\theta\cos^2\varphi)}{r^3}\Big]$$
+    $$\mathbf E_{\text{dip}}=\frac{2qa}{4\pi\varepsilon_0r^3}\big(2\cos\theta\,\hat{\mathbf r}+\sin\theta\,\hat{\boldsymbol\theta}\big)$$
+    Sull'asse a $1$ m: $0{,}180$ V dal dipolo più $0{,}0027$ V dal quadrupolo.
+
+    Sì, in due modi: con origine in $(0,0,a/2)$ è $Q'=qa^2\,\mathrm{diag}(-4,2,2)$, simmetrico attorno a $x$; in $(0,0,a)$ è $Q'=qa^2\,\mathrm{diag}(-2,4,-2)$, simmetrico attorno a $y$.
+  solutions:
+    - label: Momenti
+      steps: |
+        $Q_{zz}$: la carica $+2q$ dà $2q(3a^2-a^2)=4qa^2$, le due $-q$ danno $+2qa^2$. $Q_{xx}$: $-2qa^2-4qa^2$. $Q_{yy}$: $-2qa^2+2qa^2=0$. **Controllo**: traccia nulla.
+
+        Il termine di quadrupolo è $Q_{ij}n_in_j/2r^3$ con $n_x=\sin\theta\cos\varphi$, $n_z=\cos\theta$.
+    - label: Controllo e origine
+      steps: |
+        Sull'asse il potenziale esatto è
+        $$\frac1{4\pi\varepsilon_0}\Big(\frac{2q}{r-a}-\frac{2q}{\sqrt{r^2+a^2}}\Big),$$
+        che vale $0{,}1825$ V, come la somma dei due termini.
+
+        La carica totale è zero, quindi $\mathbf p$ non dipende dall'origine. Con $\mathbf d=(0,0,h)$:
+        $$Q'=qa^2\,\mathrm{diag}(-6,0,6)+qah\,\mathrm{diag}(4,4,-8).$$
+        Due autovalori uguali per $h=a/2$ ($y$ e $z$) e per $h=a$ ($x$ e $z$). Il caso $x=y$ richiede $-6=0$: impossibile.
+  applications: |
+    Stessa procedura per una molecola: cariche parziali sugli atomi, somme pesate, e si ha il dipolo (spettri rotazionali e infrarossi) e il quadrupolo. Prima di citare un quadrupolo di una molecola polare va detta l'origine.
+  source: Jackson, Classical Electrodynamics, cap. 4
+  connections:
+    - field: Algebra lineare
+      note: |
+        $Q$ è una forma simmetrica: i suoi assi principali sono gli autovettori (carta al-ex-ellisse).
+
+- id: em-onde
+  field: Elettromagnetismo e relatività ristretta
+  kind: derivazione
+  title: Onde elettromagnetiche, guide d'onda e cut-off
+  prereq: [em-maxwell]
+  prompt: |
+    1. Ricava l'equazione delle onde nel vuoto e le proprietà di un'onda piana.
+    2. In un tubo lungo $z$ con pareti perfettamente conduttrici, con campi proporzionali a $e^{i(kz-\omega t)}$, ricava la relazione di dispersione.
+    3. Cos'è il cut-off, quanto valgono velocità di fase e di gruppo, e perché in un tubo cavo non esiste un modo TEM?
+  answer: |
+    $$\nabla^2\mathbf E=\frac1{c^2}\partial_t^2\mathbf E$$
+    Onda piana: trasversa, $\mathbf B=\hat{\mathbf k}\times\mathbf E/c$, $\omega=ck$.
+
+    In guida ogni modo ha
+    $$k^2=\frac{\omega^2-\omega_c^2}{c^2}.$$
+    Sotto $\omega_c$, $k$ è immaginario: il campo decade senza propagarsi. Sopra,
+    $$v_{\text{fase}}=\frac{c}{\sqrt{1-\omega_c^2/\omega^2}}>c,\qquad v_{\text{gruppo}}=c\sqrt{1-\omega_c^2/\omega^2},\qquad v_{\text{fase}}\,v_{\text{gruppo}}=c^2 .$$
+    Un TEM richiederebbe un campo elettrostatico bidimensionale in una sezione semplicemente connessa con bordo equipotenziale: è nullo.
+  figure_answer: Relazione di dispersione dei primi modi. Sotto la frequenza di taglio non c'è propagazione; l'asintoto tratteggiato è la luce nel vuoto.
+  solutions:
+    - label: Il vuoto
+      steps: |
+        $\nabla\times\nabla\times\mathbf E=-\partial_t\nabla\times\mathbf B$; il primo membro è $\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E$ e $\nabla\cdot\mathbf E=0$.
+
+        Con $e^{i(\mathbf k\cdot\mathbf x-\omega t)}$: $\mathbf k\cdot\mathbf E=0$ e $\mathbf k\times\mathbf E=\omega\mathbf B$.
+    - label: La guida
+      steps: |
+        Per la componente longitudinale $\psi$:
+        $$\Big(\nabla_\perp^2+\frac{\omega^2}{c^2}-k^2\Big)\psi=0 .$$
+        Le componenti trasverse si ricavano da $\psi$. **TM**: $\psi=E_z$, zero sul bordo. **TE**: $\psi=B_z$, derivata normale zero. Gli autovalori $k_c^2$ del laplaciano trasverso danno $\omega_c=ck_c$.
+      uses:
+        - field: Analisi funzionale
+          result: Il laplaciano su un dominio limitato ha spettro discreto (carta al-autoaggiunto per il ruolo delle condizioni al bordo).
+  applications: |
+    La guida è un filtro passa-alto: la si dimensiona perché alla frequenza di lavoro si propaghi un solo modo. La griglia dello sportello del microonde ha buchi molto sotto il cut-off (lunghezza d'onda $12$ cm). I cavi coassiali hanno due conduttori, quindi un modo TEM senza cut-off.
+  source: Jackson, Classical Electrodynamics, cap. 7-8; Griffiths, cap. 9
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        La dispersione in guida è quella di una particella massiva, $E^2=p^2c^2+m^2c^4$ con $mc^2=\hbar\omega_c$; il modo sotto taglio è l'effetto tunnel (carta qm-wkb).
+
+- id: em-ex-pelle
+  field: Elettromagnetismo e relatività ristretta
+  kind: esercizio
+  title: Profondità di pelle e riflessione di un metallo
+  prereq: [em-onde]
+  prompt: |
+    Un'onda di pulsazione $\omega$ incide normalmente su un metallo non magnetico di conducibilità $\sigma$, con $\sigma\gg\varepsilon_0\omega$.
+
+    1. Trova il numero d'onda nel metallo e la profondità di pelle $\delta$.
+    2. Calcola $\delta$ nel rame ($\sigma=5{,}96\cdot10^7$ S/m) a $50$ Hz e a $1$ GHz.
+    3. Quanta potenza viene assorbita a $1$ GHz?
+  answer: |
+    $$k=\frac{1+i}{\delta},\qquad\delta=\sqrt{\frac{2}{\mu_0\sigma\omega}}.$$
+    Rame: $\delta\approx9{,}2$ mm a $50$ Hz, $2{,}1\,\mu\text{m}$ a $1$ GHz.
+
+    Riflettanza $R\approx1-\sqrt{8\varepsilon_0\omega/\sigma}$: a $1$ GHz si assorbe una frazione $8{,}6\cdot10^{-5}$.
+  solutions:
+    - label: Dispersione e Fresnel
+      steps: |
+        Con $\mathbf j=\sigma\mathbf E$ l'equazione delle onde diventa
+        $$k^2=\frac{\omega^2}{c^2}+i\mu_0\sigma\omega\approx i\mu_0\sigma\omega,$$
+        e $\sqrt i=(1+i)/\sqrt2$. Il campo va come $e^{-z/\delta}$.
+
+        Indice $n=ck/\omega=(1+i)\kappa$ con $\kappa=\sqrt{\sigma/2\varepsilon_0\omega}\gg1$. La continuità di $E_\parallel$ e $B_\parallel$ dà
+        $$R=\Big|\frac{1-n}{1+n}\Big|^2\approx1-\frac2\kappa .$$
+    - label: Controllo dalla resistenza superficiale
+      steps: |
+        La corrente scorre in uno strato di spessore $\delta$: $R_s=1/\sigma\delta$. La frazione assorbita è $4R_s/Z_0$ con $Z_0=\mu_0c\approx377\,\Omega$: a $1$ GHz $R_s\approx8{,}1$ m$\Omega$ e il rapporto torna $8{,}6\cdot10^{-5}$.
+
+        **Validità**: serve $\omega\tau\ll1$ (tempo di rilassamento degli elettroni circa $2\cdot10^{-14}$ s), quindi fino alle onde millimetriche e oltre, non nel visibile.
+  applications: |
+    La resistenza di un filo in alternata cresce come $\sqrt\omega$: si usano fili sottili intrecciati (litz) o conduttori cavi. Bastano pochi micron di buon conduttore per placcare una guida d'onda. Gli schermi elettromagnetici si dimensionano in multipli di $\delta$.
+  source: Jackson, Classical Electrodynamics, cap. 5, 7 e 8
+  connections:
+    - field: Fisica matematica
+      note: |
+        Senza corrente di spostamento il campo nel metallo obbedisce all'equazione del calore: $\delta$ è la stessa lunghezza di penetrazione delle oscillazioni termiche nel suolo.
+
+- id: em-ex-guida
+  field: Elettromagnetismo e relatività ristretta
+  kind: esercizio
+  title: Guida rettangolare WR-90
+  prereq: [em-onde]
+  prompt: |
+    Una guida rettangolare ha lati interni $a=22{,}86$ mm e $b=10{,}16$ mm.
+
+    1. Trova le frequenze di taglio e in quale banda passa un solo modo.
+    2. Scrivi i campi del modo fondamentale.
+    3. A $10$ GHz: lunghezza d'onda in guida e velocità di gruppo. A $5$ GHz: in quanto si riduce il campo?
+  answer: |
+    $$f_{mn}=\frac c2\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}$$
+    TE$_{10}$: $6{,}56$ GHz; TE$_{20}$: $13{,}11$; TE$_{01}$: $14{,}75$; TE$_{11}$/TM$_{11}$: $16{,}15$. Un solo modo fra $6{,}56$ e $13{,}11$ GHz.
+    $$E_y=E_0\sin\frac{\pi x}{a}\,e^{i(kz-\omega t)},\quad B_x=-\frac k\omega E_y,\quad B_z=-\frac{i\pi E_0}{\omega a}\cos\frac{\pi x}{a}\,e^{i(kz-\omega t)}$$
+    A $10$ GHz: $\lambda_g\approx39{,}7$ mm (in aria libera $30$ mm), $v_g\approx0{,}755\,c$. A $5$ GHz il campo cala di un fattore $e$ ogni $1{,}1$ cm.
+  solutions:
+    - label: Separazione delle variabili
+      steps: |
+        TE: $B_z\propto\cos\frac{m\pi x}{a}\cos\frac{n\pi y}{b}$, con $(m,n)\ne(0,0)$. TM: $E_z$ con due seni, $m,n\ge1$. Quindi $k_c^2=(m\pi/a)^2+(n\pi/b)^2$.
+
+        Per TE$_{10}$, $B$ segue da $\nabla\times\mathbf E=i\omega\mathbf B$. **Controllo**: $E_y$ si annulla sulle pareti $x=0,a$, a cui è tangente.
+    - label: Numeri
+      steps: |
+        $f_c=c/2a$. A $10$ GHz $\sqrt{1-f_c^2/f^2}=0{,}755$ e $\lambda_g=\lambda_0/0{,}755$.
+
+        A $5$ GHz:
+        $$\kappa=\frac{2\pi}{c}\sqrt{f_c^2-f^2}\approx89\ \text{m}^{-1}.$$
+  applications: |
+    È la guida standard della banda X (radar, collegamenti satellitari). Il margine sopra il primo taglio evita la forte dispersione vicino a $f_c$; il margine sotto il secondo evita che la potenza si divida fra modi con velocità diverse.
+  source: Jackson, Classical Electrodynamics, cap. 8
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Stessi autovalori di una particella in una buca rettangolare bidimensionale.
+
+- id: em-ritardati
+  field: Elettromagnetismo e relatività ristretta
+  kind: derivazione
+  title: Potenziali ritardati e formula di Larmor
+  prereq: [em-multipoli, em-poynting]
+  prompt: |
+    1. Nella gauge di Lorenz risolvi
+    $$\Box\phi=\frac{\rho}{\varepsilon_0}$$
+    con la soluzione causale, e scrivi anche $\mathbf A$.
+    2. Per una sorgente piccola e lenta, ricava il campo lontano e la potenza irradiata.
+    3. Deduci la formula di Larmor.
+  answer: |
+    $$\phi(\mathbf x,t)=\frac1{4\pi\varepsilon_0}\int\frac{\rho(\mathbf x',t-|\mathbf x-\mathbf x'|/c)}{|\mathbf x-\mathbf x'|}d^3x',\qquad\mathbf A=\frac{\mu_0}{4\pi}\int\frac{\mathbf j(\dots)}{|\mathbf x-\mathbf x'|}d^3x' .$$
+    Dipolo, zona di radiazione ($r\gg\lambda\gg a$), con $\ddot{\mathbf p}$ al tempo ritardato:
+    $$\mathbf B=\frac{\mu_0}{4\pi rc}\,\ddot{\mathbf p}\times\hat{\mathbf n},\qquad\mathbf E=c\,\mathbf B\times\hat{\mathbf n},$$
+    $$\frac{dP}{d\Omega}=\frac{\mu_0|\ddot{\mathbf p}|^2}{16\pi^2c}\sin^2\theta,\qquad P=\frac{\mu_0|\ddot{\mathbf p}|^2}{6\pi c}.$$
+    Con $\ddot{\mathbf p}=q\mathbf a$ (Larmor, $v\ll c$): $P=q^2a^2/6\pi\varepsilon_0c^3$.
+  solutions:
+    - label: Funzione di Green
+      steps: |
+        $\Box G=\delta(t)\,\delta^3(\mathbf x)$ ha la soluzione ritardata $G=\delta(t-r/c)/4\pi r$; l'anticipata si scarta per causalità, non perché le equazioni la vietino.
+
+        Lontano e per sorgente lenta $\mathbf A\approx\mu_0\dot{\mathbf p}(t-r/c)/4\pi r$, perché $\int\mathbf j=\dot{\mathbf p}$.
+      uses:
+        - field: Analisi complessa
+          result: La scelta del contorno attorno ai poli seleziona la funzione di Green ritardata (carta ca-ex-green).
+    - label: Dal campo lontano alla potenza
+      steps: |
+        Nel rotore sopravvive a grande distanza solo la derivata del ritardo: $\nabla\to-\frac{\hat{\mathbf n}}c\partial_t$. Il campo va come $1/r$, quindi $S$ come $1/r^2$ e il flusso all'infinito è finito: è questa la radiazione.
+
+        $$S=\frac{c}{\mu_0}B^2,\qquad\int\sin^2\theta\,d\Omega=\frac{8\pi}{3}.$$
+        Carica relativistica (Liénard): $P=\frac{q^2\gamma^6}{6\pi\varepsilon_0c^3}\big(a^2-|\mathbf v\times\mathbf a|^2/c^2\big)$.
+  applications: |
+    Un elettrone classico in orbita attorno a un protone cadrebbe in circa $1{,}6\cdot10^{-11}$ s: serve la meccanica quantistica. In un sincrotrone la perdita per giro cresce come $E^4/(m^4\rho)$: per gli elettroni di LEP a $100$ GeV circa $2{,}9$ GeV a giro, per questo i collisori circolari di frontiera usano protoni. Lo scattering di Thomson e il cielo blu di Rayleigh ($\omega^4$) vengono da qui.
+  source: Jackson, Classical Electrodynamics, cap. 6, 9 e 14; Griffiths, cap. 10-11
+  connections:
+    - field: Gravitazione
+      note: |
+        Stessa struttura per le onde gravitazionali: potenziali ritardati e, al primo ordine non nullo, il quadrupolo: derivata seconda nell'ampiezza, derivata terza nella potenza.
+
+- id: em-ex-dipolo
+  field: Elettromagnetismo e relatività ristretta
+  kind: esercizio
+  title: Potenza di un dipolo oscillante
+  prereq: [em-ritardati]
+  prompt: |
+    Un'antenna corta lunga $\ell=1$ m porta una corrente uniforme $I_0\cos\omega t$, con $I_0=1$ A a $3$ MHz.
+
+    1. Trova il momento di dipolo e la potenza media irradiata.
+    2. Qual è la resistenza di radiazione?
+    3. Che intensità e che ampiezza di campo ci sono a $1$ km, di lato?
+  answer: |
+    $p_0=I_0\ell/\omega$ e
+    $$\langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c}=\frac{\mu_0\omega^2I_0^2\ell^2}{12\pi c}\approx39{,}5\ \text{mW}.$$
+    $R_{\text{rad}}=2\langle P\rangle/I_0^2\approx0{,}079\,\Omega$.
+
+    A $1$ km, per $\theta=90^\circ$: $\langle S\rangle\approx4{,}7\cdot10^{-9}$ W/m$^2$, $E_0\approx1{,}9$ mV/m.
+  solutions:
+    - label: Da Larmor per un dipolo
+      steps: |
+        La carica alle estremità obbedisce a $\dot q=I$, quindi $\dot p=I_0\ell\cos\omega t$. La media di $\ddot p^{\,2}$ è $\omega^4p_0^2/2$: da qui il $12\pi$ invece del $6\pi$.
+
+        Di lato l'intensità è $3/2$ della media sulla sfera:
+        $$\langle S\rangle=\frac32\frac{\langle P\rangle}{4\pi r^2},\qquad E_0=\sqrt{\frac{2\langle S\rangle}{\varepsilon_0c}}.$$
+    - label: Controlli
+      steps: |
+        $\lambda=100$ m: $\ell\ll\lambda$ vale, e $r=10\lambda$ è zona di radiazione.
+
+        $$R_{\text{rad}}\approx80\pi^2\Big(\frac\ell\lambda\Big)^2\,\Omega=0{,}079\,\Omega .$$
+  applications: |
+    Un'antenna corta irradia male: con $0{,}08\,\Omega$ di radiazione le perdite ohmiche di pochi ohm mangiano quasi tutta la potenza. Per questo le antenne efficienti hanno dimensioni dell'ordine di $\lambda/2$ (resistenza circa $73\,\Omega$) o usano bobine di accordo e capacità terminali.
+  source: Jackson, Classical Electrodynamics, cap. 9; Griffiths, cap. 11
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Il tasso di emissione spontanea è la potenza del dipolo di transizione divisa per $\hbar\omega$.

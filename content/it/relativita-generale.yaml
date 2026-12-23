@@ -1,0 +1,862 @@
+# Relatività generale. Base: i corsi di F. P. Schuller (Gravity and Light, Theoretische Mechanik); Carroll, Wald, Misner-Thorne-Wheeler. Schema in README.md.
+# Convenzioni: unità SI, G e c esplicite; segnatura (+,-,-,-); x^0 = ct; u^a u_a = c^2;
+# R(X,Y)Z = nabla_X nabla_Y Z - nabla_Y nabla_X Z - nabla_[X,Y] Z, R_ab = R^c_{acb}; equazioni G_ab - Lambda g_ab = (8 pi G/c^4) T_ab.
+# Carroll, Wald e MTW usano (-,+,+,+): cambiano segno g_ab, R e il dalembertiano; Gamma, R^a_{bcd}, R_ab, G_ab e T_ab no.
+
+- id: rg-equivalenza
+  field: Relatività generale
+  kind: derivazione
+  title: Principio di equivalenza e gravità di Newton come curvatura
+  prereq: [dg-curvatura, dg-geodetiche]
+  prompt: |
+    Nella gravità di Newton tutti i corpi di prova, qualunque sia la massa, seguono la stessa equazione:
+    $$\ddot x^i=-\partial_i\Phi,\qquad\nabla^2\Phi=4\pi G\rho .$$
+
+    Qui $x^0=t$ (tempo assoluto).
+
+    1. Perché questa universalità permette di dire che la gravità non è una forza?
+    2. Trova una connessione sullo spaziotempo per cui le traiettorie sono geodetiche.
+    3. Riscrivi l'equazione di Poisson in termini di curvatura.
+    4. Che cosa di Newton si può eliminare scegliendo il riferimento, e che cosa no?
+  answer: |
+    Massa inerziale e gravitazionale coincidono, quindi la traiettoria dipende solo da posizione e velocità iniziali: è una proprietà dello **spaziotempo**, non del corpo. In un piccolo laboratorio in caduta libera la gravità uniforme sparisce (**principio di equivalenza**).
+
+    Con la connessione che ha come uniche componenti non nulle
+    $$\Gamma^i{}_{00}=\partial_i\Phi$$
+    le traiettorie sono geodetiche, e
+    $$R^i{}_{0j0}=\partial_i\partial_j\Phi,\qquad R_{00}=\nabla^2\Phi=4\pi G\rho .$$
+
+    Si eliminano i $\Gamma$ in un punto (il campo $\partial_i\Phi$). Non si eliminano le derivate seconde $\partial_i\partial_j\Phi$: sono curvatura, cioè **maree**.
+  solutions:
+    - label: Lo spaziotempo di Newton
+      steps: |
+        Parametrizzo la traiettoria con $\lambda$ e scrivo $X(\lambda)=(t(\lambda),x^i(\lambda))$. Il tempo assoluto dà $\ddot t=0$, e la legge di Newton diventa
+        $$\ddot x^i+\partial_i\Phi\,\dot t\,\dot t=0 .$$
+        È l'equazione geodetica $\ddot X^a+\Gamma^a{}_{bc}\dot X^b\dot X^c=0$ con i soli $\Gamma^i{}_{00}=\partial_i\Phi$.
+
+        Nella curvatura i prodotti $\Gamma\Gamma$ si annullano, quindi $R^i{}_{0j0}=\partial_j\Gamma^i{}_{00}=\partial_i\partial_j\Phi$, e la traccia dà $R_{00}=\nabla^2\Phi$.
+
+        Questa connessione conserva il tempo $dt$ e la metrica euclidea sulle fette spaziali, ma **non** è la Levi-Civita di una metrica sullo spaziotempo (formulazione di Newton-Cartan).
+    - label: Redshift in un razzo
+      steps: |
+        In un razzo con accelerazione $a$, un fotone percorre l'altezza $H$ in un tempo $H/c$; intanto il ricevitore ha guadagnato velocità $aH/c$. L'effetto Doppler al primo ordine dà $\Delta\nu/\nu=-aH/c^2$.
+
+        Per equivalenza, sulla Terra un fotone che sale di $H$ perde frequenza $gH/c^2$: gli orologi in basso vanno più lenti. Nessuna equazione di campo è stata usata.
+  figure_answer: Forze di marea di una massa sferica su un anello di particelle in caduta libera. Si allunga lungo il raggio e si schiaccia di traverso.
+  structures: |
+    Basta una connessione: è la geometria dei movimenti senza metrica dello spaziotempo. La relatività aggiunge la metrica lorentziana, e la connessione diventa la sua Levi-Civita.
+    Il principio di equivalenza di Einstein si riassume così: in ogni punto esistono coordinate con $g_{ab}=\eta_{ab}$ e $\Gamma=0$, e lì valgono le leggi della relatività ristretta. La curvatura non si può annullare.
+  applications: |
+    Ricetta per scrivere una legge in gravità: parti dalla forma in relatività ristretta, sostituisci $\eta$ con $g$ e $\partial$ con $\nabla$. Attenzione alle derivate seconde: l'ordine non è più indifferente e compaiono termini di curvatura che il principio non fissa.
+    Test sperimentali: il satellite MICROSCOPE ha verificato l'uguaglianza delle due masse a circa una parte in $10^{15}$.
+  source: Schuller, Gravity and Light, cap. 9
+  connections:
+    - field: Geometria differenziale
+      note: Le coordinate in caduta libera sono le coordinate normali di Riemann, dove $\Gamma=0$ in un punto (carta dg-levi-civita).
+    - field: Fibrati e teorie di gauge
+      note: $\Gamma$ si può annullare in un punto e la curvatura no, come un potenziale $A_\mu$ che si elimina con una gauge mentre $F_{\mu\nu}$ resta.
+
+- id: rg-spaziotempo
+  field: Relatività generale
+  kind: definizione
+  title: Spaziotempo relativistico
+  prereq: [rg-equivalenza, dg-metrica]
+  prompt: |
+    Uno spaziotempo è una quadrupla di dati geometrici.
+
+    1. Quali dati, e a cosa serve ciascuno?
+    2. Quali curve possono percorrere le particelle massive e quelle senza massa?
+    3. Che cosa segna un orologio portato lungo una curva $\gamma$?
+  answer: |
+    Una varietà liscia $M$ di dimensione 4, una metrica $g$ di segnatura $(+,-,-,-)$, la connessione di Levi-Civita e un'**orientazione temporale**: un campo vettoriale $T$ liscio con $g(T,T)>0$, che dice quale dei due coni è il futuro.
+
+    Massive: $g(\dot\gamma,\dot\gamma)>0$ e $g(T,\dot\gamma)>0$. Senza massa: $g(\dot\gamma,\dot\gamma)=0$ e $g(T,\dot\gamma)>0$.
+
+    L'orologio segna il **tempo proprio**
+    $$\tau=\frac1c\int\sqrt{g_{ab}\,\dot x^a\dot x^b}\;d\lambda ,$$
+    che non dipende dalla parametrizzazione ma dipende dal cammino.
+  solutions:
+    - label: Coni di luce e gemelli
+      steps: |
+        In ogni $T_pM$ l'insieme $g(v,v)>0$ ha due falde; $T$ ne sceglie una. Dentro stanno le velocità possibili, sul bordo la luce, fuori (**spaziali**) nessun segnale.
+
+        In Minkowski, fra gli eventi $(0,0)$ e $(t,0)$ il gemello fermo misura $t$. Quello che va a velocità $v$ e torna misura $t\sqrt{1-v^2/c^2}<t$: la geodetica di tipo tempo **massimizza** il tempo proprio, il contrario di ciò che succede con le lunghezze euclidee.
+
+        La differenza non viene dall'accelerazione in sé ma dalla forma dei due cammini.
+  structures: |
+    La segnatura lorentziana non esiste su ogni varietà: serve un campo di direzioni mai nullo, che per esempio non c'è su $S^4$. L'orientazione temporale è un'ulteriore richiesta topologica.
+    Per avere un problema ai valori iniziali ben posto si chiede di più: una superficie di Cauchy, attraversata una volta sola da ogni curva causale massimale (**globale iperbolicità**).
+  applications: |
+    Il tempo proprio è ciò che si misura davvero: orologi atomici su aerei e satelliti, vita media dei muoni cosmici (dura di più nel nostro riferimento, e per questo arrivano al suolo). Per calcolare un ritardo si integra $\sqrt{g_{ab}\dot x^a\dot x^b}$ lungo ogni cammino e si confronta.
+  source: Schuller, Gravity and Light, cap. 13; Mechanik, cap. 22
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: Lo spaziotempo di Minkowski è il caso piatto, e i suoi diffeomorfismi che conservano $g$ sono le trasformazioni di Poincaré (carta em-minkowski).
+    - field: Equazioni differenziali e Fourier
+      note: La struttura dei coni di $g$ è la struttura caratteristica dell'equazione delle onde, e fissa dove può arrivare un'informazione.
+
+- id: rg-osservatori
+  field: Relatività generale
+  kind: definizione
+  title: Osservatori e grandezze misurate
+  prereq: [rg-spaziotempo]
+  prompt: |
+    Un osservatore porta con sé un orologio e tre regoli.
+
+    1. Definisci il suo riferimento.
+    2. Una particella con quadrimpulso $p^a$ gli passa accanto: che energia e che impulso misura?
+    3. Qual è la velocità relativa fra le due?
+
+    Convenzioni: segnatura $(+,-,-,-)$, $g(u,u)=c^2$.
+  answer: |
+    Un osservatore è una linea di universo di tipo tempo, parametrizzata col tempo proprio, con una base ortonormale lungo di essa:
+    $$g(e_\alpha,e_\beta)=\eta_{\alpha\beta},\qquad e_0=u/c .$$
+
+    L'energia e l'impulso sono le componenti nella sua base:
+    $$E=g(p,u),\qquad p^{\hat i}=-g(p,e_i).$$
+
+    Per la velocità relativa, con $v$ la quadrivelocità della particella:
+    $$\gamma=\frac{g(u,v)}{c^2},\qquad w^{\hat i}=-c\,\frac{g(v,e_i)}{g(v,e_0)} .$$
+    Tutte le quantità misurate sono **scalari**, quindi indipendenti dalle coordinate.
+  solutions:
+    - label: Scomposizione lungo e perpendicolare a u
+      steps: |
+        Ogni vettore si scrive $p=(E/c)e_0+p^{\hat i}e_i$. Contraendo con $e_0$ e con $e_i$, e ricordando $g(e_i,e_i)=-1$, si ottengono le formule.
+
+        Da $g(p,p)=m^2c^2$ segue $E^2=m^2c^4+c^2|\mathbf p|^2$ in ogni riferimento.
+
+        Per la velocità: $v=\gamma c\,(e_0+w^{\hat i}e_i/c)$ e la normalizzazione $g(v,v)=c^2$ dà $\gamma=(1-w^2/c^2)^{-1/2}$.
+  structures: |
+    La base ortonormale non è una base di coordinate: in generale $[e_\alpha,e_\beta]\ne0$. Per un osservatore accelerato il riferimento **non ruotante** è quello trasportato secondo Fermi-Walker, che per una geodetica coincide col trasporto parallelo; un riferimento ruotante è proprio uno non trasportato così.
+  applications: |
+    Ricetta per ogni "che cosa misura": scrivi la quadrivelocità dell'osservatore, contrai. Redshift fra emettitore e ricevitore: $\nu_r/\nu_e=g(k,u_r)/g(k,u_e)$, con $k$ il quadrivettore d'onda trasportato lungo il raggio. Contiene insieme Doppler, redshift gravitazionale e redshift cosmologico.
+  source: Schuller, Gravity and Light, cap. 13
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: Anche $E$ e $B$ esistono solo rispetto a un osservatore, come componenti di $F_{ab}$ nella sua base (carta em-covarianza).
+    - field: Algebra lineare e analisi funzionale
+      note: È un cambio di base che conserva una forma bilineare, con il gruppo di Lorentz al posto di quello ortogonale (carta al-tensori).
+
+- id: rg-deviazione
+  field: Relatività generale
+  kind: derivazione
+  title: Caduta libera, deviazione geodetica e maree
+  prereq: [rg-spaziotempo, dg-curvatura]
+  prompt: |
+    Considera una famiglia a un parametro di geodetiche $x(\tau,s)$, con $u=\partial_\tau x$ e $J=\partial_sx$.
+
+    1. Deriva l'equazione per l'accelerazione relativa $\nabla_u\nabla_uJ$.
+    2. Controlla il limite newtoniano.
+    3. All'esterno di una massa sferica $M$, di quanto si allunga e si schiaccia un corpo in caduta radiale?
+
+    Convenzioni: segnatura $(+,-,-,-)$, $x^0=ct$, e
+    $$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z,\qquad R_{ab}=R^c{}_{acb}$$
+  answer: |
+    $$\nabla_u\nabla_uJ=R(u,J)\,u .$$
+    Nel limite newtoniano $R^i{}_{0j0}c^2=\partial_i\partial_j\Phi$, e l'equazione diventa $\ddot J^i=-\partial_i\partial_j\Phi\,J^j$.
+
+    Nel riferimento in caduta radiale, con $\xi$ la separazione misurata (in Schwarzschild il risultato è esatto, con la stessa forma):
+    $$\ddot\xi^{r}=+\frac{2GM}{r^3}\,\xi^{r},\qquad\ddot\xi^{\theta}=-\frac{GM}{r^3}\,\xi^{\theta}$$
+    e lo stesso per $\varphi$. Si **allunga** lungo il raggio e si **schiaccia** di traverso, a volume costante all'inizio (traccia nulla nel vuoto).
+  solutions:
+    - label: Commutare le derivate
+      steps: |
+        $u$ e $J$ sono campi coordinati sulla superficie $(\tau,s)$, quindi $[u,J]=0$, e senza torsione $\nabla_uJ=\nabla_Ju$.
+
+        Allora $\nabla_u\nabla_uJ=\nabla_u\nabla_Ju$. Per definizione di curvatura, con $[u,J]=0$,
+        $$\nabla_u\nabla_Ju=R(u,J)u+\nabla_J\nabla_uu .$$
+        L'ultimo termine è zero perché tutte le curve sono geodetiche.
+
+        Limite newtoniano: $u\approx(c,0,0,0)$, quindi $(R(u,J)u)^i=c^2R^i{}_{00j}J^j=-c^2R^i{}_{0j0}J^j$.
+    - label: Maree di Newton
+      steps: |
+        Per $\Phi=-GM/r$: $-\partial_i\partial_j\Phi=\dfrac{GM}{r^3}\big(3\hat r_i\hat r_j-\delta_{ij}\big)$, con autovalori $2,-1,-1$ in unità di $GM/r^3$. In Schwarzschild, per la caduta radiale, il risultato ha la stessa forma, esatta, con $r$ la coordinata areale e $\tau$ il tempo proprio.
+  structures: |
+    Solo una connessione senza torsione. La metrica serve per dire quanto è lunga la separazione. La traccia $R_{ab}u^au^b$ misura come cambia il volume di una nuvoletta: è ciò che le equazioni di Einstein legano alla materia.
+  applications: |
+    È il solo modo locale di **misurare** la gravità. Gradiometri satellitari (GOCE) misurano $\partial_i\partial_j\Phi$; un interferometro per onde gravitazionali misura $\xi$. Per un corpo di $2$ m all'orizzonte: circa $2\times10^{10}\,\mathrm{m/s^2}$ fra testa e piedi per una massa solare, circa $10^{-3}\,\mathrm{m/s^2}$ per $4\times10^6$ masse solari, perché sull'orizzonte la marea va come $1/M^2$.
+  source: Carroll, cap. 3; Schuller, Gravity and Light, cap. 17
+  connections:
+    - field: Meccanica classica
+      note: È l'equazione linearizzata attorno a una traiettoria; l'instabilità di geodetiche su curvatura negativa è la base del caos hamiltoniano.
+    - field: Geometria differenziale
+      note: In 2D diventa l'equazione di Jacobi $\ddot J+KJ=0$, con $K$ la curvatura di Gauss (carta dg-curvatura).
+
+- id: rg-energia-impulso
+  field: Relatività generale
+  kind: definizione
+  title: Azione della materia e tensore energia-impulso
+  prereq: [rg-osservatori]
+  prompt: |
+    La materia è descritta da un'azione $S_m$ che dipende dai campi e dalla metrica.
+
+    1. Definisci $T_{ab}$.
+    2. Calcolalo per un campo scalare con azione
+    $$S_m=\frac1c\int d^4x\,\sqrt{-g}\,\Big(\tfrac12g^{ab}\partial_a\phi\,\partial_b\phi-V(\phi)\Big).$$
+    3. Che cosa sono $T_{00}$, $T_{0i}$, $T_{ij}$ per un osservatore? Scrivi $T_{ab}$ di un fluido perfetto.
+
+    Convenzioni: segnatura $(+,-,-,-)$, $x^0=ct$, $u^au_a=c^2$.
+  answer: |
+    $$T_{ab}=\frac{2c}{\sqrt{-g}}\,\frac{\delta S_m}{\delta g^{ab}} .$$
+    Per lo scalare: $T_{ab}=\partial_a\phi\,\partial_b\phi-g_{ab}\,\mathcal L$, con $\mathcal L$ la parentesi nell'azione.
+
+    Nella base dell'osservatore: $T_{00}$ è la densità di energia, $cT_{0i}$ (a meno del segno) il flusso di energia, $T_{ij}$ il flusso di impulso (sforzi).
+
+    Fluido perfetto, con densità $\rho$ e pressione $p$ nel suo riferimento:
+    $$T_{ab}=\Big(\rho+\frac p{c^2}\Big)u_au_b-p\,g_{ab} .$$
+    La **polvere** ha $p=0$, la radiazione $p=\rho c^2/3$.
+  solutions:
+    - label: Variazione dello scalare
+      steps: |
+        Serve $\delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{ab}\,\delta g^{ab}$. Allora
+        $$\delta S_m=\frac1c\int d^4x\,\sqrt{-g}\,\delta g^{ab}\Big(\tfrac12\partial_a\phi\,\partial_b\phi-\tfrac12g_{ab}\mathcal L\Big).$$
+        **Controllo** in Minkowski: $T_{00}=\tfrac12(\partial_0\phi)^2+\tfrac12|\nabla\phi|^2+V$, l'hamiltoniana del campo, positiva per $V\ge0$.
+    - label: Elettromagnetismo
+      steps: |
+        Con $\mathcal L=-\frac1{4\mu_0}F_{ab}F^{ab}$ la stessa definizione dà
+        $$T_{ab}=\frac1{\mu_0}\Big(-F_{ac}F_b{}^c+\tfrac14g_{ab}F_{cd}F^{cd}\Big).$$
+        $T_{00}=\tfrac12\varepsilon_0E^2+B^2/2\mu_0$ e la traccia è zero, da cui $p=\rho c^2/3$ per la radiazione.
+  structures: |
+    È simmetrico per costruzione e definito dalla risposta a una deformazione della metrica, anche in spaziotempo piatto. Il tensore canonico di Noether per traslazioni differisce in generale per una divergenza e può non essere simmetrico né invariante di gauge.
+    **Condizioni di energia**: ipotesi sulla materia, non teoremi (per esempio $\rho\ge0$ e $\rho+p/c^2\ge0$ per ogni osservatore).
+  applications: |
+    Per sapere come gravita un sistema basta la sua azione: varia rispetto a $g^{ab}$, poi eventualmente metti $g=\eta$. Stessa ricetta per il tensore degli sforzi in teoria dei campi e in meccanica statistica, dove $T_{ij}$ dà la risposta di un sistema a una deformazione.
+  source: Schuller, Gravity and Light, cap. 14
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: Le componenti $T_{00}$ e $T_{0i}$ del campo elettromagnetico sono energia e vettore di Poynting (carta em-poynting).
+    - field: Meccanica classica
+      note: Come la forza è la derivata dell'azione rispetto alla posizione, $T_{ab}$ è la derivata rispetto alla geometria.
+
+- id: rg-einstein-hilbert
+  field: Relatività generale
+  kind: derivazione
+  title: Equazioni di Einstein dall'azione di Hilbert
+  prereq: [rg-energia-impulso, dg-curvatura]
+  prompt: |
+    L'azione totale è
+    $$S=-\frac{c^3}{16\pi G}\int d^4x\,\sqrt{-g}\,(R+2\Lambda)+S_m .$$
+
+    1. Variala rispetto a $g^{ab}$ e ricava le equazioni di campo.
+    2. Che fine fa il termine con $\delta R_{ab}$?
+    3. Perché proprio $R$? E perché il segno meno?
+
+    Convenzioni: segnatura $(+,-,-,-)$, $x^0=ct$, $R=g^{ab}R_{ab}$, e
+    $$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z,\qquad R_{ab}=R^c{}_{acb}$$
+  answer: |
+    $$R_{ab}-\tfrac12Rg_{ab}-\Lambda g_{ab}=\frac{8\pi G}{c^4}\,T_{ab} .$$
+    Il termine $g^{ab}\delta R_{ab}$ è una **divergenza totale**: non contribuisce alle equazioni se le variazioni si annullano al bordo (con le loro derivate, oppure aggiungendo il termine di Gibbons-Hawking-York).
+
+    In 4D, le sole equazioni tensoriali costruite con $g$ e le sue derivate fino al secondo ordine, a divergenza nulla, sono combinazioni di $G_{ab}$ e $g_{ab}$ (**Lovelock**). Il segno dipende dalla segnatura: con $(+,-,-,-)$ il meno dà energia cinetica positiva alle onde e gravità attrattiva.
+  solutions:
+    - label: Variazione diretta
+      steps: |
+        $R=g^{ab}R_{ab}$, quindi
+        $$\delta\big(\sqrt{-g}(R+2\Lambda)\big)=\sqrt{-g}\,\Big[\big(R_{ab}-\tfrac12g_{ab}(R+2\Lambda)\big)\delta g^{ab}+g^{ab}\delta R_{ab}\Big].$$
+        $\delta\Gamma$ è un tensore. In coordinate normali in un punto si trova $\delta R_{ab}=\nabla_c\,\delta\Gamma^c{}_{ab}-\nabla_b\,\delta\Gamma^c{}_{ac}$ (identità di **Palatini**), tensoriale e quindi valida ovunque. Perciò $g^{ab}\delta R_{ab}=\nabla_cV^c$.
+
+        Sommando $\delta S_m=\frac1{2c}\int\sqrt{-g}\,T_{ab}\,\delta g^{ab}$:
+        $$-\frac{c^3}{16\pi G}(G_{ab}-\Lambda g_{ab})+\frac1{2c}T_{ab}=0 .$$
+    - label: Forma con la traccia invertita
+      steps: |
+        La traccia delle equazioni dà $-R-4\Lambda=\frac{8\pi G}{c^4}T$, con $T=g^{ab}T_{ab}$. Sostituendo:
+        $$R_{ab}=\frac{8\pi G}{c^4}\Big(T_{ab}-\tfrac12Tg_{ab}\Big)-\Lambda g_{ab} .$$
+        Nel vuoto senza $\Lambda$ si riduce a $R_{ab}=0$.
+    - label: Perché il primo tentativo falliva
+      steps: |
+        $R_{ab}=\kappa T_{ab}$ imita $R_{00}\propto\rho$ di Newton-Cartan, ma $\nabla^aT_{ab}=0$ mentre $\nabla^aR_{ab}=\tfrac12\partial_bR$: forzerebbe $T$ costante. $G_{ab}$ ha divergenza nulla identicamente.
+  structures: |
+    Dieci equazioni del secondo ordine per $g_{ab}$, non lineari: la gravità gravita. Quattro di esse non contengono derivate seconde temporali (**vincoli**), riflesso dei quattro gradi di gauge dei diffeomorfismi. Restano 2 gradi di libertà per punto.
+  applications: |
+    Ricetta per cercare soluzioni: imponi una simmetria sulla metrica, calcola $R_{ab}$ (a mano dalla lagrangiana geodetica, o con `sympy`), poi usa la forma con la traccia invertita. In relatività numerica si riscrivono come problema di evoluzione (decomposizione 3+1) e si simulano le fusioni di buchi neri.
+  source: Schuller, Gravity and Light, cap. 15; Carroll, cap. 4
+  connections:
+    - field: Meccanica classica
+      note: È un principio di azione stazionaria come in carta cm-el, con la geometria stessa come variabile dinamica; l'invarianza per riparametrizzazione dà i vincoli.
+    - field: Fibrati e teorie di gauge
+      note: L'azione di Yang-Mills è quadratica nella curvatura, quella di Hilbert lineare, perché la metrica permette di contrarre gli indici di Riemann.
+
+- id: rg-limite-newtoniano
+  field: Relatività generale
+  kind: derivazione
+  title: Limite newtoniano e la costante di accoppiamento
+  prereq: [rg-einstein-hilbert]
+  prompt: |
+    Parti da
+    $$R_{ab}=\kappa\Big(T_{ab}-\tfrac12Tg_{ab}\Big)$$
+
+    con $\kappa$ ignota. Considera un campo debole, statico, con sorgente lenta, e scrivi $g_{00}=1+2\Phi/c^2$.
+
+    1. Ricava l'equazione del moto di una particella lenta.
+    2. Determina $\kappa$.
+    3. Che cosa cambia con $\Lambda$?
+
+    Convenzioni: segnatura $(+,-,-,-)$, $x^0=ct$, $R_{ab}=R^c{}_{acb}$.
+  answer: |
+    $$\frac{d^2x^i}{dt^2}=-\partial_i\Phi,\qquad\kappa=\frac{8\pi G}{c^4} .$$
+    Con $\Lambda$:
+    $$\nabla^2\Phi=4\pi G\rho-\Lambda c^2 .$$
+    Una $\Lambda>0$ agisce come una repulsione che cresce con la distanza, $\ddot{\mathbf r}=\Lambda c^2\mathbf r/3$.
+  solutions:
+    - label: Dalla geodetica a Poisson
+      steps: |
+        Per $v\ll c$ domina $\dot x^0$: $\ddot x^i+\Gamma^i{}_{00}c^2=0$. Per una metrica statica vicina a $\eta$,
+        $$\Gamma^i{}_{00}=\tfrac12\,\partial_ig_{00}=\partial_i\Phi/c^2 .$$
+        Poi $R_{00}\approx\partial_i\Gamma^i{}_{00}=\nabla^2\Phi/c^2$.
+
+        Per polvere lenta $T_{00}=\rho c^2$ e $T=\rho c^2$, quindi a destra $\kappa\rho c^2/2$. Confrontando, $\nabla^2\Phi=\kappa\rho c^4/2$, e Poisson chiede $\kappa=8\pi G/c^4$.
+
+        **Controllo** dimensionale: $\kappa T_{ab}$ è un'inversa di lunghezza al quadrato, come la curvatura.
+  structures: |
+    Il limite fissa solo $g_{00}$. La parte spaziale, $g_{ij}=-(1-2\Phi/c^2)\delta_{ij}$, non tocca le particelle lente ma conta quanto $g_{00}$ per la luce: per questo la deflessione relativistica è il doppio di quella "newtoniana".
+  applications: |
+    Per stimare se serve la relatività guarda $\Phi/c^2$: circa $7\times10^{-10}$ sulla Terra, $2\times10^{-6}$ sul Sole, $0{,}2$ su una stella di neutroni. L'effetto è misurabile anche quando è piccolo, se si integra a lungo (GPS, carta rg-ex-gps).
+  source: Carroll, cap. 4; Schuller, Gravity and Light, cap. 15
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: Il limite $\nabla^2\Phi=4\pi G\rho$ ha la forma dell'elettrostatica con segno opposto, con le stesse funzioni di Green e multipoli (carta em-multipoli).
+
+- id: rg-bianchi
+  field: Relatività generale
+  kind: teorema
+  title: Identità di Bianchi e conservazione
+  prereq: [rg-einstein-hilbert]
+  prompt: |
+    Si ha
+    $$\nabla^aG_{ab}=0$$
+
+    identicamente, per qualunque metrica.
+
+    1. Dimostralo.
+    2. Che cosa implica per la materia?
+    3. Che cosa dà per la polvere?
+    4. $\nabla_aT^{ab}=0$ è la conservazione dell'energia?
+  answer: |
+    Dalle equazioni di campo segue
+    $$\nabla_aT^{ab}=0 .$$
+    Per la polvere, $T^{ab}=\rho u^au^b$, dà $\nabla_a(\rho u^a)=0$ (conservazione della massa) e $u^a\nabla_au^b=0$: **le particelle seguono geodetiche**. Il moto della materia è contenuto nelle equazioni di campo.
+
+    No, non in generale: è una conservazione **locale**. Con indici liberi non si integra in una quantità conservata; serve un campo di Killing (carta rg-killing). L'energia scambiata con il campo gravitazionale non ha una densità tensoriale.
+  solutions:
+    - label: Contrarre la seconda identità
+      steps: |
+        In coordinate normali in $p$, $R^a{}_{bcd}$ ha derivata $\partial_e(\partial_c\Gamma^a{}_{db}-\partial_d\Gamma^a{}_{cb})$, e la somma ciclica su $(e,c,d)$ si cancella:
+        $$\nabla_eR^a{}_{bcd}+\nabla_cR^a{}_{bde}+\nabla_dR^a{}_{bec}=0 .$$
+        Contraggo $a$ con $c$: $\nabla_eR_{bd}+\nabla_aR^a{}_{bde}-\nabla_dR_{be}=0$. Contraendo poi con $g^{bd}$: $\nabla_eR-2\nabla_aR^a{}_e=0$, cioè $\nabla^aG_{ae}=0$.
+    - label: Invarianza per diffeomorfismi
+      steps: |
+        L'azione di Hilbert non cambia se sposto i punti con un campo $\xi$ a supporto compatto, dove $\delta g^{ab}=\nabla^a\xi^b+\nabla^b\xi^a$ (a meno del segno). Quindi
+        $$0=\int\sqrt{-g}\,G_{ab}\,2\nabla^a\xi^b=-2\int\sqrt{-g}\,(\nabla^aG_{ab})\,\xi^b$$
+        per ogni $\xi$. Lo stesso su $S_m$, quando i campi di materia soddisfano le loro equazioni, dà $\nabla^aT_{ab}=0$ senza usare le equazioni di Einstein.
+      uses:
+        - field: Meccanica classica
+          result: Secondo teorema di Noether, una simmetria locale dà identità fra le equazioni del moto (il primo teorema è nella carta cm-noether).
+  structures: |
+    La prima via usa solo connessione e coordinate normali; la seconda un principio di azione. Vale lo stesso schema in Maxwell: $\partial_\mu\partial_\nu F^{\mu\nu}=0$ forza la conservazione della carica.
+  applications: |
+    Controllo gratuito di ogni modello di materia e di ogni conto: se $\nabla_aT^{ab}\ne0$ c'è un errore, o manca un pezzo di materia che scambia energia. In cosmologia dà $\dot\rho+3H(\rho+p/c^2)=0$; per una stella, l'equazione di equilibrio idrostatico relativistica.
+  source: Schuller, Gravity and Light, cap. 15; Wald, cap. 4
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: Stessa logica per la carica, dove l'identità viene dall'invarianza di gauge (carta em-azione).
+
+- id: rg-killing
+  field: Relatività generale
+  kind: proposizione
+  title: Campi di Killing e quantità conservate
+  prereq: [rg-spaziotempo, cm-noether]
+  prompt: |
+    Un campo vettoriale $K$ è di Killing se il suo flusso conserva la metrica.
+
+    1. Scrivi l'equazione per $K$.
+    2. Mostra che dà una costante lungo ogni geodetica e una corrente conservata.
+    3. In una metrica statica e sferica, quali costanti si ottengono?
+  answer: |
+    $$\mathcal L_Kg=0\iff\nabla_aK_b+\nabla_bK_a=0 .$$
+    Lungo una geodetica $g(K,u)$ è costante. Se $\nabla_aT^{ab}=0$, la corrente $J^a=T^{ab}K_b$ ha $\nabla_aJ^a=0$, e quindi un flusso conservato.
+
+    Con $K=\partial_t$ e $K=\partial_\varphi$, per una particella di massa $m$ sul piano equatoriale:
+    $$E=m\,g_{tt}\frac{dt}{d\tau},\qquad L=-m\,g_{\varphi\varphi}\frac{d\varphi}{d\tau}=mr^2\frac{d\varphi}{d\tau} .$$
+  solutions:
+    - label: Due righe
+      steps: |
+        $u^a\nabla_a(K_bu^b)=u^au^b\nabla_aK_b+K_bu^a\nabla_au^b$. Il primo termine è zero perché $\nabla_aK_b$ è antisimmetrico, il secondo per la geodetica.
+
+        $\nabla_a(T^{ab}K_b)=(\nabla_aT^{ab})K_b+T^{ab}\nabla_aK_b=0$, il secondo perché $T$ è simmetrico.
+    - label: Coordinata ciclica
+      steps: |
+        In coordinate adattate, $K=\partial_\varphi$ significa che $g_{ab}$ non dipende da $\varphi$. La lagrangiana $\tfrac12g_{ab}\dot x^a\dot x^b$ ha $\varphi$ ciclica, e il momento coniugato $g_{\varphi b}\dot x^b$ è costante.
+      uses:
+        - field: Meccanica classica
+          result: Coordinata ciclica e teorema di Noether (carte cm-ciclica, cm-noether).
+  structures: |
+    I campi di Killing formano un'algebra di Lie rispetto al commutatore, al più di dimensione 10 in 4D (Minkowski: Poincaré; de Sitter e anti de Sitter hanno anch'essi 10). Uno spaziotempo generico non ne ha nessuno, e allora non c'è un'energia globale.
+  applications: |
+    Prima di integrare geodetiche cerca i Killing: con $E$, $L$ e $g(u,u)=c^2$ il moto in Schwarzschild si riduce a una quadratura. **Stazionario**: esiste $K$ di tipo tempo (almeno all'infinito); **statico**: è anche ortogonale a una famiglia di ipersuperfici.
+  source: Schuller, Gravity and Light, cap. 11; Carroll, cap. 3
+  connections:
+    - field: Gruppi, algebre di Lie, rappresentazioni
+      note: Le isometrie formano un gruppo di Lie, e i Killing ne sono l'algebra (carta gr-algebra).
+
+- id: rg-ex-gps
+  field: Relatività generale
+  kind: esercizio
+  title: Gli orologi del GPS
+  prereq: [rg-limite-newtoniano]
+  prompt: |
+    Un satellite GPS percorre un'orbita circolare di raggio $r=26560$ km. La Terra ha raggio $R=6371$ km e $GM=3{,}986\times10^{14}\,\mathrm{m^3/s^2}$.
+
+    Di quanti microsecondi al giorno l'orologio del satellite va avanti o indietro rispetto a uno al suolo? Separa l'effetto gravitazionale da quello della velocità, poi stima l'errore di distanza equivalente.
+  answer: |
+    $$\frac{\Delta\tau}{\tau}=\frac{GM}{c^2}\Big(\frac1R-\frac1r\Big)-\frac{v^2}{2c^2} .$$
+    Gravitazionale: $+45{,}7\,\mu$s al giorno. Velocità ($v\approx3{,}87$ km/s): $-7{,}2\,\mu$s. Totale: $+38{,}5\,\mu$s al giorno, l'orologio in orbita va **avanti**.
+
+    In $38{,}5\,\mu$s la luce percorre circa $11{,}5$ km.
+  solutions:
+    - label: Tempo proprio al primo ordine
+      steps: |
+        Con $g_{00}=1+2\Phi/c^2$ e la parte spaziale vicina a $-\delta_{ij}$,
+        $$\frac{d\tau}{dt}=\sqrt{1+\frac{2\Phi}{c^2}-\frac{v^2}{c^2}}\approx1+\frac{\Phi}{c^2}-\frac{v^2}{2c^2} .$$
+        In orbita circolare $v^2=GM/r$. Si sottrae il valore al suolo, $\Phi=-GM/R$.
+
+        Rapporto di frequenze: $4{,}46\times10^{-10}$; per $86400$ s dà i $38{,}5\,\mu$s.
+
+        **Controllo**: la velocità del suolo ($465$ m/s all'equatore) corregge di soli $0{,}1\,\mu$s; i due effetti si annullano per $r=3R/2$.
+  applications: |
+    Gli orologi sono regolati in fabbrica a $10{,}22999999543$ MHz invece di $10{,}23$ MHz. Gli $11{,}5$ km al giorno sono la scala dell'effetto: un errore comune a tutti gli orologi è in gran parte assorbito dall'incognita di tempo del ricevitore. Lo stesso conto al contrario, la **geodesia relativistica**, misura dislivelli di pochi centimetri con orologi ottici.
+  source: Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity 2003
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: Il termine $-v^2/2c^2$ è la dilatazione dei tempi della relatività ristretta (carta em-trasformazioni).
+
+- id: rg-schwarzschild
+  field: Relatività generale
+  kind: derivazione
+  title: Soluzione di Schwarzschild
+  prereq: [rg-einstein-hilbert, rg-limite-newtoniano, rg-killing]
+  prompt: |
+    Cerca le soluzioni nel vuoto, statiche e a simmetria sferica, con
+    $$ds^2=h(r)\,c^2dt^2-\frac{dr^2}{f(r)}-r^2d\Omega^2 .$$
+
+    1. Quali equazioni risolvi, e in che ordine?
+    2. Trova $h$ e $f$.
+    3. Fissa la costante. Come si distingue una singolarità di coordinate da una vera?
+  answer: |
+    $$ds^2=\Big(1-\frac{r_s}r\Big)c^2dt^2-\frac{dr^2}{1-r_s/r}-r^2d\Omega^2,\qquad r_s=\frac{2GM}{c^2} .$$
+    Unica anche senza assumere la staticità (**Birkhoff**).
+
+    In $r=r_s$ la metrica in queste coordinate è singolare ma gli invarianti di curvatura sono finiti; in $r=0$ divergono:
+    $$R_{abcd}R^{abcd}=\frac{12r_s^2}{r^6} .$$
+  solutions:
+    - label: Due combinazioni di Ricci
+      steps: |
+        Il calcolo dei $\Gamma$ (dalle equazioni di Eulero-Lagrange) e di $R_{ab}$ dà la combinazione
+        $$\frac{R_{tt}}{c^2hf}+R_{rr}=\frac1r\Big(\frac{h'}h-\frac{f'}f\Big).$$
+        Nel vuoto è zero, quindi $h=Cf$; la costante si assorbe in $t$.
+
+        Con $h=f$:
+        $$R_{\theta\theta}=1-f-rf'=1-(rf)' .$$
+        Quindi $rf=r-r_s$. Le altre componenti si annullano di conseguenza.
+
+        Per $r\gg r_s$ deve essere $g_{00}=1-2GM/c^2r$ (carta rg-limite-newtoniano), da cui $r_s$. Per il Sole $r_s=2{,}95$ km.
+  structures: |
+    $r$ non è una distanza dal centro: è definito da area della sfera $=4\pi r^2$. La distanza radiale è $\int dr/\sqrt{1-r_s/r}$, più lunga di $\Delta r$. $t$ è il tempo proprio di un osservatore all'infinito.
+  applications: |
+    Vale all'esterno di ogni corpo sferico, anche se pulsa o collassa: è la base dei test nel sistema solare. All'interno di una stella si raccorda con la soluzione di Tolman-Oppenheimer-Volkoff. Per corpi rotanti serve Kerr.
+  source: Schuller, Gravity and Light, cap. 22; Carroll, cap. 5
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: Come il campo di Coulomb è l'unica soluzione sferica nel vuoto e dipende solo dalla carica totale, qui conta solo la massa; per questo non esistono onde gravitazionali sferiche.
+
+- id: rg-ex-isco
+  field: Relatività generale
+  kind: esercizio
+  title: Potenziale efficace e ultima orbita stabile
+  prereq: [rg-schwarzschild, cm-binet]
+  prompt: |
+    In Schwarzschild, per una particella massiva sul piano equatoriale, poni $\ell=r^2d\varphi/d\tau$ ed $\varepsilon=E/mc^2$.
+
+    1. Riduci il moto radiale a un problema unidimensionale.
+    2. Trova le orbite circolari e l'ultima stabile (ISCO).
+    3. Quanta energia a riposo può irradiare un gas che scende fin lì?
+  answer: |
+    $$\Big(\frac{dr}{d\tau}\Big)^2=c^2\varepsilon^2-\Big(1-\frac{r_s}r\Big)\Big(c^2+\frac{\ell^2}{r^2}\Big)\equiv c^2\varepsilon^2-V(r) .$$
+    Orbite circolari dove $V'=0$: due per $\ell^2>3r_s^2c^2$, l'esterna stabile e l'interna instabile. Coincidono in
+    $$r_{\rm ISCO}=3r_s=\frac{6GM}{c^2},\qquad\ell^2=3r_s^2c^2 .$$
+    Lì $\varepsilon=\sqrt{8/9}$: si può irradiare $1-\sqrt{8/9}\approx5{,}7$ per cento di $mc^2$.
+  figure_answer: Il potenziale efficace in unità di $c^2$ per tre valori di $\ell/(r_sc)$. I punti segnano l'orbita instabile, quella stabile e l'ISCO.
+  solutions:
+    - label: Dalle costanti del moto
+      steps: |
+        $g(u,u)=c^2$ con $dt/d\tau=\varepsilon/(1-r_s/r)$ e $d\varphi/d\tau=\ell/r^2$:
+        $$c^2=\frac{c^2\varepsilon^2-\dot r^2}{1-r_s/r}-\frac{\ell^2}{r^2} .$$
+        $V'=0$ diventa
+        $$c^2r_sr^2-2\ell^2r+3r_s\ell^2=0 .$$
+        Le due radici coincidono quando il discriminante è zero: $\ell^2=3r_s^2c^2$, $r=3r_s$.
+
+        **Controllo**: per $\ell\gg r_sc$ la radice grande è $r\approx2\ell^2/c^2r_s=\ell^2/GM$, l'orbita di Keplero.
+  applications: |
+    La stima $5{,}7$ per cento (fino a circa $42$ per cento per un Kerr estremo) spiega perché l'accrescimento su buchi neri illumina i quasar più della fusione nucleare ($0{,}7$ per cento). Il bordo interno del disco si legge nello spettro a raggi X e ne misura lo spin. Per $M=M_\odot$ l'ISCO è a $8{,}9$ km.
+  source: Carroll, cap. 5; Misner, Thorne e Wheeler, cap. 25
+  connections:
+    - field: Meccanica classica
+      note: È il problema dei due corpi col potenziale efficace; il termine $-r_s\ell^2/r^3$ è quello che distrugge la barriera centrifuga (carta cm-binet).
+    - field: Sistemi dinamici
+      note: La fusione dell'orbita stabile con quella instabile è una biforcazione nodo-sella nel parametro $\ell$.
+
+- id: rg-ex-orbite
+  field: Relatività generale
+  kind: esercizio
+  title: Precessione del perielio e deflessione della luce
+  prereq: [rg-ex-isco]
+  prompt: |
+    Sia $u=1/r$. Per le geodetiche di Schwarzschild sul piano equatoriale si ha
+    $$\frac{d^2u}{d\varphi^2}+u=\frac{GM}{\ell^2}+\frac{3GM}{c^2}u^2$$
+
+    per le particelle massive, e senza il primo termine a destra per la luce.
+
+    1. Calcola la precessione del perielio di Mercurio ($a=5{,}79\times10^{10}$ m, $e=0{,}2056$, periodo $88$ giorni).
+    2. Calcola la deflessione di un raggio che sfiora il Sole.
+  answer: |
+    Precessione per orbita e valore per Mercurio:
+    $$\Delta\varphi=\frac{6\pi GM}{c^2a(1-e^2)}$$
+    $5{,}02\times10^{-7}$ rad per orbita, cioè **$43''$ per secolo**.
+
+    Deflessione, con $b$ parametro d'impatto:
+    $$\delta=\frac{4GM}{c^2b}$$
+    cioè **$1{,}75''$** al bordo del Sole.
+  solutions:
+    - label: Perturbazioni
+      steps: |
+        Ordine zero: $u_0=(GM/\ell^2)(1+e\cos\varphi)$. Sostituendo in $u^2$, il termine risonante è quello in $\cos\varphi$, con coefficiente $6(GM)^3e/c^2\ell^4$. La forzante $B\cos\varphi$ dà $\tfrac B2\varphi\sin\varphi$, che si riassorbe in
+        $$u\approx\frac{GM}{\ell^2}\Big(1+e\cos\big[(1-\delta_p)\varphi\big]\Big),\qquad\delta_p=\frac{3G^2M^2}{c^2\ell^2} .$$
+        Quindi $\Delta\varphi=2\pi\delta_p$, con $\ell^2=GMa(1-e^2)$.
+
+        Luce: ordine zero la retta $u_0=\sin\varphi/b$. La correzione risolve $u_1''+u_1=3GM\sin^2\varphi/c^2b^2$, con $u_1=(GM/c^2b^2)(3+\cos2\varphi)/2$. Agli asintoti $u=0$ vicino a $\varphi=-\epsilon$ dà $\epsilon=2GM/c^2b$, e la deflessione totale è $2\epsilon$.
+
+        **Controllo**: entrambi vanno a zero per $c\to\infty$ e sono proporzionali a $r_s$ diviso una lunghezza dell'orbita.
+    - label: Geometria ottica
+      steps: |
+        In uno spaziotempo statico i raggi sono geodetiche della metrica spaziale $-g_{ij}/g_{00}$ (principio di Fermat). Per Schwarzschild ha curvatura di Gauss negativa sul piano equatoriale, e Gauss-Bonnet applicato alla regione **esterna** al raggio dà $\delta=2r_s/b$: la deflessione è un effetto globale.
+      uses:
+        - field: Geometria differenziale
+          result: Teorema di Gauss-Bonnet.
+  applications: |
+    I $43''$ erano l'anomalia che Newton non spiegava; la deflessione fu misurata nell'eclisse del 1919. Oggi è uno strumento: le **lenti gravitazionali** pesano ammassi di galassie, materia oscura compresa, e il microlensing trova pianeti.
+  source: Carroll, cap. 5; Schuller, Gravity and Light, cap. 16-17
+  connections:
+    - field: Meccanica classica
+      note: È l'equazione di Binet con una piccola forza in $1/r^4$; per $1/r^2$ puro l'orbita si chiude (carta cm-binet).
+
+- id: rg-orizzonte
+  field: Relatività generale
+  kind: derivazione
+  title: Orizzonte, Eddington-Finkelstein e Kruskal
+  prereq: [rg-schwarzschild]
+  prompt: |
+    Studia le geodetiche nulle radiali di Schwarzschild.
+
+    1. Che cosa sembra succedere in $r=r_s$ con le coordinate $(t,r)$?
+    2. Costruisci coordinate regolari sull'orizzonte.
+    3. Perché da $r<r_s$ non si esce?
+    4. Qual è l'estensione massimale?
+  answer: |
+    In $(t,r)$ i coni di luce si chiudono e nessuna geodetica sembra raggiungere $r_s$, ma il tempo proprio di un corpo che cade è finito.
+
+    Con $cv=ct+r+r_s\ln|r/r_s-1|$ (Eddington-Finkelstein):
+    $$ds^2=\Big(1-\frac{r_s}r\Big)c^2dv^2-2c\,dv\,dr-r^2d\Omega^2,$$
+    regolare in $r_s$. Per $r<r_s$ ogni curva causale verso il futuro ha $r$ **decrescente**: $r=r_s$ è un **orizzonte degli eventi**.
+
+    Coordinate di Kruskal $U,V$:
+    $$ds^2=\frac{4r_s^3}{r}e^{-r/r_s}\,dU\,dV-r^2d\Omega^2,\qquad UV=\Big(1-\frac r{r_s}\Big)e^{r/r_s} .$$
+    Quattro regioni: due esterne, un buco nero e un buco bianco.
+  figure_answer: Coni di luce nel piano $(r,ct^*)$, con $ct^*=cv-r$. Sull'orizzonte un lato del cono è verticale; dentro, entrambi puntano verso $r=0$.
+  solutions:
+    - label: Seguire la luce
+      steps: |
+        Da $ds^2=0$: $c\,dt=\pm dr/(1-r_s/r)$, cioè $ct=\pm r_*+\text{cost}$ con $r_*=r+r_s\ln|r/r_s-1|$. Si usa la luce entrante come coordinata: $v=t+r_*/c$ è costante su di essa. Sostituendo $c\,dt=c\,dv-dr/(1-r_s/r)$ i termini in $dr^2$ si cancellano.
+
+        Raggi uscenti: $dr/dv=\tfrac c2(1-r_s/r)$, negativo per $r<r_s$.
+
+        Con $u=t-r_*/c$, $U=-e^{-cu/2r_s}$, $V=e^{cv/2r_s}$ nella regione esterna si ha $-UV=e^{r_*/r_s}$, e da $du\,dv$ segue la forma di Kruskal, regolare per ogni $r>0$. Le altre regioni si ottengono cambiando i segni di $U$ e $V$. La singolarità $r=0$ è l'iperbole $UV=1$.
+  structures: |
+    Una carta cattiva non è una proprietà dello spaziotempo: $(t,r)$ è singolare perché il cambio verso coordinate buone lo è. Il criterio invariante è l'estendibilità delle geodetiche con curvatura finita. L'orizzonte è definito **globalmente** (bordo del passato dell'infinito futuro): localmente, attraversandolo, non si nota niente.
+  applications: |
+    Per simulazioni e accrescimento si usano coordinate regolari sull'orizzonte (Kerr-Schild, parenti di Eddington-Finkelstein). Un collasso reale produce solo l'esterno e la regione di buco nero: le altre due sono assenti.
+  source: Schuller, Gravity and Light, cap. 22
+  connections:
+    - field: Teoria quantistica dei campi
+      note: Le coordinate di Kruskal stanno a quelle di Schwarzschild come Minkowski agli osservatori uniformemente accelerati (Rindler); da qui l'effetto Unruh e la radiazione di Hawking.
+
+- id: rg-ex-hawking
+  field: Relatività generale
+  kind: esercizio
+  title: Temperatura di Hawking dalla regolarità euclidea
+  prereq: [rg-orizzonte, sm-partizione]
+  prompt: |
+    Nell'esterno di Schwarzschild poni $t=-i\tau$.
+
+    1. Studia la metrica vicino a $r=r_s$.
+    2. Quale periodo di $\tau$ la rende regolare? Ricava la temperatura.
+    3. Calcola $T$ per una massa solare, poi discuti il segno del calore specifico.
+  answer: |
+    $$T_H=\frac{\hbar c}{4\pi k_Br_s}=\frac{\hbar c^3}{8\pi GMk_B} .$$
+    Per $M_\odot$: $T_H\approx6{,}2\times10^{-8}$ K, molto meno dei $2{,}7$ K del fondo cosmico, quindi oggi un buco nero stellare assorbe più di quanto emette.
+
+    $T\propto1/M$: perdendo energia si scalda, il **calore specifico è negativo**.
+  solutions:
+    - label: Un piano in coordinate polari
+      steps: |
+        La parte $(\tau,r)$ della metrica cambiata di segno è $f\,c^2d\tau^2+dr^2/f$ con $f=1-r_s/r$. Vicino all'orizzonte poni $r-r_s=\varrho^2/4r_s$: $f\approx\varrho^2/4r_s^2$ e $dr^2/f\approx d\varrho^2$, quindi
+        $$d\varrho^2+\varrho^2\Big(\frac{c\,d\tau}{2r_s}\Big)^2 .$$
+        È il piano polare senza punta conica solo se l'angolo $c\tau/2r_s$ ha periodo $2\pi$: $\beta_\tau=4\pi r_s/c$.
+
+        Un tempo euclideo periodico è uno stato termico: $\beta_\tau=\hbar/k_BT$.
+
+        Con la **gravità di superficie** $\kappa=c^2/2r_s=c^4/4GM$ la formula è $T=\hbar\kappa/2\pi k_Bc$.
+      uses:
+        - field: Meccanica statistica
+          result: La funzione di partizione (carta sm-partizione), scritta come traccia di $e^{-\beta H}$, è un'evoluzione in tempo immaginario periodica di periodo $\hbar\beta$.
+  applications: |
+    Integrando $dE=T\,dS$ con $E=Mc^2$ si ottiene l'entropia $S=k_BA/4\ell_P^2$, con $A=4\pi r_s^2$ e $\ell_P^2=\hbar G/c^3$: proporzionale all'area, punto di partenza dell'olografia. Il conto euclideo dà il valore giusto in due righe ma presuppone lo stato termico: la derivazione di Hawking usa la teoria dei campi nel collasso.
+  source: Wald, cap. 14; Gibbons e Hawking, 1977
+  connections:
+    - field: Teoria quantistica dei campi
+      note: Lo stesso argomento per lo spazio di Rindler dà la temperatura di Unruh, $k_BT=\hbar a/2\pi c$.
+
+- id: rg-penrose
+  field: Relatività generale
+  kind: proposizione
+  title: Diagrammi di Penrose
+  prereq: [rg-orizzonte]
+  prompt: |
+    1. Che cosa conserva una trasformazione conforme $\tilde g=\Omega^2g$, e perché serve per disegnare tutto uno spaziotempo?
+    2. Disegna il diagramma di Penrose di Minkowski e nomina i suoi bordi.
+    3. Disegna quello di Schwarzschild esteso.
+  answer: |
+    Conserva i **coni di luce**: le curve nulle e il tipo causale restano gli stessi, le distanze no. Con coordinate nulle compattificate come $\arctan$, l'infinito finisce a distanza finita e la luce viaggia sempre a $45^\circ$.
+
+    Minkowski è un triangolo: un lato è $r=0$, gli altri sono l'**infinito nullo** futuro e passato; i vertici sono $i^+$, $i^-$ (tipo tempo) e $i^0$ (spaziale).
+
+    Schwarzschild esteso è un esagono: due rombi esterni, il triangolo del buco nero in alto e quello del buco bianco in basso, chiusi dalle singolarità orizzontali.
+  figure_answer: A sinistra Minkowski, a destra Schwarzschild esteso. Linee tratteggiate gli orizzonti, linee seghettate le singolarità.
+  solutions:
+    - label: La ricetta
+      steps: |
+        1. Sopprimi gli angoli: ogni punto del disegno è una sfera.
+        2. Passa a coordinate nulle, $U$ e $V$.
+        3. Poni $p=\arctan U$, $q=\arctan V$: ora variano in intervalli finiti.
+        4. Disegna $T=p+q$ e $X=q-p$.
+
+        Per Minkowski $U=ct-r$, $V=ct+r$ con $V\ge U$, e il dominio è il triangolo. Per Kruskal $UV=1$ diventa $p+q=\pm\pi/2$: le singolarità sono segmenti orizzontali, **spaziali**, cioè un istante nel futuro e non un luogo.
+  structures: |
+    Il diagramma è fedele solo per la struttura causale e usa la simmetria sferica. La definizione senza coordinate di infinito nullo è il completamento conforme degli spaziotempi asintoticamente piatti, ed è ciò che permette di definire "buco nero".
+  applications: |
+    Rispondere a domande causali con il righello: chi può mandare segnali a chi, se due regioni hanno un passato comune (problema dell'orizzonte in cosmologia), che cosa è un orizzonte cosmologico. Per de Sitter il diagramma è un quadrato.
+  source: Schuller, Gravity and Light, cap. 23; Carroll, appendice H
+  connections:
+    - field: Analisi complessa
+      note: In due dimensioni le trasformazioni conformi sono le mappe olomorfe (nel caso euclideo) e sono infinite; è la base delle CFT (carta ca-struttura-complessa).
+
+- id: rg-onde
+  field: Relatività generale
+  kind: derivazione
+  title: Gravità linearizzata, onde e formula del quadrupolo
+  prereq: [rg-limite-newtoniano, rg-bianchi]
+  prompt: |
+    Scrivi $g_{ab}=\eta_{ab}+h_{ab}$ con $|h|\ll1$, e sia $\bar h_{ab}=h_{ab}-\tfrac12\eta_{ab}h$.
+
+    1. Che libertà di gauge c'è, e quali sono le equazioni nella gauge di Lorenz $\partial^a\bar h_{ab}=0$?
+    2. Quante polarizzazioni ha un'onda e che cosa fa a un anello di particelle?
+    3. Che sorgente irradia al primo ordine?
+
+    Convenzioni: segnatura $(+,-,-,-)$, $x^0=ct$.
+  answer: |
+    Gauge: $h_{ab}\to h_{ab}+\partial_a\xi_b+\partial_b\xi_a$. Con $\Box=\partial_0^2-\nabla^2$,
+    $$\Box\,\bar h_{ab}=-\frac{16\pi G}{c^4}\,T_{ab} .$$
+    **Due** polarizzazioni, $+$ e $\times$, trasverse e a traccia nulla (TT), che viaggiano a $c$: deformano l'anello in ellissi ruotate di $45^\circ$ l'una rispetto all'altra.
+
+    Lontano da una sorgente lenta, con $H_{ij}=-h_{ij}$ (deformazione della metrica spaziale) e $I_{ij}=\int\rho\,x^ix^j\,d^3x$:
+    $$H^{TT}_{ij}=\frac{2G}{c^4r}\,\ddot I^{TT}_{ij}(t-r/c),\qquad P=\frac G{5c^5}\big\langle Q^{(3)}_{ij}Q^{(3)}_{ij}\big\rangle,$$
+    con $Q_{ij}$ la parte a traccia nulla di $I_{ij}$ e $Q^{(3)}_{ij}$ la sua derivata terza nel tempo. Si irradia dal **quadrupolo**: niente monopolo (massa conservata) né dipolo (impulso conservato).
+  figure_answer: Un anello di particelle di prova attraversato da un'onda lungo l'asse perpendicolare al foglio, in quattro fasi, per le due polarizzazioni.
+  solutions:
+    - label: Linearizzare e risolvere
+      steps: |
+        Al primo ordine, con gli indici mossi da $\eta$,
+        $$G_{ab}=-\tfrac12\big(\Box\bar h_{ab}-\partial_a\partial^c\bar h_{cb}-\partial_b\partial^c\bar h_{ca}+\eta_{ab}\partial^c\partial^d\bar h_{cd}\big),$$
+        e nella gauge di Lorenz resta $-\tfrac12\Box\bar h_{ab}$. Funzione di Green ritardata:
+        $$\bar h_{ab}=-\frac{4G}{c^4}\int\frac{T_{ab}(t-|\mathbf x-\mathbf y|/c,\mathbf y)}{|\mathbf x-\mathbf y|}\,d^3y .$$
+        Lontano e per sorgente lenta si porta $1/r$ fuori. Da $\partial_aT^{ab}=0$, due integrazioni per parti danno $\int T^{ij}d^3y=\tfrac12\ddot I_{ij}$.
+
+        Onda piana nel vuoto: 10 componenti, 4 tolte da Lorenz e 4 dalla gauge residua, restano 2.
+      uses:
+        - field: Equazioni differenziali e Fourier
+          result: Funzione di Green ritardata dell'equazione delle onde (carta em-ritardati).
+    - label: Effetto sulle particelle
+      steps: |
+        In gauge TT le particelle ferme restano a coordinate ferme, ma la distanza propria lungo $x$ è $L\sqrt{1+H_{xx}}\approx L(1+H_+/2)$, con $H_{xx}=-H_{yy}=H_+$. Per $\times$ il termine misto allunga le diagonali.
+  structures: |
+    La teoria linearizzata è un campo di spin 2 su Minkowski. La gauge è l'ombra dei diffeomorfismi. L'energia dell'onda è quadratica in $h$ e ha senso solo mediata su molte lunghezze d'onda; per una sorgente legata dalla propria gravità la formula di $P$ richiede di includere anche gli sforzi del campo gravitazionale.
+  applications: |
+    Ricetta per una sorgente: calcola $I_{ij}(t)$, deriva due volte, proietta trasversalmente alla direzione di osservazione. La perdita di energia del pulsar binario di Hulse e Taylor concorda con la formula entro una frazione di percento; dal 2015 le onde sono rivelate direttamente.
+  source: Schuller, Gravity and Light, cap. 24-25 e 27-28; Carroll, cap. 7
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: Stessa struttura di Maxwell in gauge di Lorenz, con potenziali ritardati; lì domina il dipolo, qui il quadrupolo (carta em-ritardati).
+    - field: Teoria quantistica dei campi
+      note: La versione quantistica di $h_{ab}$ è il gravitone, di elicità $\pm2$.
+
+- id: rg-ex-strain
+  field: Relatività generale
+  kind: esercizio
+  title: Ampiezza di un'onda da una binaria
+  prereq: [rg-onde]
+  prompt: |
+    Due stelle di neutroni di $1{,}4\,M_\odot$ percorrono un'orbita circolare a $40$ Mpc da noi. L'onda ha frequenza $f=100$ Hz.
+
+    1. Ricava l'ampiezza $H$ (vista di faccia) con la formula del quadrupolo e Keplero.
+    2. Calcola $H$ e la variazione di lunghezza di un braccio di $4$ km.
+    3. Come evolve $f$?
+  answer: |
+    $$H=\frac4r\Big(\frac{G\mathcal M}{c^2}\Big)^{5/3}\Big(\frac{\pi f}c\Big)^{2/3},\qquad\mathcal M=\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}} .$$
+    Qui $\mathcal M\approx1{,}22\,M_\odot$ e $H\approx8{,}9\times10^{-23}$: su $4$ km, $\Delta L=HL/2\approx1{,}8\times10^{-19}$ m.
+
+    La frequenza cresce (**chirp**):
+    $$\dot f=\frac{96}5\pi^{8/3}\Big(\frac{G\mathcal M}{c^3}\Big)^{5/3}f^{11/3} .$$
+  solutions:
+    - label: Quadrupolo di un'orbita circolare
+      steps: |
+        Massa totale $M=m_1+m_2$, massa ridotta $\mu$, separazione $a$, velocità angolare $\Omega$: $I_{xx}=\tfrac12\mu a^2(1+\cos2\Omega t)$, $I_{xy}=\tfrac12\mu a^2\sin2\Omega t$, $I_{yy}=\tfrac12\mu a^2(1-\cos2\Omega t)$.
+
+        Quindi $H=4G\mu a^2\Omega^2/c^4r$, e l'onda ha frequenza doppia dell'orbita: $\Omega=\pi f$. Keplero, $\Omega^2a^3=GM$, elimina $a$; resta solo $\mathcal M^{5/3}=\mu M^{2/3}$.
+
+        Per il chirp: l'energia $E=-G\mu M/2a$ diminuisce con la potenza $P=32G\mu^2a^4\Omega^6/5c^5$.
+
+        **Controllo**: a $100$ Hz è $a\approx156$ km, ancora molto più di $r_s\approx8$ km della massa totale, quindi l'approssimazione newtoniana regge; $H$ è adimensionale e va come $1/r$.
+  applications: |
+    Misurando $f$ e $\dot f$ si ricava $\mathcal M$, poi dall'ampiezza la distanza, senza scala delle distanze: sono le **sirene standard**, che danno una misura indipendente di $H_0$. L'inclinazione dell'orbita è la principale degenerazione. Da $100$ Hz alla fusione mancano circa $2$ s.
+  source: Maggiore, Gravitational Waves, cap. 4
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: È il calcolo dell'antenna a dipolo portato al quadrupolo (carta em-ex-dipolo).
+
+- id: rg-friedmann
+  field: Relatività generale
+  kind: derivazione
+  title: Metrica FLRW ed equazioni di Friedmann
+  prereq: [rg-einstein-hilbert, rg-bianchi]
+  prompt: |
+    Assumi un universo spazialmente omogeneo e isotropo.
+
+    1. Scrivi la metrica.
+    2. Ricava le equazioni per il fattore di scala $a(t)$ con un fluido perfetto e $\Lambda$.
+    3. Come si diluisce la densità se $p=w\rho c^2$?
+  answer: |
+    Metrica FLRW, con $k=+1,0,-1$ ($a$ è una lunghezza se $k\ne0$, $r$ adimensionale):
+    $$ds^2=c^2dt^2-a(t)^2\Big(\frac{dr^2}{1-kr^2}+r^2d\Omega^2\Big)$$
+    Equazioni di Friedmann:
+    $$H^2\equiv\Big(\frac{\dot a}a\Big)^2=\frac{8\pi G}3\rho-\frac{kc^2}{a^2}+\frac{\Lambda c^2}3,\qquad\frac{\ddot a}a=-\frac{4\pi G}3\Big(\rho+\frac{3p}{c^2}\Big)+\frac{\Lambda c^2}3$$
+    E la continuità, $\dot\rho+3H(\rho+p/c^2)=0$, da cui $\rho\propto a^{-3(1+w)}$: materia $a^{-3}$, radiazione $a^{-4}$, $\Lambda$ costante.
+  solutions:
+    - label: Componenti di Einstein
+      steps: |
+        Le componenti non nulle di Ricci che servono sono $R_{tt}=-3\ddot a/a$ e quelle spaziali, proporzionali a $g_{ij}$; lo scalare è
+        $$R=-\frac6{c^2}\Big(\frac{\ddot a}a+H^2+\frac{kc^2}{a^2}\Big).$$
+        La componente $tt$ delle equazioni dà la prima, quella spaziale
+        $$2\frac{\ddot a}a+H^2+\frac{kc^2}{a^2}=-\frac{8\pi G}{c^2}p+\Lambda c^2 .$$
+        Sottraendo la prima si ha l'equazione per $\ddot a$. La continuità è $\nabla_aT^{at}=0$, e segue anche derivando la prima.
+    - label: Sfera di Newton
+      steps: |
+        Per polvere: una particella sul bordo di una sfera di raggio $a$ che si espande ha $\tfrac12\dot a^2-\tfrac{4\pi}3G\rho a^2=$ costante, che è la prima equazione con la costante $-kc^2/2$. Non spiega la pressione, che gravita solo in relatività.
+  structures: |
+    Omogeneità e isotropia vogliono dire sei campi di Killing sulle fette spaziali, che hanno quindi curvatura costante. $k$ fissa la geometria locale, non la topologia: uno spazio piatto può essere un toro.
+  applications: |
+    Ricetta: dividi la prima equazione per $H_0^2$ e usa $\Omega_i=\rho_i/\rho_c$ oggi, con $\rho_c=3H_0^2/8\pi G$:
+    $$H^2=H_0^2\big(\Omega_ra^{-4}+\Omega_ma^{-3}+\Omega_ka^{-2}+\Omega_\Lambda\big)$$
+    (qui $a=1$ oggi). Da questa si integrano età, distanze e redshift, con $1+z=1/a$.
+  source: Schuller, Gravity and Light, cap. 20-21; Mechanik, cap. 23
+  connections:
+    - field: Meccanica statistica
+      note: La continuità è $dE=-p\,dV$ per un'espansione adiabatica; la radiazione si raffredda come $T\propto1/a$.
+
+- id: rg-ex-universo
+  field: Relatività generale
+  kind: esercizio
+  title: Età di un universo con materia e costante cosmologica
+  prereq: [rg-friedmann]
+  prompt: |
+    Universo piatto con $H_0=67{,}7$ km/s/Mpc, $\Omega_m=0{,}31$, $\Omega_\Lambda=0{,}69$, radiazione trascurata.
+
+    1. Trova $a(t)$.
+    2. Calcola l'età e confrontala con un universo di sola materia.
+    3. Quando l'espansione ha cominciato ad accelerare?
+  answer: |
+    $$a(t)=\Big(\frac{\Omega_m}{\Omega_\Lambda}\Big)^{1/3}\sinh^{2/3}\Big(\frac32\sqrt{\Omega_\Lambda}H_0t\Big).$$
+    Età **$13{,}8$ miliardi di anni**; con sola materia $t_0=2/3H_0\approx9{,}6$ miliardi, meno delle stelle più vecchie.
+
+    Accelerazione da $a=(\Omega_m/2\Omega_\Lambda)^{1/3}\approx0{,}61$, cioè $z\approx0{,}65$, a circa $7{,}6$ miliardi di anni.
+  figure_answer: Il fattore di scala in funzione di $H_0(t-t_0)$, con sola materia e con $\Lambda$, allineati a oggi. Il punto è il flesso.
+  solutions:
+    - label: Cambio di variabile
+      steps: |
+        $\dot a=H_0\sqrt{\Omega_m/a+\Omega_\Lambda a^2}$. Con $y=a^{3/2}$ diventa $\dot y=\tfrac32H_0\sqrt{\Omega_m+\Omega_\Lambda y^2}$, che dà il seno iperbolico.
+
+        L'età si trova ponendo $a=1$:
+        $$t_0=\frac{2}{3H_0\sqrt{\Omega_\Lambda}}\,\mathrm{arsinh}\sqrt{\Omega_\Lambda/\Omega_m} .$$
+        $1/H_0\approx14{,}4$ miliardi di anni, e il fattore è $0{,}955$.
+
+        Flesso: $\ddot a=0$ quando $\rho_m=2\rho_\Lambda$.
+
+        **Controllo**: per piccoli $t$, $a\propto t^{2/3}$ (materia); per grandi $t$, $a\propto e^{\sqrt{\Omega_\Lambda}H_0t}$ (de Sitter).
+  applications: |
+    Stesso integrale per le distanze: la distanza comovente è $\int c\,dt/a$, la distanza di luminosità $(1+z)$ volte quella. Il confronto con le supernove Ia nel 1998 ha mostrato l'accelerazione. In pratica: `scipy.integrate.quad` su $1/aH(a)$.
+  source: Carroll, cap. 8; Schuller, Gravity and Light, cap. 21
+  connections:
+    - field: Sistemi dinamici
+      note: Nel piano $(\Omega_m,\Omega_\Lambda)$ l'evoluzione è un flusso autonomo, con la sola materia come punto instabile e de Sitter come attrattore.
+
+- id: rg-singolarita
+  field: Relatività generale
+  kind: teorema
+  title: Equazione di Raychaudhuri e teoremi di singolarità
+  prereq: [rg-deviazione, rg-friedmann]
+  prompt: |
+    Sia $u$ una congruenza di geodetiche di tipo tempo, con espansione $\theta=\nabla_au^a$.
+
+    1. Scrivi l'equazione di Raychaudhuri.
+    2. Mostra che, senza rotazione, gravità attrattiva implica focalizzazione in un tempo finito.
+    3. Enuncia i teoremi di Hawking e di Penrose. Che cosa **non** dicono?
+
+    Convenzioni: segnatura $(+,-,-,-)$, $u^au_a=c^2$, $\sigma^2$ e $\omega^2$ definiti positivi, e
+    $$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z,\qquad R_{ab}=R^c{}_{acb}$$
+  answer: |
+    $$\frac{d\theta}{d\tau}=-\frac{\theta^2}3-\sigma^2+\omega^2-R_{ab}u^au^b,$$
+    con $\sigma^2,\omega^2\ge0$ i quadrati di shear e rotazione. Con $\omega=0$ e $R_{ab}u^au^b\ge0$ (**condizione forte dell'energia**), se $\theta_0<0$ si ha $\theta\to-\infty$ entro $\tau\le3/|\theta_0|$.
+
+    **Hawking**: con la condizione forte, se su una superficie di Cauchy l'universo si espande ovunque con $\theta\ge C>0$, nessuna geodetica verso il passato dura più di $3/C$. **Penrose**: con la condizione nulla $R_{ab}k^ak^b\ge0$, una superficie di Cauchy non compatta e una superficie intrappolata, c'è una geodetica nulla incompleta.
+
+    Dicono che le geodetiche sono **incomplete**, non che la curvatura diverge.
+  solutions:
+    - label: Traccia dell'evoluzione del gradiente
+      steps: |
+        Poni $B_{ab}=\nabla_bu_a$. Commutando le derivate,
+        $$u^c\nabla_cB_{ab}=-B^c{}_bB_{ac}+R_{adcb}\,u^cu^d .$$
+        La traccia dà $\dot\theta=-B^{ab}B_{ba}-R_{cd}u^cu^d$. Si scompone $B$, ortogonale a $u$, in traccia $\theta/3$, shear simmetrico e rotazione antisimmetrica.
+
+        Con $\dot\theta\le-\theta^2/3$: $d(1/\theta)/d\tau\ge1/3$. Partendo da $1/\theta_0<0$ si arriva a zero entro $3/|\theta_0|$.
+
+        La focalizzazione da sola è un incrocio di traiettorie, non una singolarità. I teoremi la combinano con l'esistenza di geodetiche massimali in spaziotempi globalmente iperbolici.
+    - label: In FLRW
+      steps: |
+        $\theta=3H$, $\sigma=\omega=0$, e l'equazione diventa $\dfrac{\ddot a}a=-\dfrac{R_{tt}}3$. Con $\rho+3p/c^2\ge0$ e senza $\Lambda$ è $\ddot a\le0$: $a(t)$ sta sotto la sua tangente e si è annullato meno di $1/H_0$ fa.
+  structures: |
+    Con le equazioni di Einstein, $R_{ab}u^au^b=4\pi G(\rho+3p/c^2)-\Lambda c^2$. Una $\Lambda>0$ viola la condizione forte, e l'inflazione pure: per questo il teorema di Hawking non si applica direttamente al nostro passato.
+  applications: |
+    Le singolarità non sono un artefatto della simmetria di Schwarzschild o FLRW: un collasso un po' asimmetrico ne produce comunque una. La stessa equazione per congruenze nulle dà il teorema dell'area dei buchi neri e le stime di focalizzazione usate nel lensing.
+  source: Wald, cap. 9; Carroll, appendice F
+  connections:
+    - field: Meccanica classica
+      note: È l'equazione di Riccati per il gradiente di un campo di velocità; la divergenza di $\theta$ è la formazione di caustiche.
+    - field: Equazioni differenziali e Fourier
+      note: Lo stesso confronto $\dot y\le-y^2$ prova la formazione di urti nell'equazione di Burgers (carta ed-ex-burgers).

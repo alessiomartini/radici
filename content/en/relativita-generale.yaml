@@ -1,0 +1,862 @@
+# General relativity. Based on F. P. Schuller's courses (Gravity and Light, Theoretische Mechanik); Carroll, Wald, Misner-Thorne-Wheeler. Schema in README.md.
+# Conventions: SI units, G and c explicit; signature (+,-,-,-); x^0 = ct; u^a u_a = c^2;
+# R(X,Y)Z = nabla_X nabla_Y Z - nabla_Y nabla_X Z - nabla_[X,Y] Z, R_ab = R^c_{acb}; equations G_ab - Lambda g_ab = (8 pi G/c^4) T_ab.
+# Carroll, Wald and MTW use (-,+,+,+): g_ab, R and the d'Alembertian change sign; Gamma, R^a_{bcd}, R_ab, G_ab and T_ab do not.
+
+- id: rg-equivalenza
+  field: General relativity
+  kind: derivazione
+  title: Equivalence principle and Newtonian gravity as curvature
+  prereq: [dg-curvatura, dg-geodetiche]
+  prompt: |
+    In Newtonian gravity all test bodies, whatever their mass, obey the same equation:
+    $$\ddot x^i=-\partial_i\Phi,\qquad\nabla^2\Phi=4\pi G\rho .$$
+
+    Here $x^0=t$ (absolute time).
+
+    1. Why does this universality allow us to say that gravity is not a force?
+    2. Find a connection on spacetime for which the trajectories are geodesics.
+    3. Rewrite the Poisson equation in terms of curvature.
+    4. What part of Newton's gravity can be removed by choosing the frame, and what cannot?
+  answer: |
+    Inertial and gravitational mass coincide, so the trajectory depends only on the initial position and velocity: it is a property of **spacetime**, not of the body. In a small freely falling laboratory uniform gravity disappears (**equivalence principle**).
+
+    With the connection whose only nonzero components are
+    $$\Gamma^i{}_{00}=\partial_i\Phi$$
+    the trajectories are geodesics, and
+    $$R^i{}_{0j0}=\partial_i\partial_j\Phi,\qquad R_{00}=\nabla^2\Phi=4\pi G\rho .$$
+
+    The $\Gamma$ (the field $\partial_i\Phi$) can be removed at a point. The second derivatives $\partial_i\partial_j\Phi$ cannot: they are curvature, that is **tides**.
+  solutions:
+    - label: Newton's spacetime
+      steps: |
+        Parametrize the trajectory by $\lambda$ and write $X(\lambda)=(t(\lambda),x^i(\lambda))$. Absolute time gives $\ddot t=0$, and Newton's law becomes
+        $$\ddot x^i+\partial_i\Phi\,\dot t\,\dot t=0 .$$
+        This is the geodesic equation $\ddot X^a+\Gamma^a{}_{bc}\dot X^b\dot X^c=0$ with only $\Gamma^i{}_{00}=\partial_i\Phi$.
+
+        In the curvature the $\Gamma\Gamma$ products vanish, so $R^i{}_{0j0}=\partial_j\Gamma^i{}_{00}=\partial_i\partial_j\Phi$, and the trace gives $R_{00}=\nabla^2\Phi$.
+
+        This connection preserves the time $dt$ and the Euclidean metric on the spatial slices, but it is **not** the Levi-Civita connection of a spacetime metric (Newton-Cartan formulation).
+    - label: Redshift in a rocket
+      steps: |
+        In a rocket with acceleration $a$, a photon covers the height $H$ in a time $H/c$; meanwhile the receiver has gained a speed $aH/c$. The first order Doppler effect gives $\Delta\nu/\nu=-aH/c^2$.
+
+        By equivalence, on Earth a photon climbing a height $H$ loses the frequency fraction $gH/c^2$: clocks lower down run slower. No field equation was used.
+  figure_answer: Tidal forces of a spherical mass on a ring of freely falling particles. It stretches along the radius and squeezes across it.
+  structures: |
+    A connection is enough: this is the geometry of motion without a spacetime metric. Relativity adds the Lorentzian metric, and the connection becomes its Levi-Civita connection.
+    The Einstein equivalence principle can be summarized as follows: at every point there are coordinates with $g_{ab}=\eta_{ab}$ and $\Gamma=0$, and there the laws of special relativity hold. Curvature cannot be removed.
+  applications: |
+    Recipe for writing a law in gravity: start from the special relativistic form, replace $\eta$ by $g$ and $\partial$ by $\nabla$. Beware of second derivatives: the order now matters and curvature terms appear that the principle does not fix.
+    Experimental tests: the MICROSCOPE satellite checked the equality of the two masses to about one part in $10^{15}$.
+  source: Schuller, Gravity and Light, ch. 9
+  connections:
+    - field: Differential geometry
+      note: Freely falling coordinates are Riemann normal coordinates, where $\Gamma=0$ at a point (card dg-levi-civita).
+    - field: Fiber bundles and gauge theories
+      note: $\Gamma$ can be set to zero at a point and curvature cannot, like a potential $A_\mu$ that can be gauged away while $F_{\mu\nu}$ stays.
+
+- id: rg-spaziotempo
+  field: General relativity
+  kind: definizione
+  title: Relativistic spacetime
+  prereq: [rg-equivalenza, dg-metrica]
+  prompt: |
+    A spacetime is a quadruple of geometric data.
+
+    1. Which data, and what is each for?
+    2. Which curves can massive and massless particles follow?
+    3. What does a clock carried along a curve $\gamma$ show?
+  answer: |
+    A smooth manifold $M$ of dimension 4, a metric $g$ of signature $(+,-,-,-)$, the Levi-Civita connection and a **time orientation**: a smooth vector field $T$ with $g(T,T)>0$, which says which of the two cones is the future.
+
+    Massive: $g(\dot\gamma,\dot\gamma)>0$ and $g(T,\dot\gamma)>0$. Massless: $g(\dot\gamma,\dot\gamma)=0$ and $g(T,\dot\gamma)>0$.
+
+    The clock shows the **proper time**
+    $$\tau=\frac1c\int\sqrt{g_{ab}\,\dot x^a\dot x^b}\;d\lambda ,$$
+    which does not depend on the parametrization but does depend on the path.
+  solutions:
+    - label: Light cones and twins
+      steps: |
+        In each $T_pM$ the set $g(v,v)>0$ has two sheets; $T$ picks one. Inside are the possible velocities, on the boundary light, outside (**spacelike**) no signal.
+
+        In Minkowski, between the events $(0,0)$ and $(t,0)$ the twin at rest measures $t$. The one who travels at speed $v$ and returns measures $t\sqrt{1-v^2/c^2}<t$: a timelike geodesic **maximizes** proper time, the opposite of what happens with Euclidean lengths.
+
+        The difference does not come from the acceleration itself but from the shape of the two paths.
+  structures: |
+    A Lorentzian signature does not exist on every manifold: one needs a nowhere vanishing field of directions, which for example does not exist on $S^4$. Time orientation is a further topological requirement.
+    For a well posed initial value problem one asks for more: a Cauchy surface, crossed exactly once by every inextendible causal curve (**global hyperbolicity**).
+  applications: |
+    Proper time is what is actually measured: atomic clocks on planes and satellites, the lifetime of cosmic muons (longer in our frame, which is why they reach the ground). To compute a delay, integrate $\sqrt{g_{ab}\dot x^a\dot x^b}$ along each path and compare.
+  source: Schuller, Gravity and Light, ch. 13; Mechanik, ch. 22
+  connections:
+    - field: Electromagnetism and special relativity
+      note: Minkowski spacetime is the flat case, and its diffeomorphisms preserving $g$ are the Poincaré transformations (card em-minkowski).
+    - field: Differential equations and Fourier analysis
+      note: The cone structure of $g$ is the characteristic structure of the wave equation, and fixes where information can go.
+
+- id: rg-osservatori
+  field: General relativity
+  kind: definizione
+  title: Observers and measured quantities
+  prereq: [rg-spaziotempo]
+  prompt: |
+    An observer carries a clock and three rulers.
+
+    1. Define the observer's frame.
+    2. A particle with four-momentum $p^a$ passes by: what energy and momentum does the observer measure?
+    3. What is the relative velocity between the two?
+
+    Conventions: signature $(+,-,-,-)$, $g(u,u)=c^2$.
+  answer: |
+    An observer is a timelike worldline, parametrized by proper time, with an orthonormal basis along it:
+    $$g(e_\alpha,e_\beta)=\eta_{\alpha\beta},\qquad e_0=u/c .$$
+
+    Energy and momentum are the components in that basis:
+    $$E=g(p,u),\qquad p^{\hat i}=-g(p,e_i).$$
+
+    For the relative velocity, with $v$ the four-velocity of the particle:
+    $$\gamma=\frac{g(u,v)}{c^2},\qquad w^{\hat i}=-c\,\frac{g(v,e_i)}{g(v,e_0)} .$$
+    All measured quantities are **scalars**, hence independent of the coordinates.
+  solutions:
+    - label: Decomposition along and orthogonal to u
+      steps: |
+        Every vector can be written $p=(E/c)e_0+p^{\hat i}e_i$. Contracting with $e_0$ and $e_i$, and recalling $g(e_i,e_i)=-1$, gives the formulas.
+
+        From $g(p,p)=m^2c^2$ follows $E^2=m^2c^4+c^2|\mathbf p|^2$ in every frame.
+
+        For the velocity: $v=\gamma c\,(e_0+w^{\hat i}e_i/c)$ and the normalization $g(v,v)=c^2$ gives $\gamma=(1-w^2/c^2)^{-1/2}$.
+  structures: |
+    The orthonormal basis is not a coordinate basis: in general $[e_\alpha,e_\beta]\ne0$. For an accelerated observer the **non-rotating** frame is the Fermi-Walker transported one, which for a geodesic coincides with parallel transport; a rotating frame is precisely one that is not transported this way.
+  applications: |
+    Recipe for every "what is measured": write the observer's four-velocity, contract. Redshift between emitter and receiver: $\nu_r/\nu_e=g(k,u_r)/g(k,u_e)$, with $k$ the wave four-vector transported along the ray. It contains Doppler, gravitational and cosmological redshift together.
+  source: Schuller, Gravity and Light, ch. 13
+  connections:
+    - field: Electromagnetism and special relativity
+      note: $E$ and $B$ too exist only relative to an observer, as components of $F_{ab}$ in that basis (card em-covarianza).
+    - field: Linear algebra and functional analysis
+      note: It is a change of basis preserving a bilinear form, with the Lorentz group in place of the orthogonal one (card al-tensori).
+
+- id: rg-deviazione
+  field: General relativity
+  kind: derivazione
+  title: Free fall, geodesic deviation and tides
+  prereq: [rg-spaziotempo, dg-curvatura]
+  prompt: |
+    Consider a one-parameter family of geodesics $x(\tau,s)$, with $u=\partial_\tau x$ and $J=\partial_sx$.
+
+    1. Derive the equation for the relative acceleration $\nabla_u\nabla_uJ$.
+    2. Check the Newtonian limit.
+    3. Outside a spherical mass $M$, how much does a radially falling body stretch and squeeze?
+
+    Conventions: signature $(+,-,-,-)$, $x^0=ct$, and
+    $$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z,\qquad R_{ab}=R^c{}_{acb}$$
+  answer: |
+    $$\nabla_u\nabla_uJ=R(u,J)\,u .$$
+    In the Newtonian limit $R^i{}_{0j0}c^2=\partial_i\partial_j\Phi$, and the equation becomes $\ddot J^i=-\partial_i\partial_j\Phi\,J^j$.
+
+    In the radially falling frame, with $\xi$ the measured separation (in Schwarzschild the result is exact, with the same form):
+    $$\ddot\xi^{r}=+\frac{2GM}{r^3}\,\xi^{r},\qquad\ddot\xi^{\theta}=-\frac{GM}{r^3}\,\xi^{\theta}$$
+    and the same for $\varphi$. It **stretches** along the radius and **squeezes** across, at initially constant volume (zero trace in vacuum).
+  solutions:
+    - label: Commuting derivatives
+      steps: |
+        $u$ and $J$ are coordinate fields on the surface $(\tau,s)$, so $[u,J]=0$, and without torsion $\nabla_uJ=\nabla_Ju$.
+
+        Then $\nabla_u\nabla_uJ=\nabla_u\nabla_Ju$. By definition of curvature, with $[u,J]=0$,
+        $$\nabla_u\nabla_Ju=R(u,J)u+\nabla_J\nabla_uu .$$
+        The last term vanishes because all the curves are geodesics.
+
+        Newtonian limit: $u\approx(c,0,0,0)$, so $(R(u,J)u)^i=c^2R^i{}_{00j}J^j=-c^2R^i{}_{0j0}J^j$.
+    - label: Newtonian tides
+      steps: |
+        For $\Phi=-GM/r$: $-\partial_i\partial_j\Phi=\dfrac{GM}{r^3}\big(3\hat r_i\hat r_j-\delta_{ij}\big)$, with eigenvalues $2,-1,-1$ in units of $GM/r^3$. In Schwarzschild, for radial fall, the result has the same form, exactly, with $r$ the areal coordinate and $\tau$ the proper time.
+  structures: |
+    Only a torsion-free connection. The metric is needed to say how long the separation is. The trace $R_{ab}u^au^b$ measures how the volume of a small cloud changes: it is what the Einstein equations tie to matter.
+  applications: |
+    It is the only local way to **measure** gravity. Satellite gradiometers (GOCE) measure $\partial_i\partial_j\Phi$; a gravitational wave interferometer measures $\xi$. For a $2$ m body at the horizon: about $2\times10^{10}\,\mathrm{m/s^2}$ between head and feet for one solar mass, about $10^{-3}\,\mathrm{m/s^2}$ for $4\times10^6$ solar masses, because at the horizon the tide scales as $1/M^2$.
+  source: Carroll, ch. 3; Schuller, Gravity and Light, ch. 17
+  connections:
+    - field: Classical mechanics
+      note: It is the equation linearized around a trajectory; the instability of geodesics on negative curvature is the basis of Hamiltonian chaos.
+    - field: Differential geometry
+      note: In 2D it becomes the Jacobi equation $\ddot J+KJ=0$, with $K$ the Gaussian curvature (card dg-curvatura).
+
+- id: rg-energia-impulso
+  field: General relativity
+  kind: definizione
+  title: Matter action and energy-momentum tensor
+  prereq: [rg-osservatori]
+  prompt: |
+    Matter is described by an action $S_m$ depending on the fields and on the metric.
+
+    1. Define $T_{ab}$.
+    2. Compute it for a scalar field with action
+    $$S_m=\frac1c\int d^4x\,\sqrt{-g}\,\Big(\tfrac12g^{ab}\partial_a\phi\,\partial_b\phi-V(\phi)\Big).$$
+    3. What are $T_{00}$, $T_{0i}$, $T_{ij}$ for an observer? Write $T_{ab}$ of a perfect fluid.
+
+    Conventions: signature $(+,-,-,-)$, $x^0=ct$, $u^au_a=c^2$.
+  answer: |
+    $$T_{ab}=\frac{2c}{\sqrt{-g}}\,\frac{\delta S_m}{\delta g^{ab}} .$$
+    For the scalar: $T_{ab}=\partial_a\phi\,\partial_b\phi-g_{ab}\,\mathcal L$, with $\mathcal L$ the bracket in the action.
+
+    In the observer's basis: $T_{00}$ is the energy density, $cT_{0i}$ (up to sign) the energy flux, $T_{ij}$ the momentum flux (stresses).
+
+    Perfect fluid, with density $\rho$ and pressure $p$ in its rest frame:
+    $$T_{ab}=\Big(\rho+\frac p{c^2}\Big)u_au_b-p\,g_{ab} .$$
+    **Dust** has $p=0$, radiation $p=\rho c^2/3$.
+  solutions:
+    - label: Variation of the scalar
+      steps: |
+        One needs $\delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{ab}\,\delta g^{ab}$. Then
+        $$\delta S_m=\frac1c\int d^4x\,\sqrt{-g}\,\delta g^{ab}\Big(\tfrac12\partial_a\phi\,\partial_b\phi-\tfrac12g_{ab}\mathcal L\Big).$$
+        **Check** in Minkowski: $T_{00}=\tfrac12(\partial_0\phi)^2+\tfrac12|\nabla\phi|^2+V$, the Hamiltonian of the field, positive for $V\ge0$.
+    - label: Electromagnetism
+      steps: |
+        With $\mathcal L=-\frac1{4\mu_0}F_{ab}F^{ab}$ the same definition gives
+        $$T_{ab}=\frac1{\mu_0}\Big(-F_{ac}F_b{}^c+\tfrac14g_{ab}F_{cd}F^{cd}\Big).$$
+        $T_{00}=\tfrac12\varepsilon_0E^2+B^2/2\mu_0$ and the trace is zero, hence $p=\rho c^2/3$ for radiation.
+  structures: |
+    It is symmetric by construction and defined by the response to a deformation of the metric, even in flat spacetime. The canonical Noether tensor for translations differs in general by a divergence and may be neither symmetric nor gauge invariant.
+    **Energy conditions**: assumptions about matter, not theorems (for example $\rho\ge0$ and $\rho+p/c^2\ge0$ for every observer).
+  applications: |
+    To know how a system gravitates its action is enough: vary with respect to $g^{ab}$, then possibly set $g=\eta$. Same recipe for the stress tensor in field theory and statistical mechanics, where $T_{ij}$ gives the response of a system to a deformation.
+  source: Schuller, Gravity and Light, ch. 14
+  connections:
+    - field: Electromagnetism and special relativity
+      note: The components $T_{00}$ and $T_{0i}$ of the electromagnetic field are energy and Poynting vector (card em-poynting).
+    - field: Classical mechanics
+      note: As force is the derivative of the action with respect to position, $T_{ab}$ is the derivative with respect to geometry.
+
+- id: rg-einstein-hilbert
+  field: General relativity
+  kind: derivazione
+  title: Einstein equations from the Hilbert action
+  prereq: [rg-energia-impulso, dg-curvatura]
+  prompt: |
+    The total action is
+    $$S=-\frac{c^3}{16\pi G}\int d^4x\,\sqrt{-g}\,(R+2\Lambda)+S_m .$$
+
+    1. Vary it with respect to $g^{ab}$ and derive the field equations.
+    2. What happens to the term with $\delta R_{ab}$?
+    3. Why exactly $R$? And why the minus sign?
+
+    Conventions: signature $(+,-,-,-)$, $x^0=ct$, $R=g^{ab}R_{ab}$, and
+    $$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z,\qquad R_{ab}=R^c{}_{acb}$$
+  answer: |
+    $$R_{ab}-\tfrac12Rg_{ab}-\Lambda g_{ab}=\frac{8\pi G}{c^4}\,T_{ab} .$$
+    The term $g^{ab}\delta R_{ab}$ is a **total divergence**: it does not contribute to the equations if the variations vanish on the boundary (with their derivatives, or else after adding the Gibbons-Hawking-York term).
+
+    In 4D, the only divergence-free tensor equations built from $g$ and its derivatives up to second order are combinations of $G_{ab}$ and $g_{ab}$ (**Lovelock**). The sign depends on the signature: with $(+,-,-,-)$ the minus gives positive kinetic energy to the waves and attractive gravity.
+  solutions:
+    - label: Direct variation
+      steps: |
+        $R=g^{ab}R_{ab}$, so
+        $$\delta\big(\sqrt{-g}(R+2\Lambda)\big)=\sqrt{-g}\,\Big[\big(R_{ab}-\tfrac12g_{ab}(R+2\Lambda)\big)\delta g^{ab}+g^{ab}\delta R_{ab}\Big].$$
+        $\delta\Gamma$ is a tensor. In normal coordinates at a point one finds $\delta R_{ab}=\nabla_c\,\delta\Gamma^c{}_{ab}-\nabla_b\,\delta\Gamma^c{}_{ac}$ (**Palatini** identity), which is tensorial and hence valid everywhere. So $g^{ab}\delta R_{ab}=\nabla_cV^c$.
+
+        Adding $\delta S_m=\frac1{2c}\int\sqrt{-g}\,T_{ab}\,\delta g^{ab}$:
+        $$-\frac{c^3}{16\pi G}(G_{ab}-\Lambda g_{ab})+\frac1{2c}T_{ab}=0 .$$
+    - label: Trace-reversed form
+      steps: |
+        The trace of the equations gives $-R-4\Lambda=\frac{8\pi G}{c^4}T$, with $T=g^{ab}T_{ab}$. Substituting:
+        $$R_{ab}=\frac{8\pi G}{c^4}\Big(T_{ab}-\tfrac12Tg_{ab}\Big)-\Lambda g_{ab} .$$
+        In vacuum without $\Lambda$ it reduces to $R_{ab}=0$.
+    - label: Why the first attempt failed
+      steps: |
+        $R_{ab}=\kappa T_{ab}$ imitates $R_{00}\propto\rho$ of Newton-Cartan, but $\nabla^aT_{ab}=0$ while $\nabla^aR_{ab}=\tfrac12\partial_bR$: it would force $T$ to be constant. $G_{ab}$ has identically zero divergence.
+  structures: |
+    Ten second order equations for $g_{ab}$, nonlinear: gravity gravitates. Four of them contain no second time derivatives (**constraints**), reflecting the four gauge degrees of freedom of diffeomorphisms. Two degrees of freedom per point remain.
+  applications: |
+    Recipe for finding solutions: impose a symmetry on the metric, compute $R_{ab}$ (by hand from the geodesic Lagrangian, or with `sympy`), then use the trace-reversed form. In numerical relativity they are rewritten as an evolution problem (3+1 decomposition) and black hole mergers are simulated.
+  source: Schuller, Gravity and Light, ch. 15; Carroll, ch. 4
+  connections:
+    - field: Classical mechanics
+      note: It is a principle of stationary action as in card cm-el, with geometry itself as dynamical variable; reparametrization invariance gives the constraints.
+    - field: Fiber bundles and gauge theories
+      note: The Yang-Mills action is quadratic in curvature, the Hilbert action linear, because the metric allows contracting the Riemann indices.
+
+- id: rg-limite-newtoniano
+  field: General relativity
+  kind: derivazione
+  title: Newtonian limit and the coupling constant
+  prereq: [rg-einstein-hilbert]
+  prompt: |
+    Start from
+    $$R_{ab}=\kappa\Big(T_{ab}-\tfrac12Tg_{ab}\Big)$$
+
+    with $\kappa$ unknown. Consider a weak static field with a slow source, and write $g_{00}=1+2\Phi/c^2$.
+
+    1. Derive the equation of motion of a slow particle.
+    2. Determine $\kappa$.
+    3. What changes with $\Lambda$?
+
+    Conventions: signature $(+,-,-,-)$, $x^0=ct$, $R_{ab}=R^c{}_{acb}$.
+  answer: |
+    $$\frac{d^2x^i}{dt^2}=-\partial_i\Phi,\qquad\kappa=\frac{8\pi G}{c^4} .$$
+    With $\Lambda$:
+    $$\nabla^2\Phi=4\pi G\rho-\Lambda c^2 .$$
+    A $\Lambda>0$ acts as a repulsion growing with distance, $\ddot{\mathbf r}=\Lambda c^2\mathbf r/3$.
+  solutions:
+    - label: From the geodesic to Poisson
+      steps: |
+        For $v\ll c$ the component $\dot x^0$ dominates: $\ddot x^i+\Gamma^i{}_{00}c^2=0$. For a static metric close to $\eta$,
+        $$\Gamma^i{}_{00}=\tfrac12\,\partial_ig_{00}=\partial_i\Phi/c^2 .$$
+        Then $R_{00}\approx\partial_i\Gamma^i{}_{00}=\nabla^2\Phi/c^2$.
+
+        For slow dust $T_{00}=\rho c^2$ and $T=\rho c^2$, so the right hand side is $\kappa\rho c^2/2$. Comparing, $\nabla^2\Phi=\kappa\rho c^4/2$, and Poisson requires $\kappa=8\pi G/c^4$.
+
+        Dimensional **check**: $\kappa T_{ab}$ is an inverse length squared, like curvature.
+  structures: |
+    The limit fixes only $g_{00}$. The spatial part, $g_{ij}=-(1-2\Phi/c^2)\delta_{ij}$, does not affect slow particles but counts as much as $g_{00}$ for light: that is why relativistic deflection is twice the "Newtonian" one.
+  applications: |
+    To estimate whether relativity is needed look at $\Phi/c^2$: about $7\times10^{-10}$ on Earth, $2\times10^{-6}$ on the Sun, $0.2$ on a neutron star. The effect is measurable even when small, if integrated for long (GPS, card rg-ex-gps).
+  source: Carroll, ch. 4; Schuller, Gravity and Light, ch. 15
+  connections:
+    - field: Electromagnetism and special relativity
+      note: The limit $\nabla^2\Phi=4\pi G\rho$ has the form of electrostatics with opposite sign, with the same Green functions and multipoles (card em-multipoli).
+
+- id: rg-bianchi
+  field: General relativity
+  kind: teorema
+  title: Bianchi identity and conservation
+  prereq: [rg-einstein-hilbert]
+  prompt: |
+    One has
+    $$\nabla^aG_{ab}=0$$
+
+    identically, for every metric.
+
+    1. Prove it.
+    2. What does it imply for matter?
+    3. What does it give for dust?
+    4. Is $\nabla_aT^{ab}=0$ the conservation of energy?
+  answer: |
+    From the field equations follows
+    $$\nabla_aT^{ab}=0 .$$
+    For dust, $T^{ab}=\rho u^au^b$, it gives $\nabla_a(\rho u^a)=0$ (mass conservation) and $u^a\nabla_au^b=0$: **the particles follow geodesics**. The motion of matter is contained in the field equations.
+
+    No, not in general: it is a **local** conservation. With a free index it cannot be integrated into a conserved quantity; one needs a Killing field (card rg-killing). The energy exchanged with the gravitational field has no tensorial density.
+  solutions:
+    - label: Contracting the second identity
+      steps: |
+        In normal coordinates at $p$, $R^a{}_{bcd}$ has derivative $\partial_e(\partial_c\Gamma^a{}_{db}-\partial_d\Gamma^a{}_{cb})$, and the cyclic sum over $(e,c,d)$ cancels:
+        $$\nabla_eR^a{}_{bcd}+\nabla_cR^a{}_{bde}+\nabla_dR^a{}_{bec}=0 .$$
+        Contract $a$ with $c$: $\nabla_eR_{bd}+\nabla_aR^a{}_{bde}-\nabla_dR_{be}=0$. Then contracting with $g^{bd}$: $\nabla_eR-2\nabla_aR^a{}_e=0$, that is $\nabla^aG_{ae}=0$.
+    - label: Diffeomorphism invariance
+      steps: |
+        The Hilbert action does not change if the points are moved by a compactly supported field $\xi$, where $\delta g^{ab}=\nabla^a\xi^b+\nabla^b\xi^a$ (up to sign). Hence
+        $$0=\int\sqrt{-g}\,G_{ab}\,2\nabla^a\xi^b=-2\int\sqrt{-g}\,(\nabla^aG_{ab})\,\xi^b$$
+        for every $\xi$. The same on $S_m$, when the matter fields satisfy their equations, gives $\nabla^aT_{ab}=0$ without using the Einstein equations.
+      uses:
+        - field: Classical mechanics
+          result: Noether's second theorem, a local symmetry gives identities among the equations of motion (the first theorem is in card cm-noether).
+  structures: |
+    The first route uses only the connection and normal coordinates; the second an action principle. The same pattern holds in Maxwell: $\partial_\mu\partial_\nu F^{\mu\nu}=0$ forces charge conservation.
+  applications: |
+    A free check of every matter model and every computation: if $\nabla_aT^{ab}\ne0$ there is an error, or a piece of matter exchanging energy is missing. In cosmology it gives $\dot\rho+3H(\rho+p/c^2)=0$; for a star, the relativistic equation of hydrostatic equilibrium.
+  source: Schuller, Gravity and Light, ch. 15; Wald, ch. 4
+  connections:
+    - field: Electromagnetism and special relativity
+      note: Same logic for charge, where the identity comes from gauge invariance (card em-azione).
+
+- id: rg-killing
+  field: General relativity
+  kind: proposizione
+  title: Killing fields and conserved quantities
+  prereq: [rg-spaziotempo, cm-noether]
+  prompt: |
+    A vector field $K$ is Killing if its flow preserves the metric.
+
+    1. Write the equation for $K$.
+    2. Show that it gives a constant along every geodesic and a conserved current.
+    3. In a static spherical metric, which constants are obtained?
+  answer: |
+    $$\mathcal L_Kg=0\iff\nabla_aK_b+\nabla_bK_a=0 .$$
+    Along a geodesic $g(K,u)$ is constant. If $\nabla_aT^{ab}=0$, the current $J^a=T^{ab}K_b$ has $\nabla_aJ^a=0$, hence a conserved flux.
+
+    With $K=\partial_t$ and $K=\partial_\varphi$, for a particle of mass $m$ on the equatorial plane:
+    $$E=m\,g_{tt}\frac{dt}{d\tau},\qquad L=-m\,g_{\varphi\varphi}\frac{d\varphi}{d\tau}=mr^2\frac{d\varphi}{d\tau} .$$
+  solutions:
+    - label: Two lines
+      steps: |
+        $u^a\nabla_a(K_bu^b)=u^au^b\nabla_aK_b+K_bu^a\nabla_au^b$. The first term vanishes because $\nabla_aK_b$ is antisymmetric, the second by the geodesic equation.
+
+        $\nabla_a(T^{ab}K_b)=(\nabla_aT^{ab})K_b+T^{ab}\nabla_aK_b=0$, the second because $T$ is symmetric.
+    - label: Cyclic coordinate
+      steps: |
+        In adapted coordinates, $K=\partial_\varphi$ means that $g_{ab}$ does not depend on $\varphi$. The Lagrangian $\tfrac12g_{ab}\dot x^a\dot x^b$ has $\varphi$ cyclic, and the conjugate momentum $g_{\varphi b}\dot x^b$ is constant.
+      uses:
+        - field: Classical mechanics
+          result: Cyclic coordinate and Noether's theorem (cards cm-ciclica, cm-noether).
+  structures: |
+    Killing fields form a Lie algebra under the commutator, of dimension at most 10 in 4D (Minkowski: Poincaré; de Sitter and anti de Sitter also have 10). A generic spacetime has none, and then there is no global energy.
+  applications: |
+    Before integrating geodesics look for Killing fields: with $E$, $L$ and $g(u,u)=c^2$ the motion in Schwarzschild reduces to a quadrature. **Stationary**: there is a timelike $K$ (at least at infinity); **static**: it is also orthogonal to a family of hypersurfaces.
+  source: Schuller, Gravity and Light, ch. 11; Carroll, ch. 3
+  connections:
+    - field: Groups, Lie algebras, representations
+      note: The isometries form a Lie group, and the Killing fields are its algebra (card gr-algebra).
+
+- id: rg-ex-gps
+  field: General relativity
+  kind: esercizio
+  title: The GPS clocks
+  prereq: [rg-limite-newtoniano]
+  prompt: |
+    A GPS satellite moves on a circular orbit of radius $r=26560$ km. The Earth has radius $R=6371$ km and $GM=3.986\times10^{14}\,\mathrm{m^3/s^2}$.
+
+    By how many microseconds per day does the satellite clock run ahead or behind one on the ground? Separate the gravitational effect from the velocity effect, then estimate the equivalent distance error.
+  answer: |
+    $$\frac{\Delta\tau}{\tau}=\frac{GM}{c^2}\Big(\frac1R-\frac1r\Big)-\frac{v^2}{2c^2} .$$
+    Gravitational: $+45.7\,\mu$s per day. Velocity ($v\approx3.87$ km/s): $-7.2\,\mu$s. Total: $+38.5\,\mu$s per day, the orbiting clock runs **ahead**.
+
+    In $38.5\,\mu$s light travels about $11.5$ km.
+  solutions:
+    - label: Proper time to first order
+      steps: |
+        With $g_{00}=1+2\Phi/c^2$ and the spatial part close to $-\delta_{ij}$,
+        $$\frac{d\tau}{dt}=\sqrt{1+\frac{2\Phi}{c^2}-\frac{v^2}{c^2}}\approx1+\frac{\Phi}{c^2}-\frac{v^2}{2c^2} .$$
+        On a circular orbit $v^2=GM/r$. Subtract the value on the ground, $\Phi=-GM/R$.
+
+        Frequency ratio: $4.46\times10^{-10}$; times $86400$ s it gives the $38.5\,\mu$s.
+
+        **Check**: the speed of the ground ($465$ m/s at the equator) corrects by only $0.1\,\mu$s; the two effects cancel for $r=3R/2$.
+  applications: |
+    The clocks are set at the factory to $10.22999999543$ MHz instead of $10.23$ MHz. The $11.5$ km per day is the scale of the effect: an error common to all clocks is largely absorbed by the receiver's time unknown. The same computation backwards, **relativistic geodesy**, measures height differences of a few centimeters with optical clocks.
+  source: Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity 2003
+  connections:
+    - field: Electromagnetism and special relativity
+      note: The term $-v^2/2c^2$ is the time dilation of special relativity (card em-trasformazioni).
+
+- id: rg-schwarzschild
+  field: General relativity
+  kind: derivazione
+  title: The Schwarzschild solution
+  prereq: [rg-einstein-hilbert, rg-limite-newtoniano, rg-killing]
+  prompt: |
+    Look for static, spherically symmetric vacuum solutions, with
+    $$ds^2=h(r)\,c^2dt^2-\frac{dr^2}{f(r)}-r^2d\Omega^2 .$$
+
+    1. Which equations do you solve, and in which order?
+    2. Find $h$ and $f$.
+    3. Fix the constant. How does one tell a coordinate singularity from a true one?
+  answer: |
+    $$ds^2=\Big(1-\frac{r_s}r\Big)c^2dt^2-\frac{dr^2}{1-r_s/r}-r^2d\Omega^2,\qquad r_s=\frac{2GM}{c^2} .$$
+    Unique even without assuming staticity (**Birkhoff**).
+
+    At $r=r_s$ the metric in these coordinates is singular but the curvature invariants are finite; at $r=0$ they diverge:
+    $$R_{abcd}R^{abcd}=\frac{12r_s^2}{r^6} .$$
+  solutions:
+    - label: Two combinations of Ricci
+      steps: |
+        Computing the $\Gamma$ (from the Euler-Lagrange equations) and $R_{ab}$ gives the combination
+        $$\frac{R_{tt}}{c^2hf}+R_{rr}=\frac1r\Big(\frac{h'}h-\frac{f'}f\Big).$$
+        In vacuum it vanishes, so $h=Cf$; the constant is absorbed into $t$.
+
+        With $h=f$:
+        $$R_{\theta\theta}=1-f-rf'=1-(rf)' .$$
+        Hence $rf=r-r_s$. The other components then vanish.
+
+        For $r\gg r_s$ one needs $g_{00}=1-2GM/c^2r$ (card rg-limite-newtoniano), which gives $r_s$. For the Sun $r_s=2.95$ km.
+  structures: |
+    $r$ is not a distance from the center: it is defined by area of the sphere $=4\pi r^2$. The radial distance is $\int dr/\sqrt{1-r_s/r}$, longer than $\Delta r$. $t$ is the proper time of an observer at infinity.
+  applications: |
+    It holds outside every spherical body, even if it pulsates or collapses: it is the basis of solar system tests. Inside a star it is matched to the Tolman-Oppenheimer-Volkoff solution. For rotating bodies one needs Kerr.
+  source: Schuller, Gravity and Light, ch. 22; Carroll, ch. 5
+  connections:
+    - field: Electromagnetism and special relativity
+      note: As the Coulomb field is the only spherical vacuum solution and depends only on the total charge, here only the mass counts; that is why there are no spherical gravitational waves.
+
+- id: rg-ex-isco
+  field: General relativity
+  kind: esercizio
+  title: Effective potential and last stable orbit
+  prereq: [rg-schwarzschild, cm-binet]
+  prompt: |
+    In Schwarzschild, for a massive particle on the equatorial plane, set $\ell=r^2d\varphi/d\tau$ and $\varepsilon=E/mc^2$.
+
+    1. Reduce the radial motion to a one-dimensional problem.
+    2. Find the circular orbits and the last stable one (ISCO).
+    3. How much rest energy can a gas that spirals down to it radiate?
+  answer: |
+    $$\Big(\frac{dr}{d\tau}\Big)^2=c^2\varepsilon^2-\Big(1-\frac{r_s}r\Big)\Big(c^2+\frac{\ell^2}{r^2}\Big)\equiv c^2\varepsilon^2-V(r) .$$
+    Circular orbits where $V'=0$: two for $\ell^2>3r_s^2c^2$, the outer stable and the inner unstable. They merge at
+    $$r_{\rm ISCO}=3r_s=\frac{6GM}{c^2},\qquad\ell^2=3r_s^2c^2 .$$
+    There $\varepsilon=\sqrt{8/9}$: one can radiate $1-\sqrt{8/9}\approx5.7$ percent of $mc^2$.
+  figure_answer: The effective potential in units of $c^2$ for three values of $\ell/(r_sc)$. The markers show the unstable orbit, the stable one and the ISCO.
+  solutions:
+    - label: From the constants of motion
+      steps: |
+        $g(u,u)=c^2$ with $dt/d\tau=\varepsilon/(1-r_s/r)$ and $d\varphi/d\tau=\ell/r^2$:
+        $$c^2=\frac{c^2\varepsilon^2-\dot r^2}{1-r_s/r}-\frac{\ell^2}{r^2} .$$
+        $V'=0$ becomes
+        $$c^2r_sr^2-2\ell^2r+3r_s\ell^2=0 .$$
+        The two roots merge when the discriminant vanishes: $\ell^2=3r_s^2c^2$, $r=3r_s$.
+
+        **Check**: for $\ell\gg r_sc$ the large root is $r\approx2\ell^2/c^2r_s=\ell^2/GM$, the Kepler orbit.
+  applications: |
+    The estimate of $5.7$ percent (up to about $42$ percent for an extremal Kerr) explains why accretion onto black holes lights up quasars more than nuclear fusion ($0.7$ percent). The inner edge of the disk can be read in the X-ray spectrum and measures the spin. For $M=M_\odot$ the ISCO is at $8.9$ km.
+  source: Carroll, ch. 5; Misner, Thorne and Wheeler, ch. 25
+  connections:
+    - field: Classical mechanics
+      note: It is the two-body problem with an effective potential; the term $-r_s\ell^2/r^3$ is what destroys the centrifugal barrier (card cm-binet).
+    - field: Dynamical systems
+      note: The merging of the stable and unstable orbits is a saddle-node bifurcation in the parameter $\ell$.
+
+- id: rg-ex-orbite
+  field: General relativity
+  kind: esercizio
+  title: Perihelion precession and light deflection
+  prereq: [rg-ex-isco]
+  prompt: |
+    Let $u=1/r$. For Schwarzschild geodesics on the equatorial plane one has
+    $$\frac{d^2u}{d\varphi^2}+u=\frac{GM}{\ell^2}+\frac{3GM}{c^2}u^2$$
+
+    for massive particles, and without the first term on the right for light.
+
+    1. Compute the perihelion precession of Mercury ($a=5.79\times10^{10}$ m, $e=0.2056$, period $88$ days).
+    2. Compute the deflection of a ray grazing the Sun.
+  answer: |
+    Precession per orbit and value for Mercury:
+    $$\Delta\varphi=\frac{6\pi GM}{c^2a(1-e^2)}$$
+    $5.02\times10^{-7}$ rad per orbit, that is **$43''$ per century**.
+
+    Deflection, with $b$ the impact parameter:
+    $$\delta=\frac{4GM}{c^2b}$$
+    that is **$1.75''$** at the edge of the Sun.
+  solutions:
+    - label: Perturbations
+      steps: |
+        Zeroth order: $u_0=(GM/\ell^2)(1+e\cos\varphi)$. Substituting into $u^2$, the resonant term is the one in $\cos\varphi$, with coefficient $6(GM)^3e/c^2\ell^4$. The forcing $B\cos\varphi$ gives $\tfrac B2\varphi\sin\varphi$, which is reabsorbed into
+        $$u\approx\frac{GM}{\ell^2}\Big(1+e\cos\big[(1-\delta_p)\varphi\big]\Big),\qquad\delta_p=\frac{3G^2M^2}{c^2\ell^2} .$$
+        Hence $\Delta\varphi=2\pi\delta_p$, with $\ell^2=GMa(1-e^2)$.
+
+        Light: zeroth order is the straight line $u_0=\sin\varphi/b$. The correction solves $u_1''+u_1=3GM\sin^2\varphi/c^2b^2$, with $u_1=(GM/c^2b^2)(3+\cos2\varphi)/2$. At the asymptotes $u=0$ near $\varphi=-\epsilon$ gives $\epsilon=2GM/c^2b$, and the total deflection is $2\epsilon$.
+
+        **Check**: both vanish for $c\to\infty$ and are proportional to $r_s$ divided by a length of the orbit.
+    - label: Optical geometry
+      steps: |
+        In a static spacetime the rays are geodesics of the spatial metric $-g_{ij}/g_{00}$ (Fermat's principle). For Schwarzschild it has negative Gaussian curvature on the equatorial plane, and Gauss-Bonnet applied to the region **outside** the ray gives $\delta=2r_s/b$: deflection is a global effect.
+      uses:
+        - field: Differential geometry
+          result: Gauss-Bonnet theorem.
+  applications: |
+    The $43''$ were the anomaly Newton did not explain; the deflection was measured in the 1919 eclipse. Today it is a tool: **gravitational lenses** weigh galaxy clusters, dark matter included, and microlensing finds planets.
+  source: Carroll, ch. 5; Schuller, Gravity and Light, ch. 16-17
+  connections:
+    - field: Classical mechanics
+      note: It is Binet's equation with a small $1/r^4$ force; for pure $1/r^2$ the orbit closes (card cm-binet).
+
+- id: rg-orizzonte
+  field: General relativity
+  kind: derivazione
+  title: Horizon, Eddington-Finkelstein and Kruskal
+  prereq: [rg-schwarzschild]
+  prompt: |
+    Study the radial null geodesics of Schwarzschild.
+
+    1. What seems to happen at $r=r_s$ in the coordinates $(t,r)$?
+    2. Construct coordinates that are regular on the horizon.
+    3. Why can nothing get out from $r<r_s$?
+    4. What is the maximal extension?
+  answer: |
+    In $(t,r)$ the light cones close up and no geodesic seems to reach $r_s$, but the proper time of a falling body is finite.
+
+    With $cv=ct+r+r_s\ln|r/r_s-1|$ (Eddington-Finkelstein):
+    $$ds^2=\Big(1-\frac{r_s}r\Big)c^2dv^2-2c\,dv\,dr-r^2d\Omega^2,$$
+    regular at $r_s$. For $r<r_s$ every future directed causal curve has **decreasing** $r$: $r=r_s$ is an **event horizon**.
+
+    Kruskal coordinates $U,V$:
+    $$ds^2=\frac{4r_s^3}{r}e^{-r/r_s}\,dU\,dV-r^2d\Omega^2,\qquad UV=\Big(1-\frac r{r_s}\Big)e^{r/r_s} .$$
+    Four regions: two exteriors, a black hole and a white hole.
+  figure_answer: Light cones in the $(r,ct^*)$ plane, with $ct^*=cv-r$. On the horizon one side of the cone is vertical; inside, both point towards $r=0$.
+  solutions:
+    - label: Following the light
+      steps: |
+        From $ds^2=0$: $c\,dt=\pm dr/(1-r_s/r)$, that is $ct=\pm r_*+\text{const}$ with $r_*=r+r_s\ln|r/r_s-1|$. Use ingoing light as a coordinate: $v=t+r_*/c$ is constant on it. Substituting $c\,dt=c\,dv-dr/(1-r_s/r)$ the terms in $dr^2$ cancel.
+
+        Outgoing rays: $dr/dv=\tfrac c2(1-r_s/r)$, negative for $r<r_s$.
+
+        With $u=t-r_*/c$, $U=-e^{-cu/2r_s}$, $V=e^{cv/2r_s}$ in the exterior region one has $-UV=e^{r_*/r_s}$, and from $du\,dv$ follows the Kruskal form, regular for every $r>0$. The other regions are obtained by changing the signs of $U$ and $V$. The singularity $r=0$ is the hyperbola $UV=1$.
+  structures: |
+    A bad chart is not a property of spacetime: $(t,r)$ is singular because the change to good coordinates is. The invariant criterion is extendibility of geodesics with finite curvature. The horizon is defined **globally** (boundary of the past of future infinity): locally, crossing it, one notices nothing.
+  applications: |
+    Simulations and accretion studies use coordinates regular on the horizon (Kerr-Schild, relatives of Eddington-Finkelstein). A real collapse produces only the exterior and the black hole region: the other two are absent.
+  source: Schuller, Gravity and Light, ch. 22
+  connections:
+    - field: Quantum field theory
+      note: Kruskal coordinates are to Schwarzschild ones what Minkowski is to uniformly accelerated observers (Rindler); hence the Unruh effect and Hawking radiation.
+
+- id: rg-ex-hawking
+  field: General relativity
+  kind: esercizio
+  title: Hawking temperature from Euclidean regularity
+  prereq: [rg-orizzonte, sm-partizione]
+  prompt: |
+    In the Schwarzschild exterior set $t=-i\tau$.
+
+    1. Study the metric near $r=r_s$.
+    2. Which period of $\tau$ makes it regular? Derive the temperature.
+    3. Compute $T$ for one solar mass, then discuss the sign of the specific heat.
+  answer: |
+    $$T_H=\frac{\hbar c}{4\pi k_Br_s}=\frac{\hbar c^3}{8\pi GMk_B} .$$
+    For $M_\odot$: $T_H\approx6.2\times10^{-8}$ K, much less than the $2.7$ K of the cosmic background, so today a stellar black hole absorbs more than it emits.
+
+    $T\propto1/M$: losing energy it heats up, the **specific heat is negative**.
+  solutions:
+    - label: A plane in polar coordinates
+      steps: |
+        The $(\tau,r)$ part of the metric with reversed sign is $f\,c^2d\tau^2+dr^2/f$ with $f=1-r_s/r$. Near the horizon set $r-r_s=\varrho^2/4r_s$: $f\approx\varrho^2/4r_s^2$ and $dr^2/f\approx d\varrho^2$, so
+        $$d\varrho^2+\varrho^2\Big(\frac{c\,d\tau}{2r_s}\Big)^2 .$$
+        It is the polar plane without a conical tip only if the angle $c\tau/2r_s$ has period $2\pi$: $\beta_\tau=4\pi r_s/c$.
+
+        A periodic Euclidean time is a thermal state: $\beta_\tau=\hbar/k_BT$.
+
+        With the **surface gravity** $\kappa=c^2/2r_s=c^4/4GM$ the formula is $T=\hbar\kappa/2\pi k_Bc$.
+      uses:
+        - field: Statistical mechanics
+          result: The partition function (card sm-partizione), written as the trace of $e^{-\beta H}$, is an evolution in imaginary time periodic with period $\hbar\beta$.
+  applications: |
+    Integrating $dE=T\,dS$ with $E=Mc^2$ gives the entropy $S=k_BA/4\ell_P^2$, with $A=4\pi r_s^2$ and $\ell_P^2=\hbar G/c^3$: proportional to the area, the starting point of holography. The Euclidean computation gives the right value in two lines but assumes the thermal state: Hawking's derivation uses field theory in the collapse.
+  source: Wald, ch. 14; Gibbons and Hawking, 1977
+  connections:
+    - field: Quantum field theory
+      note: The same argument for Rindler space gives the Unruh temperature, $k_BT=\hbar a/2\pi c$.
+
+- id: rg-penrose
+  field: General relativity
+  kind: proposizione
+  title: Penrose diagrams
+  prereq: [rg-orizzonte]
+  prompt: |
+    1. What does a conformal transformation $\tilde g=\Omega^2g$ preserve, and why is it useful for drawing a whole spacetime?
+    2. Draw the Penrose diagram of Minkowski and name its boundaries.
+    3. Draw that of extended Schwarzschild.
+  answer: |
+    It preserves the **light cones**: null curves and causal type stay the same, distances do not. With null coordinates compactified as $\arctan$, infinity ends up at a finite distance and light always travels at $45^\circ$.
+
+    Minkowski is a triangle: one side is $r=0$, the others are future and past **null infinity**; the vertices are $i^+$, $i^-$ (timelike) and $i^0$ (spacelike).
+
+    Extended Schwarzschild is a hexagon: two exterior diamonds, the black hole triangle on top and the white hole triangle at the bottom, closed by horizontal singularities.
+  figure_answer: Minkowski on the left, extended Schwarzschild on the right. Dashed lines are horizons, zigzag lines are singularities.
+  solutions:
+    - label: The recipe
+      steps: |
+        1. Suppress the angles: each point of the drawing is a sphere.
+        2. Go to null coordinates, $U$ and $V$.
+        3. Set $p=\arctan U$, $q=\arctan V$: they now range over finite intervals.
+        4. Draw $T=p+q$ and $X=q-p$.
+
+        For Minkowski $U=ct-r$, $V=ct+r$ with $V\ge U$, and the domain is the triangle. For Kruskal $UV=1$ becomes $p+q=\pm\pi/2$: the singularities are horizontal segments, **spacelike**, that is an instant in the future and not a place.
+  structures: |
+    The diagram is faithful only for the causal structure and uses spherical symmetry. The coordinate-free definition of null infinity is the conformal completion of asymptotically flat spacetimes, and it is what allows one to define "black hole".
+  applications: |
+    Answering causal questions with a ruler: who can send signals to whom, whether two regions share a past (horizon problem in cosmology), what a cosmological horizon is. For de Sitter the diagram is a square.
+  source: Schuller, Gravity and Light, ch. 23; Carroll, appendix H
+  connections:
+    - field: Complex analysis
+      note: In two dimensions conformal transformations are the holomorphic maps (in the Euclidean case) and there are infinitely many; this is the basis of CFTs (card ca-struttura-complessa).
+
+- id: rg-onde
+  field: General relativity
+  kind: derivazione
+  title: Linearized gravity, waves and the quadrupole formula
+  prereq: [rg-limite-newtoniano, rg-bianchi]
+  prompt: |
+    Write $g_{ab}=\eta_{ab}+h_{ab}$ with $|h|\ll1$, and let $\bar h_{ab}=h_{ab}-\tfrac12\eta_{ab}h$.
+
+    1. What gauge freedom is there, and what are the equations in the Lorenz gauge $\partial^a\bar h_{ab}=0$?
+    2. How many polarizations does a wave have and what does it do to a ring of particles?
+    3. What source radiates at leading order?
+
+    Conventions: signature $(+,-,-,-)$, $x^0=ct$.
+  answer: |
+    Gauge: $h_{ab}\to h_{ab}+\partial_a\xi_b+\partial_b\xi_a$. With $\Box=\partial_0^2-\nabla^2$,
+    $$\Box\,\bar h_{ab}=-\frac{16\pi G}{c^4}\,T_{ab} .$$
+    **Two** polarizations, $+$ and $\times$, transverse and traceless (TT), travelling at $c$: they deform the ring into ellipses rotated by $45^\circ$ with respect to each other.
+
+    Far from a slow source, with $H_{ij}=-h_{ij}$ (deformation of the spatial metric) and $I_{ij}=\int\rho\,x^ix^j\,d^3x$:
+    $$H^{TT}_{ij}=\frac{2G}{c^4r}\,\ddot I^{TT}_{ij}(t-r/c),\qquad P=\frac G{5c^5}\big\langle Q^{(3)}_{ij}Q^{(3)}_{ij}\big\rangle,$$
+    with $Q_{ij}$ the traceless part of $I_{ij}$ and $Q^{(3)}_{ij}$ its third time derivative. The **quadrupole** radiates: no monopole (mass is conserved) and no dipole (momentum is conserved).
+  figure_answer: A ring of test particles crossed by a wave along the axis perpendicular to the page, at four phases, for the two polarizations.
+  solutions:
+    - label: Linearize and solve
+      steps: |
+        At first order, with indices moved by $\eta$,
+        $$G_{ab}=-\tfrac12\big(\Box\bar h_{ab}-\partial_a\partial^c\bar h_{cb}-\partial_b\partial^c\bar h_{ca}+\eta_{ab}\partial^c\partial^d\bar h_{cd}\big),$$
+        and in the Lorenz gauge $-\tfrac12\Box\bar h_{ab}$ remains. Retarded Green function:
+        $$\bar h_{ab}=-\frac{4G}{c^4}\int\frac{T_{ab}(t-|\mathbf x-\mathbf y|/c,\mathbf y)}{|\mathbf x-\mathbf y|}\,d^3y .$$
+        Far away and for a slow source, pull $1/r$ out. From $\partial_aT^{ab}=0$, two integrations by parts give $\int T^{ij}d^3y=\tfrac12\ddot I_{ij}$.
+
+        Plane wave in vacuum: 10 components, 4 removed by Lorenz and 4 by the residual gauge, 2 remain.
+      uses:
+        - field: Differential equations and Fourier analysis
+          result: Retarded Green function of the wave equation (card em-ritardati).
+    - label: Effect on particles
+      steps: |
+        In TT gauge particles at rest keep fixed coordinates, but the proper distance along $x$ is $L\sqrt{1+H_{xx}}\approx L(1+H_+/2)$, with $H_{xx}=-H_{yy}=H_+$. For $\times$ the mixed term stretches the diagonals.
+  structures: |
+    Linearized theory is a spin 2 field on Minkowski. The gauge is the shadow of diffeomorphisms. The energy of the wave is quadratic in $h$ and makes sense only when averaged over many wavelengths; for a source bound by its own gravity the formula for $P$ also requires including the stresses of the gravitational field.
+  applications: |
+    Recipe for a source: compute $I_{ij}(t)$, differentiate twice, project transversely to the direction of observation. The energy loss of the Hulse-Taylor binary pulsar agrees with the formula within a fraction of a percent; since 2015 waves are detected directly.
+  source: Schuller, Gravity and Light, ch. 24-25 and 27-28; Carroll, ch. 7
+  connections:
+    - field: Electromagnetism and special relativity
+      note: Same structure as Maxwell in Lorenz gauge, with retarded potentials; there the dipole dominates, here the quadrupole (card em-ritardati).
+    - field: Quantum field theory
+      note: The quantum version of $h_{ab}$ is the graviton, of helicity $\pm2$.
+
+- id: rg-ex-strain
+  field: General relativity
+  kind: esercizio
+  title: Amplitude of a wave from a binary
+  prereq: [rg-onde]
+  prompt: |
+    Two neutron stars of $1.4\,M_\odot$ move on a circular orbit $40$ Mpc away from us. The wave has frequency $f=100$ Hz.
+
+    1. Derive the amplitude $H$ (seen face on) from the quadrupole formula and Kepler.
+    2. Compute $H$ and the change in length of a $4$ km arm.
+    3. How does $f$ evolve?
+  answer: |
+    $$H=\frac4r\Big(\frac{G\mathcal M}{c^2}\Big)^{5/3}\Big(\frac{\pi f}c\Big)^{2/3},\qquad\mathcal M=\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}} .$$
+    Here $\mathcal M\approx1.22\,M_\odot$ and $H\approx8.9\times10^{-23}$: over $4$ km, $\Delta L=HL/2\approx1.8\times10^{-19}$ m.
+
+    The frequency grows (**chirp**):
+    $$\dot f=\frac{96}5\pi^{8/3}\Big(\frac{G\mathcal M}{c^3}\Big)^{5/3}f^{11/3} .$$
+  solutions:
+    - label: Quadrupole of a circular orbit
+      steps: |
+        Total mass $M=m_1+m_2$, reduced mass $\mu$, separation $a$, angular velocity $\Omega$: $I_{xx}=\tfrac12\mu a^2(1+\cos2\Omega t)$, $I_{xy}=\tfrac12\mu a^2\sin2\Omega t$, $I_{yy}=\tfrac12\mu a^2(1-\cos2\Omega t)$.
+
+        Hence $H=4G\mu a^2\Omega^2/c^4r$, and the wave has twice the orbital frequency: $\Omega=\pi f$. Kepler, $\Omega^2a^3=GM$, eliminates $a$; only $\mathcal M^{5/3}=\mu M^{2/3}$ remains.
+
+        For the chirp: the energy $E=-G\mu M/2a$ decreases with the power $P=32G\mu^2a^4\Omega^6/5c^5$.
+
+        **Check**: at $100$ Hz it is $a\approx156$ km, still much more than $r_s\approx8$ km of the total mass, so the Newtonian approximation holds; $H$ is dimensionless and goes as $1/r$.
+  applications: |
+    Measuring $f$ and $\dot f$ gives $\mathcal M$, then the amplitude gives the distance, with no distance ladder: these are **standard sirens**, an independent measurement of $H_0$. The inclination of the orbit is the main degeneracy. From $100$ Hz to merger there are about $2$ s left.
+  source: Maggiore, Gravitational Waves, ch. 4
+  connections:
+    - field: Electromagnetism and special relativity
+      note: It is the dipole antenna calculation carried to the quadrupole (card em-ex-dipolo).
+
+- id: rg-friedmann
+  field: General relativity
+  kind: derivazione
+  title: FLRW metric and Friedmann equations
+  prereq: [rg-einstein-hilbert, rg-bianchi]
+  prompt: |
+    Assume a spatially homogeneous and isotropic universe.
+
+    1. Write the metric.
+    2. Derive the equations for the scale factor $a(t)$ with a perfect fluid and $\Lambda$.
+    3. How does the density dilute if $p=w\rho c^2$?
+  answer: |
+    FLRW metric, with $k=+1,0,-1$ ($a$ is a length if $k\ne0$, $r$ dimensionless):
+    $$ds^2=c^2dt^2-a(t)^2\Big(\frac{dr^2}{1-kr^2}+r^2d\Omega^2\Big)$$
+    Friedmann equations:
+    $$H^2\equiv\Big(\frac{\dot a}a\Big)^2=\frac{8\pi G}3\rho-\frac{kc^2}{a^2}+\frac{\Lambda c^2}3,\qquad\frac{\ddot a}a=-\frac{4\pi G}3\Big(\rho+\frac{3p}{c^2}\Big)+\frac{\Lambda c^2}3$$
+    And continuity, $\dot\rho+3H(\rho+p/c^2)=0$, hence $\rho\propto a^{-3(1+w)}$: matter $a^{-3}$, radiation $a^{-4}$, $\Lambda$ constant.
+  solutions:
+    - label: Einstein components
+      steps: |
+        The nonzero Ricci components needed are $R_{tt}=-3\ddot a/a$ and the spatial ones, proportional to $g_{ij}$; the scalar is
+        $$R=-\frac6{c^2}\Big(\frac{\ddot a}a+H^2+\frac{kc^2}{a^2}\Big).$$
+        The $tt$ component of the equations gives the first one, the spatial one
+        $$2\frac{\ddot a}a+H^2+\frac{kc^2}{a^2}=-\frac{8\pi G}{c^2}p+\Lambda c^2 .$$
+        Subtracting the first gives the equation for $\ddot a$. Continuity is $\nabla_aT^{at}=0$, and also follows by differentiating the first.
+    - label: Newton's sphere
+      steps: |
+        For dust: a particle on the edge of an expanding sphere of radius $a$ has $\tfrac12\dot a^2-\tfrac{4\pi}3G\rho a^2=$ constant, which is the first equation with constant $-kc^2/2$. It does not explain pressure, which gravitates only in relativity.
+  structures: |
+    Homogeneity and isotropy mean six Killing fields on the spatial slices, which therefore have constant curvature. $k$ fixes the local geometry, not the topology: a flat space can be a torus.
+  applications: |
+    Recipe: divide the first equation by $H_0^2$ and use $\Omega_i=\rho_i/\rho_c$ today, with $\rho_c=3H_0^2/8\pi G$:
+    $$H^2=H_0^2\big(\Omega_ra^{-4}+\Omega_ma^{-3}+\Omega_ka^{-2}+\Omega_\Lambda\big)$$
+    (here $a=1$ today). Integrating it gives ages, distances and redshift, with $1+z=1/a$.
+  source: Schuller, Gravity and Light, ch. 20-21; Mechanik, ch. 23
+  connections:
+    - field: Statistical mechanics
+      note: Continuity is $dE=-p\,dV$ for an adiabatic expansion; radiation cools as $T\propto1/a$.
+
+- id: rg-ex-universo
+  field: General relativity
+  kind: esercizio
+  title: Age of a universe with matter and cosmological constant
+  prereq: [rg-friedmann]
+  prompt: |
+    Flat universe with $H_0=67.7$ km/s/Mpc, $\Omega_m=0.31$, $\Omega_\Lambda=0.69$, radiation neglected.
+
+    1. Find $a(t)$.
+    2. Compute the age and compare it with a universe of matter only.
+    3. When did the expansion start to accelerate?
+  answer: |
+    $$a(t)=\Big(\frac{\Omega_m}{\Omega_\Lambda}\Big)^{1/3}\sinh^{2/3}\Big(\frac32\sqrt{\Omega_\Lambda}H_0t\Big).$$
+    Age **$13.8$ billion years**; with matter only $t_0=2/3H_0\approx9.6$ billion, less than the oldest stars.
+
+    Acceleration from $a=(\Omega_m/2\Omega_\Lambda)^{1/3}\approx0.61$, that is $z\approx0.65$, at about $7.6$ billion years.
+  figure_answer: The scale factor as a function of $H_0(t-t_0)$, with matter only and with $\Lambda$, aligned at today. The dot is the inflection point.
+  solutions:
+    - label: Change of variable
+      steps: |
+        $\dot a=H_0\sqrt{\Omega_m/a+\Omega_\Lambda a^2}$. With $y=a^{3/2}$ it becomes $\dot y=\tfrac32H_0\sqrt{\Omega_m+\Omega_\Lambda y^2}$, which gives the hyperbolic sine.
+
+        The age follows by setting $a=1$:
+        $$t_0=\frac{2}{3H_0\sqrt{\Omega_\Lambda}}\,\mathrm{arsinh}\sqrt{\Omega_\Lambda/\Omega_m} .$$
+        $1/H_0\approx14.4$ billion years, and the factor is $0.955$.
+
+        Inflection: $\ddot a=0$ when $\rho_m=2\rho_\Lambda$.
+
+        **Check**: for small $t$, $a\propto t^{2/3}$ (matter); for large $t$, $a\propto e^{\sqrt{\Omega_\Lambda}H_0t}$ (de Sitter).
+  applications: |
+    The same integral gives distances: the comoving distance is $\int c\,dt/a$, the luminosity distance $(1+z)$ times that. The comparison with type Ia supernovae in 1998 showed the acceleration. In practice: `scipy.integrate.quad` on $1/aH(a)$.
+  source: Carroll, ch. 8; Schuller, Gravity and Light, ch. 21
+  connections:
+    - field: Dynamical systems
+      note: In the $(\Omega_m,\Omega_\Lambda)$ plane the evolution is an autonomous flow, with matter only as unstable point and de Sitter as attractor.
+
+- id: rg-singolarita
+  field: General relativity
+  kind: teorema
+  title: Raychaudhuri equation and singularity theorems
+  prereq: [rg-deviazione, rg-friedmann]
+  prompt: |
+    Let $u$ be a congruence of timelike geodesics, with expansion $\theta=\nabla_au^a$.
+
+    1. Write the Raychaudhuri equation.
+    2. Show that, without rotation, attractive gravity implies focusing in a finite time.
+    3. State the theorems of Hawking and Penrose. What do they **not** say?
+
+    Conventions: signature $(+,-,-,-)$, $u^au_a=c^2$, $\sigma^2$ and $\omega^2$ defined positive, and
+    $$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z,\qquad R_{ab}=R^c{}_{acb}$$
+  answer: |
+    $$\frac{d\theta}{d\tau}=-\frac{\theta^2}3-\sigma^2+\omega^2-R_{ab}u^au^b,$$
+    with $\sigma^2,\omega^2\ge0$ the squares of shear and rotation. With $\omega=0$ and $R_{ab}u^au^b\ge0$ (**strong energy condition**), if $\theta_0<0$ then $\theta\to-\infty$ within $\tau\le3/|\theta_0|$.
+
+    **Hawking**: with the strong condition, if on a Cauchy surface the universe expands everywhere with $\theta\ge C>0$, no geodesic towards the past lasts longer than $3/C$. **Penrose**: with the null condition $R_{ab}k^ak^b\ge0$, a noncompact Cauchy surface and a trapped surface, there is an incomplete null geodesic.
+
+    They say that geodesics are **incomplete**, not that curvature diverges.
+  solutions:
+    - label: Trace of the evolution of the gradient
+      steps: |
+        Set $B_{ab}=\nabla_bu_a$. Commuting the derivatives,
+        $$u^c\nabla_cB_{ab}=-B^c{}_bB_{ac}+R_{adcb}\,u^cu^d .$$
+        The trace gives $\dot\theta=-B^{ab}B_{ba}-R_{cd}u^cu^d$. Decompose $B$, orthogonal to $u$, into trace $\theta/3$, symmetric shear and antisymmetric rotation.
+
+        With $\dot\theta\le-\theta^2/3$: $d(1/\theta)/d\tau\ge1/3$. Starting from $1/\theta_0<0$ one reaches zero within $3/|\theta_0|$.
+
+        Focusing by itself is a crossing of trajectories, not a singularity. The theorems combine it with the existence of maximal geodesics in globally hyperbolic spacetimes.
+    - label: In FLRW
+      steps: |
+        $\theta=3H$, $\sigma=\omega=0$, and the equation becomes $\dfrac{\ddot a}a=-\dfrac{R_{tt}}3$. With $\rho+3p/c^2\ge0$ and no $\Lambda$ it is $\ddot a\le0$: $a(t)$ lies below its tangent and vanished less than $1/H_0$ ago.
+  structures: |
+    With the Einstein equations, $R_{ab}u^au^b=4\pi G(\rho+3p/c^2)-\Lambda c^2$. A $\Lambda>0$ violates the strong condition, and so does inflation: that is why Hawking's theorem does not apply directly to our past.
+  applications: |
+    Singularities are not an artifact of the symmetry of Schwarzschild or FLRW: a slightly asymmetric collapse produces one anyway. The same equation for null congruences gives the black hole area theorem and the focusing estimates used in lensing.
+  source: Wald, ch. 9; Carroll, appendix F
+  connections:
+    - field: Classical mechanics
+      note: It is the Riccati equation for the gradient of a velocity field; the divergence of $\theta$ is the formation of caustics.
+    - field: Differential equations and Fourier analysis
+      note: The same comparison $\dot y\le-y^2$ proves shock formation in the Burgers equation (card ed-ex-burgers).
