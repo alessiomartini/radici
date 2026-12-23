@@ -35,7 +35,7 @@
     - label: Derivata rispetto a $\bar z$
       steps: |
         **L'idea che semplifica tutto**: usare $z$ e $\bar z$ come variabili al posto di $x$ e $y$. Due equazioni reali diventano una complessa, e il laplaciano si fattorizza.
-        Con $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, le equazioni di Cauchy-Riemann sono la sola $\partial_{\bar z}f = 0$: $f$ non dipende da $\bar z$. E $\Delta = 4\,\partial_z\partial_{\bar z}$, quindi $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$.
+        Con $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, le equazioni di Cauchy-Riemann sono la sola $\partial_{\bar z}f = 0$: $f$ non dipende da $\bar z$. E $\Delta = 4\,\partial_z\partial_{\bar z}$, quindi $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$. Il laplaciano ha coefficienti reali, quindi $0 = \Delta f = \Delta u + i\,\Delta v$ con $\Delta u$ e $\Delta v$ reali: si annullano separatamente, cioè $u_{z\bar z} = v_{z\bar z} = 0$. (Attenzione: $\partial_{\bar z}u$ da sola non è zero, lo è solo $\partial_{\bar z}(u+iv)$.)
   applications: |
     Ogni funzione olomorfa dà gratis due soluzioni dell'equazione di Laplace in 2D: elettrostatica, flussi ideali, temperatura stazionaria.
   connections:

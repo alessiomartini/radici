@@ -35,7 +35,7 @@
     - label: Derivative with respect to $\bar z$
       steps: |
         **The idea that simplifies everything**: use $z$ and $\bar z$ as variables instead of $x$ and $y$. Two real equations become one complex one, and the Laplacian factorizes.
-        With $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, the Cauchy-Riemann equations are the single equation $\partial_{\bar z}f = 0$: $f$ does not depend on $\bar z$. And $\Delta = 4\,\partial_z\partial_{\bar z}$, so $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$.
+        With $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, the Cauchy-Riemann equations are the single equation $\partial_{\bar z}f = 0$: $f$ does not depend on $\bar z$. And $\Delta = 4\,\partial_z\partial_{\bar z}$, so $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$. The Laplacian has real coefficients, so $0 = \Delta f = \Delta u + i\,\Delta v$ with $\Delta u$ and $\Delta v$ real: they vanish separately, i.e. $u_{z\bar z} = v_{z\bar z} = 0$. (Careful: $\partial_{\bar z}u$ alone is not zero, only $\partial_{\bar z}(u+iv)$ is.)
   applications: |
     Every holomorphic function gives two solutions of the 2D Laplace equation for free: electrostatics, ideal flows, steady-state temperature.
   connections:

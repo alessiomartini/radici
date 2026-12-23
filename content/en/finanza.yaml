@@ -1,0 +1,844 @@
+# Quantitative finance and econophysics. Schema in README.md.
+# Conventions for the whole file: continuous compounding (one euro becomes e^{rt}), r and volatility sigma are annual, times in years;
+# no dividends unless stated; for risk L is the loss, positive when money is lost. Teaching material, not investment advice.
+
+- id: fi-attualizzazione
+  field: Quantitative finance and econophysics
+  kind: formula
+  title: Present value, bonds, duration and convexity
+  prereq: []
+  prompt: |
+    A bond pays the certain amounts $c_i$ at times $t_i$. The rate is $y$, the same for all maturities, continuously compounded.
+
+    1. Write the price and explain why one discounts this way.
+    2. Define **duration** $D$ and **convexity** $C$, and derive the relative price change for a small $\Delta y$.
+    3. What is the sign of $dD/dy$?
+  answer: |
+    $$P(y)=\sum_ic_i\,e^{-yt_i}$$
+
+    One euro today becomes $e^{yt}$ at time $t$, so one euro paid at $t$ is worth $e^{-yt}$ today.
+
+    With the weights $w_i=c_ie^{-yt_i}/P$, which sum to 1:
+    $$D=\sum_iw_it_i=-\frac{P'}{P},\qquad C=\sum_iw_it_i^2=\frac{P''}{P}.$$
+    $$\frac{\Delta P}{P}\approx-D\,\Delta y+\tfrac12C\,(\Delta y)^2$$
+
+    $dD/dy=-(C-D^2)\le0$: it is minus the variance of the payment times.
+  solutions:
+    - label: The partition function
+      steps: |
+        $P(y)=\sum c_ie^{-yt_i}$ is a partition function with "energies" $t_i$, "degeneracies" $c_i\gt0$ and $\beta=y$.
+
+        Hence $-\partial_y\ln P=\langle t\rangle=D$ and $\partial_y^2\ln P=\langle t^2\rangle-\langle t\rangle^2=C-D^2\ge0$.
+
+        $\ln P$ is convex in $y$, like $\ln Z$.
+    - label: A case with numbers
+      steps: |
+        Five years, annual coupon 5 on a face value of 100, $y=0.04$: $P\approx104.08$, $D\approx4.56$ years, $C\approx21.9$ years².
+
+        If $y$ rises by one percentage point the price actually falls by 4.448%. Duration alone gives 4.556%, with convexity one gets 4.447%.
+
+        **Check**: for a zero-coupon bond $D=t$ and $C=t^2$, and $dD/dy=0$.
+  applications: |
+    Duration is the lever of the price with respect to rates: it is used to compare bonds and to **immunize** a balance sheet, matching value and duration of assets and liabilities (it protects against small parallel shifts of the curve, not against its rotations). With maturity-dependent rates one uses $e^{-y(t_i)t_i}$. With annual compounding the "modified duration" $D/(1+y)$ appears; with continuous compounding the two coincide.
+  source: Hull, Options, Futures and Other Derivatives
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Derivatives of $\ln Z$ as moments: $D$ is to the price what the mean energy is to the partition function (card sm-partizione).
+
+- id: fi-arbitraggio
+  field: Quantitative finance and econophysics
+  kind: proposizione
+  title: No arbitrage, replication, forwards and put-call parity
+  prereq: [fi-attualizzazione]
+  prompt: |
+    An **arbitrage** is a strategy that costs nothing, never loses and gains in some scenario. Assume there is none and that one can lend and borrow at rate $r$ (continuously compounded), without costs.
+
+    1. Find the forward price $F_0$ of a stock without dividends, to be paid at $T$.
+    2. Derive the relation between European call and put with the same strike $K$ and maturity $T$:
+    $$C-P=\ ?$$
+    3. Which assumptions on the motion of the underlying did you use?
+  answer: |
+    $$F_0=S_0e^{rT}$$
+    $$C-P=S_0-Ke^{-rT}$$
+
+    **No** assumption on the dynamics of $S$: neither volatility nor probabilities. It is enough that two portfolios with the same value at maturity in every scenario cost the same today (**law of one price**).
+  solutions:
+    - label: Replicating the forward
+      steps: |
+        Borrow $S_0$, buy the stock and hold it. At $T$ you have the stock and owe $S_0e^{rT}$.
+
+        If $F_0\gt S_0e^{rT}$ also sell the forward: you deliver the stock, receive $F_0$ and keep $F_0-S_0e^{rT}\gt0$ at zero cost. If it is smaller do the opposite.
+
+        With a continuous dividend yield $\delta$ one gets $F_0=S_0e^{(r-\delta)T}$.
+    - label: Parity
+      steps: |
+        A long call and a short put pay
+        $$(S_T-K)^+-(K-S_T)^+=S_T-K$$
+        in every scenario. On the right there is one stock minus $K$ in cash at maturity, worth $S_0-Ke^{-rT}$ today.
+
+        **Check**: with $K=F_0$ call and put cost the same.
+  applications: |
+    Getting the price of a put from that of a call; reading the implied rate or the expected dividend from the market; spotting inconsistent quotes. For American options parity becomes an inequality. In the real world costs, limits on securities lending and counterparty risk leave a band inside which arbitrage does not pay, and its widening in crises is information.
+  source: Hull, Options, Futures and Other Derivatives; Shreve, Stochastic Calculus for Finance I
+  connections:
+    - field: Classical mechanics
+      note: |
+        Like a conservation argument: one concludes without knowing the dynamics, just by comparing initial and final states.
+
+- id: fi-un-periodo
+  field: Quantitative finance and econophysics
+  kind: teorema
+  title: The fundamental theorem of asset pricing (one period)
+  prereq: [fi-arbitraggio, pr-attesa]
+  prompt: |
+    One period, states of the world $\omega_1,\dots,\omega_n$, all with positive probability. There is a safe asset that multiplies by $R$ and there are $d$ risky assets with prices $S_0^i$ today and $S_1^i(\omega)$ tomorrow.
+
+    1. Write no arbitrage as a geometric condition on the discounted gains.
+    2. Prove that it is equivalent to the existence of probabilities $q_j\gt0$ with
+    $$S_0^i=\frac1R\sum_jq_j\,S_1^i(\omega_j).$$
+    3. When is the market **complete**? What happens to prices if it is not?
+  answer: |
+    Let $V\subset\mathbb R^n$ be the subspace of discounted gains $\sum_i\theta_i\big(S_1^i/R-S_0^i\big)$. No arbitrage:
+    $$V\cap\mathbb R^n_{+}=\{0\}.$$
+
+    **First theorem**: it holds if and only if there is a measure $Q$ equivalent to $P$ (here $q_j\gt0$) under which the discounted prices have mean equal to today's price.
+
+    **Second theorem**: without arbitrage, every payoff can be replicated if and only if $Q$ is **unique**. The price is then $\frac1RE^Q[X]$.
+
+    If the market is incomplete, the arbitrage-free prices of a payoff that cannot be replicated fill an open **interval**.
+  solutions:
+    - label: Separating hyperplane
+      steps: |
+        Let $\Delta=\{x\ge0,\ \sum_jx_j=1\}$, convex and compact. No arbitrage says that $V$ does not touch it.
+
+        A compact convex set and a disjoint subspace are strictly separated: there is $q$ with $q\cdot v\lt c\lt q\cdot x$ for every $v\in V$, $x\in\Delta$.
+
+        A linear functional bounded on a subspace vanishes on it: $q\cdot v=0$ and hence $c\gt0$. Choosing $x=e_j$ gives $q_j\gt0$. Normalize $\sum q_j=1$.
+
+        Conversely, if $q$ exists and $v\in V$ is nonnegative, $q\cdot v=0$ with all $q_j\gt0$ forces $v=0$.
+      uses:
+        - field: Functional analysis
+          result: Separation theorem for convex sets (Hahn-Banach in finite dimension)
+    - label: Completeness as linear algebra
+      steps: |
+        Every discounted payoff is replicable if $\mathbb R\mathbf 1+V=\mathbb R^n$. The measures $Q$ are the $q\gt0$, summing to 1, orthogonal to $V$.
+
+        If the space is all of $\mathbb R^n$, $q$ is fixed. If not, there is $h\ne0$ orthogonal to $\mathbf 1$ and to $V$, and $q+\varepsilon h$ works too: it is not unique.
+    - label: A three-state market
+      steps: |
+        $S_0=100$, $S_1\in\{120,100,80\}$, $R=1$. The measures are $q=(a,\,1-2a,\,a)$ with $0\lt a\lt\frac12$.
+
+        The call with strike 100 is worth $20a$, that is any number in $(0,10)$.
+
+        The cheapest hedge that dominates the payoff is half a stock minus 40 in cash: it pays $(20,10,0)$ and costs 10, the upper end.
+  structures: |
+    Only convexity and finite dimension are needed: no dynamics, and the probabilities $P$ matter only for **which** states are possible. In continuous time the statement requires a stronger notion of no arbitrage (Delbaen and Schachermayer) and local martingales.
+  applications: |
+    Recipe: before computing a price check whether the payoff can be replicated. If it can, the price does not depend on preferences; if it cannot (volatility, jumps, unhedged credit risk) the model picks a $Q$ and the number depends on that choice. The state prices $q_j/R$ are the **Arrow-Debreu securities**.
+  source: Shreve, Stochastic Calculus for Finance I
+  connections:
+    - field: Convex analysis
+      note: |
+        It is Farkas' lemma, that is linear programming duality: the cost of the super-hedge is the maximum of $E^Q[X]/R$ over the closure of the measures.
+    - field: Statistical mechanics
+      note: |
+        Among the many $Q$ of an incomplete market, the one of minimal relative entropy with respect to $P$ has Boltzmann form (card in-kl).
+
+- id: fi-binomiale
+  field: Quantitative finance and econophysics
+  kind: derivazione
+  title: Binomial tree and continuum limit
+  prereq: [fi-un-periodo, pr-clt]
+  prompt: |
+    In a step of length $\Delta t$ the stock goes from $S$ to $uS$ or to $dS$; the rate $r$ is continuously compounded.
+
+    1. Replicate a derivative worth $V_u$ or $V_d$ and find its price. Which condition on $u$ and $d$ is needed?
+    2. Does the real probability $p$ of going up appear?
+    3. With $u=e^{\sigma\sqrt{\Delta t}}$ and $d=1/u$, what is the law of $\ln S_T$ under the pricing measure as $\Delta t\to0$?
+  answer: |
+    With $d\lt e^{r\Delta t}\lt u$ (otherwise there is arbitrage):
+    $$\Delta=\frac{V_u-V_d}{S\,(u-d)},\qquad V=e^{-r\Delta t}\big[qV_u+(1-q)V_d\big],\qquad q=\frac{e^{r\Delta t}-d}{u-d}.$$
+
+    $p$ **does not appear**: only which values are possible matters.
+
+    In the limit
+    $$\ln S_T\to\mathcal N\Big(\ln S_0+\big(r-\tfrac12\sigma^2\big)T,\ \sigma^2T\Big)$$
+    and the price of calls and puts tends to the Black-Scholes one.
+  figure_answer: Error of the binomial price of an at-the-money call with respect to Black-Scholes, as a function of the number of steps. Even and odd step numbers lie on opposite sides, and the error decreases like the inverse of the number of steps.
+  solutions:
+    - label: Two equations, two unknowns
+      steps: |
+        Portfolio: $\Delta$ stocks and $B$ in cash. Require
+        $$\Delta uS+Be^{r\Delta t}=V_u,\qquad\Delta dS+Be^{r\Delta t}=V_d.$$
+
+        Solve, and the cost today is $\Delta S+B$, which can be rewritten in the form with $q$. Over several steps one goes backwards, node by node: the strategy is **self-financing**.
+    - label: Central limit theorem
+      steps: |
+        Expanding in $\sqrt{\Delta t}$:
+        $$q=\frac12+\frac{r-\sigma^2/2}{2\sigma}\sqrt{\Delta t}+O\big(\Delta t^{3/2}\big).$$
+
+        $\ln(S_T/S_0)$ is a sum of $N=T/\Delta t$ steps $\pm\sigma\sqrt{\Delta t}$: mean $N(2q-1)\sigma\sqrt{\Delta t}\to(r-\sigma^2/2)T$ and variance $4q(1-q)\sigma^2T\to\sigma^2T$. Central limit theorem for triangular arrays.
+  applications: |
+    The simplest numerical method for **American** options: at each node take the maximum of the continuation value and immediate exercise. For European ones it converges slowly and oscillating: better to average $N$ and $N+1$, or use the closed formula.
+  source: Shreve, Stochastic Calculus for Finance I; Hull, Options, Futures and Other Derivatives
+  connections:
+    - field: Probability and stochastic processes
+      note: |
+        It is the random walk that becomes Brownian motion (card pr-browniano).
+
+- id: fi-ex-albero
+  field: Quantitative finance and econophysics
+  kind: esercizio
+  title: Pricing and hedging a put on a two-step tree
+  prereq: [fi-binomiale]
+  prompt: |
+    Stock at 100. In each step it is multiplied by $1.2$ or by $0.8$, and money by $R=1.05$.
+
+    1. Price the European put with strike 100 expiring at the second step.
+    2. Find the hedge at each node and check that it is self-financing.
+    3. What is the **American** put worth?
+  answer: |
+    $q=0.625$. Values after one step: $1.429$ up, $15.238$ down. European price
+    $$V_0\approx6.293 .$$
+
+    Hedges (stocks to hold to replicate the put): $\Delta_0\approx-0.345$, then $-1/12$ up and $-1$ down.
+
+    American: about $7.993$, because at the lower node it pays to exercise at once (20 against 15.24).
+  solutions:
+    - label: Backwards
+      steps: |
+        At maturity the prices are $144,\,96,\,64$ and the put pays $0,\,4,\,36$.
+
+        $q=(1.05-0.8)/0.4=0.625$.
+
+        Up: $(0.625\cdot0+0.375\cdot4)/1.05\approx1.429$. Down: $(0.625\cdot4+0.375\cdot36)/1.05\approx15.238$. Root: $\approx6.293$.
+    - label: The hedge
+      steps: |
+        $\Delta_0=(1.429-15.238)/40\approx-0.345$, with cash $V_0-\Delta_0S_0\approx40.82$.
+
+        At the upper node the portfolio is worth $-0.345\cdot120+40.82\cdot1.05\approx1.429$, at the lower one $\approx15.238$: one can rebalance without adding money.
+
+        **Check**: from the lower node the put always ends in the money, and indeed $\Delta=-1$.
+    - label: American
+      steps: |
+        At the lower node $\max(15.238,\ 100-80)=20$; at the upper one $1.429$ stays.
+
+        Root: $(0.625\cdot1.429+0.375\cdot20)/1.05\approx7.993$, larger than the value of immediate exercise (zero).
+  applications: |
+    Whoever sells the put collects the premium, follows the hedge and at maturity has exactly what is needed to pay, on all four paths. This holds if $u$ and $d$ are right: the remaining risk is all in the model.
+
+- id: fi-black-scholes
+  field: Quantitative finance and econophysics
+  kind: derivazione
+  title: "Black-Scholes: hedging, expectation, heat equation"
+  prereq: [fi-binomiale, pr-girsanov, ed-tre-pde]
+  prompt: |
+    Under the real probability
+    $$dS=\mu S\,dt+\sigma S\,dB,$$
+    with $\sigma$ constant, constant rate $r$, no costs and no dividends. A European derivative pays $h(S_T)$.
+
+    1. Derive the equation for its price $V(t,S)$ by replicating it.
+    2. Write it as an expectation. Where does $\mu$ go?
+    3. Reduce the equation to the heat equation.
+    4. Write the price of the call.
+  answer: |
+    $$\partial_tV+\tfrac12\sigma^2S^2\,\partial_S^2V+rS\,\partial_SV-rV=0,\qquad V(T,S)=h(S)$$
+    $$V(t,S)=e^{-r(T-t)}\,E^Q\big[h(S_T)\mid S_t=S\big]$$
+
+    Under $Q$ the drift is $r$: $\mu$ **disappears**. The hedge is $\Delta=\partial_SV$.
+
+    With $\tau=T-t$:
+    $$C=S\,N(d_1)-Ke^{-r\tau}N(d_2),\qquad d_{1,2}=\frac{\ln(S/K)+(r\pm\sigma^2/2)\,\tau}{\sigma\sqrt\tau}.$$
+  solutions:
+    - label: Self-financing replicating portfolio
+      steps: |
+        $\Delta$ stocks and $\beta$ units of the account $M_t=e^{rt}$. **Self-financing** means $d(\Delta S+\beta M)=\Delta\,dS+\beta\,dM$.
+
+        Itô on $V(t,S)$:
+        $$dV=\big(\partial_tV+\tfrac12\sigma^2S^2\partial_S^2V\big)dt+\partial_SV\,dS.$$
+
+        Matching the terms in $dS$: $\Delta=\partial_SV$. Then $\beta M=V-S\,\partial_SV$, and the terms in $dt$ give the equation. $\mu$ sits only inside $dS$, which cancels.
+      uses:
+        - field: Probability and stochastic processes
+          result: Itô's lemma (card pr-ito)
+    - label: Change of measure and expectation
+      steps: |
+        With $\lambda=(\mu-r)/\sigma$ (**market price of risk**) Girsanov gives $B^Q=B+\lambda t$ and $dS=rS\,dt+\sigma S\,dB^Q$. Hence $e^{-rt}S$ and $e^{-rt}V$ are martingales.
+
+        $\ln S_T$ is Gaussian with mean $\ln S+(r-\sigma^2/2)\tau$. For the call: $Q(S_T\gt K)=N(d_2)$, and the term $E^Q[S_T\,1_{S_T\gt K}]$, completing the square, gives $Se^{r\tau}N(d_1)$.
+
+        $N(d_2)$ is the exercise probability under $Q$, not the real one.
+      uses:
+        - field: Probability and stochastic processes
+          result: Girsanov theorem (card pr-girsanov)
+    - label: Heat equation
+      steps: |
+        Set
+        $$x=\ln S+\big(r-\tfrac12\sigma^2\big)\tau,\qquad V=e^{-r\tau}u(x,\tau).$$
+
+        The drift and discount terms cancel and one is left with
+        $$\partial_\tau u=\tfrac12\sigma^2\,\partial_x^2u,\qquad u(x,0)=h(e^x).$$
+
+        The solution is the convolution of $h(e^x)$ with a Gaussian of variance $\sigma^2\tau$: the expectation again.
+      uses:
+        - field: Differential equations and Fourier analysis
+          result: Heat kernel (card ed-trasformata)
+  structures: |
+    Needed: a single source of noise and one asset to hedge it (complete market), continuous paths, known $\sigma$, continuous costless trading. With jumps or random volatility replication fails; with discrete rebalancing a hedging error remains.
+  applications: |
+    More than a model of the market it is a **language**: prices are quoted as implied volatilities (card fi-smile). Recipe for any European payoff: integrate $h$ against the lognormal and differentiate with respect to $S$ for the hedge. The name "risk neutral" does not say that investors are: the risk premium is already in today's price $S$.
+  source: Shreve, Stochastic Calculus for Finance II; Hull, Options, Futures and Other Derivatives
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The Feynman-Kac formula is a path integral in Euclidean time: the equation in $\ln S$ is a Schrödinger equation in imaginary time for a free particle.
+    - field: Probability and stochastic processes
+      note: |
+        The operator is the generator of the process under $Q$; the forward equation for the density is Fokker-Planck (card pr-fokker-planck).
+
+- id: fi-greche
+  field: Quantitative finance and econophysics
+  kind: formula
+  title: The Greeks and the gamma-theta balance
+  prereq: [fi-black-scholes]
+  prompt: |
+    For the Black-Scholes call:
+
+    1. Write delta, gamma and vega.
+    2. Which relation links theta, gamma and delta?
+    3. You buy the option (you are **long**) and delta-hedge it every $\delta t$. How much do you gain in one step, as a function of the move $\delta S$?
+  answer: |
+    $$\Delta=N(d_1),\qquad\Gamma=\frac{\varphi(d_1)}{S\sigma\sqrt\tau},\qquad\mathcal V=\partial_\sigma C=S\,\varphi(d_1)\sqrt\tau,$$
+    with $\varphi$ the standard Gaussian density. From the Black-Scholes equation, with $\Theta=\partial_tV$:
+    $$\Theta+\tfrac12\sigma^2S^2\Gamma=r\,(V-S\Delta).$$
+
+    Long the option and short $\Delta$ stocks, including financing:
+    $$\delta\Pi\approx\tfrac12\Gamma S^2\Big[\Big(\frac{\delta S}{S}\Big)^2-\sigma^2\,\delta t\Big].$$
+
+    One gains if the move exceeds $\sigma\sqrt{\delta t}$, loses if it is smaller, **in either direction**.
+  solutions:
+    - label: Taylor and PDE
+      steps: |
+        $$\delta V\approx\Theta\,\delta t+\Delta\,\delta S+\tfrac12\Gamma\,\delta S^2.$$
+
+        The portfolio is $V-\Delta S$, financed at rate $r$: $\delta\Pi=\delta V-\Delta\,\delta S-r(V-\Delta S)\,\delta t$.
+
+        Substituting $r(V-S\Delta)$ from the PDE the $\Theta$ term cancels and the formula remains.
+    - label: Summing up to maturity
+      steps: |
+        If the price paid uses $\sigma_i$ (implied), one hedges with it and the underlying moves with $\sigma_t$, the exact result in continuous time, discounted to today, is
+        $$\int_0^Te^{-rt}\,\tfrac12\Gamma_tS_t^2\,\big(\sigma_t^2-\sigma_i^2\big)\,dt.$$
+
+        The sign is that of realized minus implied variance, weighted where $\Gamma$ is large: it depends on the path.
+  applications: |
+    An option book is managed by Greeks, not by contracts: $\Delta$ is zeroed with the underlying, $\Gamma$ and vega only with other options. Watch the **units**: vega is per 1 of volatility (divide by 100 to get "one point"), theta per year (divide by 252 or 365 depending on the convention). Close to maturity and to the strike $\Gamma$ blows up and discrete hedging becomes noisy.
+  source: Hull, Options, Futures and Other Derivatives
+  connections:
+    - field: Probability and stochastic processes
+      note: |
+        The balance is Itô reversed: $\delta S^2\approx\sigma^2S^2\delta t$ only on average, and the discrepancy is the gain (card pr-ito).
+
+- id: fi-ex-black-scholes
+  field: Quantitative finance and econophysics
+  kind: esercizio
+  title: Price and Greeks of a call with numbers
+  prereq: [fi-greche]
+  prompt: |
+    $$S=K=100,\quad r=0.04,\quad\sigma=0.2,\quad T=0.5$$
+
+    Rate and volatility are annual, with continuous compounding; $T$ is in years.
+
+    1. Compute call, put, delta, gamma, vega and theta.
+    2. You bought the call and sold $\Delta$ stocks. The next day (1/252 of a year) the stock is up by 2: roughly how much did you gain?
+    3. Which daily move lets you break even?
+  answer: |
+    $d_1\approx0.212$, $d_2\approx0.071$. **Call** $\approx6.63$, **put** $\approx4.65$.
+
+    $\Delta\approx0.584$, $\Gamma\approx0.0276$, vega $\approx27.6$ (0.276 per volatility point), $\Theta\approx-7.59$ per year (about $-0.030$ per trading day).
+
+    Gain for $+2$: about $0.033$. Break even with a move of $\sigma/\sqrt{252}\approx0.0126$, that is about $1.26$.
+  solutions:
+    - label: The computation
+      steps: |
+        $d_1=(0+0.06\cdot0.5)/(0.2\sqrt{0.5})\approx0.212$, $N(d_1)\approx0.584$, $N(d_2)\approx0.528$.
+
+        $C=100\cdot0.584-100\,e^{-0.02}\cdot0.528\approx6.63$ and $P=C-S+Ke^{-rT}\approx4.65$.
+
+        $\Theta=-\dfrac{S\varphi(d_1)\sigma}{2\sqrt T}-rKe^{-rT}N(d_2)$.
+    - label: The next day
+      steps: |
+        $\tfrac12\Gamma\,\delta S^2\approx0.0552$ and $\Theta/252\approx-0.0301$; financing is worth $r(S\Delta-C)/252\approx+0.0082$.
+
+        Total $\approx0.033$. The exact revaluation of the call with one day less gives $0.032$.
+
+        The same figure comes out with $\delta S=-2$ (exact: $0.035$): the difference is third order.
+    - label: Check
+      steps: |
+        $\Theta+\tfrac12\sigma^2S^2\Gamma+rS\Delta-rC=0$ within rounding.
+
+        For an at-the-money option and small $r$, $C\approx0.4\,S\sigma\sqrt T\approx5.7$, plus about $rKT/2=1$: it matches.
+  applications: |
+    The rule $0.4\,S\sigma\sqrt T$ lets you check any at-the-money price in your head. The rule "annual volatility divided by 16" gives the typical daily move.
+
+- id: fi-smile
+  field: Quantitative finance and econophysics
+  kind: derivazione
+  title: Implied volatility, smile and Dupire's formula
+  prereq: [fi-black-scholes, pr-fokker-planck]
+  prompt: |
+    The market quotes calls $C(K,T)$ for many strikes and maturities.
+
+    1. Define **implied volatility**. Why is it unique, and why does its dependence on $K$ contradict the model?
+    2. Derive the risk-neutral density of $S_T$ from the prices.
+    3. In a **local volatility** model $dS=rS\,dt+\sigma(t,S)\,S\,dB^Q$, derive $\sigma(T,K)$ from the prices.
+  answer: |
+    $\sigma_{\text{imp}}$ is the value that in the Black-Scholes formula gives back the market price; it is unique because vega is positive. The model has **one** $\sigma$: the curve in $K$ (**smile** or skew) says that the density of $S_T$ is not lognormal.
+
+    **Breeden-Litzenberger**:
+    $$q_T(K)=e^{rT}\,\partial_K^2C(K,T).$$
+
+    **Dupire**:
+    $$\sigma^2(T,K)=\frac{\partial_TC+rK\,\partial_KC}{\tfrac12K^2\,\partial_K^2C}.$$
+  figure_answer: On the left the density of $S_T$ at maturity with a fat left tail (solid curve) and the lognormal with the same forward (dashed). On the right the implied volatility smile that follows.
+  solutions:
+    - label: Two derivatives in K
+      steps: |
+        $$C=e^{-rT}\int_K^\infty(s-K)\,q_T(s)\,ds.$$
+
+        $\partial_KC=-e^{-rT}Q(S_T\gt K)$ and a second derivative gives the density.
+
+        In practice $\partial_K^2C$ is a **butterfly**: $C(K-h)-2C(K)+C(K+h)$, which cannot cost less than zero.
+    - label: Dupire from Fokker-Planck
+      steps: |
+        The density obeys
+        $$\partial_Tq=-\partial_s(rs\,q)+\tfrac12\partial_s^2\big(\sigma^2s^2q\big).$$
+
+        Multiply by $(s-K)^+$ and integrate by parts:
+        $$\partial_T\big(e^{rT}C\big)=r\int_K^\infty s\,q\,ds+\tfrac12\sigma^2(T,K)\,K^2q(K).$$
+
+        With $\int_K^\infty sq\,ds=e^{rT}(C-K\partial_KC)$ one gets the formula.
+
+        **Check**: if $\sigma$ depends only on $T$, $\sigma_{\text{imp}}^2T=\int_0^T\sigma^2dt$.
+      uses:
+        - field: Probability and stochastic processes
+          result: Fokker-Planck equation (card pr-fokker-planck)
+  structures: |
+    Breeden-Litzenberger uses no model. Dupire requires a continuous diffusion with $\sigma$ a function of $(t,S)$. In **stochastic volatility** models (Heston: $dv=\kappa(\bar v-v)dt+\xi\sqrt v\,dW$, with $\sigma^2=v$) volatility has its own noise: the market becomes incomplete and a negative correlation with $S$ produces the equity skew.
+  applications: |
+    Local volatility reproduces today's quotes exactly and is used to price exotics consistently with them, but it describes poorly how the smile moves (Hagan and coauthors, 2002). Differentiating noisy data twice is unstable: one first interpolates the surface imposing absence of arbitrage. For stock indices the skew (far puts expensive) has been persistent since the 1987 crash.
+  source: Hull, Options, Futures and Other Derivatives
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Local volatility is the conditional mean $\sigma^2(T,K)=E[\sigma_T^2\mid S_T=K]$ of a stochastic model (Gyöngy): an effective process with the same marginals, like a mean-field theory.
+
+- id: fi-ex-vasicek
+  field: Quantitative finance and econophysics
+  kind: esercizio
+  title: Zero-coupon bond in the Vasicek model
+  prereq: [fi-un-periodo, pr-ou]
+  prompt: |
+    Under the pricing measure $Q$ the short rate follows
+    $$dr=a\,(b-r)\,dt+\sigma\,dB^Q .$$
+
+    1. Compute the price today of one euro paid at $T$:
+    $$P(0,T)=E^Q\Big[e^{-\int_0^Tr_t\,dt}\Big].$$
+    2. Evaluate it with $a=0.5$, $b=0.04$, $\sigma=0.01$, $r_0=0.02$, $T=5$, and give the yield.
+    3. What happens as $T\to\infty$? And what is a flaw of the model?
+  answer: |
+    $$P(0,T)=e^{A(T)-B(T)\,r_0},\qquad B=\frac{1-e^{-aT}}{a},$$
+    $$A=\Big(b-\frac{\sigma^2}{2a^2}\Big)(B-T)-\frac{\sigma^2B^2}{4a}.$$
+
+    With the numbers: $B\approx1.836$, $P\approx0.8497$, yield $y=-\ln P/T\approx0.0326$.
+
+    The long-maturity yield tends to $b-\sigma^2/2a^2=0.0398$, whatever $r_0$ is. Flaw: the rate is Gaussian, hence has no lower bound (it can become negative, with a probability that depends on the parameters); moreover a single factor moves the whole curve together.
+  solutions:
+    - label: The integral is Gaussian
+      steps: |
+        $I=\int_0^Tr_t\,dt$ is Gaussian, so $E[e^{-I}]=e^{-E[I]+\mathrm{Var}I/2}$.
+
+        $E[I]=bT+(r_0-b)B$. The random part is $\frac\sigma a\int_0^T\big(1-e^{-a(T-s)}\big)dB_s$, and by the isometry
+        $$\mathrm{Var}\,I=\frac{\sigma^2}{a^2}(T-B)-\frac{\sigma^2B^2}{2a}.$$
+    - label: With the equation
+      steps: |
+        $P(t,r)$ satisfies
+        $$\partial_tP+a(b-r)\,\partial_rP+\tfrac12\sigma^2\partial_r^2P-rP=0.$$
+
+        The ansatz $e^{A-Br}$ reduces it to two ODEs in $\tau$: $B'=1-aB$ and $A'=-abB+\tfrac12\sigma^2B^2$.
+
+        **Check**: as $T\to0$, $B\approx T$ and the yield tends to $r_0$.
+      uses:
+        - field: Probability and stochastic processes
+          result: Feynman-Kac, by which the discounted expectation solves the equation
+  applications: |
+    Basis of the affine rate models (CIR, Hull-White). The parameters $a,b$ under $Q$ are calibrated on today's curve and are not those estimated from the history of the rate: the difference is the risk premium. $\ln2/a\approx1.4$ years is the half-life of a deviation. The same process describes the **spread** of a pair of cointegrated stocks (pairs trading), where however the real risk is that the relation breaks down.
+  source: Shreve, Stochastic Calculus for Finance II; Hull, Options, Futures and Other Derivatives
+  connections:
+    - field: Statistical mechanics
+      note: |
+        It is the velocity of a Brownian particle, and $\int r\,dt$ is its displacement: same variance, from ballistic to diffusive.
+
+- id: fi-markowitz
+  field: Quantitative finance and econophysics
+  kind: derivazione
+  title: Markowitz portfolio, CAPM and estimation error
+  prereq: [al-autovalori, pr-condizionata]
+  prompt: |
+    $N$ assets with returns in excess of the safe rate, with mean $\mu$ and covariance $\Sigma$ (positive definite). $w$ are the invested fractions; the rest sits in the safe asset.
+
+    1. Maximize
+    $$w^T\mu-\frac\gamma2\,w^T\Sigma w$$
+    and say which portfolio has the maximum Sharpe ratio.
+    2. Derive the CAPM.
+    3. Why is the result fragile if $\mu$ and $\Sigma$ are estimated?
+  answer: |
+    $$w^*=\frac1\gamma\,\Sigma^{-1}\mu,\qquad \mathrm{SR}_{\max}^2=\mu^T\Sigma^{-1}\mu .$$
+
+    All the $w^*$ are proportional: only the amount put in the risky part changes (**two-fund separation**).
+
+    **CAPM**: if everybody solves this problem with the same $\mu$ and $\Sigma$, the aggregate portfolio $M$ is of that type, and
+    $$\mu_i=\beta_i\,\mu_M,\qquad\beta_i=\frac{\mathrm{Cov}(R_i,R_M)}{\mathrm{Var}\,R_M}.$$
+
+    **Fragility**: $\Sigma^{-1}$ amplifies errors along the eigenvectors with small eigenvalue, and $\mu$ is measured very poorly.
+  solutions:
+    - label: The maximum
+      steps: |
+        Zero gradient: $\mu=\gamma\Sigma w$. The Sharpe ratio $w^T\mu/\sqrt{w^T\Sigma w}$ is maximal for $w\propto\Sigma^{-1}\mu$, by Cauchy-Schwarz in the scalar product $\Sigma$.
+
+        If one imposes $\sum w_i=1$ with no safe asset one adds a Lagrange multiplier and the frontier is a hyperbola in the (deviation, mean) plane.
+      uses:
+        - field: Functional analysis
+          result: Cauchy-Schwarz inequality
+    - label: CAPM
+      steps: |
+        $(\Sigma w_M)_i=\mathrm{Cov}(R_i,R_M)=\mu_i/\gamma$. Contracting with $w_M$: $\mathrm{Var}\,R_M=\mu_M/\gamma$. The ratio gives the result.
+
+        Only **non-diversifiable** risk is rewarded.
+    - label: How noisy the estimate is
+      steps: |
+        The mean over $Y$ years has error $\sigma/\sqrt Y$: with $\sigma=0.2$ and 20 years it is $0.045$, as large as the premium one wants to measure.
+
+        For $\Sigma$ with $T$ observations and $q=N/T\lt1$, in the minimum variance portfolio, for Gaussian data and large $N$: the **estimated** variance is about $(1-q)$ times the true optimal one, the **realized** one about $1/(1-q)$ times.
+
+        With $N=100$, $T=250$: $0.6$ and $1.67$.
+      uses:
+        - field: Random Matrix Theory
+          result: Marchenko-Pastur spectrum of empirical covariances
+  structures: |
+    Mean-variance is justified if returns are elliptical (Gaussian, multivariate Student) or utility is quadratic. The CAPM adds identical expectations, no constraints and an equilibrium market. Empirically the premium grows with $\beta$ less than predicted, and the true "market" portfolio is not observable (Roll's critique).
+  applications: |
+    Do not plug sample means into $\Sigma^{-1}\mu$. One uses **shrinkage** of the covariance (Ledoit-Wolf), eigenvalue cleaning, constraints on the weights, or compares with the equal-weight portfolio, hard to beat out of sample (DeMiguel and coauthors, 2009). $\beta$ is still useful to measure market exposure and hedge it.
+  source: Bouchaud and Potters, Theory of Financial Risk and Derivative Pricing
+  connections:
+    - field: Statistics
+      note: |
+        $w^*$ is the coefficient vector of a regression: it has the same instability as ill-conditioned least squares, and the same cure, regularization (card al-minimi-quadrati).
+
+- id: fi-ex-markowitz
+  field: Quantitative finance and econophysics
+  kind: esercizio
+  title: How much the weights move when the data move
+  prereq: [fi-markowitz]
+  prompt: |
+    Two assets with premia $\mu=(0.05,\ 0.06)$, volatilities $\sigma=(0.20,\ 0.22)$ and correlation $\rho=0.9$ (annual premia and volatilities).
+
+    1. Compute the maximum Sharpe portfolio, with weights summing to 1.
+    2. Redo it with $\mu_1=0.04$ and with $\mu_1=0.06$.
+    3. Repeat with $\rho=0$. Why such a difference?
+  answer: |
+    With $\rho=0.9$: $w\approx(0.09,\ 0.91)$. With $\mu_1=0.04$: $(-1.17,\ 2.17)$. With $\mu_1=0.06$: $(0.96,\ 0.04)$.
+
+    With $\rho=0$: $(0.50,\ 0.50)$, then $(0.45,\ 0.55)$ and $(0.55,\ 0.45)$.
+
+    Highly correlated assets are almost substitutes: the difference $w_1-w_2$ costs very little risk, so the optimizer bets on it every tiny difference in premium.
+  figure_answer: Weight of the first asset as its premium varies. With high correlation the curve is very steep, without correlation it is almost flat.
+  solutions:
+    - label: Formula for two assets
+      steps: |
+        $$w_1\propto\frac{\mu_1}{\sigma_1^2}-\frac{\rho\,\mu_2}{\sigma_1\sigma_2},\qquad w_2\propto\frac{\mu_2}{\sigma_2^2}-\frac{\rho\,\mu_1}{\sigma_1\sigma_2},$$
+        then divide by the sum. The maximum Sharpe ratio is $0.27$ with $\rho=0.9$ and $0.37$ with $\rho=0$.
+    - label: Eigenvalues
+      steps: |
+        With $\rho=0.9$ the eigenvalues of $\Sigma$ are about $0.0840$ and $0.0044$: condition number 19, against $1.21$ with $\rho=0$.
+
+        The small eigenvector is almost $(1,-1)$: it is the direction in which the error on $\mu$ is multiplied by $1/\lambda_{\min}$.
+    - label: What the error costs
+      steps: |
+        If the true $\mu_1$ is $0.05$ but one uses the weights computed with $0.04$, the true Sharpe ratio drops from $0.273$ to $0.251$.
+
+        **Check**: an error of one point on $\mu_1$ is much smaller than the statistical one from 20 years of data (card fi-markowitz).
+  applications: |
+    Before trusting an optimizer: perturb the inputs within their error and see whether the weights stay sensible. Huge long and short positions between similar assets are the typical sign of noise taken for information.
+  connections:
+    - field: Linear algebra and functional analysis
+      note: |
+        Condition number and instability of the inverse (card al-svd).
+
+- id: fi-kelly
+  field: Quantitative finance and econophysics
+  kind: derivazione
+  title: Kelly criterion, time average and ensemble average
+  prereq: [pr-lln, pr-ex-gbm]
+  prompt: |
+    You always reinvest. At each turn you stake a fraction $f$ of your capital on a game with return $X_i$, independent and identically distributed:
+    $$W_n=W_0\prod_{i=1}^n(1+fX_i).$$
+
+    1. What does $E[W_n]$ do? And the capital of a single player for large $n$?
+    2. Why are the two different?
+    3. Which $f$ maximizes typical growth? Solve the bet that pays $b$ times the stake with probability $p$.
+  answer: |
+    $$E[W_n]=W_0\,(1+f\,E[X])^n,\qquad\frac1n\ln\frac{W_n}{W_0}\to g(f)=E\ln(1+fX)\quad\text{a.s.}$$
+
+    By Jensen $g(f)\le\ln(1+fE[X])$, and one can have $g\lt0$ while the mean grows. The **ensemble** average is dominated by very few lucky players; the **time** average is what happens to one: the multiplicative process is not ergodic.
+
+    **Kelly**: maximize $g$. In the bet, with $q=1-p$:
+    $$f^*=p-\frac qb .$$
+  solutions:
+    - label: Law of large numbers on the logarithms
+      steps: |
+        The product becomes a sum of $\ln(1+fX_i)$, to which the strong law applies.
+
+        Heads $+50$ percent, tails $-40$ percent, all the capital: mean per turn $1.05$, but $g=\tfrac12\ln(1.5\cdot0.6)\approx-0.053$. Almost everybody is ruined.
+    - label: The maximum
+      steps: |
+        $$g(f)=p\ln(1+bf)+q\ln(1-f),\qquad g'=\frac{pb}{1+bf}-\frac q{1-f}=0.$$
+
+        For $b=1$: $f^*=2p-1$ and $g^*=\ln2+p\ln p+q\ln q$, that is $\ln 2$ minus the entropy: the information you have about the game, in nats.
+      uses:
+        - field: Information theory
+          result: Binary entropy and KL divergence (cards in-entropia, in-kl)
+  structures: |
+    One needs repetition, reinvestment and multiplicative noise: for additive games the time average is the ensemble one. Maximizing $g$ is the same as logarithmic utility, which is a **choice**, not an obligation: it has the largest typical growth, not the smallest risk on a finite horizon.
+  applications: |
+    It is used as an **upper bound** on the size of a position. With estimated parameters one stays below it, often at half: little growth is lost and the swings are halved. In the continuum limit, with a fraction $k$ of Kelly, the probability of ever falling to a share $x$ of the capital (relative to the safe account) is $x^{2/k-1}$: with full Kelly, halving has probability $0.5$.
+  source: Kelly, A New Interpretation of Information Rate (1956)
+  connections:
+    - field: Statistical mechanics
+      note: |
+        $g$ is the "quenched" average of $\ln$, $\ln E$ the "annealed" one: the same distinction as in disordered systems.
+    - field: Probability and stochastic processes
+      note: |
+        The fluctuations of $\frac1n\ln W_n$ around $g$ have large deviations; it is precisely the rare events that keep $E[W_n]$ high.
+
+- id: fi-ex-kelly
+  field: Quantitative finance and econophysics
+  kind: esercizio
+  title: Kelly fraction and the cost of overbetting
+  prereq: [fi-kelly]
+  prompt: |
+    1. Biased coin, $p=0.6$, you win or lose the stake. Find $f^*$, the growth per turn, and what happens staking $2f^*$.
+    2. A lognormal asset with $\mu=0.08$, $\sigma=0.2$ and rate $r=0.03$, continuously rebalanced at fraction $f$ (annual values; here $\mu$ is the drift of $dS/S$, not of the logarithm). Find $g(f)$, $f^*$, and compare half Kelly, double Kelly and $f=3$.
+  answer: |
+    Coin: $f^*=0.2$, $g^*\approx0.0201$. With $f=0.4$: $g\approx-0.0024$, one **loses** with a favorable game.
+
+    Asset:
+    $$g(f)=r+f(\mu-r)-\tfrac12f^2\sigma^2,\qquad f^*=\frac{\mu-r}{\sigma^2}=1.25,\qquad g^*=r+\frac{\mathrm{SR}^2}{2}\approx0.061 .$$
+
+    Half Kelly $0.053$; double Kelly $0.03$, that is $r$; $f=3$ gives zero.
+  figure_answer: Growth per turn in the coin game. The maximum is at the Kelly fraction, at twice that the growth is already slightly negative, then it collapses.
+  solutions:
+    - label: The coin
+      steps: |
+        $g(0.2)=0.6\ln1.2+0.4\ln0.8\approx0.0201$. After 100 turns the **median** capital is $e^{2.01}\approx7.5$ times the initial one; the mean is $1.04^{100}\approx50$.
+
+        With $f=0.5$: mean $1.1^{100}\approx13800$, median $0.033$.
+    - label: The asset
+      steps: |
+        Wealth is a geometric Brownian motion with drift $r+f(\mu-r)$ and volatility $f\sigma$. Itô on the logarithm gives $g(f)$.
+
+        It is a parabola: with $f=kf^*$
+        $$g-r=\frac{\mathrm{SR}^2}{2}\,k\,(2-k).$$
+
+        Half Kelly keeps three quarters of the excess growth with half the volatility; at $k=2$ the excess is zero.
+
+        **Check**: $\mathrm{SR}=0.25$.
+      uses:
+        - field: Probability and stochastic processes
+          result: Itô's lemma (card pr-ex-gbm)
+  applications: |
+    The curve is flat near the maximum and the estimate of $\mu$ is very uncertain: erring upwards costs more than downwards, and with jumps or heavy tails the true $f^*$ is even lower than the lognormal one.
+
+- id: fi-fatti-stilizzati
+  field: Quantitative finance and econophysics
+  kind: proposizione
+  title: "Stylized facts: fat tails, volatility clustering, GARCH"
+  prereq: [pr-code-pesanti, pr-clt]
+  prompt: |
+    You look at the returns $r_t$ of stocks, indices or exchange rates, from minutes to days.
+
+    1. Which statistical regularities are found almost everywhere?
+    2. The GARCH(1,1) model is
+    $$r_t=\sigma_tz_t,\qquad\sigma_t^2=\omega+\alpha\,r_{t-1}^2+\beta\,\sigma_{t-1}^2,$$
+    with $z_t$ independent standard Gaussians. Find the mean variance and the autocorrelation of $r^2$. Which facts does it explain and which not?
+  answer: |
+    - Autocorrelation of returns almost **zero** (beyond a few minutes).
+    - **Fat tails**: $P(|r|\gt x)\sim x^{-\alpha_c}$, with $\alpha_c$ of order 3 (between 2 and 5).
+    - **Volatility clustering**: $|r|$ and $r^2$ remain correlated for months, with slow decay.
+    - Less fat tails at long scales (aggregational Gaussianity).
+    - **Leverage effect** for stocks: after a fall volatility rises.
+
+    For GARCH, with $\alpha+\beta\lt1$:
+    $$E[r^2]=\frac{\omega}{1-\alpha-\beta},\qquad\mathrm{Corr}(r_t^2,r_{t+k}^2)\propto(\alpha+\beta)^k .$$
+
+    The second also requires a finite fourth moment. The model gives clustering and fat tails even with Gaussian $z$, but **exponential** decay and no asymmetry.
+  solutions:
+    - label: Moments of GARCH
+      steps: |
+        $E[r^2]=E[\sigma^2]$, and in the stationary regime $v=\omega+(\alpha+\beta)v$.
+
+        One writes $r_t^2=\omega+(\alpha+\beta)r_{t-1}^2+\eta_t-\beta\eta_{t-1}$, with $\eta=r^2-\sigma^2$ of zero conditional mean: an ARMA(1,1) for $r^2$.
+
+        The excess kurtosis, finite if $3\alpha^2+2\alpha\beta+\beta^2\lt1$, is
+        $$\frac{6\alpha^2}{1-\beta^2-2\alpha\beta-3\alpha^2}.$$
+
+        With $\alpha=0.08$, $\beta=0.9$ it is about $1.43$.
+    - label: Why power-law tails
+      steps: |
+        $\sigma_t^2=\omega+(\alpha z_{t-1}^2+\beta)\,\sigma_{t-1}^2$ is a recursion with **multiplicative** noise and a small additive push.
+
+        Such processes have a stationary law with a power-law tail (Kesten's theorem): the exponent $\kappa$ of $\sigma^2$ solves $E[(\alpha z^2+\beta)^\kappa]=1$. For $|r|$ the exponent is $2\kappa$, and that is the one to compare with $\alpha_c$.
+  applications: |
+    GARCH is used to forecast variance a few days ahead and to filter data before estimating tails: one studies the residuals $r_t/\sigma_t$, which remain fatter than a Gaussian. Absence of linear correlation does not mean independence, and is compatible with markets hard to predict in sign but not in size.
+  source: Cont, Empirical properties of asset returns (2001)
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Long correlations and similar exponents in different markets are reminiscent of critical phenomena: it is the working hypothesis of econophysics, suggestive but without a proven universality.
+
+- id: fi-var
+  field: Quantitative finance and econophysics
+  kind: definizione
+  title: VaR, expected shortfall, coherence and extreme tails
+  prereq: [pr-code-pesanti, cm-legendre-fenchel]
+  prompt: |
+    $L$ is the **loss** (positive if money is lost) over a fixed horizon.
+
+    1. Define $\mathrm{VaR}_\alpha$ and expected shortfall $\mathrm{ES}_\alpha$ (for instance $\alpha=0.99$).
+    2. A **coherent** risk measure must be subadditive. Two independent bonds each lose 100 with probability $0.04$, otherwise nothing: check what the two measures do at $\alpha=0.95$.
+    3. How does one estimate a tail beyond the data?
+  answer: |
+    $$\mathrm{VaR}_\alpha=\inf\{\ell:\ P(L\gt\ell)\le1-\alpha\},\qquad\mathrm{ES}_\alpha=\frac1{1-\alpha}\int_\alpha^1\mathrm{VaR}_u\,du .$$
+
+    VaR is the threshold; ES is the average loss **beyond** the threshold.
+
+    Coherence: monotonicity, translation invariance, positive homogeneity, **subadditivity**. In the example each bond has VaR 0, but the sum has VaR 100: VaR is not subadditive. ES is: 80 per bond, $103.2\le160$ for the sum.
+
+    Beyond a high threshold $u$ the excesses follow approximately a **generalized Pareto** (Pickands, Balkema and de Haan theorem).
+  solutions:
+    - label: The counterexample
+      steps: |
+        One bond: $P(L\gt0)=0.04\le0.05$, so VaR $=0$. The worst 5 percent contains 4 points at 100 and 1 at zero: ES $=80$.
+
+        Sum: $P(L\gt0)=1-0.96^2=0.0784$, so VaR $=100$. The tail contains $0.0016$ at 200 and the rest at 100: ES $=(0.0016\cdot200+0.0484\cdot100)/0.05=103.2$.
+    - label: Why ES is subadditive
+      steps: |
+        Rockafellar and Uryasev formula:
+        $$\mathrm{ES}_\alpha(L)=\min_c\Big\{c+\frac{E[(L-c)^+]}{1-\alpha}\Big\}.$$
+
+        The function in braces is convex in $(c,L)$, so the minimum over $c$ is convex in $L$. Convex and homogeneous of degree 1 implies subadditive. The minimum is attained at $c=\mathrm{VaR}_\alpha$.
+      uses:
+        - field: Convex analysis
+          result: Partial minimization of a convex function is convex
+    - label: Generalized Pareto
+      steps: |
+        With $\zeta=P(L\gt u)$ and, for $y\gt0$, $P(L-u\gt y\mid L\gt u)=(1+\xi y/\beta)^{-1/\xi}$:
+        $$\mathrm{VaR}_\alpha=u+\frac\beta\xi\Big[\Big(\frac{1-\alpha}{\zeta}\Big)^{-\xi}-1\Big],\qquad\mathrm{ES}_\alpha=\frac{\mathrm{VaR}_\alpha+\beta-\xi u}{1-\xi}\quad(\xi\lt1).$$
+
+        $\xi\gt0$ is a power-law tail with exponent $1/\xi$.
+  applications: |
+    Market-risk banking regulation (Basel, FRTB) moved from VaR at 99% to ES at 97.5%. ES is harder to backtest: on its own it is not "elicitable". Both say little about what is not in the sample: they must be complemented by stress scenarios. The choice of $u$ in the Pareto fit is a trade-off between bias and variance.
+  source: McNeil, Frey and Embrechts, Quantitative Risk Management
+  connections:
+    - field: Probability and stochastic processes
+      note: |
+        Like the central limit theorem for sums, extreme value theory gives the few possible limit laws for maxima and excesses.
+
+- id: fi-ex-var
+  field: Quantitative finance and econophysics
+  kind: esercizio
+  title: VaR and ES of a portfolio, Gaussian versus Student
+  prereq: [fi-var]
+  prompt: |
+    Portfolio of 10 million euros: 0.6 in A and 0.4 in B, annual volatilities $0.2$ and $0.3$, correlation $0.3$. Horizon one day (252 in a year), negligible mean.
+
+    1. Compute VaR and ES at 95 and 99 percent with Gaussian returns.
+    2. Redo it with a multivariate Student with $\nu=4$ degrees of freedom and **the same covariance**.
+    3. Compare the 99 percent VaR of the portfolio with the sum of the VaRs of the two positions.
+  answer: |
+    Annual deviation $0.1935$, daily $\sigma_d\approx0.01219$. In thousands of euros:
+
+    Gaussian: at 95 VaR 200 and ES 251; at 99 VaR 284 and ES 325.
+
+    Student: at 95 VaR 184 and ES 276; at 99 VaR 323 and ES 450.
+
+    At 95 the Student VaR is **lower**: at equal variance it is more concentrated in the center and fatter far away.
+
+    Separate positions (Gaussian): $176+176=352$, against 284 for the portfolio: diversification is worth about 68.
+  figure_answer: Densities on a logarithmic scale, at equal variance, for the Gaussian and the Student with 4 degrees of freedom. The vertical lines are the two VaRs at 99 percent.
+  solutions:
+    - label: Gaussian
+      steps: |
+        $$\sigma_p^2=(0.6\cdot0.2)^2+(0.4\cdot0.3)^2+2\cdot0.6\cdot0.4\cdot0.3\cdot0.2\cdot0.3=0.03744.$$
+
+        $\mathrm{VaR}=z_\alpha\sigma_dV$ with $z=1.645,\ 2.326$; $\mathrm{ES}=\sigma_dV\,\varphi(z_\alpha)/(1-\alpha)$, that is factors $2.063,\ 2.665$.
+    - label: Student
+      steps: |
+        The portfolio of a multivariate $t$ is again $t_4$. The variance of $t_\nu$ is $\nu/(\nu-2)=2$, so one rescales by $\sqrt{(\nu-2)/\nu}=1/\sqrt2$.
+
+        VaR factors: $1.507$ and $2.649$. ES factors: $2.265$ and $3.692$, from
+        $$\mathrm{ES}[t_\nu]=\frac{f_\nu(t_\alpha)}{1-\alpha}\,\frac{\nu+t_\alpha^2}{\nu-1}.$$
+
+        At 99.9 percent the VaRs are 377 against 618.
+    - label: Check and reading
+      steps: |
+        A down day of 5 standard deviations happens about once in 14000 years if Gaussian, about every 4 years with the $t_4$.
+
+        With the $\sqrt{10}$ rule the 10-day Gaussian VaR is about 897: it holds for independent returns of equal variance, not in the presence of volatility clustering.
+  applications: |
+    Always report which distribution, window and horizon. Two plausible choices give ES numbers that differ by almost 40%: this is model risk. The decomposition $V\,z_\alpha\,w_i(\Sigma w)_i/\sigma_p$ (here 142 and 142) says how much each position contributes to the total.
+
+- id: fi-microstruttura
+  field: Quantitative finance and econophysics
+  kind: proposizione
+  title: Order book, Kyle model and square-root law
+  prereq: [pr-gaussiana]
+  prompt: |
+    1. What are the **order book** and the spread, and where does the spread come from?
+    2. **Kyle**: the value is $v\sim\mathcal N(p_0,\Sigma_0)$ (with $\Sigma_0$ a variance). An insider who knows $v$ buys $x$; others order at random $u\sim\mathcal N(0,\sigma_u^2)$. The market maker sees only $y=x+u$ and sets $p=E[v\mid y]$. Find the linear equilibrium.
+    3. What do the data show on the impact of a large order of size $Q$?
+  answer: |
+    The book contains the **limit** orders waiting at each price; the difference between best ask and best bid is the **spread**. It compensates costs, inventory risk and above all **adverse selection**: whoever hits you may know more.
+
+    Kyle:
+    $$x=\frac{\sigma_u}{\sqrt{\Sigma_0}}(v-p_0),\qquad p=p_0+\lambda y,\qquad\lambda=\frac{\sqrt{\Sigma_0}}{2\sigma_u}.$$
+
+    Half of the information enters the price, and the insider earns on average $\tfrac12\sigma_u\sqrt{\Sigma_0}$.
+
+    In the data the average impact of an order executed in pieces is concave, about
+    $$I(Q)\approx Y\,\sigma_D\sqrt{Q/V_D},$$
+    with $\sigma_D$ and $V_D$ the daily volatility and volume and $Y$ of order 1.
+  solutions:
+    - label: Kyle's fixed point
+      steps: |
+        The market maker: if $x=\beta(v-p_0)$, Gaussian projection gives
+        $$\lambda=\frac{\mathrm{Cov}(v,y)}{\mathrm{Var}\,y}=\frac{\beta\Sigma_0}{\beta^2\Sigma_0+\sigma_u^2}.$$
+
+        The insider maximizes $E[(v-p)\,x\mid v]=(v-p_0-\lambda x)\,x$, so $x=(v-p_0)/2\lambda$, that is $\beta=1/2\lambda$.
+
+        Together: $\beta^2\Sigma_0=\sigma_u^2$. Residual variance $\mathrm{Var}(v\mid y)=\Sigma_0/2$.
+      uses:
+        - field: Probability and stochastic processes
+          result: Gaussian conditioning as a projection (cards pr-condizionata, pr-gaussiana)
+    - label: What the square root says
+      steps: |
+        Kyle predicts **linear** impact, data on large orders a square root: a fraction of $V_D$ equal to $0.01$ moves the price by about $0.1\,\sigma_D$, not by $0.01\,\sigma_D$.
+
+        Hence $dI/dQ$ diverges for small $Q$. It is an empirical regularity, seen in different markets and periods; the explanations (for instance the "latent" liquidity that vanishes near the price) are still debated.
+  applications: |
+    Estimating the cost of executing an order and splitting it over time; computing the **capacity** of a strategy, because the total cost grows like $Q^{3/2}$ and the expected gain like $Q$. The law is an average: a single order is dominated by noise. It does not hold for volumes close to or above the daily one.
+  source: Bouchaud, Bonart, Donier and Gould, Trades, Quotes and Prices
+  connections:
+    - field: Statistical mechanics
+      note: |
+        $\lambda$ is a susceptibility, the response of the price to a flow; the square root resembles a non-analytic response near a critical point.
