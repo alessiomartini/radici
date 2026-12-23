@@ -394,7 +394,7 @@
       steps: |
         $G(t)=\int\frac{d\omega}{2\pi}\frac{e^{-i\omega t}}{\omega_0^2-\omega^2-i\gamma\omega}$. I poli risolvono $\omega^2+i\gamma\omega-\omega_0^2=0$: $\omega_\pm=-\frac{i\gamma}2\pm\Omega$.
         Il denominatore è $-(\omega-\omega_+)(\omega-\omega_-)$. Per $t>0$ si chiude sotto (fattore $-2\pi i$):
-        $$G=-2\pi i\cdot\frac1{2\pi}\cdot(-1)\Big[\frac{e^{-i\omega_+t}}{\omega_+-\omega_-}+\frac{e^{-i\omega_-t}}{\omega_--\omega_+}\Big]=\frac{i\,e^{-\gamma t/2}}{2\Omega}\big(e^{-i\Omega t}-e^{i\Omega t}\big)=e^{-\gamma t/2}\frac{\sin\Omega t}\Omega.$$
+        $$\begin{aligned}G&=-2\pi i\cdot\frac1{2\pi}\cdot(-1)\Big[\frac{e^{-i\omega_+t}}{\omega_+-\omega_-}+\frac{e^{-i\omega_-t}}{\omega_--\omega_+}\Big]\\&=\frac{i\,e^{-\gamma t/2}}{2\Omega}\big(e^{-i\Omega t}-e^{i\Omega t}\big)=e^{-\gamma t/2}\frac{\sin\Omega t}\Omega.\end{aligned}$$
         **Controllo**: $G(0^+)=0$ e $\dot G(0^+)=1$, come dopo un colpo di impulso unitario.
   applications: |
     Con $G$ si ottiene la risposta a qualunque forza, $x(t)=\int G(t-t')F(t')dt'$: circuiti RLC, sismografi, sospensioni, risposta lineare di un materiale.

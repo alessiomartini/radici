@@ -523,7 +523,7 @@
   prereq: [dg-d2]
   prompt: |
     With $c=1$, consider the 2-form
-    $$F=E_x\,dx\wedge dt+E_y\,dy\wedge dt+E_z\,dz\wedge dt+B_x\,dy\wedge dz+B_y\,dz\wedge dx+B_z\,dx\wedge dy$$
+    $$\begin{aligned}F={}&E_x\,dx\wedge dt+E_y\,dy\wedge dt+E_z\,dz\wedge dt\\&+B_x\,dy\wedge dz+B_y\,dz\wedge dx+B_z\,dx\wedge dy\end{aligned}$$
 
     1. Show that $dF=0$ is equivalent to two of Maxwell's equations.
     2. Which ones are left, and what extra structure do they require?

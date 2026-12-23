@@ -1,0 +1,849 @@
+# Groups, Lie algebras, representations. Base: Schuller, Geometric Anatomy (ch. 13-18, 27); Hall; Fulton-Harris; Georgi.
+# Conventions. Mathematics: real Lie algebra, no i, X in g and e^{X} in G. Physics: hermitian generators J = i X, U = e^{-i theta n.J}.
+
+- id: gr-azione
+  field: Groups, Lie algebras, representations
+  kind: definizione
+  title: Groups, actions, orbits and stabilizers
+  prereq: []
+  prompt: |
+    What is an **action** of a group $G$ on a set $X$? Define the orbit and the stabilizer of a point, then prove that for a finite group
+
+    $$|G|=|G\cdot x|\;|G_x|.$$
+
+    Use it to count the rotations that map a cube to itself.
+  answer: |
+    A **group** is a set with an associative product, a neutral element $e$ and an inverse for every element. A left **action** is a map $G\times X\to X$ with $e\cdot x=x$ and $g\cdot(h\cdot x)=(gh)\cdot x$.
+
+    **Orbit** $G\cdot x=\{g\cdot x\}$: where $x$ can go. **Stabilizer** $G_x=\{g:g\cdot x=x\}$: what leaves it fixed; it is a subgroup.
+
+    The cube has $24$ rotations: a face can go to $6$ places, and the rotations that keep it fixed are $4$.
+  solutions:
+    - label: Counting cosets
+      steps: |
+        The map $g\mapsto g\cdot x$ goes from $G$ onto the orbit. Two elements have the same image if and only if $g^{-1}h\in G_x$, that is, if $h$ lies in the **coset** $gG_x$.
+
+        So the points of the orbit correspond to the cosets $gG_x$. All cosets have $|G_x|$ elements and partition $G$, hence the formula.
+
+        **Check** with the vertices: $8$ places and $3$ rotations about the diagonal, again $24$.
+  structures: |
+    Only the group and the set are needed. Orbits partition $X$. An action is **transitive** if there is a single orbit, **free** if all stabilizers are trivial, **faithful** if only $e$ acts as the identity.
+
+    Without finiteness one still has the correspondence between orbit and cosets, $G\cdot x\cong G/G_x$, which for Lie groups (smooth transitive action) becomes a diffeomorphism.
+  applications: |
+    **Recognizing spaces**: $SO(3)$ acts transitively on the sphere and the stabilizer of the pole is $SO(2)$, so $S^2\cong SO(3)/SO(2)$. **Counting distinct configurations**: symmetry factors of Feynman diagrams, the $1/N!$ of identical particles, isomers in chemistry.
+  source: Artin, Algebra; Schuller, Geometric Anatomy, ch. 19
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The Gibbs factor $1/N!$ comes from dividing phase space by the orbits of the permutation group.
+    - field: Gauge theories
+      note: |
+        Physical configurations are the orbits of the gauge group; fixing the gauge means choosing one representative per orbit.
+
+- id: gr-quoziente
+  field: Groups, Lie algebras, representations
+  kind: proposizione
+  title: Normal subgroups and quotient groups
+  prereq: [gr-azione]
+  prompt: |
+    Given a subgroup $H\subset G$, one would like to define on the cosets $gH$ the product
+
+    $$(g_1H)(g_2H)=g_1g_2H.$$
+
+    1. When is it well defined?
+    2. How are these subgroups related to the kernels of homomorphisms?
+    3. Give an example of a subgroup for which it fails.
+  answer: |
+    It is well defined if and only if $H$ is **normal**: $gHg^{-1}=H$ for every $g$. Then $G/H$ is a group.
+
+    Normal subgroups are exactly the kernels: $\ker\phi$ is normal, and a normal $H$ is the kernel of $g\mapsto gH$. The **first isomorphism theorem** holds
+
+    $$G/\ker\phi\cong\mathrm{Im}\,\phi.$$
+
+    In $S_3$ the subgroup $\{e,(12)\}$ is not normal: conjugating it with $(13)$ gives $\{e,(23)\}$.
+  solutions:
+    - label: Independence of the representative
+      steps: |
+        Change representatives: $g_1\to g_1h_1$, $g_2\to g_2h_2$. The new product is $g_1h_1g_2h_2=g_1g_2\,(g_2^{-1}h_1g_2)\,h_2$.
+
+        It lies in the coset $g_1g_2H$ for every choice if and only if $g_2^{-1}h_1g_2\in H$ for every $g_2$ and $h_1$, that is, if $H$ is normal.
+
+        For the isomorphism theorem, the map $g\ker\phi\mapsto\phi(g)$ is well defined, injective and surjective onto the image.
+  structures: |
+    Without normality $G/H$ is still a set on which $G$ acts (a homogeneous space, like the sphere), but not a group. If $G$ is a Lie group and $H$ is **closed**, $G/H$ is a manifold; if it is also normal it is a Lie group.
+
+    A group with no normal subgroups other than $\{e\}$ and itself is **simple**. For Lie groups "simple" refers to the algebra, and allows discrete normal subgroups such as $\{\pm1\}$ in $SU(2)$.
+  applications: |
+    **Identifying a group**: find a surjective homomorphism and its kernel. In this way $SU(2)/\{\pm1\}\cong SO(3)$ and $U(n)/SU(n)\cong U(1)$. In physics a subgroup acting trivially on the states is quotiented away.
+  source: Artin, Algebra; Hall, Lie Groups, Lie Algebras, and Representations, ch. 1
+  connections:
+    - field: Algebraic topology
+      note: |
+        If $\tilde G$ is the universal cover of a connected $G$, then $G\cong\tilde G/\Gamma$ with $\Gamma$ discrete and central, isomorphic to $\pi_1(G)$.
+    - field: Condensed matter
+      note: |
+        If the symmetry $G$ breaks to $H$, the vacua form $G/H$, which is the space of the Goldstone bosons; $H$ is usually not normal.
+
+- id: gr-rappresentazione
+  field: Groups, Lie algebras, representations
+  kind: teorema
+  title: Irreducible representations and Schur's lemma
+  prereq: [gr-azione]
+  prompt: |
+    What is a representation, and when is it irreducible? State and prove **Schur's lemma** for an operator satisfying
+
+    $$T\,\rho_1(g)=\rho_2(g)\,T\qquad\text{for every }g.$$
+
+    Which hypotheses are needed? What follows for an abelian group?
+  answer: |
+    A **representation** is a homomorphism $\rho:G\to GL(V)$, that is, a linear action. It is **irreducible** if the only invariant subspaces are $0$ and $V\neq0$.
+
+    **Schur**: if $\rho_1,\rho_2$ are irreducible, $T$ is either zero or an isomorphism. If moreover $\rho_1=\rho_2$, the space is **complex** and finite-dimensional, then $T=\lambda\,\mathbb 1$.
+
+    Hence the finite-dimensional complex irreducibles of an abelian group have dimension $1$.
+  solutions:
+    - label: Kernel, image, eigenvalue
+      steps: |
+        $\ker T$ is invariant: if $Tv=0$ then $T\rho_1(g)v=\rho_2(g)Tv=0$. $\mathrm{Im}\,T$ is invariant too. By irreducibility, $T\neq0$ has zero kernel and the whole space as image.
+
+        Over $\mathbb C$, in finite dimension, $T$ has an eigenvalue $\lambda$. $T-\lambda\mathbb 1$ also commutes with the group and is not invertible, hence it is zero.
+
+        For abelian $G$ every $\rho(h)$ commutes with all the $\rho(g)$: it is a multiple of the identity, so every line is invariant.
+
+        **Counterexample over** $\mathbb R$: the rotations of the plane are irreducible but commute with the rotation by $90^\circ$, which is not a multiple of the identity.
+    - label: Why representations split
+      steps: |
+        For finite $G$ one averages any inner product:
+
+        $$\langle u,v\rangle_G=\frac1{|G|}\sum_{g\in G}\langle\rho(g)u,\rho(g)v\rangle.$$
+
+        With respect to it $\rho$ is unitary, so the orthogonal complement of an invariant subspace is invariant, and $V$ decomposes into a sum of irreducibles.
+
+        For compact $G$ one replaces the sum with the Haar integral. Without compactness it can fail: $t\mapsto\begin{pmatrix}1&t\\0&1\end{pmatrix}$ has an invariant line with no invariant complement.
+      uses:
+        - field: Analysis
+          result: |
+            Existence of the Haar measure, invariant under translations, on compact groups.
+  structures: |
+    Vector space and homomorphism. The first part of Schur holds over every field and in every dimension. The second uses the existence of an eigenvalue: algebraically closed field and finite dimension.
+  applications: |
+    **Block diagonalizing without computing**: if $H$ commutes with a symmetry, $H$ is a multiple of the identity inside each copy of an irreducible (when it appears only once) and does not mix different irreducibles. The recipe: decompose the space into irreducibles, then diagonalize only within equal copies. The degeneracy of the levels is the dimension of the irreducible.
+  source: Schuller, Geometric Anatomy, ch. 17; Fulton, Harris, Representation Theory, lecture 1
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The degeneracy $2l+1$ in a central potential is the dimension of the irreducible of $SO(3)$.
+    - field: Analysis
+      note: |
+        The Fourier series is the decomposition of $L^2(S^1)$ into the irreducibles $e^{in\theta}$ of $U(1)$.
+
+- id: gr-caratteri
+  field: Groups, Lie algebras, representations
+  kind: formula
+  title: Characters and orthogonality for finite groups
+  prereq: [gr-rappresentazione]
+  prompt: |
+    The **character** of a complex representation of a finite group is $\chi(g)=\mathrm{tr}\,\rho(g)$.
+
+    1. Write the orthogonality relations between irreducible characters.
+    2. How does one find how many times an irreducible appears in a given representation?
+    3. How many irreducibles are there, and what constraint do their dimensions satisfy?
+  answer: |
+    The character is constant on conjugacy classes, and for the irreducibles $i,j$
+
+    $$\frac1{|G|}\sum_{g\in G}\overline{\chi_i(g)}\,\chi_j(g)=\delta_{ij}.$$
+
+    The **multiplicity** of the irreducible $i$ in $\rho$ is therefore
+
+    $$n_i=\frac1{|G|}\sum_{g\in G}\overline{\chi_i(g)}\,\chi_\rho(g).$$
+
+    There are as many irreducibles as conjugacy classes (their characters are a basis of the functions constant on classes, not proved here), and the dimensions satisfy $\sum_id_i^2=|G|$.
+  solutions:
+    - label: Averaging plus Schur
+      steps: |
+        For any matrix $M$, the average $T=\frac1{|G|}\sum_g\rho_j(g)\,M\,\rho_i(g)^{-1}$ intertwines $\rho_i$ and $\rho_j$. By Schur it is zero if $i\neq j$, and $\frac{\mathrm{tr}M}{d_i}\mathbb 1$ if $i=j$.
+
+        Choosing for $M$ the matrices with a single $1$ gives the orthogonality of matrix elements, and summing over the diagonals that of characters.
+
+        The character of the regular representation (the group permuting itself) equals $|G|$ at $e$ and $0$ elsewhere. So $n_i=d_i$, and evaluating it at $e$ gives $\sum_id_i^2=|G|$.
+      uses:
+        - field: Linear algebra
+          result: |
+            The trace is invariant under conjugation, and that of a direct sum is the sum of the traces.
+  structures: |
+    Finite group and the field $\mathbb C$. With the Haar average the same formulas hold for compact groups (Peter-Weyl theorem), with infinitely many irreducibles. For non-compact groups they are not enough.
+  applications: |
+    **Decomposition recipe**: compute the trace of your representation on one element per class, then take the inner product with the rows of the character table. Used for molecular vibrations, orbitals in a crystal field, selection rules in spectroscopy.
+  source: Fulton, Harris, Representation Theory, lecture 2
+  connections:
+    - field: Analysis
+      note: |
+        For $U(1)$ the characters are $e^{in\theta}$ and orthogonality is that of Fourier series.
+    - field: Statistical mechanics
+      note: |
+        The character of $e^{-\beta H}$ is the partition function; inserting $\rho(g)$ in the trace counts the states by symmetry sector.
+
+- id: gr-ex-s3
+  field: Groups, Lie algebras, representations
+  kind: esercizio
+  title: Characters of $S_3$ and vibrations of a triangular molecule
+  prereq: [gr-caratteri, cm-piccole-osc]
+  prompt: |
+    Three equal masses $m$ at the vertices of an equilateral triangle are joined by springs of constant $k$ along the sides and move in the plane.
+
+    1. Build the character table of $S_3$.
+    2. Decompose the representation on the displacements, of dimension $6$.
+    3. Remove the rigid motions and find frequencies and degeneracies of the modes.
+  answer: |
+    Classes: identity, two rotations by $120^\circ$, three reflections. Irreducibles, with the values on the three classes: trivial $(1,1,1)$, sign $(1,1,-1)$, planar $(2,-1,0)$.
+
+    The displacements have character $(6,0,0)$, so they contain one trivial, one sign and two planar. The translations are one planar, the rigid rotation is the sign.
+
+    What remains is a **breathing** mode (trivial) with $\omega^2=3k/m$ and a **degenerate pair** (planar) with $\omega^2=3k/2m$.
+  solutions:
+    - label: Characters
+      steps: |
+        The dimensions satisfy $1+1+4=6=|S_3|$, so the three irreducibles are all of them.
+
+        The character on the displacements is (number of fixed masses) times (trace of the operation on the plane): $3\cdot2$ for the identity, zero for the rotations (no mass fixed), $1\cdot0$ for the reflections.
+
+        With the multiplicity formula: trivial $\frac{6}{6}=1$, sign $\frac66=1$, planar $\frac{2\cdot6}{6}=2$.
+
+        **Breathing**: each mass moves radially by $r$. Each side stretches by $\sqrt3\,r$, so $V=\frac32k\cdot3r^2$ and $T=\frac32m\dot r^2$, hence $\omega^2=3k/m$.
+
+        **Pair**: the trace of $V/m$ is the sum of the $\omega^2$. Each spring contributes $2k/m$, in total $6k/m$. Removing $3k/m$ leaves two equal eigenvalues, $3k/2m$ each.
+
+        **Check**: three zero eigenvalues (two translations and one rotation) and three positive ones.
+  figure_answer: |
+    The three modes: breathing and two independent combinations of the degenerate pair.
+  applications: |
+    Same scheme for $\mathrm{NH_3}$ or for benzene: one knows how many distinct frequencies to expect and which are visible. A mode absorbs in the infrared if its irreducible appears in the dipole (the coordinates), it is Raman active if it appears in the quadratic forms.
+  source: Georgi, Lie Algebras in Particle Physics, ch. 1
+  connections:
+    - field: Classical mechanics
+      note: |
+        It is the eigenvalue problem of small oscillations (card cm-ex-modi), with symmetry doing almost all the work.
+
+- id: gr-algebra
+  field: Groups, Lie algebras, representations
+  kind: teorema
+  title: Lie groups and Lie algebras
+  prereq: [gr-azione, dg-commutatore]
+  prompt: |
+    Let $G$ be a Lie group and $L_g(h)=gh$ the left translation. Prove that the **left-invariant** vector fields
+
+    $$(L_g)_*X=X$$
+
+    form a Lie algebra isomorphic, as a vector space, to $T_eG$. What does the commutator become for a matrix group?
+  answer: |
+    A **Lie group** is a group that is also a smooth manifold, with smooth product and inverse. An invariant field is fixed by its value at $e$:
+
+    $$X_g=(L_g)_*X_e.$$
+
+    The commutator of two invariant fields is invariant. So $\mathfrak g=T_eG$ is a **Lie algebra** of dimension $\dim G$: a bilinear, antisymmetric bracket satisfying Jacobi.
+
+    For matrices the field is $X_g=gA$ and the bracket is $[A,B]=AB-BA$.
+  solutions:
+    - label: Geometric way
+      steps: |
+        **Injectivity**: invariance gives $X_g=(L_g)_*X_e$, so $X_e=0$ implies $X=0$.
+
+        **Surjectivity**: given $A\in T_eG$, the field $X_g=(L_g)_*A$ is smooth and, since $L_g\circ L_h=L_{gh}$, invariant.
+
+        **Closure**: invariance means $X(f\circ L_g)=(Xf)\circ L_g$. Applying it twice, $X(Y(f\circ L_g))=(X(Yf))\circ L_g$, and subtracting the swapped term gives the same property for $[X,Y]$.
+      uses:
+        - field: Differential geometry
+          result: |
+            The commutator of vector fields is a vector field and satisfies Jacobi (card dg-commutatore).
+    - label: Computation for matrices
+      steps: |
+        The field $X_A$ differentiates $f(g)$ along $g(1+sA)$, that is, $X_Af=\sum(gA)_{ij}\,\partial f/\partial g_{ij}$.
+
+        On a coordinate, $f=g_{kl}$, one has $X_AX_Bg_{kl}=X_A(gB)_{kl}=(gAB)_{kl}$. So $[X_A,X_B]=X_{AB-BA}$.
+
+        The algebra is found by differentiating the constraint at the identity: $g^Tg=1$ gives $A^T=-A$; $g^\dagger g=1$ gives $A^\dagger=-A$; $\det g=1$ gives $\mathrm{tr}A=0$.
+  structures: |
+    Smooth structure and multiplication are needed; no metric. $T_eG$ alone is a vector space: the bracket comes from the invariant fields, that is, from the multiplication.
+
+    **Signs**: the fields generating a left action of $G$ (for instance the rotations on the sphere) have a commutator with the opposite sign, because on the group they are right-invariant. This is why $-K_z$ appears in card dg-commutatore.
+  applications: |
+    A nonlinear problem on the group becomes linear on the algebra. In robotics and computer vision rotations are optimized by writing $R\,e^{A}$ with $A$ antisymmetric: three free numbers, no constraint to impose.
+  source: Schuller, Geometric Anatomy, ch. 13; Hall, Lie Groups, Lie Algebras, and Representations, ch. 3
+  connections:
+    - field: Classical mechanics
+      note: |
+        The charges of a symmetry realize $\mathfrak g$ with Poisson brackets (card cm-poisson-lie).
+    - field: Quantum mechanics
+      note: |
+        In physics one writes $A=-iT$ with $T$ hermitian, and $[T_a,T_b]=if_{ab}{}^cT_c$.
+    - field: Complex analysis
+      note: |
+        The Witt algebra is an infinite-dimensional Lie algebra of vector fields (card ca-witt).
+
+- id: gr-esponenziale
+  field: Groups, Lie algebras, representations
+  kind: proposizione
+  title: The exponential map and when it is not surjective
+  prereq: [gr-algebra]
+  prompt: |
+    Define $\exp:\mathfrak g\to G$. Is it always surjective? Decide whether the following matrix, which lies in $SL(2,\mathbb R)$, is the exponential of a real traceless matrix:
+
+    $$M=\begin{pmatrix}-2&0\\0&-1/2\end{pmatrix}.$$
+  answer: |
+    $\exp A=\gamma(1)$, where $\gamma$ is the integral curve from $e$ of the invariant field of $A$; for matrices $e^A=\sum A^n/n!$. It is a local diffeomorphism near $0$.
+
+    If $G$ is **compact and connected** it is surjective. In general it is not: in $SL(2,\mathbb R)$ one always has $\mathrm{tr}\,e^A\geq-2$, while $\mathrm{tr}\,M=-5/2$. So $M$ is not an exponential.
+  solutions:
+    - label: Cayley-Hamilton
+      steps: |
+        For $A$ real, $2\times2$ and traceless, $A^2=-(\det A)\,\mathbb 1$. There are three cases:
+
+        1. $\det A=-\lambda^2<0$: $e^A=\cosh\lambda+\frac{\sinh\lambda}{\lambda}A$, trace $2\cosh\lambda\geq2$.
+        2. $\det A=\theta^2>0$: $e^A=\cos\theta+\frac{\sin\theta}{\theta}A$, trace $2\cos\theta\geq-2$.
+        3. $\det A=0$: $e^A=1+A$, trace $2$.
+
+        $M$ can still be reached in two steps: it is the product of $-\mathbb 1$ and $\mathrm{diag}(2,1/2)$, both exponentials.
+    - label: And over the complex numbers
+      steps: |
+        In $SL(2,\mathbb C)$ the matrix $M$ is an exponential, of $\mathrm{diag}(\ln2+i\pi,\,-\ln2-i\pi)$. But $\exp$ is not surjective there either.
+
+        Take $N=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}$. If $e^A=N$ with $\mathrm{tr}A=0$, the eigenvalues of $A$ are $\pm\mu$ with $e^{\mu}=-1$, hence distinct. Then $A$ is diagonalizable and so would be $e^A$, but $N$ is not.
+  structures: |
+    Compactness and connectedness are both needed: the image of $\exp$ lies in the connected component of $e$. The product of exponentials follows the Baker-Campbell-Hausdorff formula, near $0$:
+
+    $$e^Ae^B=\exp\!\Big(A+B+\tfrac12[A,B]+\tfrac1{12}\big([A,[A,B]]-[B,[A,B]]\big)+\dots\Big).$$
+
+    $\exp$ is not injective in general: in $U(1)$ one has $e^{2\pi i}=1$.
+  applications: |
+    Solving $\dot x=Ax$ with constant $A$: $x(t)=e^{tA}x_0$ (`scipy.linalg.expm`). When $A$ depends on time and does not commute at different times one needs the ordered exponential: in practice one multiplies many steps $e^{A(t)\,dt}$, which stay in the group, unlike an Euler step.
+  source: Schuller, Geometric Anatomy, ch. 18; Hall, Lie Groups, Lie Algebras, and Representations, ch. 2, 3 and 5
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The Trotter formula and symplectic integrators split $e^{A+B}$ into products, with errors given by commutators.
+
+- id: gr-su2-so3
+  field: Groups, Lie algebras, representations
+  kind: derivazione
+  title: $SU(2)$ covers $SO(3)$ twice
+  prereq: [gr-rappresentazione, gr-esponenziale, gr-quoziente]
+  prompt: |
+    Build explicitly a homomorphism from $SU(2)$ to $SO(3)$ by letting $U$ act on the traceless hermitian matrices $\mathbf x\cdot\boldsymbol\sigma$:
+
+    $$\mathbf x\cdot\boldsymbol\sigma\mapsto U\,(\mathbf x\cdot\boldsymbol\sigma)\,U^\dagger.$$
+
+    Find the kernel and the rotation associated with $U=e^{-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2}$. What shape does $SO(3)$ have as a space?
+  answer: |
+    $$R(U)_{ab}=\tfrac12\mathrm{tr}\big(\sigma_a\,U\sigma_bU^\dagger\big).$$
+
+    It is a surjective homomorphism onto $SO(3)$ with kernel $\{\pm1\}$, so $SO(3)\cong SU(2)/\{\pm1\}$. To $U$ corresponds the rotation by angle $\theta$ about $\mathbf n$: $4\pi$ to return to $U=1$, $2\pi$ to return to $R=1$.
+
+    $SU(2)\cong S^3$, and $SO(3)$ is $S^3$ with antipodal points identified: a ball of radius $\pi$ with antipodes on the boundary identified.
+  solutions:
+    - label: Determinant and algebra
+      steps: |
+        $X=\mathbf x\cdot\boldsymbol\sigma$ has $\det X=-|\mathbf x|^2$. Conjugation preserves hermiticity, trace and determinant, so it is an isometry of $\mathbb R^3$. $SU(2)$ is connected, so $\det R=1$.
+
+        **Kernel**: $U$ commutes with the three $\sigma_a$, so by Schur it is a multiple of $1$; with $\det U=1$ only $\pm1$ remain.
+
+        **Angle**: differentiating at $\theta=0$,
+
+        $$\frac d{d\theta}X=-\tfrac i2[\mathbf n\cdot\boldsymbol\sigma,\mathbf x\cdot\boldsymbol\sigma]=(\mathbf n\times\mathbf x)\cdot\boldsymbol\sigma,$$
+
+        which is the infinitesimal rotation about $\mathbf n$. Integrating, the rotation by angle $\theta$: this is why it is surjective.
+      uses:
+        - field: Representation theory
+          result: |
+            Schur's lemma for the representation of dimension 2.
+    - label: As a manifold
+      steps: |
+        $U=a_0-i\,\mathbf a\cdot\boldsymbol\sigma$ with $a_0^2+|\mathbf a|^2=1$: it is the sphere $S^3$, the unit quaternions, with $a_0=\cos\frac\theta2$ and $\mathbf a=\mathbf n\sin\frac\theta2$.
+
+        In $SO(3)$ one takes $\theta\in[0,\pi]$; at $\theta=\pi$ the rotations about $\mathbf n$ and about $-\mathbf n$ coincide. A diameter is therefore a non-contractible closed path, while traversed twice it is contractible: $\pi_1(SO(3))=\mathbb Z_2$.
+  figure_answer: |
+    $SO(3)$ as a ball of radius $\pi$: the point at distance $\theta$ along $\mathbf n$ is the rotation by angle $\theta$ about $\mathbf n$. Antipodal points of the boundary coincide.
+  structures: |
+    The two algebras are isomorphic, $\mathfrak{su}(2)\cong\mathfrak{so}(3)$, but the groups are not: the algebra only sees a neighborhood of the identity. $SU(2)$ is simply connected, so every representation of the algebra integrates to $SU(2)$, not always to $SO(3)$.
+  applications: |
+    **Quaternions** in graphics, robotics and satellite attitude: four numbers with a single constraint, cheap composition, no gimbal lock. Recipe: $q=(\cos\frac\theta2,\mathbf n\sin\frac\theta2)$, compose by multiplying and renormalize. Beware: $q$ and $-q$ are the same rotation.
+  source: Schuller, Geometric Anatomy, ch. 27; Hall, Lie Groups, Lie Algebras, and Representations, ch. 1
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Spin $1/2$ changes sign after a rotation by $2\pi$; this is observed in neutron interferometry.
+    - field: Algebraic topology
+      note: |
+        It is the belt trick: a rotation by $4\pi$ can be deformed into the identity, one by $2\pi$ cannot.
+
+- id: gr-killing
+  field: Groups, Lie algebras, representations
+  kind: definizione
+  title: Structure constants, adjoint representation, Killing form
+  prereq: [gr-algebra]
+  prompt: |
+    In a basis $T_a$ of $\mathfrak g$ one writes
+
+    $$[T_a,T_b]=f_{ab}{}^cT_c.$$
+
+    1. Define the adjoint representation and write its matrices.
+    2. Define the Killing form and its invariance property.
+    3. When is the algebra semisimple?
+  answer: |
+    **Adjoint**: the algebra acts on itself, $\mathrm{ad}_X(Y)=[X,Y]$, with matrices $(\mathrm{ad}_{T_a})^c{}_b=f_{ab}{}^c$. A **representation of a Lie algebra** is a linear map with $\rho([X,Y])=[\rho(X),\rho(Y)]$ (for instance the derivative at $e$ of a representation of the group); the adjoint is one thanks to Jacobi.
+
+    **Killing**: $\kappa(X,Y)=\mathrm{tr}(\mathrm{ad}_X\,\mathrm{ad}_Y)$, symmetric and invariant:
+
+    $$\kappa([X,Y],Z)=\kappa(X,[Y,Z]).$$
+
+    **Cartan's criterion**: $\mathfrak g$ is semisimple (a sum of simple algebras) if and only if $\kappa$ is non-degenerate.
+  solutions:
+    - label: Jacobi and cyclic trace
+      steps: |
+        Jacobi can be rewritten $\mathrm{ad}_{[X,Y]}=\mathrm{ad}_X\mathrm{ad}_Y-\mathrm{ad}_Y\mathrm{ad}_X$: the adjoint is a homomorphism.
+
+        So $\kappa([X,Y],Z)=\mathrm{tr}(XYZ-YXZ)$ and $\kappa(X,[Y,Z])=\mathrm{tr}(XYZ-XZY)$, writing $X$ for $\mathrm{ad}_X$. By cyclicity $\mathrm{tr}(YXZ)=\mathrm{tr}(XZY)$.
+
+        In components $\kappa_{ab}=f_{ac}{}^df_{bd}{}^c$. Lowering the index, $f_{abc}=f_{ab}{}^d\kappa_{dc}$ is totally antisymmetric.
+  structures: |
+    Finite-dimensional algebra. **Simple**: non-abelian and with no ideals besides $0$ and itself (an ideal is the counterpart of a normal subgroup). If there is an abelian ideal, $\kappa$ is degenerate: for an abelian algebra $\kappa=0$.
+
+    The group acts on the algebra by conjugation, $\mathrm{Ad}_g X=gXg^{-1}$, and its derivative at $e$ is $\mathrm{ad}$.
+  applications: |
+    In practice: write the matrices $\mathrm{ad}$ from the structure constants, compute $\kappa_{ab}$ and look at determinant and signs. In Yang-Mills theories the gauge bosons sit in the adjoint, and $\kappa$ defines the kinetic term.
+  source: Schuller, Geometric Anatomy, ch. 14 and 17; Fulton, Harris, Representation Theory, lecture 14
+  connections:
+    - field: Gauge theories
+      note: |
+        The term $-\frac14F^a_{\mu\nu}F^{a\,\mu\nu}$ has positive energy only if $-\kappa$ is positive definite, that is, for compact groups.
+    - field: Differential geometry
+      note: |
+        On a compact semisimple group the translated $-\kappa$ gives an invariant metric, whose geodesics through $e$ are the exponentials.
+
+- id: gr-ex-killing
+  field: Groups, Lie algebras, representations
+  kind: esercizio
+  title: Killing form of $\mathfrak{su}(2)$ and $\mathfrak{sl}(2,\mathbb R)$
+  prereq: [gr-killing]
+  prompt: |
+    Compute the Killing form in these two bases:
+
+    $$T_a=-\tfrac i2\sigma_a,\qquad H=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\;E=\begin{pmatrix}0&1\\0&0\end{pmatrix},\;F=\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
+
+    Are the two real algebras isomorphic? And their complexifications?
+  answer: |
+    For $\mathfrak{su}(2)$: $\kappa_{ab}=-2\,\delta_{ab}$, negative definite (**compact** group).
+
+    For $\mathfrak{sl}(2,\mathbb R)$: $\kappa(H,H)=8$, $\kappa(E,F)=4$, the rest zero. Signature: two plus signs and one minus (**non-compact**).
+
+    They are not isomorphic over $\mathbb R$, because an isomorphism preserves the signature of $\kappa$. Over $\mathbb C$ both become $\mathfrak{sl}(2,\mathbb C)$.
+  solutions:
+    - label: Adjoint matrices
+      steps: |
+        From $[T_a,T_b]=\epsilon_{abc}T_c$ one has $(\mathrm{ad}_{T_a})_{cb}=\epsilon_{abc}$, and $\mathrm{tr}(\mathrm{ad}_{T_a}\mathrm{ad}_{T_b})=-\epsilon_{acd}\epsilon_{bcd}=-2\delta_{ab}$.
+
+        For the other one: $[H,E]=2E$, $[H,F]=-2F$, $[E,F]=H$. So $\mathrm{ad}_H=\mathrm{diag}(0,2,-2)$ in the basis $(H,E,F)$ and $\kappa(H,H)=8$. For $\kappa(E,F)$: $\mathrm{ad}_E\mathrm{ad}_F$ sends $H\mapsto2H$, $E\mapsto2E$, $F\mapsto0$.
+
+        The negative direction is the rotation: $\kappa(E-F,E-F)=-8$, while $\kappa(E+F,E+F)=8$.
+
+        **Check**: in both cases $\kappa(X,Y)=4\,\mathrm{tr}(XY)$, with the $2\times2$ matrices.
+  applications: |
+    The sign of $\kappa$ immediately separates rotations (compact directions, periodic parameter) from boosts (non-compact, unbounded parameter). $\mathfrak{sl}(2,\mathbb R)$ is the Lorentz algebra in $2+1$ dimensions and the symmetry of the symplectic transformations of one degree of freedom (Gaussian optics, squeezing).
+  source: Schuller, Geometric Anatomy, ch. 16
+
+- id: gr-sl2
+  field: Groups, Lie algebras, representations
+  kind: derivazione
+  title: Representations of $\mathfrak{sl}(2,\mathbb C)$ and weights
+  prereq: [gr-rappresentazione, gr-killing]
+  prompt: |
+    Classify the finite-dimensional irreducible representations of $\mathfrak{sl}(2,\mathbb C)$:
+
+    $$[H,E]=2E,\qquad[H,F]=-2F,\qquad[E,F]=H.$$
+
+    Start from an eigenvector of $H$. Which eigenvalues (weights) appear? Connect the result with spin.
+  answer: |
+    There is one for every integer $n\geq0$, of dimension $n+1$, with **weights**
+
+    $$n,\;n-2,\;\dots,\;-n,$$
+
+    each once. $E$ raises the weight by $2$, $F$ lowers it by $2$.
+
+    In physics $J_z=H/2$, $J_+=E$, $J_-=F$ (after normalizing the basis) and $j=n/2$: half-integer spins come out of the algebra, with no extra assumption.
+  solutions:
+    - label: Highest weight
+      steps: |
+        Over $\mathbb C$ and in finite dimension $H$ has an eigenvector. Since $HEv=(\lambda+2)Ev$ and the eigenvalues are finitely many, there is $v_0\neq0$ with $Ev_0=0$ and $Hv_0=\lambda v_0$.
+
+        Set $v_k=F^kv_0$. Then $Hv_k=(\lambda-2k)v_k$, and by induction from $[E,F]=H$
+
+        $$Ev_k=k(\lambda-k+1)\,v_{k-1}.$$
+
+        The chain must end: let $v_{n+1}=0$ with $v_n\neq0$. Then $0=Ev_{n+1}=(n+1)(\lambda-n)v_n$, so $\lambda=n$.
+
+        The $v_0,\dots,v_n$ span an invariant subspace, which by irreducibility is everything.
+    - label: Homogeneous polynomials
+      steps: |
+        $SL(2,\mathbb C)$ acts on the homogeneous polynomials of degree $n$ in $(x,y)$. The algebra becomes $H=x\partial_x-y\partial_y$, $E=x\partial_y$, $F=y\partial_x$.
+
+        The monomials $x^{n-k}y^k$ have weight $n-2k$: the same representation, constructed instead of deduced.
+  figure_answer: |
+    The weights of the representation with $n=3$ (spin $3/2$), with the actions of $E$ and $F$ on the basis $v_k$.
+  structures: |
+    Complex finite-dimensional space. Dropping finiteness one finds Verma modules and, for the non-compact group, infinite-dimensional unitary representations. For unitary $\mathfrak{su}(2)$ $H$ is hermitian and $F=E^\dagger$; the norm of the $v_k$ fixes $J_\pm|j,m\rangle=\sqrt{(j\mp m)(j\pm m+1)}\,|j,m\pm1\rangle$.
+
+    By complete reducibility (Weyl's theorem) every finite-dimensional representation is a sum of these.
+  applications: |
+    **Decomposition recipe**: list the eigenvalues of $H$ with multiplicity, take the largest $n$, remove the ladder $n,n-2,\dots,-n$, repeat. The same algebra appears in the isotropic oscillator, in quasi-spin and in the Schwinger construction with two bosons.
+  source: Fulton, Harris, Representation Theory, lecture 11; Schuller, Geometric Anatomy, ch. 16-17
+  connections:
+    - field: Complex analysis
+      note: |
+        In the Witt algebra $\ell_{-1},\ell_0,\ell_1$ form this algebra, with $H=-2\ell_0$, $E=\ell_1$, $F=-\ell_{-1}$ (card ca-witt).
+    - field: Quantum mechanics
+      note: |
+        It is the same computation as the ladder operators of angular momentum.
+
+- id: gr-casimir
+  field: Groups, Lie algebras, representations
+  kind: proposizione
+  title: Casimir operator
+  prereq: [gr-sl2]
+  prompt: |
+    For semisimple $\mathfrak g$, with $\kappa^{ab}$ the inverse of the Killing form, consider
+
+    $$C=\kappa^{ab}\,\rho(T_a)\,\rho(T_b).$$
+
+    Show that it commutes with the representation. What is its value on spin $j$, and how is it related to $\mathbf J^2$?
+  answer: |
+    $[C,\rho(X)]=0$ for every $X$, so on a complex irreducible $C$ is a number, which labels it.
+
+    In the basis with $[T_a,T_b]=\epsilon_{abc}T_c$, with $J_a=i\rho(T_a)$ hermitian one has $\mathbf J^2=j(j+1)$. With the Killing normalization $\kappa^{ab}=-\frac12\delta^{ab}$, hence
+
+    $$C=\tfrac12\mathbf J^2=\tfrac12j(j+1).$$
+
+    On the adjoint ($j=1$) it equals $1$. The normalization is a choice: it is best to always state it.
+  solutions:
+    - label: Invariance
+      steps: |
+        Write $T^a=\kappa^{ab}T_b$, the dual basis. Then $[C,X]=\sum_a\big([T_a,X]\,T^a+T_a\,[T^a,X]\big)$.
+
+        The invariance of $\kappa$ says that the matrix of $\mathrm{ad}_X$ in the dual basis is minus the transpose of the one in the basis $T_a$. So the two terms cancel.
+
+        On an irreducible one applies Schur.
+      uses:
+        - field: Representation theory
+          result: |
+            Schur's lemma (card gr-rappresentazione).
+    - label: Schuller's version
+      steps: |
+        One uses the form $\kappa_\rho(X,Y)=\mathrm{tr}(\rho(X)\rho(Y))$ of the representation itself. The trace of $C_\rho$ is then $\dim\mathfrak g$, and on an irreducible with non-degenerate $\kappa_\rho$
+
+        $$C_\rho=\frac{\dim\mathfrak g}{\dim V}\,\mathbb 1.$$
+
+        For $\mathfrak{su}(2)$: $3/2$ on spin $1/2$ and $1$ on spin $1$. It is a different number, because $\kappa_\rho$ changes with $\rho$.
+  structures: |
+    Non-degenerate $\kappa$ is needed. $C$ lives in the enveloping algebra, not in $\mathfrak g$: it is a product of operators, not a commutator. There are as many independent Casimirs as the **rank** (dimension of the Cartan subalgebra).
+  applications: |
+    **Computing couplings without diagonalizing**:
+
+    $$\mathbf J_1\cdot\mathbf J_2=\tfrac12\big(\mathbf J^2-\mathbf J_1^2-\mathbf J_2^2\big).$$
+
+    It is the recipe for spin-orbit and hyperfine structure. In QCD the color factors are Casimirs of $SU(3)$. For the Poincaré group (not semisimple) the analogues are mass and spin.
+  source: Schuller, Geometric Anatomy, ch. 17; Fulton, Harris, Representation Theory, lecture 25
+  connections:
+    - field: Differential geometry
+      note: |
+        On the sphere $\mathbf J^2$ is minus the Laplacian, and the eigenspaces are the spherical harmonics.
+    - field: Quantum mechanics
+      note: |
+        In hydrogen the algebra $so(4)$ of $\mathbf L$ and Runge-Lenz has a Casimir tied to $H$, from which $E_n\propto-1/n^2$.
+
+- id: gr-tensore
+  field: Groups, Lie algebras, representations
+  kind: formula
+  title: Tensor products and decomposition
+  prereq: [gr-sl2, gr-caratteri]
+  prompt: |
+    How do a group and its Lie algebra act on $V\otimes W$? What happens to characters and weights? Write the decomposition for two spins $j_1$ and $j_2$.
+  answer: |
+    The group acts with $g\otimes g$; differentiating, the algebra acts with
+
+    $$\rho(X)=\rho_V(X)\otimes1+1\otimes\rho_W(X).$$
+
+    **Characters multiply**, **weights add**. For $SU(2)$, with $V_j$ the spin $j$:
+
+    $$V_{j_1}\otimes V_{j_2}=\bigoplus_{j=|j_1-j_2|}^{j_1+j_2}V_j,$$
+
+    every $j$ in steps of $1$ and only once.
+  solutions:
+    - label: Counting weights
+      steps: |
+        The weights $m=m_1+m_2$: the maximum is $j_1+j_2$, with multiplicity $1$. Each step down raises the multiplicity by $1$, down to $m=|j_1-j_2|$, then it stays constant.
+
+        Removing one ladder at a time gives one $V_j$ for every $j$ between $|j_1-j_2|$ and $j_1+j_2$.
+
+        **Check** on dimensions: $\sum_j(2j+1)=(2j_1+1)(2j_2+1)$.
+
+        The Clebsch-Gordan coefficients are the change of basis: start from $|j_1j_1\rangle|j_2j_2\rangle$, apply $J_-$ and orthogonalize.
+  structures: |
+    The tensor product of irreducibles is in general reducible. $V\otimes V$ always splits into a symmetric and an antisymmetric part: for two spins $1/2$, symmetric triplet and antisymmetric singlet.
+  applications: |
+    Addition of angular momenta, selection rules, quark multiplets: for $SU(3)$, $3\otimes\bar3=8\oplus1$ (mesons) and $3\otimes3\otimes3=10\oplus8\oplus8\oplus1$ (baryons). In machine learning, rotation-equivariant networks (for instance for molecules) combine features with Clebsch-Gordan coefficients.
+  source: Georgi, Lie Algebras in Particle Physics, ch. 3; Fulton, Harris, Representation Theory, lecture 11
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The space of two systems is the tensor product; the singlet of two spins $1/2$ is a rotation-invariant entangled state.
+
+- id: gr-ex-tre-spin
+  field: Groups, Lie algebras, representations
+  kind: esercizio
+  title: Three spins one half
+  prereq: [gr-tensore, gr-casimir, gr-ex-s3]
+  prompt: |
+    Decompose $\tfrac12\otimes\tfrac12\otimes\tfrac12$. Then find the levels, with their degeneracies, of
+
+    $$H=A\,(\mathbf S_1\cdot\mathbf S_2+\mathbf S_2\cdot\mathbf S_3+\mathbf S_3\cdot\mathbf S_1),\qquad\hbar=1.$$
+  answer: |
+    $$\tfrac12\otimes\tfrac12\otimes\tfrac12=\tfrac32\oplus\tfrac12\oplus\tfrac12,\qquad8=4+2+2.$$
+
+    Levels: $E=+\frac34A$ for $S=3/2$ (degeneracy $4$) and $E=-\frac34A$ for $S=1/2$ (degeneracy $4$, two doublets).
+  solutions:
+    - label: Two at a time, then the Casimir
+      steps: |
+        $\frac12\otimes\frac12=1\oplus0$. Then $1\otimes\frac12=\frac32\oplus\frac12$ and $0\otimes\frac12=\frac12$.
+
+        With $\mathbf S=\sum_i\mathbf S_i$ and $\mathbf S_i^2=\frac34$:
+
+        $$H=\tfrac A2\Big(S(S+1)-\tfrac94\Big).$$
+
+        **Check**: $\mathrm{tr}\,H=4\cdot\frac34A-4\cdot\frac34A=0$, as it must be because each $\mathbf S_i$ is traceless.
+    - label: The role of permutations
+      steps: |
+        The permutations of the three spins commute with rotations. The quartet is totally symmetric (trivial representation of $S_3$).
+
+        The two doublets together form the planar representation of $S_3$ (one copy for each value of $S_z$): it is their symmetry that makes the four states degenerate when the three couplings are equal. No totally antisymmetric state, because that would require three independent states per particle.
+      uses:
+        - field: Finite group theory
+          result: |
+            The character table of $S_3$ (card gr-ex-s3).
+  applications: |
+    It is the antiferromagnetic spin triangle ($A>0$), the minimal example of **frustration**: the ground state is fourfold degenerate. The pairing of tensor product and permutations (Schur-Weyl duality) is used to build baryon wave functions.
+  source: Georgi, Lie Algebras in Particle Physics, ch. 3
+
+- id: gr-ex-dipolo
+  field: Groups, Lie algebras, representations
+  kind: esercizio
+  title: Dipole selection rules
+  prereq: [gr-tensore]
+  prompt: |
+    For an electron in a central potential (without spin), when can the following matrix element be nonzero?
+
+    $$\langle n'l'm'|\,\mathbf r\,|n\,l\,m\rangle$$
+
+    Derive the rules on $l$ and $m$ using rotations and parity.
+  answer: |
+    One needs $\Delta l=\pm1$ and $\Delta m=0,\pm1$.
+
+    The components of $\mathbf r$ form a spin $1$, so $\mathbf r|nlm\rangle$ contains only momenta $l'\in\{l-1,l,l+1\}$ (for $l=0$ only $l'=1$). Parity excludes $l'=l$.
+
+    The $z$ component gives $\Delta m=0$, the combinations $x\pm iy$ give $\Delta m=\pm1$.
+  solutions:
+    - label: Tensor product and parity
+      steps: |
+        $\mathbf r$ transforms as a vector, so the states $r_q|nlm\rangle$ transform as $1\otimes l=(l+1)\oplus l\oplus(l-1)$. By orthogonality of different irreducibles, the overlap with $l'$ vanishes outside these values.
+
+        $J_z$ adds the weights: $m'=m+q$ with $q=0,\pm1$, where $r_0=z$ and $r_{\pm1}=\mp(x\pm iy)/\sqrt2$.
+
+        **Parity**: $\mathbf r$ is odd and $|nlm\rangle$ has parity $(-1)^l$, so one needs $(-1)^{l'+l+1}=1$: $l'-l$ odd.
+      uses:
+        - field: Quantum mechanics
+          result: |
+            The parity of spherical harmonics is $(-1)^l$.
+  structures: |
+    The **Wigner-Eckart theorem** says more: the whole dependence on $m,q,m'$ is in a Clebsch-Gordan coefficient, times a single reduced matrix element. For the total angular momentum one has $\Delta j=0,\pm1$, excluding $0\to0$.
+  applications: |
+    It says which lines appear in a spectrum and with which polarization. In hydrogen $2s\to1s$ is dipole forbidden, which is why the $2s$ level is metastable. The same recipe works for the quadrupole (spin $2$, even parity).
+  source: Georgi, Lie Algebras in Particle Physics, ch. 4
+  connections:
+    - field: Electromagnetism
+      note: |
+        The rule that $0\to0$ is forbidden reflects the fact that the photon carries angular momentum: there is no monopole radiation.
+
+- id: gr-radici
+  field: Groups, Lie algebras, representations
+  kind: teorema
+  title: Roots, Weyl group and Dynkin diagrams
+  prereq: [gr-sl2]
+  prompt: |
+    Let $\mathfrak g$ be complex semisimple and $\mathfrak h$ a Cartan subalgebra. The **roots** are the nonzero weights of the adjoint, $[h,E_\alpha]=\alpha(h)E_\alpha$. Using that for all roots $\alpha,\beta$
+
+    $$\frac{2(\alpha,\beta)}{(\alpha,\alpha)}\in\mathbb Z,$$
+
+    which angles and length ratios are possible? Classify the diagrams with one or two nodes and count the dimensions.
+  answer: |
+    The product of the two integers is $4\cos^2\theta\in\{0,1,2,3\}$ for non-proportional roots.
+
+    Between **simple** roots the angle is $90^\circ,120^\circ,135^\circ$ or $150^\circ$, with $0,1,2,3$ lines in the diagram and a ratio of squared lengths (when there are lines) of $1,2,3$; the arrow points to the shorter one.
+
+    One gets $A_1$ (dimension $3$), $A_1\times A_1$ ($6$), $A_2$ ($8$), $B_2$ ($10$), $G_2$ ($14$). The dimension is the rank plus the number of roots.
+
+    The **Weyl group** is generated by the reflections $s_\alpha(\beta)=\beta-\frac{2(\alpha,\beta)}{(\alpha,\alpha)}\alpha$, which permute the roots.
+  solutions:
+    - label: Where the integers come from
+      steps: |
+        For every root $\alpha$ the three elements $E_\alpha,E_{-\alpha},H_\alpha\propto[E_\alpha,E_{-\alpha}]$ form a copy of $\mathfrak{sl}(2,\mathbb C)$, with $\beta(H_\alpha)=\frac{2(\alpha,\beta)}{(\alpha,\alpha)}$.
+
+        $\mathfrak g$ is a finite-dimensional representation of it: the weights of $H_\alpha$ are integers and symmetric, which gives both integrality and the reflections.
+
+        The product of the two integers is $4\cos^2\theta$, which for non-proportional roots is less than $4$. If it equals $2$ or $3$, the two integers are $1$ and $2$ (or $3$), and their ratio is the one between $|\alpha|^2$ and $|\beta|^2$.
+
+        The simple roots are a basis in which every root has coefficients all of the same sign; therefore the difference of two simple roots is not a root and the angle between them is not acute.
+      uses:
+        - field: Representation theory
+          result: |
+            The weights of a finite-dimensional representation of $\mathfrak{sl}(2,\mathbb C)$ are integers and symmetric (card gr-sl2).
+        - field: Linear algebra
+          result: |
+            On the real space of the roots the dual Killing form is an inner product.
+  figure_answer: |
+    Roots of $A_2$, $B_2$ and $G_2$ with their Dynkin diagrams; in color the two simple roots.
+  structures: |
+    Finite-dimensional **complex** semisimple algebra. The Cartan matrix $C_{ij}=2(\alpha_i,\alpha_j)/(\alpha_i,\alpha_i)$ reconstructs the algebra (some books use the transpose). The classification of the simple ones: series $A_l,B_l,C_l,D_l$ and exceptional $E_6,E_7,E_8,F_4,G_2$.
+  applications: |
+    **Recipe**: from the diagram write the Cartan matrix, generate the roots by reflecting the simple ones, count the dimension. Used for grand unified theories ($SU(5)$ is $A_4$, $SO(10)$ is $D_5$) and for integrable models.
+  source: Schuller, Geometric Anatomy, ch. 14 and 16; Fulton, Harris, Representation Theory, lecture 21
+  connections:
+    - field: Mathematics
+      note: |
+        The simply laced diagrams $A,D,E$ also classify the finite subgroups of $SU(2)$ and the simple singularities.
+    - field: Gauge theories
+      note: |
+        The roots are the charges of the gauge bosons under the commuting (Cartan) fields.
+
+- id: gr-ex-a2
+  field: Groups, Lie algebras, representations
+  kind: esercizio
+  title: Building $A_2$ from the Dynkin diagram
+  prereq: [gr-radici]
+  prompt: |
+    Start from the Dynkin diagram $A_2$: two nodes joined by one line. Write the Cartan matrix, find all the roots and the dimension of the algebra. Which matrix algebra is it?
+  answer: |
+    $$C=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.$$
+
+    Two simple roots of the same length at $120^\circ$. There are six roots, $\pm\alpha_1$, $\pm\alpha_2$, $\pm(\alpha_1+\alpha_2)$, and the dimension is $2+6=8$: it is $\mathfrak{sl}(3,\mathbb C)$, the complexification of $\mathfrak{su}(3)$.
+  solutions:
+    - label: Reflections
+      steps: |
+        $s_1(\alpha_1)=-\alpha_1$ and $s_1(\alpha_2)=\alpha_2-C_{12}\alpha_1=\alpha_1+\alpha_2$, and similarly with $s_2$. Reflecting again produces nothing new: a hexagon.
+
+        The Weyl group has $6$ elements and is $S_3$.
+    - label: With matrices
+      steps: |
+        In $\mathfrak{sl}(3,\mathbb C)$ take $E_1=e_{12}$, $E_2=e_{23}$, $H_1=\mathrm{diag}(1,-1,0)$, $H_2=\mathrm{diag}(0,1,-1)$. Then $[H_i,E_j]=C_{ij}E_j$.
+
+        $[E_1,E_2]=e_{13}$ is the generator of $\alpha_1+\alpha_2$, while $[E_1,[E_1,E_2]]=0$: $2\alpha_1+\alpha_2$ is not a root (Serre relation).
+  applications: |
+    The octet of light mesons and baryons is this diagram: six states on the vertices of the hexagon and two at the center, with isospin and hypercharge axes. In QCD they are the eight gluons.
+  source: Schuller, Geometric Anatomy, ch. 16
+
+- id: gr-lorentz
+  field: Groups, Lie algebras, representations
+  kind: derivazione
+  title: Lorentz group, $SL(2,\mathbb C)$ and spinors
+  prereq: [gr-su2-so3, gr-sl2]
+  prompt: |
+    With $X=x^0\,1+\mathbf x\cdot\boldsymbol\sigma$ and $A\in SL(2,\mathbb C)$ consider
+
+    $$X\mapsto A\,X\,A^\dagger.$$
+
+    1. Why is it a Lorentz transformation, and what is the kernel?
+    2. Write the algebra of rotations $J_i$ and boosts $K_i$ and show that it splits in two.
+    3. What are left and right spinors?
+  answer: |
+    $\det X=(x^0)^2-|\mathbf x|^2$ is preserved. The image is the connected component $SO^+(1,3)$, with kernel $\{\pm1\}$.
+
+    With real generators (no $i$):
+
+    $$[J_i,J_j]=\epsilon_{ijk}J_k,\quad[J_i,K_j]=\epsilon_{ijk}K_k,\quad[K_i,K_j]=-\epsilon_{ijk}J_k.$$
+
+    The complex combinations $A_i=\frac12(J_i+iK_i)$ and $B_i=\frac12(J_i-iK_i)$ commute with each other, and each closes like $\mathfrak{su}(2)$. The finite-dimensional irreducibles are therefore labeled by two spins $(j_A,j_B)$.
+
+    **Left** $(\frac12,0)$ and **right** $(0,\frac12)$ transform equally under rotations and oppositely under boosts: $K=\mp\sigma/2$, with $J=-i\sigma/2$.
+  solutions:
+    - label: The covering
+      steps: |
+        $X$ is hermitian and stays so; $\det(AXA^\dagger)=|\det A|^2\det X=\det X$. $SL(2,\mathbb C)$ is connected, so the image lies in the identity component.
+
+        **Kernel**: if $AXA^\dagger=X$ for every $X$, then $X=1$ gives $AA^\dagger=1$. So $A$ commutes with the $\sigma_a$, and by Schur and $\det A=1$ one has $A=\pm1$. The kernel is discrete, so the image has dimension $6$ and is the whole identity component.
+
+        $A=e^{-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2}$ is unitary and rotates $\mathbf x$. $A=e^{\eta\,\mathbf n\cdot\boldsymbol\sigma/2}$ is hermitian and gives the boost of rapidity $\eta$ along $\mathbf n$.
+
+        The commutator of two boosts is a rotation with a minus sign: this is the difference from $\mathfrak{so}(4)$.
+    - label: The two chiralities
+      steps: |
+        The spinor transforming with $A$ has $K=+\sigma/2$; the one transforming with $(A^\dagger)^{-1}$ has $K=-\sigma/2$.
+
+        In the first case $A_i=0$, so it is $(0,\frac12)$, the right one. In the second $B_i=0$, so it is the left one (Peskin's convention, signature $+,-,-,-$).
+
+        Parity flips the sign of $K$ and not of $J$: it exchanges the two. The Dirac spinor is their sum.
+      uses:
+        - field: Representation theory
+          result: |
+            Classification of the irreducibles of $\mathfrak{sl}(2,\mathbb C)$ (card gr-sl2).
+  structures: |
+    The splitting requires **complexifying** the algebra. The group is not compact, so the nontrivial finite-dimensional representations are not unitary: particles live in infinite-dimensional unitary representations of the Poincaré group.
+  applications: |
+    Writing relativistic Lagrangians: fields are combined so as to obtain $(0,0)$. The four-vector is $(\frac12,\frac12)$, the electromagnetic field $F_{\mu\nu}$ is $(1,0)\oplus(0,1)$. The weak interaction couples only to left-handed fermions.
+  source: Schuller, Geometric Anatomy, ch. 18 and 27; Peskin, Schroeder, An Introduction to QFT, ch. 3
+  connections:
+    - field: Complex analysis
+      note: |
+        $SL(2,\mathbb C)/\{\pm1\}$ is also the group of Möbius transformations (card ca-witt): boosts deform the celestial sphere conformally.
+    - field: General relativity
+      note: |
+        To define spinors on a curved spacetime one must lift the frame bundle to this double cover (spin structure).
+
+- id: gr-ex-boost
+  field: Groups, Lie algebras, representations
+  kind: esercizio
+  title: Exponentiating a boost and composing rapidities
+  prereq: [gr-lorentz]
+  prompt: |
+    In the $(t,x)$ plane, with $c=1$, the boost generator is
+
+    $$K=\begin{pmatrix}0&1\\1&0\end{pmatrix}.$$
+
+    Compute $e^{\eta K}$, relate $\eta$ to the velocity and derive the velocity composition law. What changes for two boosts in different directions?
+  answer: |
+    $$e^{\eta K}=\begin{pmatrix}\cosh\eta&\sinh\eta\\\sinh\eta&\cosh\eta\end{pmatrix},\qquad v=\tanh\eta,\quad\gamma=\cosh\eta.$$
+
+    Rapidities add, hence
+
+    $$v_{12}=\frac{v_1+v_2}{1+v_1v_2}.$$
+
+    Non-collinear boosts do not commute and their product is a boost times a (Wigner) **rotation**.
+  solutions:
+    - label: Power series
+      steps: |
+        $K^2=1$, so even powers are $1$ and odd ones $K$: $e^{\eta K}=\cosh\eta+K\sinh\eta$.
+
+        The origin of the rest frame, $(t,0)$, goes to $t(\cosh\eta,\sinh\eta)$: it moves with $v=\tanh\eta$ (active boost).
+
+        $e^{\eta_1K}e^{\eta_2K}=e^{(\eta_1+\eta_2)K}$ because it is the same generator; then the addition formula of the hyperbolic tangent.
+
+        **Checks**: for small velocities $v_{12}\approx v_1+v_2$; with $v_1=1$ one gets $v_{12}=1$.
+
+        For different directions $[K_x,K_y]=-J_z$: the Baker-Campbell-Hausdorff formula produces a rotation term.
+      uses:
+        - field: Lie group theory
+          result: |
+            Baker-Campbell-Hausdorff formula (card gr-esponenziale).
+  applications: |
+    In particle physics the rapidity along the beam shifts by a constant under longitudinal boosts, so rapidity differences are invariant: that is why it is used in detectors. The Wigner rotation is the origin of Thomas precession, the factor $1/2$ in spin-orbit.
+  source: Jackson, Classical Electrodynamics, ch. 11
+  connections:
+    - field: Differential geometry
+      note: |
+        Relativistic velocities form a hyperbolic space, in which rapidity is the distance.

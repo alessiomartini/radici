@@ -394,7 +394,7 @@
       steps: |
         $G(t)=\int\frac{d\omega}{2\pi}\frac{e^{-i\omega t}}{\omega_0^2-\omega^2-i\gamma\omega}$. The poles solve $\omega^2+i\gamma\omega-\omega_0^2=0$: $\omega_\pm=-\frac{i\gamma}2\pm\Omega$.
         The denominator is $-(\omega-\omega_+)(\omega-\omega_-)$. For $t>0$ one closes below (factor $-2\pi i$):
-        $$G=-2\pi i\cdot\frac1{2\pi}\cdot(-1)\Big[\frac{e^{-i\omega_+t}}{\omega_+-\omega_-}+\frac{e^{-i\omega_-t}}{\omega_--\omega_+}\Big]=\frac{i\,e^{-\gamma t/2}}{2\Omega}\big(e^{-i\Omega t}-e^{i\Omega t}\big)=e^{-\gamma t/2}\frac{\sin\Omega t}\Omega.$$
+        $$\begin{aligned}G&=-2\pi i\cdot\frac1{2\pi}\cdot(-1)\Big[\frac{e^{-i\omega_+t}}{\omega_+-\omega_-}+\frac{e^{-i\omega_-t}}{\omega_--\omega_+}\Big]\\&=\frac{i\,e^{-\gamma t/2}}{2\Omega}\big(e^{-i\Omega t}-e^{i\Omega t}\big)=e^{-\gamma t/2}\frac{\sin\Omega t}\Omega.\end{aligned}$$
         **Check**: $G(0^+)=0$ and $\dot G(0^+)=1$, as after a kick of unit impulse.
   applications: |
     With $G$ one obtains the response to any force, $x(t)=\int G(t-t')F(t')dt'$: RLC circuits, seismographs, suspensions, linear response of a material.
