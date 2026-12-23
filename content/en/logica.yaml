@@ -1,0 +1,441 @@
+# Logic and sets. Based on F. P. Schuller, Geometric Anatomy, ch. 1-3; Halmos, Naive Set Theory; Enderton. Schema in README.md.
+# Conventions: N contains 0; "countable" means in bijection with N; ZF = axioms without choice, ZFC = with choice.
+
+- id: lo-proposizioni
+  field: Logic and sets
+  kind: definizione
+  title: Connectives, implication, contrapositive and contradiction
+  prereq: []
+  prompt: |
+    A **proposition** is a statement that is either true or false.
+
+    1. Write the truth table of $p\Rightarrow q$. Why is it true when $p$ is false?
+    2. Show that an implication is equivalent to its **contrapositive** and not to its converse.
+    3. Which tautologies do proof by contrapositive and proof by contradiction rest on?
+  answer: |
+    $p\Rightarrow q$ is false **only** if $p$ is true and $q$ is false. It is equivalent to $\neg p\vee q$.
+
+    Contrapositive:
+    $$(p\Rightarrow q)\iff(\neg q\Rightarrow\neg p)$$
+    The converse $q\Rightarrow p$ is a different proposition.
+
+    By contradiction: from $\neg p$ one derives a falsehood, so $p$ holds. The tautology is
+    $$\big(\neg p\Rightarrow(r\wedge\neg r)\big)\Rightarrow p .$$
+
+    An implication with a false premise is true because it promises nothing in that case: "if $n$ is a multiple of $4$ then it is even" must stay true also for $n=3$.
+  solutions:
+    - label: Truth tables
+      steps: |
+        With $(p,q)$ in the order TT, TF, FT, FF:
+
+        $p\Rightarrow q$ is T, F, T, T.
+
+        $\neg q\Rightarrow\neg p$ is T, F, T, T: the same column.
+
+        $q\Rightarrow p$ is T, T, F, T: different in the rows TF and FT.
+    - label: From the connectives
+      steps: |
+        $\neg q\Rightarrow\neg p$ is $\neg\neg q\vee\neg p$, that is $q\vee\neg p$, that is $p\Rightarrow q$.
+
+        Contradiction uses double negation and excluded middle: **intuitionist mathematicians** reject them in general, and for them "it is not true that there is none" does not construct the object.
+  structures: |
+    Propositional logic is decidable: a formula with $n$ variables is checked with $2^n$ rows. A single connective is enough, **NAND** $\neg(p\wedge q)$: for instance $\neg p$ is $p$ NAND $p$.
+  applications: |
+    Spotting errors in reasoning: from "if the model is right, the measurement gives $x$" and "the measurement gives $x$" it does **not** follow that the model is right. One can only refute, with the contrapositive. In circuits, the universality of NAND allows any logic function to be built from one type of gate.
+  source: Schuller, Geometric Anatomy, ch. 1
+  connections:
+    - field: Probability and stochastic processes
+      note: |
+        With an observed datum the implication cannot be inverted, but the probability is updated: this is Bayes' theorem (card pr-ex-bayes).
+
+- id: lo-quantificatori
+  field: Logic and sets
+  kind: proposizione
+  title: Quantifiers, negation and order
+  prereq: [lo-proposizioni]
+  prompt: |
+    1. How does one negate $\forall x\,P(x)$ and $\exists x\,P(x)$?
+    2. Let $P(x,y)$ be a predicate. What is the relation between
+    $$\forall x\,\exists y\,P(x,y)\qquad\text{and}\qquad\exists y\,\forall x\,P(x,y)\,?$$
+    3. Recognize in this difference **pointwise** and **uniform** convergence of a sequence $f_n$.
+  answer: |
+    $$\neg\forall x\,P(x)\iff\exists x\,\neg P(x),\qquad\neg\exists x\,P(x)\iff\forall x\,\neg P(x).$$
+    One has $\exists y\,\forall x\Rightarrow\forall x\,\exists y$, **not** the converse: in the second case $y$ may depend on $x$, in the first it is the same for all.
+
+    Pointwise: $\forall\varepsilon>0\ \forall x\ \exists N\ \forall n\ge N:\ |f_n(x)-f(x)|<\varepsilon$, with $N=N(\varepsilon,x)$.
+
+    Uniform: $\forall\varepsilon>0\ \exists N\ \forall x\ \forall n\ge N:\ |f_n(x)-f(x)|<\varepsilon$, with $N=N(\varepsilon)$.
+  solutions:
+    - label: Counterexample to the converse
+      steps: |
+        On the integers, $\forall x\,\exists y\,(y>x)$ is true ($y=x+1$), while $\exists y\,\forall x\,(y>x)$ is false.
+    - label: "$x^n$ on $[0,1)$"
+      steps: |
+        $f_n(x)=x^n\to0$ for every $x\in[0,1)$: convergence is pointwise.
+
+        It is not uniform: for every $n$ there is a point, $x=2^{-1/n}$, where $f_n(x)=\tfrac12$. Indeed $\sup_{[0,1)}|f_n|=1$.
+
+        On $[0,a]$ with $a<1$ instead $\sup|f_n|=a^n\to0$: uniform.
+  structures: |
+    Quantifiers over a set are abbreviations: $\forall x\in m\,P(x)$ means $\forall x\,(x\in m\Rightarrow P(x))$, while $\exists x\in m\,P(x)$ means $\exists x\,(x\in m\wedge P(x))$. The arrow goes with "for all", the conjunction with "there exists". **First-order** logic quantifies only over elements, not over properties or subsets.
+  applications: |
+    Whenever two limits are exchanged, two quantifiers are exchanged. A uniform limit of continuous functions is continuous, a pointwise one need not be; the same for limit and integral (without uniformity one needs dominated convergence, card pr-attesa). In physics: "for every accuracy there is a thermalization time" does not say that there is one for all initial states.
+  source: Schuller, Geometric Anatomy, ch. 1
+  connections:
+    - field: Differential equations and Fourier analysis
+      note: |
+        The Fourier series of a jump converges pointwise but not uniformly: this is the Gibbs phenomenon (card ed-serie-fourier).
+
+- id: lo-ex-continuita
+  field: Logic and sets
+  kind: esercizio
+  title: Negating continuity
+  prereq: [lo-quantificatori]
+  prompt: |
+    Write with quantifiers "$f:\mathbb R\to\mathbb R$ is continuous" and its negation. Then prove completely:
+
+    1. the step $f(x)=1$ for $x>0$ and $f(x)=0$ for $x\le0$ is not continuous;
+    2. $f(x)=x^2$ is continuous;
+    3. $x^2$ is **not** uniformly continuous.
+  answer: |
+    Continuity:
+    $$\forall x_0\,\forall\varepsilon>0\,\exists\delta>0\,\forall x:\ |x-x_0|<\delta\Rightarrow|f(x)-f(x_0)|<\varepsilon .$$
+    Negation: every quantifier is swapped and the implication $A\Rightarrow B$ becomes $A\wedge\neg B$:
+    $$\exists x_0\,\exists\varepsilon>0\,\forall\delta>0\,\exists x:\ |x-x_0|<\delta\wedge|f(x)-f(x_0)|\ge\varepsilon .$$
+    Uniform: $\delta$ is chosen **before** $x_0$.
+  solutions:
+    - label: The three proofs
+      steps: |
+        **Step.** $x_0=0$, $\varepsilon=\tfrac12$. Given any $\delta>0$, take $x=\delta/2$: it is closer than $\delta$ to $0$ and $|f(x)-f(0)|=1\ge\tfrac12$.
+
+        **Continuity of $x^2$.** Given $x_0$ and $\varepsilon$, choose $\delta=\min\big(1,\varepsilon/(2|x_0|+1)\big)$. If $|x-x_0|<\delta$, then $|x+x_0|<2|x_0|+1$, so
+        $$|x^2-x_0^2|=|x-x_0|\,|x+x_0|<\delta\,(2|x_0|+1)\le\varepsilon .$$
+
+        **Not uniform.** $\varepsilon=1$. Given $\delta>0$, take $x_0=1/\delta$ and $x=x_0+\delta/2$:
+        $$x^2-x_0^2=1+\frac{\delta^2}{4}\ge1 .$$
+
+        **Check**: the $\delta$ found for continuity goes to zero when $|x_0|\to\infty$, as it must.
+  applications: |
+    Recipe for refuting: write the statement with quantifiers, negate it mechanically, then build the witness of each $\exists$ as a function of what comes before. On a **compact** set the last counterexample is impossible: continuous implies uniformly continuous (Heine-Cantor), because from a cover one extracts finitely many $\delta$ (card to-compattezza).
+  source: Schuller, Geometric Anatomy, ch. 1; Rudin, Principles of Mathematical Analysis
+  connections:
+    - field: Topology
+      note: |
+        The definition without $\varepsilon$, "the preimage of an open set is open", is that of card to-topologia.
+
+- id: lo-godel
+  field: Logic and sets
+  kind: teorema
+  title: Proofs, consistency and Gödel's theorems
+  prereq: [lo-quantificatori]
+  prompt: |
+    1. What is a formal **proof** from a system of axioms $T$? What does it mean that $T$ is consistent?
+    2. Why does a contradictory system prove anything?
+    3. State Gödel's two incompleteness theorems with **all the hypotheses**.
+    4. What do they **not** say?
+  answer: |
+    A proof is a **finite** sequence of formulas in which each is an axiom, a logical truth, or follows from earlier ones by **modus ponens** ($\varphi$ and $\varphi\Rightarrow\psi$ give $\psi$). One writes $T\vdash\varphi$. $T$ is **consistent** if it does not prove both $\varphi$ and $\neg\varphi$.
+
+    Common hypotheses: $T$ consistent, with axioms **recognizable by an algorithm**, containing enough arithmetic.
+
+    **First** (in the Gödel-Rosser form): there is a sentence $G$ with
+    $$T\nvdash G\qquad\text{and}\qquad T\nvdash\neg G .$$
+    **Second** (needs a bit more arithmetic, for instance Peano's):
+    $$T\nvdash\mathrm{Con}(T),$$
+    where $\mathrm{Con}(T)$ is the arithmetic formula expressing the consistency of $T$.
+  solutions:
+    - label: Ex falso
+      steps: |
+        $(\varphi\wedge\neg\varphi)\Rightarrow\psi$ is a tautology, because the premise is always false. If $T\vdash\varphi$ and $T\vdash\neg\varphi$, modus ponens gives $T\vdash\psi$ for **every** $\psi$.
+
+        So "consistent" is equivalent to "there is an unprovable formula". Propositional logic without axioms proves only tautologies, and $p\wedge\neg p$ is not one: it is consistent.
+    - label: The idea of the proof
+      steps: |
+        Every formula and every proof is coded by a number (**Gödel numbering**). Then "$y$ is the code of a proof of the formula with code $x$" is an arithmetic property, decidable because the axioms are.
+
+        With a diagonal argument one builds a $G$ that is equivalent, in $T$, to "$G$ is not provable". If $T\vdash G$, then $T$ also proves that $G$ is provable: contradiction. To exclude $T\vdash\neg G$ Gödel required a stronger hypothesis ($\omega$-consistency); Rosser modifies the sentence and uses consistency alone.
+
+        The second theorem formalizes inside $T$ the implication $\mathrm{Con}(T)\Rightarrow G$.
+  structures: |
+    What they do **not** say.
+
+    1. They do not say that every theory is incomplete: arithmetic with addition only (Presburger) and the theory of real closed fields (Tarski) are complete and decidable, because they cannot encode proofs.
+    2. They do not say that $G$ is undecidable in an absolute sense: it is proved in stronger theories, for instance $T+\mathrm{Con}(T)$.
+    3. They do not say that mathematics is contradictory.
+    4. Without the hypothesis about the algorithm they are false: the set of **all** true sentences about the naturals is consistent and complete, but it cannot be listed.
+
+    The **completeness** theorem (also by Gödel) is something else: in first-order logic what is true in all models of $T$ is provable from $T$. So $G$ is false in some model of $T$, different from the usual naturals.
+  applications: |
+    The same diagonal argument gives the limits of computation: no program decides for every program whether it halts (Turing). In practice: a proof checker (Lean, Coq) verifies a proof mechanically, and by trying all strings one eventually finds a proof of every theorem; but no algorithm decides, for every statement, whether a proof exists.
+  source: Schuller, Geometric Anatomy, ch. 1; Franzén, Gödel's Theorem. An Incomplete Guide to Its Use and Abuse
+  connections:
+    - field: Information theory
+      note: |
+        Kolmogorov complexity gives another route: in a given sound $T$ one cannot prove that a string has complexity above a certain threshold, which depends on $T$ (Chaitin).
+
+- id: lo-zfc
+  field: Logic and sets
+  kind: proposizione
+  title: ZFC, Russell's paradox, sets and classes
+  prereq: [lo-quantificatori]
+  prompt: |
+    1. Why can't "the set of all $x$ satisfying $P$" be allowed for every $P$?
+    2. List the axioms of ZFC, saying what each is for.
+    3. Is there a set of all sets? And one of all vector spaces?
+  answer: |
+    With $P(x)$ = "$x\notin x$" the set $R=\{x\mid x\notin x\}$ would give
+    $$R\in R\iff R\notin R .$$
+    So only **restricted comprehension** $\{x\in m\mid P(x)\}$ is allowed, inside an already given set $m$.
+
+    ZFC: **extensionality** (a set is determined by its elements), **empty set**, **pairing**, **union**, **replacement** (the image of a set is a set), **power set**, **infinity**, **foundation** (no chains $\dots\in x_2\in x_1\in x_0$), **choice**.
+
+    No in both cases: they are **proper classes**, collections described by a formula that are not sets.
+  solutions:
+    - label: There is no universal set
+      steps: |
+        Let $m$ be any set and $R_m=\{x\in m\mid x\notin x\}$. If $R_m\in m$, we would have $R_m\in R_m\iff R_m\notin R_m$: absurd. So $R_m\notin m$: **every set is missing something**.
+
+        For vector spaces: to every set $s$ one associates the space of formal combinations of elements of $s$; if all spaces formed a set, with replacement and union one would obtain all sets.
+    - label: Restricted comprehension from replacement
+      steps: |
+        If no element of $m$ satisfies $P$, the set we want is empty. Otherwise fix $y_0\in m$ with $P(y_0)$ and send $x\mapsto x$ if $P(x)$, $x\mapsto y_0$ otherwise. The image of $m$ is $\{x\in m\mid P(x)\}$.
+  structures: |
+    ZFC is a first-order theory with a single symbol, $\in$. Replacement is not an axiom but a **schema**, one for each formula: the axioms are infinitely many, but an algorithm recognizes them. By Gödel (card lo-godel), if ZFC is consistent it cannot prove it. In theories like NBG classes are objects, but the proper ones cannot be elements.
+  applications: |
+    One needs to know it when saying "the space of all theories" or "the set of all Hilbert spaces": first fix an ambient set (for instance manifolds inside some $\mathbb R^N$, finite-dimensional representations on $\mathbb C^n$) and then take the quotient. In category theory the objects generally form a class (card to-funtori).
+  source: Schuller, Geometric Anatomy, ch. 2; Halmos, Naive Set Theory
+  connections:
+    - field: Probability and stochastic processes
+      note: |
+        The power set too is sometimes "too big": a measure is defined only on a $\sigma$-algebra (card pr-spazio).
+
+- id: lo-quozienti
+  field: Logic and sets
+  kind: definizione
+  title: Equivalence relations, quotients and well-defined maps
+  prereq: [lo-zfc]
+  prompt: |
+    1. Define equivalence relation, class and quotient set $M/{\sim}$.
+    2. When does the formula $\bar f([x])=f(x)$ really define a map $\bar f:M/{\sim}\to N$?
+    3. What does one get with $x\sim y\iff f(x)=f(y)$?
+  answer: |
+    Equivalence: reflexive, symmetric, transitive. The class is $[x]=\{y\in M\mid y\sim x\}$; classes are **disjoint** and cover $M$. The quotient $M/{\sim}$ is the set of classes, with the projection $\pi(x)=[x]$.
+
+    $\bar f$ is **well defined** if and only if $f$ is constant on classes:
+    $$x\sim y\ \Rightarrow\ f(x)=f(y).$$
+    Then $\bar f$ is the only map with $f=\bar f\circ\pi$.
+
+    With $x\sim y\iff f(x)=f(y)$ one gets the bijection $M/{\sim}\cong f(M)$: every map is a surjection, then a bijection, then an inclusion.
+  figure_answer: Every map constant on classes factors through the quotient, in exactly one way.
+  solutions:
+    - label: Two classes are equal or disjoint
+      steps: |
+        If $z\in[x]\cap[y]$, then $x\sim z\sim y$ by symmetry and transitivity, so $x\sim y$, and by transitivity $[x]=[y]$.
+
+        Reflexivity gives $x\in[x]$: the classes cover $M$. Conversely, every partition of $M$ comes from exactly one equivalence relation.
+  structures: |
+    On sets it is enough that $f$ is constant on classes. If $M$ has a structure, the quotient inherits it only if $\sim$ is **compatible**: for a group one needs a normal subgroup (card gr-quoziente), for a vector space a subspace, for a topological space one puts the quotient topology, which need not be Hausdorff (card to-quoziente).
+  applications: |
+    In physics physical quantities are functions on a quotient: states = vectors up to a phase, gauge configurations = potentials up to transformations. An observable must be gauge invariant precisely because it must be **well defined** on classes.
+  source: Schuller, Geometric Anatomy, ch. 3
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The state is the class $[\psi]$ with $\psi\sim\lambda\psi$, $\lambda\neq0$: $\langle\psi,A\psi\rangle/\langle\psi,\psi\rangle$ is well defined on projective space.
+
+- id: lo-ex-ben-definita
+  field: Logic and sets
+  kind: esercizio
+  title: Is an operation on the quotient well defined?
+  prereq: [lo-quozienti]
+  prompt: |
+    $\mathbb Q$ is the quotient of pairs $(a,b)$ of integers with $b\ne0$ by
+    $$(a,b)\sim(a',b')\iff ab'=a'b .$$
+    Which of these operations are well defined? Prove it or find a counterexample.
+
+    1. $[a,b]+[c,d]=[ad+cb,\,bd]$
+    2. $[a,b]\oplus[c,d]=[a+c,\,b+d]$, when $b+d\ne0$
+  answer: |
+    The sum **is** well defined. $\oplus$ is **not**: with $[1,2]=[2,4]$ and $[1,1]$ it gives $[2,3]$ with one representative and $[3,5]$ with the other, and $2\cdot5\ne3\cdot3$.
+  solutions:
+    - label: The sum
+      steps: |
+        Let $ab'=a'b$ and $cd'=c'd$. The denominator $bd$ is nonzero. One has to verify
+        $$(ad+cb)\,b'd'=(a'd'+c'b')\,bd .$$
+        On the left: $ab'\,dd'+cd'\,bb'$. Substituting $ab'=a'b$ and $cd'=c'd$ one gets $a'b\,dd'+c'd\,bb'$, which is the right-hand side.
+
+        Nothing else needs checking: changing one argument at a time would be enough anyway.
+    - label: Why the mediant fails
+      steps: |
+        $\oplus$ is the **mediant**: it depends on the pair, not on the fraction, because the representatives act as weights. $[2,4]$ weighs twice as much as $[1,2]$.
+
+        **Check**: the mediant always lies between the two fractions, with $b,d>0$; here $2/3$ and $3/5$ both lie between $1/2$ and $1$.
+  applications: |
+    The same check is done every time something is defined through a representative: the product of cosets, the integral of a cohomology class (changing the form by $d\eta$ the integral over a closed manifold does not change, by Stokes, card dg-stokes), a function of an angle (it must be $2\pi$-periodic). The mediant makes sense where weights matter: averages of ratios over samples of different size.
+  source: Schuller, Geometric Anatomy, ch. 3
+  connections:
+    - field: Differential geometry
+      note: |
+        A tangent vector can be defined as a class of curves: one has to check that the derivative of $f$ along the curve does not depend on the representative (card dg-vettore).
+
+- id: lo-numeri
+  field: Logic and sets
+  kind: derivazione
+  title: Constructing N, Z, Q, R
+  prereq: [lo-quozienti]
+  prompt: |
+    Starting from the axioms of set theory, construct in order $\mathbb N$, $\mathbb Z$, $\mathbb Q$, $\mathbb R$.
+
+    1. Which axiom is needed for $\mathbb N$?
+    2. Which pairs and which relation give $\mathbb Z$ and $\mathbb Q$?
+    3. How does one get to $\mathbb R$, and what is gained?
+  answer: |
+    **$\mathbb N$**: $0=\emptyset$ and a successor, for instance $n+1=n\cup\{n\}$. The axiom of infinity guarantees that there is a set containing them all.
+
+    **$\mathbb Z$** $=(\mathbb N\times\mathbb N)/{\sim}$, with the pair $(m,n)$ standing for $m-n$:
+    $$(m,n)\sim(p,q)\iff m+q=p+n .$$
+    **$\mathbb Q$** $=(\mathbb Z\times\mathbb Z\setminus\{0\})/{\sim}$, with $(a,b)\sim(c,d)\iff ad=cb$.
+
+    **$\mathbb R$**: Cauchy sequences of rationals, up to those differing by a null sequence (or Dedekind cuts). What is gained is **completeness**: every Cauchy sequence converges and every nonempty set bounded above has a supremum.
+  solutions:
+    - label: The operations descend to the quotient
+      steps: |
+        Addition on $\mathbb N$ by recursion: $m+0=m$ and $m+(n+1)=(m+n)+1$.
+
+        On $\mathbb Z$: $[m,n]+[p,q]=[m+p,n+q]$. It is well defined: if $m+n'=m'+n$, adding $p+q$ to both sides gives the relation for the sums.
+
+        The opposite is $-[m,n]=[n,m]$, and $\mathbb N$ embeds via $n\mapsto[n,0]$. The product is $[m,n][p,q]=[mp+nq,\,mq+np]$, like $(m-n)(p-q)$.
+
+        On $\mathbb Q$ the operations are those of fractions (card lo-ex-ben-definita).
+    - label: Why Q is not enough
+      steps: |
+        The sequence $x_{n+1}=\tfrac12\big(x_n+2/x_n\big)$, with $x_0=2$, consists of rationals and is Cauchy, but the limit should satisfy $x^2=2$: no rational does, because in $p^2=2q^2$ the exponent of $2$ is even on the left and odd on the right.
+  structures: |
+    Each step solves an equation that had no solution before: $x+3=1$, then $3x=1$, then the limit of a Cauchy sequence. $\mathbb N$ is a semiring, $\mathbb Z$ a ring, $\mathbb Q$ and $\mathbb R$ fields. $\mathbb R$ is, up to isomorphism, the only complete ordered field. The inclusion $\mathbb N\subset\mathbb Z$ is to be understood as an embedding.
+  applications: |
+    The same recipe "pairs or sequences, then quotient" returns everywhere: field of fractions, completion of an inner product space into a Hilbert space (card al-hilbert), $L^2$ as functions up to sets of measure zero. On a computer floats are not $\mathbb R$ and not even a field: addition is not associative.
+  source: Schuller, Geometric Anatomy, ch. 3; Enderton, Elements of Set Theory
+  connections:
+    - field: Information theory
+      note: |
+        A generic real number needs infinitely many bits, and only a countable set of reals is computable.
+
+- id: lo-cantor
+  field: Logic and sets
+  kind: teorema
+  title: Cardinality, Cantor's diagonal, Cantor-Bernstein
+  prereq: [lo-quozienti]
+  prompt: |
+    1. What does it mean that two sets have the same cardinality?
+    2. Prove that for every set $X$ there is no surjection $X\to\mathcal P(X)$, and apply the idea to $\mathbb R$.
+    3. State Cantor-Bernstein and construct the bijection.
+  answer: |
+    $|A|=|B|$ if there is a **bijection** $A\to B$; $|A|\le|B|$ if there is an injection.
+
+    **Cantor**: $|X|<|\mathcal P(X)|$. Given $f:X\to\mathcal P(X)$, the set
+    $$D=\{x\in X\mid x\notin f(x)\}$$
+    is not in the image. So there are infinitely many cardinalities, and $\mathbb R$ is not countable.
+
+    **Cantor-Bernstein**: if there are injections $f:A\to B$ and $g:B\to A$, then $|A|=|B|$. The axiom of choice is not needed.
+  figure_answer: "The diagonal: the sequence obtained by changing each diagonal digit differs from every row of the list."
+  solutions:
+    - label: Diagonal
+      steps: |
+        If $D=f(d)$, then $d\in D\iff d\notin f(d)=D$: absurd. It is the same scheme as Russell's (card lo-zfc).
+
+        For the reals: given a list $r_1,r_2,\dots$, build $y\in(0,1)$ whose $n$-th digit is $4$ if that of $r_n$ is different from $4$, and $5$ otherwise. $y$ differs from $r_n$ in the $n$-th digit. Using only $4$ and $5$ avoids double expansions such as $0.1999\dots=0.2$.
+    - label: Cantor-Bernstein
+      steps: |
+        Let $C_0=A\setminus g(B)$, $C_{n+1}=g(f(C_n))$ and $C=\bigcup_nC_n$. Set
+        $$h(a)=f(a)\ \text{ if }a\in C,\qquad h(a)=g^{-1}(a)\ \text{ otherwise}.$$
+        If $a\notin C$, then $a\notin C_0$, so $a\in g(B)$ and $g^{-1}(a)$ makes sense.
+
+        Injective: if $f(a)=g^{-1}(a')$ with $a\in C$, then $a'=g(f(a))\in C$, against $a'\notin C$. Surjective: given $b$, if $g(b)\notin C$ then $h(g(b))=b$; if $g(b)\in C$, it is not in $C_0$, so $g(b)=g(f(a))$ with $a\in C$, and $b=f(a)$.
+  structures: |
+    $|\mathbb R|=|\mathcal P(\mathbb N)|$. Whether there is a cardinality strictly between $\mathbb N$ and $\mathbb R$ is the **continuum hypothesis**, independent of ZFC (Gödel, Cohen): if ZFC is consistent it neither proves nor refutes it. Cardinality ignores order, topology and measure: $\mathbb R$ and $\mathbb R^2$ are in bijection, but not homeomorphic.
+  applications: |
+    Counting arguments give existence without exhibiting: programs are countable and the functions $\mathbb N\to\{0,1\}$ are not, so there are uncomputable functions. A **separable** Hilbert space has a countable basis, and this is the case of ordinary quantum mechanics (card al-hilbert).
+  source: Schuller, Geometric Anatomy, ch. 3; Halmos, Naive Set Theory
+  connections:
+    - field: Dynamical systems, chaos and complexity
+      note: |
+        The periodic orbits of the logistic map at $r=4$ are countable; almost all points lie outside them (card sd-ex-logistica).
+
+- id: lo-ex-numerabile
+  field: Logic and sets
+  kind: esercizio
+  title: Countable or not?
+  prereq: [lo-cantor]
+  prompt: |
+    Decide which of these sets are countable, with a proof:
+
+    1. $\mathbb N\times\mathbb N$ and $\mathbb Q$;
+    2. the **finite** subsets of $\mathbb N$, and all subsets of $\mathbb N$;
+    3. the algebraic numbers, and hence what can be said about the transcendentals;
+    4. the continuous functions $\mathbb R\to\mathbb R$: do they have the cardinality of $\mathbb R$ or more?
+  answer: |
+    Countable: $\mathbb N\times\mathbb N$, $\mathbb Q$, the finite subsets, the algebraic numbers.
+
+    Uncountable: $\mathcal P(\mathbb N)$, the transcendentals, the continuous functions. The latter have the cardinality of $\mathbb R$, while **all** functions $\mathbb R\to\mathbb R$ are more.
+  solutions:
+    - label: The proofs
+      steps: |
+        **1.** Cantor's diagonal enumeration is a bijection $\mathbb N^2\to\mathbb N$:
+        $$\pi(m,n)=\frac{(m+n)(m+n+1)}{2}+n .$$
+        $\mathbb Q$ contains $\mathbb N$ and injects into $\mathbb Z\times\mathbb N$ through the reduced fraction: Cantor-Bernstein concludes.
+
+        **2.** $F\mapsto\sum_{k\in F}2^k$ is a bijection with $\mathbb N$ (binary notation). For all subsets Cantor applies.
+
+        **3.** Polynomials with integer coefficients of degree $d$ are countable like $\mathbb Z^{d+1}$, and each has at most $d$ roots. A countable union of finite sets, here orderable, is countable. If the transcendentals were countable, $\mathbb R$ would be too.
+
+        **4.** A continuous function is determined by its values on $\mathbb Q$: there are at most $|\mathbb R^{\mathbb N}|=2^{|\mathbb N\times\mathbb N|}=|\mathbb R|$, and at least as many as the constants. All functions are $|\mathbb R|^{|\mathbb R|}\ge|\mathcal P(\mathbb R)|>|\mathbb R|$.
+  applications: |
+    Recipe: for "countable" build a finite code for every element (string, tuple of integers); for "uncountable" look for an injection of $\{0,1\}^{\mathbb N}$ and then use the diagonal. Point 3 proves that transcendentals exist without exhibiting one.
+  source: Halmos, Naive Set Theory
+  connections:
+    - field: Topology
+      note: |
+        Step 4 uses that $\mathbb Q$ is dense and that two continuous functions into a Hausdorff space that agree on a dense set agree everywhere (card to-compattezza).
+
+- id: lo-scelta
+  field: Logic and sets
+  kind: teorema
+  title: Axiom of choice, Zorn's lemma and where they are used
+  prereq: [lo-cantor]
+  prompt: |
+    1. State the axiom of choice and Zorn's lemma.
+    2. Using Zorn, prove that every vector space has a basis.
+    3. Which results used in mathematical physics depend on it, and how much?
+  answer: |
+    **Choice**: for every family of nonempty sets there is a function picking one element from each.
+
+    **Zorn**: a nonempty partially ordered set in which every chain (totally ordered subset) has an upper bound has a maximal element.
+
+    Over ZF the two are equivalent, and they are equivalent to: every set can be well ordered; every vector space has a basis (Blass); the product of compact spaces is compact (Tychonoff).
+
+    **Hahn-Banach** is strictly weaker than choice, but it is not provable in ZF. The same holds for the existence of **non-measurable** sets (the Solovay model showing this assumes an inaccessible cardinal).
+  solutions:
+    - label: Existence of a (Hamel) basis
+      steps: |
+        Let $S$ be the set of linearly independent subsets of $V$, ordered by inclusion: it is not empty, because it contains $\emptyset$.
+
+        The union of a chain is independent: a linear relation uses **finitely** many vectors, which all lie in one element of the chain.
+
+        Zorn gives a maximal $B$. If $v$ were not a combination of $B$, then $B\cup\{v\}$ would be independent, against maximality. So $B$ spans $V$.
+    - label: A non-measurable set (Vitali)
+      steps: |
+        On $[0,1)$ let $x\sim y$ if $x-y\in\mathbb Q$, and let $V$ be a set with one element per class (here choice is needed).
+
+        The translates $V+q$ modulo $1$, with $q\in\mathbb Q\cap[0,1)$, are disjoint and cover $[0,1)$. If $V$ had measure $\mu$, by invariance and countable additivity $1=\sum_q\mu$: the sum is either $0$ or $\infty$.
+  structures: |
+    Choice is independent of ZF (Gödel, Cohen). It is not needed for finitely many choices, nor when there is a rule (the left shoe of each pair, but not between two identical socks). A separable Hilbert space has a countable orthonormal basis by Gram-Schmidt, without full choice. The existence of a Hamel basis does not provide one.
+  applications: |
+    **Hahn-Banach** (extending a continuous functional without increasing its norm) guarantees that the dual of a normed space separates points: in a Hilbert space it is not needed, because there is Riesz (card al-riesz). With a Hamel basis of $\mathbb R$ over $\mathbb Q$ one builds nonlinear additive functions: "additive implies linear" requires continuity or measurability, a hypothesis physics uses without saying.
+  source: Schuller, Geometric Anatomy, ch. 2-3; Halmos, Naive Set Theory
+  connections:
+    - field: Linear algebra and functional analysis
+      note: |
+        A Hamel basis uses only finite sums and differs from the orthonormal basis of a Hilbert space, which uses series (card al-hilbert).
+    - field: Probability and stochastic processes
+      note: |
+        Non-measurable sets are the reason why a probability is assigned only to the events of a $\sigma$-algebra (card pr-spazio).

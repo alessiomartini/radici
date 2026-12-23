@@ -1,0 +1,686 @@
+# Giochi, economia, moneta. Giochi: notazione di Hotz, A Short Introduction to Game Theory; anche Osborne-Rubinstein e Hofbauer-Sigmund.
+# Moneta: Mehrling, Economics of Money and Banking. Schema in README.md.
+# Convenzioni: nelle matrici dei payoff le righe sono le strategie di chi riceve il payoff (nei giochi a due, il giocatore 1),
+# le colonne quelle dell'altro. Negli stati patrimoniali attivo a sinistra, passivo e capitale a destra.
+
+- id: ge-nash
+  field: Giochi, economia, moneta
+  kind: definizione
+  title: Best response ed equilibrio di Nash
+  prereq: []
+  prompt: |
+    Due giocatori, con $m$ e $n$ strategie pure. $A$ e $B$ sono le matrici $m\times n$ dei payoff (righe: giocatore 1, colonne: giocatore 2). Con le strategie miste $x$ e $y$ i payoff attesi sono
+    $$u_1=x^TAy,\qquad u_2=x^TBy .$$
+    1. Definisci la **best response** e l'**equilibrio di Nash**.
+    2. Dimostra il **principio di indifferenza**: cosa hanno in comune le strategie pure giocate con probabilità positiva in un equilibrio?
+    3. Testa o croce a somma zero (vinci $1$ se le monete sono uguali, perdi $1$ altrimenti): trova l'equilibrio. Quali payoff fissano le tue probabilità?
+  answer: |
+    $x$ è una **best response** a $y$ se $x^TAy\ge x'^TAy$ per ogni $x'$ nel simplesso. $(x^*,y^*)$ è un **equilibrio di Nash** se ciascuna è best response all'altra: nessuno guadagna cambiando **da solo**.
+
+    **Indifferenza**: tutte le strategie pure nel supporto di $x^*$ danno lo stesso payoff contro $y^*$, ed è il massimo:
+    $$x^*_i\gt0\ \Rightarrow\ (Ay^*)_i=\max_k(Ay^*)_k .$$
+    Testa o croce: nessun equilibrio puro, e l'unico misto è $(\tfrac12,\tfrac12)$ per entrambi.
+
+    Le probabilità di un giocatore rendono indifferente **l'altro**: sono fissate dai payoff dell'avversario, non dai propri.
+  solutions:
+    - label: Una media non supera il massimo
+      steps: |
+        $x^TAy=\sum_ix_i(Ay)_i$ è una media dei numeri $(Ay)_i$ con pesi $x_i$. Vale il massimo solo se ogni termine con peso positivo è uguale al massimo.
+
+        Quindi le best response miste sono tutte e sole le miscele di best response pure.
+    - label: Testa o croce
+      steps: |
+        Il giocatore 2 gioca Testa con probabilità $q$. Il giocatore 1 riceve $2q-1$ con Testa e $1-2q$ con Croce: sono uguali solo per $q=\tfrac12$.
+
+        Lo stesso conto sui payoff del 2 fissa $p=\tfrac12$ per l'1.
+
+        Se $q\ne\tfrac12$, l'1 ha una best response pura, a cui il 2 risponde cambiando: nessun equilibrio lì.
+  structures: |
+    Servono solo un insieme di strategie per ogni giocatore e una funzione di payoff. Le strategie miste trasformano l'insieme finito in un **simplesso**, convesso, e rendono il payoff lineare nella propria strategia. Con $N$ giocatori il payoff è multilineare (un tensore a $N$ indici).
+
+    Nash non dice **come** si arriva all'equilibrio, né quale si sceglie se sono più di uno.
+  applications: |
+    Ricetta per un gioco piccolo: elimina le strategie strettamente dominate; marca in ogni colonna il massimo di $A$ e in ogni riga il massimo di $B$ (le caselle con due marche sono gli equilibri puri); per i misti scegli un supporto, imponi l'indifferenza e controlla che fuori dal supporto non si guadagni. Si usa in aste, prezzi, sicurezza (ispezioni casuali), reti e addestramento avversariale.
+  source: Hotz, A Short Introduction to Game Theory, sez. 2; Osborne e Rubinstein, A Course in Game Theory, cap. 2 e 3
+  connections:
+    - field: Ottimizzazione
+      note: |
+        La best response è un problema di programmazione lineare sul simplesso; l'equilibrio è un sistema di queste, ognuna che dipende dalle altre.
+
+- id: ge-esistenza
+  field: Giochi, economia, moneta
+  kind: teorema
+  title: Esistenza dell'equilibrio di Nash
+  prereq: [ge-nash, to-compattezza]
+  prompt: |
+    Un gioco con un numero finito di giocatori, ognuno con un numero finito di strategie pure.
+
+    1. Enuncia il teorema di punto fisso di **Kakutani** con tutte le ipotesi.
+    2. Usalo per dimostrare che esiste un equilibrio di Nash in strategie miste, indicando dove serve ogni ipotesi.
+    3. Dai un controesempio se si vietano le strategie miste, e uno con infinite strategie.
+  answer: |
+    **Kakutani**: $X\subset\mathbb R^d$ non vuoto, compatto e convesso; $F$ assegna a ogni $x\in X$ un sottoinsieme $F(x)\subset X$ **non vuoto e convesso**; il grafico di $F$ è **chiuso**. Allora esiste $x^*$ con
+    $$x^*\in F(x^*) .$$
+    Con $X$ il prodotto dei simplessi e $F(\sigma)=\prod_iBR_i(\sigma_{-i})$, il prodotto delle best response, un punto fisso è esattamente un equilibrio di Nash.
+
+    Controesempi: testa o croce non ha equilibri puri (l'insieme delle strategie non è convesso); in "vince chi dice il numero più grande" chi non sta vincendo può sempre dire un numero maggiore, quindi nessun profilo è stabile: l'insieme non è compatto (e le strategie miste non bastano a salvarlo).
+  figure_answer: Le best response di un gioco di coordinazione 2x2, con $p$ e $q$ probabilità della prima strategia. Gli incroci dei due grafici sono i punti fissi, qui tre.
+  solutions:
+    - label: Con Kakutani
+      steps: |
+        $X$: prodotto di simplessi, quindi non vuoto, compatto e convesso.
+
+        $F(\sigma)$ **non vuoto**: il payoff è continuo su un compatto, il massimo esiste.
+
+        $F(\sigma)$ **convesso**: il payoff è lineare nella propria strategia, e l'insieme dei massimi di una funzione lineare su un simplesso è una faccia.
+
+        **Grafico chiuso**: se $\sigma^k\to\sigma$, $\tau^k\to\tau$ e $\tau^k_i$ è best response a $\sigma^k_{-i}$, allora $u_i(\tau^k_i,\sigma^k_{-i})\ge u_i(s,\sigma^k_{-i})$ per ogni $s$. Il payoff è multilineare, quindi continuo, e la disuguaglianza passa al limite.
+    - label: Con Brouwer (la mappa di Nash)
+      steps: |
+        Il guadagno che il giocatore $i$ avrebbe passando alla pura $s$ è
+        $$g_{is}(\sigma)=\max\big(0,\,u_i(s,\sigma_{-i})-u_i(\sigma)\big).$$
+        La mappa $\sigma_{is}\mapsto(\sigma_{is}+g_{is})/(1+\sum_tg_{it})$ è continua dal prodotto dei simplessi in sé: per Brouwer ha un punto fisso.
+
+        Lì $\sigma_{is}\sum_tg_{it}=g_{is}$. Fra le pure giocate ce n'è una che non fa meglio della media, con $g_{is}=0$ e $\sigma_{is}\gt0$: quindi $\sum_tg_{it}=0$, cioè nessuno può guadagnare.
+      uses:
+        - field: Topologia
+          result: Teorema del punto fisso di Brouwer per un compatto convesso.
+  structures: |
+    Il teorema è di **esistenza**: non dà unicità né un algoritmo. Senza convessità dei valori il grafico può "saltare" la diagonale; senza grafico chiuso anche. Con strategie in un compatto convesso di $\mathbb R^d$, payoff continui e quasi-concavi nella propria strategia, esiste un equilibrio anche in strategie pure (Debreu, Glicksberg, Fan).
+  applications: |
+    Lo stesso schema (una corrispondenza di risposta ottima e un punto fisso) dimostra l'esistenza dell'equilibrio competitivo in economia (Arrow e Debreu) e compare nei modelli di campo medio autoconsistenti. Per **calcolare** l'equilibrio servono altri metodi (Lemke-Howson per due giocatori): in generale il problema è difficile (PPAD-completo).
+  source: Osborne e Rubinstein, A Course in Game Theory, cap. 2 e 3
+  connections:
+    - field: Topologia
+      note: |
+        Brouwer segue dal fatto che non esiste una retrazione della palla sul bordo (idea di grado, carta to-grado).
+    - field: Meccanica statistica
+      note: |
+        L'equazione di autoconsistenza del campo medio $m=\tanh(\beta Jzm)$ è un punto fisso di "risposta al comportamento degli altri" (carta sm-campo-medio).
+
+- id: ge-minimax
+  field: Giochi, economia, moneta
+  kind: teorema
+  title: Giochi a somma zero e minimax come dualità
+  prereq: [ge-nash]
+  prompt: |
+    In un gioco a somma zero il giocatore 1 riceve $x^TAy$ e il 2 riceve $-x^TAy$.
+
+    1. Dimostra che vale sempre
+    $$\max_x\min_yx^TAy\le\min_y\max_xx^TAy .$$
+    2. Il teorema di von Neumann dice che è un'uguaglianza. Derivalo dalla dualità della programmazione lineare.
+    3. Calcola valore e strategie ottime per
+    $$A=\begin{pmatrix}3&-1\\-2&1\end{pmatrix}.$$
+  answer: |
+    $$\max_x\min_yx^TAy=\min_y\max_xx^TAy=v$$
+    Il 1 risolve: massimizzare $v$ con $A^Tx\ge v\mathbf 1$, $x$ nel simplesso. Il **duale** è il problema del 2: minimizzare $w$ con $Ay\le w\mathbf 1$, $y$ nel simplesso. La dualità forte dà $v=w$, e la complementarità è il principio di indifferenza.
+
+    Esempio: $v=1/7$, $x^*=(3/7,4/7)$, $y^*=(2/7,5/7)$.
+  solutions:
+    - label: La disuguaglianza facile
+      steps: |
+        Per ogni $x,y$: $\min_{y'}x^TAy'\le x^TAy\le\max_{x'}x'^TAy$. A sinistra si massimizza su $x$, a destra si minimizza su $y$.
+    - label: Dualità lineare
+      steps: |
+        $\min_yx^TAy$ è raggiunto in una pura: il 1 vuole il più grande $v$ con $(A^Tx)_j\ge v$ per ogni $j$. La lagrangiana è
+        $$\mathcal L=v+\sum_jy_j\big((A^Tx)_j-v\big)+w\Big(1-\sum_ix_i\Big),\quad y_j\ge0,\ x_i\ge0 .$$
+        Il coefficiente di $v$ deve annullarsi: $\sum_jy_j=1$. Quello di $x_i$ deve essere $\le0$: $(Ay)_i\le w$. Resta da minimizzare $w$.
+
+        Entrambi i problemi sono ammissibili e limitati, quindi hanno lo stesso ottimo.
+    - label: Dall'esistenza di Nash
+      steps: |
+        Sia $(x^*,y^*)$ un equilibrio. Allora $\max_xx^TAy^*=x^{*T}Ay^*=\min_yx^{*T}Ay$.
+
+        Quindi $\min_y\max_x\le x^{*T}Ay^*\le\max_x\min_y$, e con la disuguaglianza facile sono uguali.
+      uses:
+        - field: Topologia
+          result: Punto fisso di Kakutani (carta ge-esistenza); la via lineare non ne ha bisogno.
+    - label: Il conto 2x2
+      steps: |
+        Con $x=(p,1-p)$ le due colonne danno $5p-2$ e $1-2p$: uguali per $p=3/7$, valore $1/7$.
+
+        Con $y=(q,1-q)$ le due righe danno $4q-1$ e $1-3q$: uguali per $q=2/7$, stesso valore. **Controllo**: il valore dei due conti deve coincidere.
+  structures: |
+    Contano la linearità in $x$ e in $y$ e la convessità dei due insiemi (più in generale: concava-convessa su compatti convessi, teorema di Sion). In equilibrio $(x^*,y^*)$ è un **punto di sella**; tutti gli equilibri hanno lo stesso valore e le strategie ottime si possono scambiare fra loro. Nei giochi a somma non zero tutto questo è falso.
+  applications: |
+    Ricetta: si risolve con un programma lineare (`scipy.optimize.linprog`). Sommare una costante ad $A$ sposta $v$ della stessa costante; se $A\gt0$ si può porre $u=x/v$ e minimizzare $\mathbf 1^Tu$ con $A^Tu\ge\mathbf 1$. Serve per decisioni nel caso peggiore, ottimizzazione robusta, scacchi e poker astratti, addestramento di reti avversarie.
+  source: Hotz, A Short Introduction to Game Theory, sez. 2.4; Osborne e Rubinstein, A Course in Game Theory, cap. 2 e 3
+  connections:
+    - field: Meccanica classica
+      note: |
+        La trasformata di Legendre-Fenchel è la dualità convessa di cui quella lineare è un caso (carta cm-legendre-fenchel).
+    - field: Finanza
+      note: |
+        Il teorema fondamentale dei prezzi è la stessa dualità: o c'è un arbitraggio, o ci sono probabilità neutrali al rischio (carta fi-un-periodo).
+
+- id: ge-ess
+  field: Giochi, economia, moneta
+  kind: definizione
+  title: Strategia evolutivamente stabile
+  prereq: [ge-nash]
+  prompt: |
+    Una grande popolazione gioca un gioco **simmetrico** a coppie casuali. $E(\sigma,\tau)=\sigma^TA\tau$ è il payoff di chi usa $\sigma$ contro $\tau$, e conta come fitness. Tutti usano $\sigma$, tranne una frazione piccola $\varepsilon$ di mutanti che usano $\tau$.
+
+    1. Ricava le due condizioni perché nessun mutante $\tau\ne\sigma$ possa invadere (**ESS**).
+    2. Che relazione c'è fra ESS, equilibrio di Nash simmetrico e Nash stretto? Dai i controesempi.
+  answer: |
+    $\sigma$ è una **ESS** se per ogni $\tau\ne\sigma$:
+    $$E(\sigma,\sigma)\ge E(\tau,\sigma),$$
+    $$E(\sigma,\sigma)=E(\tau,\sigma)\ \Rightarrow\ E(\sigma,\tau)\gt E(\tau,\tau).$$
+    La prima dice che $(\sigma,\sigma)$ è un Nash; la seconda decide i pareggi.
+
+    **Nash stretto** $\Rightarrow$ **ESS** $\Rightarrow$ **Nash** simmetrico, e nessuna freccia si inverte.
+  solutions:
+    - label: Sviluppo nella frazione di mutanti
+      steps: |
+        La fitness di una strategia $s$ nella popolazione mista è
+        $$W(s)=W_0+(1-\varepsilon)E(s,\sigma)+\varepsilon E(s,\tau).$$
+        Serve $W(\sigma)\gt W(\tau)$ per ogni $\varepsilon\gt0$ abbastanza piccolo:
+        $$(1-\varepsilon)\big[E(\sigma,\sigma)-E(\tau,\sigma)\big]+\varepsilon\big[E(\sigma,\tau)-E(\tau,\tau)\big]\gt0 .$$
+        Decide l'ordine zero; se è nullo decide l'ordine uno.
+    - label: I controesempi
+      steps: |
+        **Nash ma non ESS**: $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, strategia 2. $E(2,2)=0=E(1,2)$, quindi è Nash; ma $E(2,1)=0\lt E(1,1)=1$: la 1 invade.
+
+        **ESS ma non Nash stretto**: ogni ESS mista. Contro $\sigma$ tutte le pure del suo supporto pareggiano (indifferenza), quindi decide la seconda condizione.
+
+        In morra cinese il Nash $(\tfrac13,\tfrac13,\tfrac13)$ non è ESS: con $\tau$ = Sasso, $E(\sigma,\tau)=0=E(\tau,\tau)$.
+  structures: |
+    Serve un gioco simmetrico, con una sola popolazione: $\sigma$ è insieme la strategia di tutti e il rivale di tutti. La definizione non richiede dinamica; è un criterio statico, contro un tipo di mutante alla volta. Per giochi a matrice equivale a: per ogni $x\ne\sigma$ vicino a $\sigma$,
+    $$\sigma^TAx\gt x^TAx .$$
+    Nei giochi asimmetrici (due ruoli) una ESS è per forza un Nash stretto, quindi pura.
+  applications: |
+    Spiegare comportamenti stabili senza supporre razionalità: rapporto fra i sessi, conflitti rituali, norme sociali. Ricetta: trova i Nash simmetrici, scarta quelli che falliscono la seconda condizione.
+  source: Hotz, A Short Introduction to Game Theory, sez. 4.2 e A.3; Maynard Smith, Evolution and the Theory of Games
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Ricorda la stabilità di una fase contro la nucleazione di una piccola frazione dell'altra: il primo ordine nella perturbazione decide, e se è nullo si va al successivo.
+
+- id: ge-replicatore
+  field: Giochi, economia, moneta
+  kind: derivazione
+  title: Equazione del replicatore
+  prereq: [ge-ess]
+  prompt: |
+    Ci sono $n$ tipi; il tipo $i$ conta $N_i$ individui e cresce con tasso $f_i$:
+    $$\dot N_i=N_if_i .$$
+    1. Ricava l'equazione per le frazioni $x_i=N_i/N$. Specializzala a $f_i=(Ax)_i$.
+    2. Verifica che il simplesso e le sue facce sono invarianti.
+    3. Quali cambiamenti di $A$ non modificano la dinamica?
+    4. Quali sono i punti fissi interni?
+  answer: |
+    $$\dot x_i=x_i\big[(Ax)_i-x^TAx\big]$$
+    Cresce chi fa meglio della media. $\sum_ix_i=1$ si conserva e $x_i=0$ resta zero: non nasce nessun tipo nuovo.
+
+    Sommare una costante a **una colonna** di $A$ non cambia nulla; moltiplicare $A$ per un numero positivo riscala solo il tempo.
+
+    All'interno i punti fissi risolvono $(Ax)_1=\dots=(Ax)_n$: sono gli equilibri di Nash misti a supporto pieno.
+  solutions:
+    - label: Derivata di un rapporto
+      steps: |
+        $\dot N=\sum_jN_jf_j=N\bar f$ con $\bar f=\sum_jx_jf_j$. Quindi
+        $$\dot x_i=\frac{\dot N_i}{N}-x_i\frac{\dot N}{N}=x_i(f_i-\bar f).$$
+        $\sum_i\dot x_i=\bar f(1-\sum_ix_i)=0$ sul simplesso. Con $A_{ij}\to A_{ij}+c_j$ ogni $(Ax)_i$ e anche $\bar f$ aumentano di $\sum_jc_jx_j$, che si cancella.
+    - label: In coordinate logaritmiche
+      steps: |
+        Per $x_i,x_j\gt0$:
+        $$\frac{d}{dt}\ln\frac{x_i}{x_j}=f_i-f_j .$$
+        Con $f$ costanti si integra: $x_i(t)\propto x_i(0)e^{f_it}$, un peso di Boltzmann in cui il tempo fa da $\beta$ e $-f_i$ da energia (o un aggiornamento di Bayes continuo).
+    - label: Se la fitness è il payoff relativo
+      steps: |
+        La regola discreta $x_i'=x_i(Ax)_i/x^TAx$, con payoff positivi, dà nel limite continuo il replicatore diviso per $x^TAx$. Il fattore è positivo e uguale per tutti: **stesse orbite**, percorse con un altro orologio.
+  structures: |
+    Il secondo membro è cubico in $x$. Con $n$ tipi il sistema è equivalente a un Lotka-Volterra con $n-1$ specie, tramite $y_i=x_i/x_n$ e un cambio di tempo. Se $A$ è simmetrica la fitness media non decresce mai:
+    $$\frac{d}{dt}\,x^TAx=2\sum_ix_i\big((Ax)_i-x^TAx\big)^2$$
+    (teorema fondamentale di Fisher). Se $A$ non è simmetrica può diminuire. Altre regole di aggiornamento (imitazione, best response) danno dinamiche diverse.
+  applications: |
+    Genetica di popolazione, ecologia, diffusione di comportamenti. In apprendimento automatico i **pesi moltiplicativi** (esperti, boosting) ne sono la versione discreta.
+  source: Hotz, A Short Introduction to Game Theory, sez. 4.3 e A.4; Hofbauer e Sigmund, Evolutionary Games and Population Dynamics
+  connections:
+    - field: Teoria dell'informazione
+      note: |
+        È il gradiente naturale sul simplesso, con la metrica di Fisher (carta in-fisher), quando $f=\nabla V$.
+    - field: Machine learning
+      note: |
+        La discesa esponenziata $x_i\propto x_ie^{-\eta\,\partial_iL}$ è il replicatore con fitness $-\partial_iL$ (carta ml-discesa-gradiente).
+
+- id: ge-ess-stabilita
+  field: Giochi, economia, moneta
+  kind: teorema
+  title: ESS, Nash e stabilità nel replicatore
+  prereq: [ge-replicatore, sd-lyapunov-funzione, in-kl]
+  prompt: |
+    Per il replicatore con matrice $A$:
+
+    1. Metti in ordine: ESS, Nash simmetrico, punto fisso, punto fisso asintoticamente stabile. Quali implicazioni valgono?
+    2. Dimostra che una ESS $x^*$ è asintoticamente stabile usando
+    $$V(x)=D(x^*\|x)=\sum_{i:\,x^*_i\gt0}x^*_i\ln\frac{x^*_i}{x_i}.$$
+    3. Dai un controesempio per ogni inversa che fallisce. Cosa succede in morra cinese?
+  answer: |
+    $$\text{ESS}\ \Rightarrow\ \text{asint. stabile}\ \Rightarrow\ \text{Nash}\ \Rightarrow\ \text{punto fisso}$$
+    (vale anche stabile secondo Lyapunov $\Rightarrow$ Nash). **Nessuna** freccia si inverte.
+
+    La chiave: $\dot V=-(x^*-x)^TAx$, negativa vicino a una ESS.
+
+    In morra cinese $(\tfrac13,\tfrac13,\tfrac13)$ è Nash e stabile, ma non asintoticamente: $x_1x_2x_3$ è costante e le orbite sono chiuse.
+  figure_answer: A sinistra morra cinese, orbite chiuse attorno al Nash. A destra il gioco di Zeeman, dove il centro attrae le orbite vicine pur non essendo una ESS; altre orbite vanno al vertice 1, che è una ESS.
+  solutions:
+    - label: La divergenza KL è di Lyapunov
+      steps: |
+        $V\ge0$ e $V=0$ solo in $x=x^*$ (carta in-kl; qui in nat). Poi
+        $$\dot V=-\sum_ix^*_i\frac{\dot x_i}{x_i}=-\sum_ix^*_i\big[(Ax)_i-x^TAx\big]=-\big(x^{*T}Ax-x^TAx\big).$$
+        Per una ESS la parentesi è positiva per ogni $x\ne x^*$ vicino: è la stabilità locale della carta ge-ess. Quindi $\dot V\lt0$.
+      uses:
+        - field: Sistemi dinamici
+          result: Teorema di Lyapunov (carta sd-lyapunov-funzione).
+        - field: Teoria dell'informazione
+          result: Disuguaglianza di Gibbs per la divergenza KL.
+    - label: Stabile implica Nash
+      steps: |
+        Se il punto fisso $x^*$ non è Nash, esiste $i$ con $(Ax^*)_i\gt x^{*T}Ax^*$. Allora $x^*_i=0$, e vicino a $x^*$ si ha $\dot x_i\gt\delta x_i$ con $\delta\gt0$: ogni orbita interna che parte vicino si allontana.
+
+        Nash implica punto fisso per il principio di indifferenza.
+    - label: I controesempi
+      steps: |
+        **Fisso ma non Nash**: ogni vertice è fisso; la strategia 2 di $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ non è Nash.
+
+        **Nash ma instabile**: l'equilibrio misto di un gioco di coordinazione (carta ge-ex-due-per-due).
+
+        **Asintoticamente stabile ma non ESS** (serve $n\ge3$), Zeeman:
+        $$A=\begin{pmatrix}0&6&-4\\-3&0&5\\-1&3&0\end{pmatrix}.$$
+        In $c=(\tfrac13,\tfrac13,\tfrac13)$ tutti i payoff valgono $\tfrac23$ e gli autovalori tangenti al simplesso sono $-\tfrac13\pm i\sqrt2/3$. Ma con $z=(1,0,-1)$ è $z^TAz=5\gt0$, quindi $(c-x)^TAx=-\epsilon^2z^TAz\lt0$ per $x=c+\epsilon z$.
+      uses:
+        - field: Sistemi dinamici
+          result: Linearizzazione (carta sd-linearizzazione).
+  structures: |
+    La KL è la funzione di Lyapunov giusta perché il replicatore muove i **logaritmi** delle frazioni. Per una ESS a supporto pieno, $z^TAz\lt0$ per ogni $z\ne0$ con $\sum_iz_i=0$, e la stabilità è globale all'interno del simplesso. Con due sole strategie ESS e stabilità asintotica coincidono.
+  applications: |
+    Ricetta, per un punto interno (supporto pieno): controlla il segno di $z^TAz$ sul piano tangente. Se è negativo è una ESS ed è stabile; altrimenti non è una ESS e la stabilità va decisa linearizzando. Per un punto sul bordo controlla se è un Nash stretto, oppure le due condizioni di ESS. Attenzione a fidarsi della statica quando ci sono tre o più tipi: possono comparire cicli.
+  source: Hofbauer e Sigmund, Evolutionary Games and Population Dynamics; Hotz, sez. 4.4
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Stessa KL che decresce nelle catene di Markov con bilancio dettagliato (teorema H, carta pr-markov).
+
+- id: ge-ex-due-per-due
+  field: Giochi, economia, moneta
+  kind: esercizio
+  title: Un gioco 2x2 fino al flusso del replicatore
+  prereq: [ge-replicatore, sd-linearizzazione]
+  prompt: |
+    Il gioco simmetrico "caccia al cervo" ha, per chi gioca la riga,
+    $$A=\begin{pmatrix}4&0\\3&2\end{pmatrix}.$$
+    1. Trova tutti gli equilibri di Nash simmetrici e di' quali sono ESS.
+    2. Scrivi il replicatore per la frazione $x$ che usa la prima strategia, studia la stabilità e i bacini, e integra l'equazione.
+    3. Classifica **tutti** i giochi simmetrici 2x2 secondo i segni di $\alpha=a-c$ e $\beta=d-b$, con $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$.
+  answer: |
+    Nash: le due pure (strette, quindi ESS) e la mista $x^*=2/3$ (non ESS).
+    $$\dot x=x(1-x)(3x-2)$$
+    $x=0$ e $x=1$ sono stabili, $x^*=2/3$ instabile: da $x_0\lt2/3$ si va a $0$. L'integrale primo è
+    $$\frac{|3x-2|^3}{x(1-x)^2}=C\,e^{2t}.$$
+    In generale $\dot x=x(1-x)\big[\alpha x-\beta(1-x)\big]$:
+
+    1. $\alpha\gt0$, $\beta\lt0$: domina la 1 (e il contrario per la 2).
+    2. $\alpha,\beta\gt0$: coordinazione, bistabile, mista instabile.
+    3. $\alpha,\beta\lt0$: anti-coordinazione, unico stato stabile misto.
+
+    Nei casi 2 e 3 la mista è $x^*=\beta/(\alpha+\beta)$. Se uno solo fra $\alpha$ e $\beta$ è zero non c'è mista interna e il segno dell'altro decide la direzione del flusso; se sono zero entrambi ogni $x$ è fisso.
+  solutions:
+    - label: Ridurre la matrice
+      steps: |
+        Togliendo $c$ dalla prima colonna e $b$ dalla seconda (la dinamica non cambia) resta $\mathrm{diag}(\alpha,\beta)$, qui $\alpha=1$, $\beta=2$.
+
+        Allora $f_1-f_2=\alpha x-\beta(1-x)=3x-2$.
+
+        Nella mista entrambe le strategie rendono $4x^*=3x^*+2(1-x^*)=8/3$, meno del $4$ della prima pura.
+    - label: Stabilità
+      steps: |
+        Derivate del secondo membro: $-2$ in $0$, $-1$ in $1$, $+2/3$ in $2/3$.
+
+        **Controllo**: in una dimensione stabili e instabili si alternano. Il bacino di $0$ è lungo $2/3$: è l'equilibrio **risk dominant**, anche se rende meno.
+    - label: Integrazione
+      steps: |
+        Fratti semplici:
+        $$\frac1{x(1-x)(3x-2)}=-\frac1{2x}+\frac1{1-x}+\frac{9}{2(3x-2)}.$$
+        Integrando: $-\tfrac12\ln x-\ln(1-x)+\tfrac32\ln|3x-2|=t+\mathrm{cost}$. Moltiplicando per $2$ ed esponenziando si ha la formula.
+
+        **Controllo**: per $t\to-\infty$ si tende a $x=2/3$, per $t\to\infty$ a $0$ oppure $1$.
+  applications: |
+    Ricetta per ogni 2x2 simmetrico: calcola $\alpha$ e $\beta$, leggi il caso, fine. La coordinazione è il modello degli standard e delle convenzioni (tastiere, unità di misura, moneta accettata): conta la storia iniziale.
+  source: Hotz, A Short Introduction to Game Theory, sez. 3.1; Hofbauer e Sigmund, Evolutionary Games and Population Dynamics
+  connections:
+    - field: Meccanica statistica
+      note: |
+        La coordinazione bistabile è il ferromagnete sotto la temperatura critica: due fasi stabili separate da una soglia.
+
+- id: ge-ex-falco-colomba
+  field: Giochi, economia, moneta
+  kind: esercizio
+  title: Falco e colomba con i numeri
+  prereq: [ge-replicatore]
+  prompt: |
+    Due animali si contendono una risorsa che vale $V$. Falco contro falco: si combatte e il payoff atteso è $(V-C)/2$. Falco contro colomba: il falco prende $V$, la colomba $0$. Colomba contro colomba: $V/2$ ciascuno.
+
+    Prendi $V=4$ e $C=6$.
+
+    1. Scrivi la matrice e trova l'ESS.
+    2. Scrivi il replicatore per la frazione $p$ di falchi e studia la stabilità.
+    3. Quanto vale la fitness media all'equilibrio? È il massimo possibile?
+    4. Cosa cambia se $V\ge C$?
+  answer: |
+    $$A=\begin{pmatrix}-1&4\\0&2\end{pmatrix}$$
+    ESS mista con $p^*=V/C=2/3$.
+    $$\dot p=\frac C2\,p(1-p)\Big(\frac VC-p\Big)=3p(1-p)\Big(\frac23-p\Big)$$
+    $p^*$ attrae tutto l'intervallo aperto; $0$ e $1$ sono instabili. Fitness media $2/3$, molto meno di $V/2=2$ di una popolazione di sole colombe.
+
+    Se $V\ge C$ il falco è l'unica ESS e $p\to1$.
+  figure_answer: La velocità $\dot p$ in funzione della frazione di falchi. Le frecce puntano da entrambi i lati verso $p^*=2/3$.
+  solutions:
+    - label: ESS mista
+      steps: |
+        Indifferenza contro $p$:
+        $$\frac{V-C}2p+V(1-p)=\frac V2(1-p)\ \Rightarrow\ p=\frac VC .$$
+        Seconda condizione, con un mutante che gioca falco con probabilità $q$:
+        $$E(p,q)-E(q,q)=\frac C2\,(p-q)^2\gt0 .$$
+        Quindi nessun $q\ne p$ invade.
+    - label: Replicatore
+      steps: |
+        $f_H-f_D=\dfrac{V-C}2p+V(1-p)-\dfrac V2(1-p)=\dfrac{V-Cp}2$, e $\dot p=p(1-p)(f_H-f_D)$.
+
+        Derivate: $+2$ in $p=0$, $+1$ in $p=1$, $-2/3$ in $p=2/3$.
+    - label: Fitness media e caso limite
+      steps: |
+        La media in una popolazione con frazione $p$ è $\bar f=\tfrac V2-\tfrac C2p^2$: in $p^*$ vale $\tfrac V2(1-V/C)=2/3$. La selezione non massimizza il bene del gruppo.
+
+        Per $V=C$ si ha $E(H,H)=0=E(D,H)$, ma $E(H,D)=V\gt E(D,D)=V/2$: il falco è ancora ESS, per la seconda condizione.
+  structures: |
+    Il risultato vale per **una** popolazione in cui chiunque può incontrare chiunque nello stesso ruolo. Con due popolazioni distinte (due ruoli) le equazioni sono accoppiate e il punto misto diventa una **sella**: alla fine una popolazione è di falchi e l'altra di colombe.
+  applications: |
+    Conflitti rituali in biologia, guerre di prezzo, escalation fra contendenti. La stessa struttura è il gioco del pollo: aumentare il costo $C$ del conflitto riduce la frazione di aggressivi.
+  source: Hotz, A Short Introduction to Game Theory, sez. 4.2, 4.4 e A.5
+  connections:
+    - field: Sistemi dinamici
+      note: |
+        Al passaggio $V=C$ il punto interno si fonde con il vertice $p=1$: biforcazione transcritica (carta sd-biforcazioni).
+
+- id: ge-ex-dilemma
+  field: Giochi, economia, moneta
+  kind: esercizio
+  title: Dilemma del prigioniero ripetuto e fattore di sconto critico
+  prereq: [ge-nash, fi-attualizzazione]
+  prompt: |
+    Dilemma del prigioniero con $T\gt R\gt P\gt S$ e $2R\gt T+S$: $R$ se cooperano entrambi, $P$ se tradiscono entrambi, $T$ a chi tradisce un cooperatore, $S$ a quest'ultimo. Prendi $T=5$, $R=3$, $P=1$, $S=0$.
+
+    1. Qual è l'equilibrio in una sola partita? E in $N$ partite, con $N$ noto?
+    2. Il gioco si ripete senza fine e il payoff al turno $t$ pesa $\delta^t$. Per quali $\delta$ la strategia **grim** (coopero finché nessuno tradisce, poi tradisco per sempre) sostiene la cooperazione?
+    3. Stessa domanda per **tit-for-tat** (inizio cooperando, poi copio la mossa precedente dell'altro).
+  answer: |
+    Una partita: $(D,D)$, perché $D$ domina. Con $N$ noto l'induzione all'indietro dà ancora sempre $D$.
+
+    Grim:
+    $$\delta\ge\frac{T-R}{T-P}=\frac12 .$$
+    Tit-for-tat contro tit-for-tat:
+    $$\delta\ge\max\Big(\frac{T-R}{T-P},\,\frac{T-R}{R-S}\Big)=\frac23 .$$
+  solutions:
+    - label: Grim
+      steps: |
+        Cooperando sempre: $R/(1-\delta)$. Tradendo al turno 0: $T+\delta P/(1-\delta)$.
+
+        $R\ge(1-\delta)T+\delta P$ dà $\delta\ge(T-R)/(T-P)$.
+
+        Nella fase di punizione tradire è già la best response all'altro che tradisce sempre: la minaccia è **credibile** e l'equilibrio è perfetto nei sottogiochi.
+    - label: Tit-for-tat
+      steps: |
+        Contro tit-for-tat lo stato è la tua ultima mossa. Bastano due deviazioni.
+
+        Tradire sempre: $T+\delta P/(1-\delta)$, stessa soglia di grim.
+
+        Alternare $D$, $C$: incassi $T,S,T,S,\dots$, cioè $(T+\delta S)/(1-\delta^2)$. Non conviene se $T+\delta S\le R(1+\delta)$, cioè $\delta\ge(T-R)/(R-S)$.
+
+        **Controllo**: se $T\to R$ entrambe le soglie vanno a zero, perché non c'è più tentazione.
+  structures: |
+    Contano l'orizzonte incerto o infinito ($\delta$ può essere la probabilità che ci sia un altro turno) e il fatto di **osservare** le mosse passate. Il **folk theorem**: per $\delta$ vicino a 1 quasi ogni payoff medio realizzabile che dia a ciascuno più del suo minimax è sostenibile in equilibrio. Quindi la ripetizione permette la cooperazione ma non la predice. Tit-for-tat è Nash, ma in generale non perfetto nei sottogiochi.
+  applications: |
+    Cartelli, accordi commerciali, reputazione fra venditore e cliente. Ricetta: confronta il guadagno immediato del tradimento con il valore attuale di ciò che si perde dopo; la cooperazione regge se il rapporto futuro pesa abbastanza.
+  source: Hotz, A Short Introduction to Game Theory, sez. 3.1; Osborne e Rubinstein, A Course in Game Theory, cap. 8; Axelrod, The Evolution of Cooperation
+  connections:
+    - field: Finanza
+      note: |
+        $\delta=1/(1+r)$ è il fattore di sconto: con tassi alti il futuro pesa meno e la cooperazione è più fragile (carta fi-attualizzazione).
+
+- id: ge-prezzi
+  field: Giochi, economia, moneta
+  kind: derivazione
+  title: Prezzi come moltiplicatori di Lagrange e teoremi del benessere
+  prereq: [cm-legendre-fenchel]
+  prompt: |
+    Un bene. I consumatori hanno utilità $u_i(q_i)$ concave, misurate in denaro (utilità **quasi-lineare**); i produttori costi $c_j(s_j)$ convessi. Un pianificatore risolve
+    $$\max\ \sum_iu_i(q_i)-\sum_jc_j(s_j)\quad\text{con}\quad\sum_iq_i=\sum_js_j .$$
+    1. Mostra che il moltiplicatore del vincolo è il prezzo di un mercato concorrenziale.
+    2. Scrivi il problema duale: cosa fa il prezzo?
+    3. Enuncia i due teoremi del benessere con le ipotesi, e dimostra il primo.
+  answer: |
+    All'ottimo interno
+    $$u_i'(q_i)=p=c_j'(s_j):$$
+    ognuno, prendendo $p$ come dato, massimizza $u_i-pq_i$ o $ps_j-c_j$. Domanda $=$ offerta è il vincolo.
+
+    Il duale è $\min_p$ della somma dei surplus individuali: il suo gradiente è l'**eccesso di offerta**.
+
+    **Primo**: se le preferenze sono localmente non sazie, tutti prendono i prezzi come dati, i mercati sono completi e non ci sono esternalità, ogni equilibrio concorrenziale è **Pareto efficiente**. **Secondo**: con preferenze e produzione **convesse** (più continuità e ipotesi di interiorità), ogni allocazione efficiente è un equilibrio dopo opportuni trasferimenti di ricchezza in somma fissa.
+  figure_answer: Domanda (marginale dell'utilità) e offerta (marginale del costo). L'area fra le due curve fino all'incrocio è il surplus totale, diviso dal prezzo fra consumatori e produttori.
+  solutions:
+    - label: Lagrangiana e duale
+      steps: |
+        $$\mathcal L=\sum_i\big[u_i(q_i)-pq_i\big]+\sum_j\big[ps_j-c_j(s_j)\big].$$
+        Si spezza in problemi indipendenti: basta conoscere $p$. La funzione duale
+        $$g(p)=\sum_i\max_q\,[u_i(q)-pq]+\sum_j\max_s\,[ps-c_j(s)]$$
+        è una somma di trasformate di Legendre-Fenchel, convessa. Per il teorema dell'inviluppo $g'(p)=\sum_js_j(p)-\sum_iq_i(p)$: minimizzare $g$ è pareggiare il mercato.
+      uses:
+        - field: Meccanica classica
+          result: Trasformata di Legendre-Fenchel (carta cm-legendre-fenchel).
+    - label: Il prezzo ombra
+      steps: |
+        Con una dotazione extra $e$ il vincolo è $\sum q=\sum s+e$. Il valore ottimo $W(e)$ soddisfa $W'(e)=p$: il prezzo è quanto vale **una unità in più** del bene.
+    - label: Primo teorema, per assurdo
+      steps: |
+        Sia $x^*$ l'equilibrio ai prezzi $p$, e $x$ un'allocazione fattibile che tutti giudicano almeno altrettanto buona e qualcuno migliore.
+
+        Chi sta meglio ha $p\cdot x_i\gt p\cdot x^*_i$, altrimenti l'avrebbe scelta. Per la non sazietà, chi sta uguale ha $p\cdot x_i\ge p\cdot x^*_i$.
+
+        Sommando, $x$ costa di più dell'intera ricchezza: impossibile, perché i produttori già massimizzano il profitto a $p$. Non si usa la convessità.
+  structures: |
+    La convessità serve al **secondo** teorema (un iperpiano separatore è il vettore dei prezzi) e all'esistenza. Efficiente non vuol dire equo: un'allocazione in cui uno ha tutto può essere Pareto efficiente. Con esternalità (inquinamento), beni pubblici, potere di mercato o informazione asimmetrica il primo teorema cade.
+  applications: |
+    Prezzi marginali dell'elettricità: sono i moltiplicatori dei vincoli di bilancio nell'ottimizzazione del dispacciamento. Tasse pigouviane: aggiungere al prezzo il costo esterno. Ricetta: per decentralizzare un problema con un vincolo comune, pubblica il moltiplicatore e aggiornalo con l'eccesso di domanda (decomposizione duale).
+  source: Mas-Colell, Whinston e Green, Microeconomic Theory, cap. 16
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Temperatura e potenziale chimico sono moltiplicatori di energia e particelle: due sistemi in contatto le scambiano finché i "prezzi" sono uguali (carta sm-equivalenza).
+    - field: Machine learning
+      note: |
+        Regolarizzazione come vincolo: il moltiplicatore è il prezzo di una unità di norma dei pesi (carta ml-ex-ridge).
+
+- id: ge-ex-mercato
+  field: Giochi, economia, moneta
+  kind: esercizio
+  title: Un equilibrio di scambio a due beni, e il pianificatore
+  prereq: [ge-prezzi]
+  prompt: |
+    Due persone e due beni. Anna ha all'inizio una unità del bene 1, Bruno una unità del bene 2. Le utilità sono
+    $$u_A=0{,}6\ln q_1+0{,}4\ln q_2,\qquad u_B=0{,}2\ln q_1+0{,}8\ln q_2 .$$
+    Prezzi: $p_1=p$, $p_2=1$.
+
+    1. Trova il prezzo di equilibrio e l'allocazione.
+    2. Quale problema di pianificazione $\max\alpha_Au_A+\alpha_Bu_B$ dà la stessa allocazione? Calcola pesi e moltiplicatori.
+  answer: |
+    $p=0{,}5$. Anna consuma $(0{,}6;\,0{,}2)$, Bruno $(0{,}4;\,0{,}8)$.
+
+    I pesi sono le ricchezze, $\alpha_A=0{,}5$ e $\alpha_B=1$ (pesi di **Negishi**), e i moltiplicatori delle risorse sono i prezzi: $(0{,}5;\,1)$.
+  solutions:
+    - label: Domande e mercato
+      steps: |
+        Con utilità Cobb-Douglas si spende una quota fissa della ricchezza in ogni bene. Anna ha ricchezza $p$, Bruno $1$.
+
+        Domanda del bene 1: $0{,}6+0{,}2/p=1$, quindi $p=0{,}5$.
+
+        **Controllo** (legge di Walras): nel bene 2 la domanda è $0{,}4p+0{,}8=1$. Il secondo mercato si chiude da solo, e contano solo i prezzi relativi.
+    - label: Pianificatore
+      steps: |
+        Dal consumatore: il moltiplicatore del bilancio è l'utilità marginale del denaro, $\lambda_i=1/w_i$. L'allocazione di mercato è l'ottimo del pianificatore con $\alpha_i=1/\lambda_i=w_i$.
+
+        Con $q_{A1}+q_{B1}=1$ la condizione è $0{,}6\,\alpha_A/q_{A1}=0{,}2\,\alpha_B/q_{B1}=\mu_1$, cioè $\mu_1=0{,}6\cdot0{,}5+0{,}2\cdot1=0{,}5$ e $q_{A1}=0{,}3/0{,}5=0{,}6$.
+
+        Per il bene 2: $\mu_2=0{,}4\cdot0{,}5+0{,}8\cdot1=1$ e $q_{A2}=0{,}2$.
+  applications: |
+    È lo scheletro dei modelli di equilibrio calcolabile: domande dalle utilità, un'equazione per mercato meno una, un numerario. Cambiando i pesi $\alpha$ si percorre tutta la frontiera di Pareto: ogni punto corrisponde a un diverso trasferimento iniziale (secondo teorema).
+  source: Mas-Colell, Whinston e Green, Microeconomic Theory, cap. 16
+  connections:
+    - field: Teoria dell'informazione
+      note: |
+        Il massimo di $\sum_ka_k\ln q_k$ sotto bilancio, $q_k=a_kw/p_k$, è lo stesso conto del criterio di Kelly e della disuguaglianza di Gibbs (carte fi-kelly e in-kl).
+
+- id: ge-moneta
+  field: Giochi, economia, moneta
+  kind: definizione
+  title: Moneta come credito, un prestito crea un deposito
+  prereq: []
+  prompt: |
+    Uno stato patrimoniale ha l'attivo a sinistra, passivo e capitale a destra.
+
+    1. Una banca presta $100$ a un'impresa. Scrivi le variazioni nei bilanci di banca e impresa. Da dove viene il denaro?
+    2. Cosa succede quando il prestito viene rimborsato?
+    3. Spiega la **gerarchia della moneta**: perché ciò che è moneta a un livello è credito a quello superiore?
+    4. Che cosa limita la creazione di depositi?
+  answer: |
+    La banca scrive insieme un attivo e un passivo:
+    $$\begin{array}{l|l}\text{Banca: attivo}&\text{passivo}\\\hline\text{prestito }+100&\text{deposito }+100\end{array}$$
+    L'impresa ha all'attivo il deposito e al passivo il debito. Nessun risparmiatore ha dovuto depositare prima: il deposito **nasce con il prestito**. Il rimborso cancella entrambe le voci.
+
+    **Gerarchia**: oro (o riserve internazionali), moneta della banca centrale, depositi, titoli. Ogni livello è una promessa di pagare quello sopra. Il gradino dell'oro vale pienamente in un regime aureo: oggi la moneta della banca centrale non è convertibile ed è essa il livello più alto all'interno di un paese. **Moneta** è ciò che chiude un debito, **credito** è la promessa di pagarla dopo.
+
+    Limiti: capitale richiesto, costo di procurarsi le riserve per i pagamenti (il tasso di policy), regole di liquidità, e domanda di prestiti da clienti solvibili.
+  solutions:
+    - label: Lo scambio di promesse
+      steps: |
+        La banca e l'impresa si scambiano due "pagherò": quello dell'impresa frutta interesse e scade dopo, quello della banca è esigibile subito ed è accettato da tutti. La banca trasforma un credito poco liquido in un mezzo di pagamento.
+    - label: Perché la gerarchia
+      steps: |
+        Il deposito è moneta per l'impresa, ma per la banca è un debito da pagare in riserve quando il cliente preleva o paga un'altra banca. Le riserve sono moneta per la banca e un debito della banca centrale.
+
+        In tempi buoni i livelli sembrano equivalenti (cambio alla pari); in crisi la differenza torna visibile e tutti vogliono salire.
+    - label: Contro il moltiplicatore dei manuali
+      steps: |
+        L'idea "le banche prestano una quota fissa delle riserve ricevute" inverte la causalità. La banca centrale fissa un **tasso** e fornisce le riserve che il sistema richiede a quel tasso; le banche decidono se il prestito rende più di quanto costa finanziarlo. Quando le riserve sono abbondanti, il tasso è guidato soprattutto dall'interesse che la banca centrale paga su di esse.
+
+        Negli Stati Uniti il coefficiente di riserva obbligatoria è zero da marzo 2020.
+  applications: |
+    Leggere la creazione e distruzione di moneta: quando il credito si contrae, i depositi spariscono. Ricetta per capire ogni operazione finanziaria: scrivi chi aggiunge o toglie quale attivo e quale passivo, e controlla che ogni bilancio resti in pareggio.
+  source: McLeay, Radia e Thomas, Money creation in the modern economy, Bank of England Quarterly Bulletin 2014 Q1; Mehrling, Economics of Money and Banking
+  connections:
+    - field: Finanza
+      note: |
+        Il prestito vale il valore attuale dei pagamenti promessi (carta fi-attualizzazione): se cambia la probabilità di rimborso cambia l'attivo, non il deposito già creato.
+
+- id: ge-liquidita
+  field: Giochi, economia, moneta
+  kind: proposizione
+  title: Pagamenti, vincolo di regolamento, liquidità e solvibilità
+  prereq: [ge-moneta, fi-arbitraggio]
+  prompt: |
+    1. Un cliente della banca A paga un cliente della banca B. Cosa si muove fra le due banche?
+    2. Enuncia il **vincolo di sopravvivenza** (o di regolamento) e distinguilo dal vincolo di bilancio intertemporale.
+    3. Distingui **illiquidità** e **insolvenza**. Perché una banca solvente può fallire?
+    4. Cos'è un **repo**? E perché un FX swap è la stessa cosa fra due valute?
+  answer: |
+    Si muovono **riserve**: A riduce depositi e riserve, B li aumenta.
+
+    **Sopravvivenza**: a ogni data
+    $$\text{incassi}+\text{moneta disponibile}+\text{nuovi prestiti}\ge\text{pagamenti dovuti}.$$
+    Il vincolo intertemporale confronta valori attuali totali; questo vale **istante per istante**.
+
+    **Insolvente**: l'attivo vale meno dei debiti, il capitale è negativo. **Illiquido**: non ha ora i mezzi di pagamento, anche se l'attivo basta. Una banca ha debiti a vista e attivi a scadenza: se tutti chiedono subito, deve svendere.
+
+    **Repo**: prestito di moneta garantito da un titolo, venduto oggi e ricomprato domani a un prezzo fissato. **FX swap**: si scambiano due valute oggi e si riscambiano a termine, quindi ciascuna è garanzia dell'altra.
+  solutions:
+    - label: La visione della moneta
+      steps: |
+        Ogni soggetto è come una banca: ha flussi in entrata e in uscita, e conta se si incontrano. Se mancano soldi può spendere le riserve, prendere a prestito o vendere attivi; le ultime due vie richiedono una controparte, che in crisi manca.
+
+        Il credito dà **elasticità** (rinvia il regolamento), il regolamento impone **disciplina**. La banca centrale sta in cima e decide quanta elasticità concedere. La regola di Bagehot: in crisi prestare senza limiti a chi è solvente, contro buone garanzie, a tasso elevato.
+    - label: Il repo in bilancio
+      steps: |
+        Un titolo da $100$ finanziato in repo con un **haircut** del due per cento: il prestito è di $98$ e il resto viene dal capitale.
+        $$\begin{array}{l|l}\text{Chi prende a prestito}&\\\hline\text{titolo }100&\text{repo }98\\&\text{capitale }2\end{array}$$
+        Il titolo resta nel suo attivo (si segue la moneta). Chi presta ha il repo all'attivo al posto della moneta. Se il prezzo del titolo scende o l'haircut sale, servono altri soldi: è il canale delle corse moderne.
+    - label: FX swap e parità coperta
+      steps: |
+        $S$ e $F$ sono i prezzi a pronti e a termine di un'unità estera in moneta nazionale, $r$ e $r^*$ i tassi semplici per la durata $T$. Due modi senza rischio di investire una unità nazionale devono rendere uguale:
+        $$F=S\,\frac{1+rT}{1+r^*T}.$$
+        È la **parità coperta**, un argomento di non arbitraggio. Dal 2008 si osservano scostamenti persistenti: l'arbitraggio usa bilancio bancario, che è scarso.
+      uses:
+        - field: Finanza
+          result: Argomento di replica e non arbitraggio (carta fi-arbitraggio).
+  structures: |
+    La solvibilità è una proprietà dello **stock** a prezzi dati; la liquidità è una proprietà dei **flussi** nel tempo. Non sono indipendenti: per trovare contante si svende, i prezzi cadono e un illiquido diventa insolvente. In una crisi distinguerli è difficile proprio perché il valore dell'attivo è incerto.
+  applications: |
+    Ricetta per analizzare un soggetto: elenca i pagamenti dovuti per data, le entrate certe, le riserve, le linee di credito e gli attivi vendibili o impegnabili; controlla il vincolo alla data peggiore, poi il capitale. Vale per banche, fondi, imprese e famiglie.
+  source: Mehrling, Economics of Money and Banking; Bagehot, Lombard Street (1873); Du, Tepper e Verdelhan, Deviations from Covered Interest Rate Parity, Journal of Finance 2018
+  connections:
+    - field: Teoria dei giochi
+      note: |
+        La corsa agli sportelli è un gioco di coordinazione con due equilibri (restare tutti o ritirare tutti): il modello di Diamond e Dybvig. Un garante credibile elimina quello cattivo (carta ge-ex-due-per-due).
+    - field: Probabilità
+      note: |
+        Sopravvivere a ogni data è un problema di primo passaggio di una riserva aleatoria, come la rovina del giocatore (carta pr-ex-rovina).
+
+- id: ge-ex-conti
+  field: Giochi, economia, moneta
+  kind: esercizio
+  title: Conti a T per un prestito, un pagamento e la banca centrale
+  prereq: [ge-moneta, ge-liquidita]
+  prompt: |
+    Situazione iniziale, in milioni.
+
+    **Banca A**: riserve $10$, titoli $20$, prestiti $70$; depositi $90$, capitale $10$.
+    **Banca B**: riserve $10$, prestiti $40$; depositi $45$, capitale $5$.
+    **Banca centrale**: titoli $20$; riserve delle banche $20$.
+
+    1. A presta $20$ a un'impresa sua cliente.
+    2. L'impresa paga $20$ a un fornitore che ha il conto in B. A non ha abbastanza riserve: la banca centrale le presta $10$ contro titoli.
+    3. Scrivi i bilanci dopo ogni passo e controlla i pareggi. Cosa è successo a depositi, riserve e capitale?
+    4. Che alternativa aveva A? E cosa succede se poi $20$ di prestiti di A non vengono rimborsati?
+  answer: |
+    Alla fine:
+    $$\begin{array}{l|l}\text{Banca A}&\\\hline\text{riserve }0&\text{depositi }90\\\text{titoli }20&\text{dalla banca centrale }10\\\text{prestiti }90&\text{capitale }10\end{array}$$
+    $$\begin{array}{l|l}\text{Banca B}&\\\hline\text{riserve }30&\text{depositi }65\\\text{prestiti }40&\text{capitale }5\end{array}$$
+    $$\begin{array}{l|l}\text{Banca centrale}&\\\hline\text{titoli }20&\text{riserve A }0\\\text{prestito ad A }10&\text{riserve B }30\end{array}$$
+    Depositi totali da $135$ a $155$ (il prestito), riserve da $20$ a $30$ (la banca centrale), capitale invariato.
+
+    Se si perdono $20$ di prestiti, il capitale di A diventa $-10$: **insolvente**, e nessun prestito di liquidità lo ripara.
+  solutions:
+    - label: Passo 1, il prestito
+      steps: |
+        Solo A cambia: prestiti $70\to90$, depositi $90\to110$. Totale $120$ da entrambi i lati. Le riserve non si muovono.
+    - label: Passo 2, regolamento
+      steps: |
+        Il pagamento richiede $20$ di riserve e A ne ha $10$: il prestito della banca centrale arriva **prima** del regolamento.
+
+        Banca centrale: attivo $+10$ (prestito ad A), passivo $+10$ (riserve di A). A: riserve $+10$, debito $+10$; i titoli restano suoi, impegnati in garanzia.
+
+        Poi A paga: riserve $-20$ e depositi $-20$; B: riserve $+20$ e depositi $+20$. Nel bilancio della banca centrale cambia solo l'intestatario delle riserve.
+
+        **Controllo**: A $110=110$, B $70=70$, banca centrale $30=30$, e le riserve delle banche coincidono col suo passivo.
+    - label: L'alternativa interbancaria
+      steps: |
+        B riceve riserve in eccesso e può prestarne $10$ ad A (mercato interbancario). Il pagamento passa in due tempi: A riceve $10$ da B prima di pagare (in pratica con uno scoperto infragiornaliero presso la banca centrale). Le riserve totali restano $20$ e il debito di A è verso B.
+
+        Se B non si fida, resta la banca centrale: è il suo ruolo di prestatore di ultima istanza.
+  applications: |
+    Stessa tecnica per acquisti di titoli della banca centrale, emissioni di debito pubblico, repo, bonifici internazionali. Ogni operazione tocca almeno due voci per bilancio coinvolto, e ogni passività di qualcuno è l'attività di un altro.
+  source: McLeay, Radia e Thomas, Bank of England Quarterly Bulletin 2014 Q1; Mehrling, Economics of Money and Banking
+  connections:
+    - field: Teoria dei grafi
+      note: |
+        I pagamenti sono flussi su una rete: ciò che conta per la liquidità è il saldo netto a ogni nodo, e la compensazione (netting) cancella i cicli.

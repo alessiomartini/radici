@@ -1,0 +1,388 @@
+# Schuller's research topics: port-Hamiltonian systems and constructive gravity. Based on F. P. Schuller, Mechanik, ch. 24-28; Gravity and Light, ch. 26, 29-32; van der Schaft and Jeltsema, Port-Hamiltonian Systems Theory. Schema in README.md.
+# Conventions (ports): flow f and effort e, with e^T f = power ENTERING the Dirac structure; for storage f_S = -dx/dt, e_S = dH/dx.
+# Conventions (gravity): signature (+,-,-,-); P(k) is the principal polynomial on covectors k; c = 1 in the cards on the crystal.
+
+- id: rs-dirac
+  field: Schuller's research topics
+  kind: definizione
+  title: Dirac structure
+  prereq: [al-duale]
+  prompt: |
+    A port has a **flow** $f\in\mathcal F$ and an **effort** $e\in\mathcal F^*$, with $\dim\mathcal F=n$; the power is $e^Tf$, counted positive when it enters the connecting network.
+
+    1. Define a Dirac structure $\mathcal D\subset\mathcal F\times\mathcal F^*$.
+    2. Show that the graph of a skew-symmetric matrix, $f=Je$, is Dirac.
+    3. What are Kirchhoff's laws in this language?
+  answer: |
+    It is a subspace that **conserves power** and is maximal: in finite dimension
+    $$e^Tf=0\ \ \forall(f,e)\in\mathcal D,\qquad\dim\mathcal D=n .$$
+    Equivalently $\mathcal D=\mathcal D^{\perp}$ with respect to the symmetric form
+    $$\big\langle(f_1,e_1),(f_2,e_2)\big\rangle=e_1^Tf_2+e_2^Tf_1 .$$
+    Zero power on $\mathcal D$ means: as much enters through some ports as leaves through the others.
+
+    **Kirchhoff**: currents lie in the kernel of the circuit's incidence matrix, voltages in the image of its transpose. The product of the two subspaces is Dirac: this is **Tellegen's theorem**, $\sum_kv_ki_k=0$.
+  solutions:
+    - label: The graph of J
+      steps: |
+        $e^Tf=e^TJe=0$ because $J^T=-J$. The dimension is $n$: $e$ is free and determines $f$.
+
+        Check on the symmetric form: $e_1^TJe_2+e_2^TJe_1=e_1^T(J+J^T)e_2=0$.
+    - label: The constraint
+      steps: |
+        Let $\Delta\subset\mathcal F$ be a subspace and $\Delta^0\subset\mathcal F^*$ its annihilator. Then $\mathcal D=\Delta\times\Delta^0$ has $e^Tf=0$ and dimension $\dim\Delta+(n-\dim\Delta)=n$. Kirchhoff is this case, with $\Delta$ the admissible currents.
+  structures: |
+    Only a space and its dual are needed, no metric. A Dirac structure generalizes at once the graph of a symplectic form, that of a Poisson tensor and constraints. It does not require even dimension. The general form is $\{(f,e)\mid Ff+Ee=0\}$ with $EF^T+FE^T=0$ and $\text{rank}[F\ E]=n$. In infinite dimension one uses the definition $\mathcal D=\mathcal D^\perp$.
+  applications: |
+    It is the "wiring" of a block model: connecting two Dirac structures through common ports gives (in finite dimension) again a Dirac structure. This is how models of circuits, mechanisms and electrical machines are assembled without losing the energy balance.
+  source: Van der Schaft and Jeltsema, Port-Hamiltonian Systems Theory; Schuller, Mechanik, ch. 28
+  connections:
+    - field: Classical mechanics
+      note: |
+        Hamilton's equations are the case where $J$ is the symplectic matrix: $(\dot x,dH)$ lies in the graph (card cm-poisson).
+
+- id: rs-ph-sistema
+  field: Schuller's research topics
+  kind: derivazione
+  title: Port-Hamiltonian systems and power balance
+  prereq: [rs-dirac, cm-legendre]
+  prompt: |
+    The standard form with input $u$ and output $y$ is
+    $$\dot x=\big(J(x)-R(x)\big)\nabla H+g(x)\,u,\qquad y=g(x)^T\nabla H,$$
+    with $J^T=-J$ and $R^T=R\ge0$.
+
+    1. Derive the power balance.
+    2. Read it as storage, dissipation and port attached to a Dirac structure.
+    3. Write in this form a series RLC circuit and a mass with spring and damper.
+  answer: |
+    $$\dot H=y^Tu-\nabla H^TR\,\nabla H\le y^Tu .$$
+    The stored energy grows at most by what enters through the port: the system is **passive** (and, if $H\ge0$, it cannot deliver more than $H(x(0))$).
+
+    Storage, resistance and external port each have a pair $(f,e)$; the Dirac structure imposes
+    $$e_S^Tf_S+e_R^Tf_R+e_P^Tf_P=0,$$
+    with $f_S=-\dot x$, $e_S=\nabla H$, and passive resistance $e_R^Tf_R\le0$.
+
+    Compared with Hamilton: $H$ says **how much** energy there is and where, $J$ how it is exchanged, $R$ where it is lost, $g$ how one communicates with the outside.
+  figure_answer: "The Dirac structure connects the storage $H$, the dissipation $R$ and the external port; each bond carries a flow-effort pair."
+  solutions:
+    - label: The computation
+      steps: |
+        $$\dot H=\nabla H^T\dot x=\nabla H^TJ\nabla H-\nabla H^TR\nabla H+\nabla H^Tg\,u .$$
+        The first term vanishes by skew-symmetry; the last is $y^Tu$.
+    - label: The two examples
+      steps: |
+        **Series RLC**: $x=(q,\lambda)$, charge and magnetic flux, $H=q^2/2C+\lambda^2/2L$.
+        $$J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad R=\begin{pmatrix}0&0\\0&r\end{pmatrix},\quad g=\begin{pmatrix}0\\1\end{pmatrix}$$
+        $u$ is the source voltage, $y=\lambda/L$ the current.
+
+        **Mass, spring, damper**: $x=(s,p)$, $H=ks^2/2+p^2/2m$, same $J$ and $g$, with the damping $b$ in place of $r$. $u$ is the force, $y=p/m$ the velocity.
+    - label: Why connecting preserves the form
+      steps: |
+        Connect two systems in feedback, $u_1=-y_2$ and $u_2=y_1$. The exchanged power is $y_1^Tu_1+y_2^Tu_2=0$.
+
+        The total system has $H=H_1+H_2$, block $R$ and a new $J$ with off-diagonal blocks $-g_1g_2^T$ and $g_2g_1^T$, still skew-symmetric.
+  structures: |
+    $J$ may depend on the state and the Jacobi identity is not required: with nonholonomic constraints it fails. $H$ bounded below is needed for passivity; for stability of an equilibrium $H$ must have a strict minimum there, and is then a Lyapunov function (card sd-lyapunov-funzione).
+  applications: |
+    Control: the loop is closed with another passive system (for instance a virtual damper, $u=-ky$) and stability is read off $H$. Simulation: integrators that respect the discrete balance do not create fake energy.
+  source: Van der Schaft and Jeltsema, Port-Hamiltonian Systems Theory; Schuller, Mechanik, ch. 24
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Adding to $R$ a noise with intensity fixed by the temperature gives the Langevin equation: this is fluctuation-dissipation (card sm-fdt).
+
+- id: rs-ex-motore
+  field: Schuller's research topics
+  kind: esercizio
+  title: The DC motor with ports
+  prereq: [rs-ph-sistema]
+  prompt: |
+    A motor has inductance $L$, resistance $r$, inertia $I$, friction $b$ and constant $K$:
+    $$L\,\dot\imath=v-r\,i-K\omega,\qquad I\,\dot\omega=K i-b\,\omega-\tau .$$
+    $v$ is the voltage, $\tau$ the load torque.
+
+    1. Write it in port-Hamiltonian form and identify the ports.
+    2. Verify the power balance.
+    3. Compute the steady state and how the power splits for $v=12$ V, $r=1\,\Omega$, $K=0.05$ V·s, $b=10^{-4}$ N·m·s, $\tau=0.1$ N·m.
+  answer: |
+    States: flux $\lambda=Li$ and angular momentum $\ell=I\omega$, with $H=\lambda^2/2L+\ell^2/2I$.
+
+    $J$ exchanges electrical and mechanical energy: it is the **transducer**. Ports: $(v,i)$ electrical, $(\tau,-\omega)$ mechanical.
+    $$\dot H=v\,i-\tau\,\omega-r\,i^2-b\,\omega^2$$
+    Steady state: $\omega\approx192$ rad/s, $i\approx2.38$ A. Power: $28.6$ W absorbed $=19.2$ to the load $+\,5.7$ in the copper $+\,3.7$ in friction.
+  solutions:
+    - label: Form and computation
+      steps: |
+        $$J=\begin{pmatrix}0&-K\\K&0\end{pmatrix},\quad R=\begin{pmatrix}r&0\\0&b\end{pmatrix},\quad g=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad u=\begin{pmatrix}v\\\tau\end{pmatrix}$$
+        $\nabla H=(i,\omega)^T$ and $y=g^T\nabla H=(i,-\omega)^T$. The $J$ term does not contribute: $-iK\omega+\omega Ki=0$.
+
+        Steady state: $v=ri+K\omega$ and $Ki=b\omega+\tau$, hence
+        $$\omega=\frac{Kv-r\tau}{rb+K^2},\qquad i=\frac{bv+K\tau}{rb+K^2}.$$
+        **Check**: for $r,b\to0$ one gets $\omega=v/K$, the no-load speed of the ideal motor.
+  applications: |
+    The same $K$ appears in the back electromotive force and in the torque: not by chance, it is the skew-symmetry of $J$ (the units V·s and N·m/A coincide). This is how a model is checked: two different constants would create energy. It holds for generators, loudspeakers and actuators.
+  source: Van der Schaft and Jeltsema, Port-Hamiltonian Systems Theory
+  connections:
+    - field: Electromagnetism and special relativity
+      note: |
+        The back electromotive force and the torque come from the same Lorentz force, and the magnetic force does no work: it transfers power between the two sides without creating any (card em-poynting).
+
+- id: rs-stokes-dirac
+  field: Schuller's research topics
+  kind: derivazione
+  title: "Stokes-Dirac structure: the transmission line"
+  prereq: [rs-ph-sistema, dg-stokes]
+  prompt: |
+    A lossless line on $[0,\ell]$ has charge $q(z,t)$ and magnetic flux $\varphi(z,t)$ per unit length, with
+    $$H=\int_0^\ell\Big(\frac{q^2}{2C}+\frac{\varphi^2}{2L}\Big)dz .$$
+
+    1. Write the equations with the variational derivatives of $H$.
+    2. Derive the power balance and recognize the ports.
+    3. Why is a plain skew-symmetric $J$ not enough?
+  answer: |
+    The efforts are $\delta H/\delta q=V$ and $\delta H/\delta\varphi=I$, and
+    $$\partial_t q=-\partial_zI,\qquad\partial_t\varphi=-\partial_zV .$$
+    $$\dot H=V(0)\,I(0)-V(\ell)\,I(\ell)$$
+    Besides the storage there are two **boundary ports**, (voltage, current) pairs at the ends.
+
+    The operator $\partial_z$ is skew-symmetric only if the boundary term vanishes. The **Stokes-Dirac** structure puts the boundary values among the variables, so the balance stays exact for an open system.
+  figure_answer: "The line between $z=0$ and $z=\\ell$: the power $VI$ enters on the left and leaves on the right."
+  solutions:
+    - label: Stokes
+      steps: |
+        $$\dot H=\int_0^\ell(V\,\partial_tq+I\,\partial_t\varphi)\,dz=-\int_0^\ell(V\,\partial_zI+I\,\partial_zV)\,dz=-\int_0^\ell\partial_z(VI)\,dz .$$
+        In Dirac terms: $(f_q,f_\varphi)=(\partial_ze_\varphi,\partial_ze_q)$, with $f=-\partial_t$ for storage, plus the restrictions of $e_q$ and $e_\varphi$ to the boundary. If $e_q$ and $e_\varphi$ vanish at the boundary what remains is a skew-symmetric operator.
+    - label: Travelling waves
+      steps: |
+        With $c=1/\sqrt{LC}$ and $Z_0=\sqrt{L/C}$, $w_\pm=(V\pm Z_0I)/2$ travel to the right and to the left, and
+        $$VI=\frac{w_+^2-w_-^2}{Z_0}.$$
+        Terminating at $z=\ell$ on a resistance $Z_0$ one has $V=Z_0I$, so $w_-=0$: **no reflection**, and all the power leaves.
+  structures: |
+    In the language of forms $q$ and $\varphi$ are 1-forms, $V$ and $I$ 0-forms, $\partial_z$ is $d$ and the balance is Stokes' theorem. The same scheme, with forms of degree $p$ and $q$ such that $p+q=n+1$, gives Maxwell (with $D$ and $B$) in three dimensions. The definition is $\mathcal D=\mathcal D^\perp$, not dimension counting.
+  applications: |
+    The boundary port is connected to a circuit or a controller keeping the balance: impedance matching, boundary damping of strings and beams, discretizations that remain port-Hamiltonian.
+  source: Van der Schaft and Jeltsema, Port-Hamiltonian Systems Theory; Schuller, Mechanik, ch. 24 and 27
+  connections:
+    - field: Differential equations and Fourier analysis
+      note: |
+        Eliminating $I$ gives the wave equation, with d'Alembert's solution (card ed-caratteristiche).
+
+- id: rs-decomposizione
+  field: Schuller's research topics
+  kind: proposizione
+  title: Energetic decomposition, from the ideal fluid to N particles
+  prereq: [rs-stokes-dirac]
+  prompt: |
+    An isentropic fluid has
+    $$H=\int_M\Big(\tfrac12\rho|v|^2+\rho\,U(\rho)\Big)dV .$$
+
+    1. What are the energy subsystems, through what do they talk to each other, and how much power leaves through the boundary?
+    2. What changes for an incompressible fluid, and for a viscous one?
+    3. Decompose in the same way two particles with potential $V(q_1-q_2)$.
+  answer: |
+    Two storages, **kinetic** and **internal**, connected by a distributed port, the pressure force per unit mass $-\nabla h$, with $h=d(\rho U)/d\rho$ the enthalpy. At the boundary
+    $$\dot H=-\oint_{\partial M}\Big(\tfrac12|v|^2+h\Big)\rho\,v\cdot n\,dA .$$
+    **Incompressible**: in place of the internal energy there is the constraint $\mathrm{div}\,v=0$; the pressure is a multiplier and does no power in the bulk. **Viscous**: resistive elements (bulk and shear viscosity) are also attached to the distributed port, with internal power $\le0$.
+
+    **Two particles**: three storages, $H_1=p_1^2/2m_1$, $H_2=p_2^2/2m_2$, $H_{12}=V$.
+  solutions:
+    - label: The fluid balance in one dimension
+      steps: |
+        With $\partial_t\rho=-\partial_x(\rho v)$ and $\partial_tv=-\partial_x(v^2/2+h)$:
+        $$\partial_t\Big(\tfrac12\rho v^2+\rho U\Big)=-\partial_x\Big[\rho v\,\Big(\tfrac12v^2+h\Big)\Big].$$
+        The efforts are $\delta H/\delta\rho=v^2/2+h$ (the **Bernoulli** quantity) and $\delta H/\delta v=\rho v$; the power flux is their product.
+    - label: The two particles
+      steps: |
+        With $v_i=p_i/m_i$ and $F=V'(q_1-q_2)$:
+        $$\dot H_1=-F\,v_1,\qquad\dot H_2=F\,v_2,\qquad\dot H_{12}=F\,(v_1-v_2).$$
+        The sum is zero. Newton's third law is the way the Dirac structure distributes the power among three subsystems.
+  structures: |
+    Schuller and coauthors build the fluid model **bottom up**: the kinetic part lives on the dual of a Lie algebra of vector fields (with the transported mass), and the boundary ports arise from the surface terms that classical Hamiltonian theory throws away. For the Stokes-Dirac structure of the fluid alone the work proves the power balance, not maximality.
+
+    **High resolution** (with Krhac): if the configurations factorize, $M=Q_1\times\dots\times Q_N$, a Hamiltonian system can be rewritten with up to $2^N-1$ storages. The splitting depends on the chosen factorization; for a generic $H$ one needs a rule saying what goes into each piece, and the notes point out that it is not made explicit.
+  applications: |
+    Modularity: one changes the fluid (incompressible, compressible, viscous) without touching the kinetic block, and follows where the energy goes, for instance at a fluid-structure interface with a moving domain, where one more port is needed for the motion of the boundary.
+  source: Schuller, Mechanik, ch. 24-28 (works with Rashad, Califano, Stramigioli and Krhac)
+  connections:
+    - field: Fiber bundles and gauge theories
+      note: |
+        For the viscous fluid the stress is a covector-valued form and one needs the exterior covariant derivative (card fg-covariante).
+
+- id: rs-polinomio
+  field: Schuller's research topics
+  kind: definizione
+  title: Principal polynomial and hyperbolicity
+  prereq: [ed-tre-pde, al-determinante]
+  prompt: |
+    A matter field $\Phi^N$ obeys **linear** equations of order $s$ on a given geometry $G$, any tensor field:
+    $$Q_{MN}^{a_1\dots a_s}(G)\,\partial_{a_1}\cdots\partial_{a_s}\Phi^N+\dots=0 .$$
+
+    1. Derive the **principal polynomial** $P(k)$ from the high-frequency limit.
+    2. Define hyperbolicity and say what it guarantees.
+    3. Compute $P$ for Klein-Gordon and for Maxwell. Beware of gauge.
+  answer: |
+    With $\Phi=a\,e^{iS/\epsilon}$ and $k=dS$, at leading order $Q(k)\,a=0$; nonzero solutions require
+    $$P(k)\propto\det_{MN}\big[Q_{MN}^{a_1\dots a_s}k_{a_1}\cdots k_{a_s}\big]=0,$$
+    after removing the density and repeated factors.
+
+    $P$ is **hyperbolic** if there is $h$ with $P(h)\ne0$ such that, for every covector $q$, the equation $P(q+\lambda h)=0$ has all $\deg P$ roots **real**. It is **necessary** for the Cauchy problem to be well posed; initial surfaces have conormal in a hyperbolicity cone.
+
+    Klein-Gordon: $P(k)=g^{ab}k_ak_b$, hyperbolic only in Lorentzian signature. Maxwell: again $g^{ab}k_ak_b$.
+  solutions:
+    - label: Maxwell and gauge
+      steps: |
+        The symbol is $M^b{}_c=k^2\delta^b_c-k^bk_c$, with $k^2=g^{ab}k_ak_b$. It has $M^b{}_ck^c=0$ (the $A\propto k$ are pure gauge), so $\det M=0$ **for every** $k$.
+
+        In Lorenz gauge the symbol becomes $k^2\delta^b_c$, with determinant $(k^2)^4$. Removing the repeated factor, $P=k^2$. Without fixing the gauge the same factor is seen in the minors: $\mathrm{adj}\,M=(k^2)^2\,k^bk_c$.
+    - label: Why hyperbolic means Lorentzian
+      steps: |
+        For $P=k_0^2-|\vec k|^2$ and $h=(1,0,0,0)$: the roots are $\lambda=-q_0\pm|\vec q|$, real. In signature $(+,-,-,-)$ the hyperbolicity cones are $k^2>0$, future and past.
+
+        For $k_0^2+k_1^2-k_2^2-k_3^2$ and any $h$ one finds a $q$ with complex roots.
+  structures: |
+    $P$ is a homogeneous polynomial on each cotangent space, of degree in general different from $2$: causality is fixed by the **matter**, not by the geometry. It coincides with the inverse metric only in the relativistic case. Gårding's theorem: the connected components containing such an $h$ are open **convex** cones. With nonlinear equations or hidden constraints one must first complete the system (involutivity), otherwise $P$ is wrong.
+  applications: |
+    Recipe for a new theory: compute the symbol, fix the gauge, factorize, check hyperbolicity. If it fails there is no predictable evolution. For the self-interacting Proca theory (Velo-Zwanziger) this check shows that causality is not that of the metric.
+  source: Schuller, Gravity and Light, ch. 29 and 31
+  connections:
+    - field: Electromagnetism and special relativity
+      note: |
+        $k^2=0$ is the dispersion relation of light, and the high-frequency limit is geometrical optics (card em-onde).
+
+- id: rs-ex-birifrangenza
+  field: Schuller's research topics
+  kind: esercizio
+  title: "A principal polynomial of degree four: the uniaxial crystal"
+  prereq: [rs-polinomio, em-onde]
+  prompt: |
+    Units $c=1$, $\mu=1$ and $\varepsilon=\mathrm{diag}(\varepsilon_o,\varepsilon_o,\varepsilon_e)$. For a plane wave
+    $$k\times(k\times E)+\omega^2\varepsilon E=0 .$$
+
+    1. Compute and factorize the determinant.
+    2. Check hyperbolicity and describe the hyperbolicity cone. Why does no metric give this $P$?
+    3. Find the dual polynomial, and the angle between ray and wave vector for calcite ($n_o=1.658$, $n_e=1.486$) at $45^\circ$ from the optic axis.
+  answer: |
+    Up to the static factor $\omega^2$ (and a sign):
+    $$P=(\varepsilon_o\omega^2-|k|^2)\,(\varepsilon_o\varepsilon_e\omega^2-\varepsilon_ok_\perp^2-\varepsilon_ek_z^2)$$
+    Two cones: **ordinary** and **extraordinary** wave, tangent along the optic axis. With respect to $h=(\omega=1,\vec k=0)$ the four roots are real; the hyperbolicity cone is the one **inside** both, $\omega>\max(\omega_o,\omega_e)$. A metric gives a single quadratic polynomial.
+
+    Dual:
+    $$P^\#=(t^2-\varepsilon_o|x|^2)\,(t^2-\varepsilon_ex_\perp^2-\varepsilon_oz^2)$$
+    Calcite: the extraordinary ray is at $51.2^\circ$ from the axis, that is it deviates by $6.2^\circ$.
+  figure_answer: "Sections of the surfaces $\\omega=1$ in the $(k_\\perp,k_z)$ plane: the extraordinary ray is the normal to the ellipse, not parallel to $k$."
+  solutions:
+    - label: Determinant and cones
+      steps: |
+        The matrix is $M=|k|^2 1-kk^T-\omega^2\varepsilon$, and
+        $$\det M=-\omega^2\,(\varepsilon_o\omega^2-|k|^2)(\varepsilon_o\varepsilon_e\omega^2-\varepsilon_ok_\perp^2-\varepsilon_ek_z^2).$$
+        **Check**: at $k=0$ it equals $-\omega^6\varepsilon_o^2\varepsilon_e$; with $\varepsilon_o=\varepsilon_e$ the two factors coincide and what is left, removing the double one, is the usual cone.
+
+        Roots: $\omega_o^2=|k|^2/\varepsilon_o$ and $\omega_e^2=k_\perp^2/\varepsilon_e+k_z^2/\varepsilon_o$.
+    - label: Dual and ray
+      steps: |
+        The dual of a quadratic form is the inverse form, and the dual of a product is the product of the duals.
+
+        The group velocity is $\partial\omega_e/\partial k=(k_\perp/\varepsilon_e\omega,\ k_z/\varepsilon_o\omega)$: it is the Gauss map. So
+        $$\tan\theta_{\text{ray}}=\frac{\varepsilon_o}{\varepsilon_e}\tan\theta_k=\Big(\frac{n_o}{n_e}\Big)^2\tan\theta_k .$$
+  structures: |
+    The same $P$ comes out of the general linear theory $\omega_G\,G^{abcd}F_{ab}F_{cd}$ with an **area metric** tensor ($G^{abcd}=G^{cdab}=-G^{bacd}$, $21$ components): the Fresnel polynomial is cubic in $G$ and quartic in $k$. In vacuum the area metric is a hypothesis, not a fact: a vacuum birefringence **without external fields**, described by a linear theory, has not been observed (QED predicts a different one, in strong magnetic fields).
+  applications: |
+    Quarter-wave plates, calcite polarizers, phase matching in nonlinear crystals. In constructive gravity it is the testing ground for matter that no Lorentzian metric can describe.
+  source: Schuller, Gravity and Light, ch. 31 and 32; Born and Wolf, Principles of Optics
+  connections:
+    - field: Condensed matter
+      note: |
+        The ray direction is the group velocity, normal to the surface of constant frequency: as for electrons in an anisotropic band (card mc-trasporto).
+
+- id: rs-cinematica
+  field: Schuller's research topics
+  kind: proposizione
+  title: From the principal polynomial to the causal structure
+  prereq: [rs-ex-birifrangenza, rg-spaziotempo]
+  prompt: |
+    Given the principal polynomial $P$ of some matter:
+
+    1. what is the **dual polynomial** $P^\#$ and what role does it play for massless particles?
+    2. Which three conditions make $(M,G)$ a spacetime for that matter, and why?
+    3. What do they become in the case $P^{ab}=g^{ab}$?
+  answer: |
+    $P^\#$ is the polynomial on **vectors** that vanishes on the ray velocities: for irreducible $P$
+    $$P^\#\big(DP(k)\big)=0\quad\text{when }P(k)=0 .$$
+    The three conditions:
+
+    1. $P$ hyperbolic: there are initial data and evolution;
+    2. $P^\#$ hyperbolic: one can choose a **time orientation** and define observers;
+    3. **energy distinction**: every momentum with $P(k)=0$ has energy of the same sign for all observers, so that all agree on which decays are possible.
+
+    For the metric: $P^\#=g_{ab}X^aX^b$, everything reduces to $g$ Lorentzian, and the Gauss maps raise and lower indices.
+  solutions:
+    - label: Gauss map
+      steps: |
+        $k\mapsto DP(k)$ sends a null momentum to the ray direction, and $DP^\#$ inverts the map up to a factor (one needs $\det DDP\ne0$). Differentiate $P^\#(DP(k))=Q(k)P(k)$ and use Euler's theorem.
+
+        The action of the massless particle is therefore
+        $$S[x,\mu]=\int d\lambda\,\mu\,P^\#_x(\dot x).$$
+    - label: Massive particles and observers
+      steps: |
+        A massive momentum lies in the hyperbolicity cone, with $P(k)=m^{\deg P}$. The velocity is given by the **Legendre transform**
+        $$X=\frac{DP(k)}{(\deg P)\,P(k)},\qquad k(X)=1 .$$
+        For the metric $X^a=g^{ab}k_b/m^2$. Here the sign is chosen so that $X$ is future-directed in signature $(+,-,-,-)$; the course notes print it with a minus and point out the inconsistency.
+
+        The spatial vectors of an observer are those annihilated by the Legendre covector of its velocity: orthogonality is a special case.
+  structures: |
+    A spacetime is relative to the matter: the triple (manifold, geometry, matter action) decides which surfaces are initial ones, who is an observer and what energy is. The conditions of energy distinction and hyperbolicity force $\deg P$ to be even. For reducible $P$ the dual is the product of the duals of the factors; in general its degree differs from that of $P$ and computing it is a problem of algebraic elimination.
+  applications: |
+    With a modified dispersion relation there can be massive observers faster than one of the two polarizations of light (never than the faster one), with Čerenkov-type radiation in vacuum. It is the clean way to discuss "superluminality" without losing predictivity.
+  source: Schuller, Gravity and Light, ch. 26, 29 and 31
+  connections:
+    - field: Classical mechanics
+      note: |
+        Going from momentum to velocity is a Legendre transform, here of $-\ln P/\deg P$, which is convex on the cone ($\ln P$ is concave) (card cm-legendre-fenchel).
+
+- id: rs-chiusura
+  field: Schuller's research topics
+  kind: teorema
+  title: "Gravitational closure: from matter to the dynamics of geometry"
+  prereq: [rs-cinematica, rg-einstein-hilbert]
+  prompt: |
+    You have a matter action $S[\Phi,G)$, which depends on $G$ but not on its derivatives, and $P$ satisfies the three conditions.
+
+    1. Which requirement determines the action of the geometry, and by what mechanism?
+    2. What does one get for Maxwell?
+    3. Separate what is proven, what is known only approximately and what is open.
+  answer: |
+    One requires that matter and geometry have **the same initial surfaces** and evolve together. The deformations of a hypersurface (normal $\mathcal C$, tangential $\mathcal D$) close an algebra in which $p^{\alpha\beta}$, obtained from $P$, appears; the Hamiltonian of the geometry must represent it. This yields a system of infinitely many **linear** differential equations for the Lagrangian.
+
+    **Theorem** (Maxwell, and matter with the same $P$): the solution is
+    $$S[g]=\alpha\int d^4x\sqrt{-g}\,(R+\beta),$$
+    Einstein-Hilbert with two constants, to be measured (up to terms that do not change the equations of motion).
+
+    **Area metric**: only perturbative (weak field) or symmetry-reduced solutions. **Open**: the exact solution.
+  solutions:
+    - label: The algebra
+      steps: |
+        Up to sign conventions,
+        $$\{D(\vec N),D(\vec M)\}=D([\vec N,\vec M]),\qquad\{D(\vec N),C(M)\}=C(\vec NM),$$
+        $$\{C(N),C(M)\}=D\big(p(M\,dN-N\,dM,\cdot)\big).$$
+        In the metric case $p$ is the inverse spatial metric. They are structure **functions**, not constants. Matter enters only through $p$ and the way the geometric variables transform.
+    - label: The Maxwell scheme
+      steps: |
+        1. $P=g^{-1}$, hyperbolic only if $g$ is Lorentzian (this is not assumed).
+        2. $g$ is projected onto the hypersurfaces: the spatial metric, the lapse and the shift remain.
+        3. The Lagrangian is expanded in powers of the velocity $K$: the equations kill all coefficients beyond the second.
+        4. Covariance and Lovelock's theorem in three dimensions fix the remaining three: out comes the ADM Lagrangian, that is Einstein-Hilbert.
+
+        In the convention of card rg-einstein-hilbert, $\alpha=-c^3/16\pi G$ and $\beta=2\Lambda$.
+  structures: |
+    Hypotheses: matter field linear in the highest derivatives, ultralocal coupling, $P$ bi-hyperbolic with energy distinction, common canonical evolution. The metric route goes back to Hojman, Kuchař and Teitelboim (1976); the novelty is that it works for any tensor. It is a **program**: the system of equations can always be written, but existence, uniqueness and number of constants have to be established case by case.
+
+    For the area metric the sources count the constants differently: the MG15 review gives "at least $11$" in general and $11$ parameters for the weak field, the 2025 talk gives $9$ for the perturbative solution. So the perturbative count disagrees too. It has not been shown that the equations coming from $\{C,C\}$ are in involution, and without this the next order could correct the first.
+  applications: |
+    If vacuum birefringence were ever observed, it would not be enough to fit the $21$ fields to the data: closure would say which dynamics of $G$ is compatible, and therefore **where** to expect the effect, for instance in the weak field of a mass. These are predictions conditional on a hypothesis about matter so far unsupported.
+  source: Schuller, Gravity and Light, ch. 30-32 (works with Düll, Witte, Wolz and others)
+  connections:
+    - field: Classical mechanics
+      note: |
+        Constraints closing under Poisson brackets generate gauge transformations, here the deformations of the hypersurface (card cm-poisson-lie).
+    - field: Differential geometry
+      note: |
+        Curvature is not put in by hand: it comes out by solving the equations, and is then recognized with Lovelock (card dg-curvatura).

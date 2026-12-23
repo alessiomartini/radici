@@ -49,10 +49,10 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Machine learning (18 carte)
 - [x] Sistemi dinamici, caos, RMT, complessità (20 carte)
 - [x] Finanza quantitativa ed econofisica (18 carte)
-- [ ] Giochi, economia, moneta
-- [ ] Logica e insiemi
-- [ ] CFT e stringhe
-- [ ] Argomenti di ricerca di Schuller
+- [x] Giochi, economia, moneta (14 carte)
+- [x] Logica e insiemi (11 carte)
+- [x] CFT e stringhe (16 carte)
+- [x] Argomenti di ricerca di Schuller (9 carte)
 - [ ] Elenco dei fondamentali per ogni corso della sezione Education del sito personale (bachelor, master, seminari)
 - [ ] Minimo del fisico teorico da più fonti: Theoretical Minimum di Landau, "How to become a good theoretical physicist" di 't Hooft, The Theoretical Minimum di Susskind, programmi di qualifying exam
 - [ ] Teoremi portanti di ogni campo matematico (perché il campo esiste), con albero dei prerequisiti
@@ -67,7 +67,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [ ] Ottimizzare i parametri FSRS sul mio storico dopo qualche centinaio di voti
 - [ ] Modalità per ambiti nuovi (storia, economia...): prima esempi svolti, poi richiamo
 - [ ] Import dei mazzi di `anki-decks` per avere tutto in un posto
-- [ ] Carte di teoria dei giochi (da Hotz, A Short Introduction to Game Theory, in Studio/economia): saper presentare, spiegare e derivare best response, equilibrio di Nash, giochi 2x2, ESS, equazione del replicatore, Falco-Colomba (nota di Alessio nel PDF, 2026-12-17)
+- [x] Carte di teoria dei giochi (da Hotz, A Short Introduction to Game Theory, in Studio/economia): saper presentare, spiegare e derivare best response, equilibrio di Nash, giochi 2x2, ESS, equazione del replicatore, Falco-Colomba (nota di Alessio nel PDF, 2026-12-17)
 - Domande dalle note del sito (2026-11-26/28), da usare per approfondimenti o carte nuove:
   - [x] `cm-ciclica`: la coordinata ciclica è Noether per una simmetria interna (nel target space)? Questi termini hanno senso anche in meccanica classica o solo in QFT? → carte: cm-noether-interna
   - [x] `cm-azione`: fuori da R^n serve una metrica nell'integrale (√−g)? Con base 1d forse no; collegare con varietà differenziabili e fibrati: L vive sul fibrato tangente (con metrica), H sul cotangente (con forma simplettica)? → carte: cm-azione-strutture
@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-23: giochi, economia, moneta (14 carte, 4 figure), logica e insiemi (11, 2), CFT e stringhe (16, 4), ricerca di Schuller (9, 3): tutti gli ambiti della mappa sono scritti, 426 carte in 23 campi
 - 2026-12-23: machine learning (18 carte, 5 figure), sistemi dinamici e caos (20, 7), finanza quantitativa (18, 5); soluzione 2 di `ca-cr` completata
 - 2026-12-23: topologia (16 carte, 6 figure), materia condensata (16, 7), teoria dell'informazione (19, 6)
 - 2026-12-23: teoria quantistica dei campi (23 carte, 5 figure)

@@ -1,0 +1,388 @@
+# Argomenti di ricerca di Schuller: sistemi port-hamiltoniani e gravità costruttiva. Base: F. P. Schuller, Mechanik, cap. 24-28; Gravity and Light, cap. 26, 29-32; van der Schaft e Jeltsema, Port-Hamiltonian Systems Theory. Schema in README.md.
+# Convenzioni (porte): flusso f ed effort e, con e^T f = potenza che ENTRA nella struttura di Dirac; per l'accumulo f_S = -dx/dt, e_S = dH/dx.
+# Convenzioni (gravità): segnatura (+,-,-,-); P(k) è il polinomio principale sui covettori k; c = 1 nelle carte sul cristallo.
+
+- id: rs-dirac
+  field: Argomenti di ricerca di Schuller
+  kind: definizione
+  title: Struttura di Dirac
+  prereq: [al-duale]
+  prompt: |
+    Una porta ha un **flusso** $f\in\mathcal F$ e un **effort** $e\in\mathcal F^*$, con $\dim\mathcal F=n$; la potenza è $e^Tf$, contata positiva quando entra nella rete di collegamento.
+
+    1. Definisci una struttura di Dirac $\mathcal D\subset\mathcal F\times\mathcal F^*$.
+    2. Mostra che il grafo di una matrice antisimmetrica, $f=Je$, è di Dirac.
+    3. Che cosa sono in questo linguaggio le leggi di Kirchhoff?
+  answer: |
+    È un sottospazio che **conserva la potenza** ed è massimale: in dimensione finita
+    $$e^Tf=0\ \ \forall(f,e)\in\mathcal D,\qquad\dim\mathcal D=n .$$
+    In modo equivalente $\mathcal D=\mathcal D^{\perp}$ rispetto alla forma simmetrica
+    $$\big\langle(f_1,e_1),(f_2,e_2)\big\rangle=e_1^Tf_2+e_2^Tf_1 .$$
+    La potenza nulla su $\mathcal D$ significa: tanta ne entra da alcune porte, tanta ne esce dalle altre.
+
+    **Kirchhoff**: le correnti stanno nel nucleo della matrice di incidenza del circuito, le tensioni nell'immagine della sua trasposta. Il prodotto dei due sottospazi è di Dirac: è il **teorema di Tellegen**, $\sum_kv_ki_k=0$.
+  solutions:
+    - label: Il grafo di J
+      steps: |
+        $e^Tf=e^TJe=0$ perché $J^T=-J$. La dimensione è $n$: $e$ è libero e determina $f$.
+
+        Controllo sulla forma simmetrica: $e_1^TJe_2+e_2^TJe_1=e_1^T(J+J^T)e_2=0$.
+    - label: Il vincolo
+      steps: |
+        Sia $\Delta\subset\mathcal F$ un sottospazio e $\Delta^0\subset\mathcal F^*$ il suo annullatore. Allora $\mathcal D=\Delta\times\Delta^0$ ha $e^Tf=0$ e dimensione $\dim\Delta+(n-\dim\Delta)=n$. Kirchhoff è questo caso, con $\Delta$ le correnti ammesse.
+  structures: |
+    Servono solo uno spazio e il suo duale, nessuna metrica. Una struttura di Dirac generalizza insieme il grafo di una forma simplettica, quello di un tensore di Poisson e i vincoli. Non richiede dimensione pari. La forma generale è $\{(f,e)\mid Ff+Ee=0\}$ con $EF^T+FE^T=0$ e $\text{rango}[F\ E]=n$. In dimensione infinita si usa la definizione $\mathcal D=\mathcal D^\perp$.
+  applications: |
+    È il "cablaggio" di un modello a blocchi: collegando due strutture di Dirac attraverso porte comuni si ottiene (in dimensione finita) ancora una struttura di Dirac. Si assemblano così modelli di circuiti, meccanismi e macchine elettriche senza perdere il bilancio di energia.
+  source: Van der Schaft e Jeltsema, Port-Hamiltonian Systems Theory; Schuller, Mechanik, cap. 28
+  connections:
+    - field: Meccanica classica
+      note: |
+        Le equazioni di Hamilton sono il caso in cui $J$ è la matrice simplettica: $(\dot x,dH)$ sta nel grafo (carta cm-poisson).
+
+- id: rs-ph-sistema
+  field: Argomenti di ricerca di Schuller
+  kind: derivazione
+  title: Sistemi port-hamiltoniani e bilancio di potenza
+  prereq: [rs-dirac, cm-legendre]
+  prompt: |
+    La forma standard con ingresso $u$ e uscita $y$ è
+    $$\dot x=\big(J(x)-R(x)\big)\nabla H+g(x)\,u,\qquad y=g(x)^T\nabla H,$$
+    con $J^T=-J$ e $R^T=R\ge0$.
+
+    1. Ricava il bilancio di potenza.
+    2. Leggilo come accumulo, dissipazione e porta attaccati a una struttura di Dirac.
+    3. Scrivi così un circuito RLC serie e una massa con molla e smorzatore.
+  answer: |
+    $$\dot H=y^Tu-\nabla H^TR\,\nabla H\le y^Tu .$$
+    L'energia accumulata cresce al più di quanto entra dalla porta: il sistema è **passivo** (e, se $H\ge0$, non può erogare più di $H(x(0))$).
+
+    Accumulo, resistenza e porta esterna hanno ciascuno una coppia $(f,e)$; la struttura di Dirac impone
+    $$e_S^Tf_S+e_R^Tf_R+e_P^Tf_P=0,$$
+    con $f_S=-\dot x$, $e_S=\nabla H$, e resistenza passiva $e_R^Tf_R\le0$.
+
+    Rispetto a Hamilton: $H$ dice **quanta** energia c'è e dove, $J$ come si scambia, $R$ dove si perde, $g$ come si comunica con l'esterno.
+  figure_answer: "La struttura di Dirac collega l'accumulo $H$, la dissipazione $R$ e la porta esterna; ogni legame porta una coppia flusso-effort."
+  solutions:
+    - label: Il conto
+      steps: |
+        $$\dot H=\nabla H^T\dot x=\nabla H^TJ\nabla H-\nabla H^TR\nabla H+\nabla H^Tg\,u .$$
+        Il primo termine è zero per antisimmetria; l'ultimo è $y^Tu$.
+    - label: I due esempi
+      steps: |
+        **RLC serie**: $x=(q,\lambda)$, carica e flusso magnetico, $H=q^2/2C+\lambda^2/2L$.
+        $$J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad R=\begin{pmatrix}0&0\\0&r\end{pmatrix},\quad g=\begin{pmatrix}0\\1\end{pmatrix}$$
+        $u$ è la tensione del generatore, $y=\lambda/L$ la corrente.
+
+        **Massa, molla, smorzatore**: $x=(s,p)$, $H=ks^2/2+p^2/2m$, stesse $J$ e $g$, con lo smorzamento $b$ al posto di $r$. $u$ è la forza, $y=p/m$ la velocità.
+    - label: Perché collegare conserva la forma
+      steps: |
+        Collega due sistemi in retroazione, $u_1=-y_2$ e $u_2=y_1$. La potenza scambiata è $y_1^Tu_1+y_2^Tu_2=0$.
+
+        Il sistema totale ha $H=H_1+H_2$, $R$ a blocchi e una nuova $J$ con i blocchi fuori diagonale $-g_1g_2^T$ e $g_2g_1^T$, ancora antisimmetrica.
+  structures: |
+    $J$ può dipendere dallo stato e non è richiesta l'identità di Jacobi: con vincoli non olonomi fallisce. $H$ limitata dal basso serve per la passività; per la stabilità di un equilibrio serve che $H$ abbia lì un minimo stretto, ed è allora una funzione di Lyapunov (carta sd-lyapunov-funzione).
+  applications: |
+    Controllo: si chiude l'anello con un altro sistema passivo (per esempio uno smorzatore virtuale, $u=-ky$) e la stabilità si legge da $H$. Simulazione: integratori che rispettano il bilancio discreto non creano energia finta.
+  source: Van der Schaft e Jeltsema, Port-Hamiltonian Systems Theory; Schuller, Mechanik, cap. 24
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Aggiungendo a $R$ un rumore con intensità fissata dalla temperatura si ha l'equazione di Langevin: è la fluttuazione-dissipazione (carta sm-fdt).
+
+- id: rs-ex-motore
+  field: Argomenti di ricerca di Schuller
+  kind: esercizio
+  title: Il motore in corrente continua con le porte
+  prereq: [rs-ph-sistema]
+  prompt: |
+    Un motore ha induttanza $L$, resistenza $r$, inerzia $I$, attrito $b$ e costante $K$:
+    $$L\,\dot\imath=v-r\,i-K\omega,\qquad I\,\dot\omega=K i-b\,\omega-\tau .$$
+    $v$ è la tensione, $\tau$ la coppia del carico.
+
+    1. Scrivilo in forma port-hamiltoniana e identifica le porte.
+    2. Verifica il bilancio di potenza.
+    3. Calcola il regime stazionario e la ripartizione della potenza per $v=12$ V, $r=1\,\Omega$, $K=0{,}05$ V·s, $b=10^{-4}$ N·m·s, $\tau=0{,}1$ N·m.
+  answer: |
+    Stati: flusso $\lambda=Li$ e momento angolare $\ell=I\omega$, con $H=\lambda^2/2L+\ell^2/2I$.
+
+    $J$ scambia energia elettrica e meccanica: è il **trasduttore**. Porte: $(v,i)$ elettrica, $(\tau,-\omega)$ meccanica.
+    $$\dot H=v\,i-\tau\,\omega-r\,i^2-b\,\omega^2$$
+    Stazionario: $\omega\approx192$ rad/s, $i\approx2{,}38$ A. Potenza: $28{,}6$ W assorbiti $=19{,}2$ al carico $+\,5{,}7$ nel rame $+\,3{,}7$ in attrito.
+  solutions:
+    - label: Forma e conto
+      steps: |
+        $$J=\begin{pmatrix}0&-K\\K&0\end{pmatrix},\quad R=\begin{pmatrix}r&0\\0&b\end{pmatrix},\quad g=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad u=\begin{pmatrix}v\\\tau\end{pmatrix}$$
+        $\nabla H=(i,\omega)^T$ e $y=g^T\nabla H=(i,-\omega)^T$. Il termine $J$ non contribuisce: $-iK\omega+\omega Ki=0$.
+
+        Stazionario: $v=ri+K\omega$ e $Ki=b\omega+\tau$, da cui
+        $$\omega=\frac{Kv-r\tau}{rb+K^2},\qquad i=\frac{bv+K\tau}{rb+K^2}.$$
+        **Controllo**: con $r,b\to0$ viene $\omega=v/K$, la velocità a vuoto del motore ideale.
+  applications: |
+    La stessa $K$ compare nella forza controelettromotrice e nella coppia: non è un caso, è l'antisimmetria di $J$ (le unità V·s e N·m/A coincidono). Così si controlla un modello: due costanti diverse creerebbero energia. Vale per generatori, altoparlanti e attuatori.
+  source: Van der Schaft e Jeltsema, Port-Hamiltonian Systems Theory
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: |
+        La forza controelettromotrice e la coppia vengono dalla stessa forza di Lorentz, e la forza magnetica non compie lavoro: trasferisce potenza fra i due lati senza crearne (carta em-poynting).
+
+- id: rs-stokes-dirac
+  field: Argomenti di ricerca di Schuller
+  kind: derivazione
+  title: "Struttura di Stokes-Dirac: la linea di trasmissione"
+  prereq: [rs-ph-sistema, dg-stokes]
+  prompt: |
+    Una linea senza perdite in $[0,\ell]$ ha carica $q(z,t)$ e flusso magnetico $\varphi(z,t)$ per unità di lunghezza, con
+    $$H=\int_0^\ell\Big(\frac{q^2}{2C}+\frac{\varphi^2}{2L}\Big)dz .$$
+
+    1. Scrivi le equazioni con le derivate variazionali di $H$.
+    2. Ricava il bilancio di potenza e riconosci le porte.
+    3. Perché una semplice $J$ antisimmetrica non basta?
+  answer: |
+    Gli effort sono $\delta H/\delta q=V$ e $\delta H/\delta\varphi=I$, e
+    $$\partial_t q=-\partial_zI,\qquad\partial_t\varphi=-\partial_zV .$$
+    $$\dot H=V(0)\,I(0)-V(\ell)\,I(\ell)$$
+    Oltre all'accumulo ci sono due **porte al bordo**, coppie (tensione, corrente) agli estremi.
+
+    L'operatore $\partial_z$ è antisimmetrico solo se il termine di bordo si annulla. La struttura di **Stokes-Dirac** mette i valori al bordo fra le variabili, così il bilancio resta esatto per un sistema aperto.
+  figure_answer: "La linea fra $z=0$ e $z=\\ell$: la potenza $VI$ entra a sinistra ed esce a destra."
+  solutions:
+    - label: Stokes
+      steps: |
+        $$\dot H=\int_0^\ell(V\,\partial_tq+I\,\partial_t\varphi)\,dz=-\int_0^\ell(V\,\partial_zI+I\,\partial_zV)\,dz=-\int_0^\ell\partial_z(VI)\,dz .$$
+        In termini di Dirac: $(f_q,f_\varphi)=(\partial_ze_\varphi,\partial_ze_q)$, con $f=-\partial_t$ per l'accumulo, più le restrizioni al bordo di $e_q$ ed $e_\varphi$. Se $e_q$ ed $e_\varphi$ sono nulle al bordo resta un operatore antisimmetrico.
+    - label: Onde che viaggiano
+      steps: |
+        Con $c=1/\sqrt{LC}$ e $Z_0=\sqrt{L/C}$, le $w_\pm=(V\pm Z_0I)/2$ viaggiano verso destra e verso sinistra, e
+        $$VI=\frac{w_+^2-w_-^2}{Z_0}.$$
+        Chiudendo in $z=\ell$ su una resistenza $Z_0$ si ha $V=Z_0I$, quindi $w_-=0$: **nessuna riflessione**, e tutta la potenza esce.
+  structures: |
+    Nel linguaggio delle forme $q$ e $\varphi$ sono 1-forme, $V$ e $I$ 0-forme, $\partial_z$ è $d$ e il bilancio è il teorema di Stokes. Lo stesso schema, con forme di grado $p$ e $q$ tali che $p+q=n+1$, dà Maxwell (con $D$ e $B$) in tre dimensioni. La definizione è $\mathcal D=\mathcal D^\perp$, non il conteggio delle dimensioni.
+  applications: |
+    Si collega la porta al bordo a un circuito o a un controllore mantenendo il bilancio: adattamento di impedenza, smorzamento di corde e travi dal bordo, discretizzazioni che restano port-hamiltoniane.
+  source: Van der Schaft e Jeltsema, Port-Hamiltonian Systems Theory; Schuller, Mechanik, cap. 24 e 27
+  connections:
+    - field: Equazioni differenziali e Fourier
+      note: |
+        Eliminando $I$ si ha l'equazione delle onde, con la soluzione di d'Alembert (carta ed-caratteristiche).
+
+- id: rs-decomposizione
+  field: Argomenti di ricerca di Schuller
+  kind: proposizione
+  title: Decomposizione energetica, dal fluido ideale a N particelle
+  prereq: [rs-stokes-dirac]
+  prompt: |
+    Un fluido isentropico ha
+    $$H=\int_M\Big(\tfrac12\rho|v|^2+\rho\,U(\rho)\Big)dV .$$
+
+    1. Quali sono i sottosistemi di energia, attraverso che cosa si parlano, e quanta potenza esce dal bordo?
+    2. Che cosa cambia per un fluido incomprimibile, e per uno viscoso?
+    3. Scomponi allo stesso modo due particelle con potenziale $V(q_1-q_2)$.
+  answer: |
+    Due accumuli, **cinetico** e **interno**, collegati da una porta distribuita, la forza di pressione per unità di massa $-\nabla h$, con $h=d(\rho U)/d\rho$ l'entalpia. Al bordo
+    $$\dot H=-\oint_{\partial M}\Big(\tfrac12|v|^2+h\Big)\rho\,v\cdot n\,dA .$$
+    **Incomprimibile**: al posto dell'energia interna c'è il vincolo $\mathrm{div}\,v=0$; la pressione è un moltiplicatore e non fa potenza nel volume. **Viscoso**: alla porta distribuita si attaccano anche elementi resistivi (viscosità di volume e di taglio), con potenza interna $\le0$.
+
+    **Due particelle**: tre accumuli, $H_1=p_1^2/2m_1$, $H_2=p_2^2/2m_2$, $H_{12}=V$.
+  solutions:
+    - label: Il bilancio del fluido in una dimensione
+      steps: |
+        Con $\partial_t\rho=-\partial_x(\rho v)$ e $\partial_tv=-\partial_x(v^2/2+h)$:
+        $$\partial_t\Big(\tfrac12\rho v^2+\rho U\Big)=-\partial_x\Big[\rho v\,\Big(\tfrac12v^2+h\Big)\Big].$$
+        Gli effort sono $\delta H/\delta\rho=v^2/2+h$ (la quantità di **Bernoulli**) e $\delta H/\delta v=\rho v$; il flusso di potenza è il loro prodotto.
+    - label: Le due particelle
+      steps: |
+        Con $v_i=p_i/m_i$ e $F=V'(q_1-q_2)$:
+        $$\dot H_1=-F\,v_1,\qquad\dot H_2=F\,v_2,\qquad\dot H_{12}=F\,(v_1-v_2).$$
+        La somma è zero. Il terzo principio di Newton è il modo in cui la struttura di Dirac distribuisce la potenza fra tre sottosistemi.
+  structures: |
+    Schuller e coautori costruiscono il modello del fluido **dal basso**: la parte cinetica vive sul duale di un'algebra di Lie di campi vettoriali (con la massa trasportata), e le porte di bordo nascono dai termini di superficie che la teoria hamiltoniana classica butta via. Sulla sola struttura di Stokes-Dirac del fluido il lavoro dimostra il bilancio di potenza, non la massimalità.
+
+    **Alta risoluzione** (con Krhac): se le configurazioni si fattorizzano, $M=Q_1\times\dots\times Q_N$, un sistema hamiltoniano si riscrive con fino a $2^N-1$ accumuli. La scomposizione dipende dalla fattorizzazione scelta; per un'$H$ generica serve una regola che dica che cosa va in ogni pezzo, e le note segnalano che non è resa esplicita.
+  applications: |
+    Modularità: si cambia il fluido (incomprimibile, comprimibile, viscoso) senza toccare il blocco cinetico, e si segue dove va l'energia, per esempio all'interfaccia fluido-struttura con dominio mobile, dove serve una porta in più per il moto del bordo.
+  source: Schuller, Mechanik, cap. 24-28 (lavori con Rashad, Califano, Stramigioli e Krhac)
+  connections:
+    - field: Fibrati e teorie di gauge
+      note: |
+        Per il fluido viscoso lo sforzo è una forma a valori covettoriali e serve la derivata esterna covariante (carta fg-covariante).
+
+- id: rs-polinomio
+  field: Argomenti di ricerca di Schuller
+  kind: definizione
+  title: Polinomio principale e iperbolicità
+  prereq: [ed-tre-pde, al-determinante]
+  prompt: |
+    Un campo di materia $\Phi^N$ obbedisce a equazioni **lineari** di ordine $s$ su una geometria data $G$, un campo tensoriale qualunque:
+    $$Q_{MN}^{a_1\dots a_s}(G)\,\partial_{a_1}\cdots\partial_{a_s}\Phi^N+\dots=0 .$$
+
+    1. Ricava il **polinomio principale** $P(k)$ dal limite di alta frequenza.
+    2. Definisci l'iperbolicità e di' che cosa garantisce.
+    3. Calcola $P$ per Klein-Gordon e per Maxwell. Attenzione alla gauge.
+  answer: |
+    Con $\Phi=a\,e^{iS/\epsilon}$ e $k=dS$, all'ordine dominante $Q(k)\,a=0$; soluzioni non nulle richiedono
+    $$P(k)\propto\det_{MN}\big[Q_{MN}^{a_1\dots a_s}k_{a_1}\cdots k_{a_s}\big]=0,$$
+    tolti la densità e i fattori ripetuti.
+
+    $P$ è **iperbolico** se esiste $h$ con $P(h)\ne0$ tale che, per ogni covettore $q$, l'equazione $P(q+\lambda h)=0$ ha tutte le $\deg P$ radici **reali**. È **necessario** perché il problema di Cauchy sia ben posto; le superfici iniziali hanno conormale in un cono di iperbolicità.
+
+    Klein-Gordon: $P(k)=g^{ab}k_ak_b$, iperbolico solo in segnatura lorentziana. Maxwell: ancora $g^{ab}k_ak_b$.
+  solutions:
+    - label: Maxwell e la gauge
+      steps: |
+        Il simbolo è $M^b{}_c=k^2\delta^b_c-k^bk_c$, con $k^2=g^{ab}k_ak_b$. Ha $M^b{}_ck^c=0$ (le $A\propto k$ sono pura gauge), quindi $\det M=0$ **per ogni** $k$.
+
+        In gauge di Lorenz il simbolo diventa $k^2\delta^b_c$, di determinante $(k^2)^4$. Tolto il fattore ripetuto, $P=k^2$. Senza fissare la gauge lo stesso fattore si vede nei minori: $\mathrm{adj}\,M=(k^2)^2\,k^bk_c$.
+    - label: Perché iperbolico vuol dire lorentziano
+      steps: |
+        Per $P=k_0^2-|\vec k|^2$ e $h=(1,0,0,0)$: le radici sono $\lambda=-q_0\pm|\vec q|$, reali. Nella segnatura $(+,-,-,-)$ i coni di iperbolicità sono $k^2>0$, futuro e passato.
+
+        Per $k_0^2+k_1^2-k_2^2-k_3^2$ e qualunque $h$ si trova un $q$ con radici complesse.
+  structures: |
+    $P$ è un polinomio omogeneo su ogni spazio cotangente, di grado in generale diverso da $2$: la causalità la fissa la **materia**, non la geometria. Coincide con la metrica inversa solo nel caso relativistico. Teorema di Gårding: le componenti connesse che contengono un tale $h$ sono coni aperti **convessi**. Con equazioni non lineari o con vincoli nascosti bisogna prima completare il sistema (involutività), altrimenti $P$ è sbagliato.
+  applications: |
+    Ricetta per una teoria nuova: calcola il simbolo, fissa la gauge, fattorizza, controlla l'iperbolicità. Se fallisce non c'è evoluzione prevedibile. Nella teoria di Proca autointeragente (Velo-Zwanziger) questo controllo mostra che la causalità non è quella della metrica.
+  source: Schuller, Gravity and Light, cap. 29 e 31
+  connections:
+    - field: Elettromagnetismo e relatività ristretta
+      note: |
+        $k^2=0$ è la relazione di dispersione della luce, e il limite di alta frequenza è l'ottica geometrica (carta em-onde).
+
+- id: rs-ex-birifrangenza
+  field: Argomenti di ricerca di Schuller
+  kind: esercizio
+  title: "Un polinomio principale di grado quattro: il cristallo uniassiale"
+  prereq: [rs-polinomio, em-onde]
+  prompt: |
+    Unità $c=1$, $\mu=1$ e $\varepsilon=\mathrm{diag}(\varepsilon_o,\varepsilon_o,\varepsilon_e)$. Per un'onda piana
+    $$k\times(k\times E)+\omega^2\varepsilon E=0 .$$
+
+    1. Calcola e fattorizza il determinante.
+    2. Verifica l'iperbolicità e descrivi il cono di iperbolicità. Perché nessuna metrica dà questo $P$?
+    3. Trova il polinomio duale, e l'angolo fra raggio e vettore d'onda per la calcite ($n_o=1{,}658$, $n_e=1{,}486$) a $45^\circ$ dall'asse ottico.
+  answer: |
+    A meno del fattore statico $\omega^2$ (e di un segno):
+    $$P=(\varepsilon_o\omega^2-|k|^2)\,(\varepsilon_o\varepsilon_e\omega^2-\varepsilon_ok_\perp^2-\varepsilon_ek_z^2)$$
+    Due coni: onda **ordinaria** e **straordinaria**, tangenti lungo l'asse ottico. Rispetto a $h=(\omega=1,\vec k=0)$ le quattro radici sono reali; il cono di iperbolicità è quello **interno** a entrambi, $\omega>\max(\omega_o,\omega_e)$. Una metrica dà un solo polinomio quadratico.
+
+    Duale:
+    $$P^\#=(t^2-\varepsilon_o|x|^2)\,(t^2-\varepsilon_ex_\perp^2-\varepsilon_oz^2)$$
+    Calcite: il raggio straordinario sta a $51{,}2^\circ$ dall'asse, cioè si scosta di $6{,}2^\circ$.
+  figure_answer: "Sezioni delle superfici $\\omega=1$ nel piano $(k_\\perp,k_z)$: il raggio straordinario è la normale all'ellisse, non è parallelo a $k$."
+  solutions:
+    - label: Determinante e coni
+      steps: |
+        La matrice è $M=|k|^2 1-kk^T-\omega^2\varepsilon$, e
+        $$\det M=-\omega^2\,(\varepsilon_o\omega^2-|k|^2)(\varepsilon_o\varepsilon_e\omega^2-\varepsilon_ok_\perp^2-\varepsilon_ek_z^2).$$
+        **Controllo**: in $k=0$ vale $-\omega^6\varepsilon_o^2\varepsilon_e$; con $\varepsilon_o=\varepsilon_e$ i due fattori coincidono e resta, tolto il doppione, il cono usuale.
+
+        Radici: $\omega_o^2=|k|^2/\varepsilon_o$ e $\omega_e^2=k_\perp^2/\varepsilon_e+k_z^2/\varepsilon_o$.
+    - label: Duale e raggio
+      steps: |
+        Il duale di una forma quadratica è la forma inversa, e il duale di un prodotto è il prodotto dei duali.
+
+        La velocità di gruppo è $\partial\omega_e/\partial k=(k_\perp/\varepsilon_e\omega,\ k_z/\varepsilon_o\omega)$: è la mappa di Gauss. Quindi
+        $$\tan\theta_{\text{raggio}}=\frac{\varepsilon_o}{\varepsilon_e}\tan\theta_k=\Big(\frac{n_o}{n_e}\Big)^2\tan\theta_k .$$
+  structures: |
+    La stessa $P$ esce dalla teoria lineare generale $\omega_G\,G^{abcd}F_{ab}F_{cd}$ con un tensore **area metrica** ($G^{abcd}=G^{cdab}=-G^{bacd}$, $21$ componenti): il polinomio di Fresnel è cubico in $G$ e quartico in $k$. Nel vuoto l'area metrica è un'ipotesi, non un fatto: una birifrangenza del vuoto **senza campi esterni**, descritta da una teoria lineare, non è stata osservata (la QED ne prevede una diversa, in campi magnetici intensi).
+  applications: |
+    Lamine a quarto d'onda, polarizzatori di calcite, accordo di fase nei cristalli non lineari. In gravità costruttiva è il banco di prova per una materia che nessuna metrica lorentziana può descrivere.
+  source: Schuller, Gravity and Light, cap. 31 e 32; Born e Wolf, Principles of Optics
+  connections:
+    - field: Materia condensata
+      note: |
+        La direzione del raggio è la velocità di gruppo, normale alla superficie di frequenza costante: come per gli elettroni in una banda anisotropa (carta mc-trasporto).
+
+- id: rs-cinematica
+  field: Argomenti di ricerca di Schuller
+  kind: proposizione
+  title: Dal polinomio principale alla struttura causale
+  prereq: [rs-ex-birifrangenza, rg-spaziotempo]
+  prompt: |
+    Dato il polinomio principale $P$ di una materia:
+
+    1. che cos'è il **polinomio duale** $P^\#$ e quale ruolo ha per le particelle senza massa?
+    2. Quali tre condizioni rendono $(M,G)$ uno spaziotempo per quella materia, e perché?
+    3. Che cosa diventano nel caso $P^{ab}=g^{ab}$?
+  answer: |
+    $P^\#$ è il polinomio sui **vettori** che si annulla sulle velocità dei raggi: per $P$ irriducibile
+    $$P^\#\big(DP(k)\big)=0\quad\text{quando }P(k)=0 .$$
+    Le tre condizioni:
+
+    1. $P$ iperbolico: esistono dati iniziali ed evoluzione;
+    2. $P^\#$ iperbolico: si può scegliere un **orientamento temporale** e definire gli osservatori;
+    3. **energia distinta**: ogni momento con $P(k)=0$ ha energia dello stesso segno per tutti gli osservatori, così tutti concordano su quali decadimenti sono possibili.
+
+    Per la metrica: $P^\#=g_{ab}X^aX^b$, tutto si riduce a $g$ lorentziana, e le mappe di Gauss alzano e abbassano gli indici.
+  solutions:
+    - label: Mappa di Gauss
+      steps: |
+        $k\mapsto DP(k)$ manda un momento nullo nella direzione del raggio, e $DP^\#$ inverte la mappa a meno di un fattore (serve $\det DDP\ne0$). Deriva $P^\#(DP(k))=Q(k)P(k)$ e usa il teorema di Eulero.
+
+        L'azione della particella senza massa è quindi
+        $$S[x,\mu]=\int d\lambda\,\mu\,P^\#_x(\dot x).$$
+    - label: Particelle massive e osservatori
+      steps: |
+        Un momento massivo sta nel cono di iperbolicità, con $P(k)=m^{\deg P}$. La velocità è data dalla **trasformata di Legendre**
+        $$X=\frac{DP(k)}{(\deg P)\,P(k)},\qquad k(X)=1 .$$
+        Per la metrica $X^a=g^{ab}k_b/m^2$. Qui il segno è scelto perché $X$ sia futuro nella segnatura $(+,-,-,-)$; le note del corso lo stampano con il meno e segnalano l'incongruenza.
+
+        I vettori spaziali di un osservatore sono quelli annullati dal covettore di Legendre della sua velocità: l'ortogonalità è un caso particolare.
+  structures: |
+    Uno spaziotempo è relativo alla materia: la terna (varietà, geometria, azione della materia) decide quali superfici sono iniziali, chi è un osservatore e che cos'è l'energia. Le condizioni di energia distinta e iperbolicità obbligano $\deg P$ pari. Per $P$ riducibile il duale è il prodotto dei duali dei fattori; in generale il suo grado è diverso da quello di $P$ e calcolarlo è un problema di eliminazione algebrica.
+  applications: |
+    Con una relazione di dispersione modificata si possono avere osservatori massivi più veloci di una delle due polarizzazioni della luce (mai della più veloce), con radiazione di tipo Čerenkov nel vuoto. È il modo pulito per discutere la "superluminalità" senza perdere la predicibilità.
+  source: Schuller, Gravity and Light, cap. 26, 29 e 31
+  connections:
+    - field: Meccanica classica
+      note: |
+        Il passaggio da momento a velocità è una trasformata di Legendre, qui di $-\ln P/\deg P$, che sul cono è convessa ($\ln P$ è concavo) (carta cm-legendre-fenchel).
+
+- id: rs-chiusura
+  field: Argomenti di ricerca di Schuller
+  kind: teorema
+  title: "Chiusura gravitazionale: dalla materia alla dinamica della geometria"
+  prereq: [rs-cinematica, rg-einstein-hilbert]
+  prompt: |
+    Hai un'azione di materia $S[\Phi,G)$, che dipende da $G$ ma non dalle sue derivate, e $P$ soddisfa le tre condizioni.
+
+    1. Quale richiesta determina l'azione della geometria, e con quale meccanismo?
+    2. Che cosa si ottiene per Maxwell?
+    3. Separa ciò che è dimostrato, ciò che è noto solo in approssimazione e ciò che è aperto.
+  answer: |
+    Si chiede che materia e geometria abbiano **le stesse superfici iniziali** ed evolvano insieme. Le deformazioni di un'ipersuperficie (normali $\mathcal C$, tangenti $\mathcal D$) chiudono un'algebra in cui compare $p^{\alpha\beta}$, ricavato da $P$; l'hamiltoniana della geometria deve rappresentarla. Ne segue un sistema di infinite equazioni differenziali **lineari** per la lagrangiana.
+
+    **Teorema** (Maxwell, e la materia con lo stesso $P$): la soluzione è
+    $$S[g]=\alpha\int d^4x\sqrt{-g}\,(R+\beta),$$
+    Einstein-Hilbert con due costanti, da misurare (a meno di termini che non cambiano le equazioni del moto).
+
+    **Area metrica**: solo soluzioni perturbative (campo debole) o ridotte per simmetria. **Aperto**: la soluzione esatta.
+  solutions:
+    - label: L'algebra
+      steps: |
+        A meno di convenzioni di segno,
+        $$\{D(\vec N),D(\vec M)\}=D([\vec N,\vec M]),\qquad\{D(\vec N),C(M)\}=C(\vec NM),$$
+        $$\{C(N),C(M)\}=D\big(p(M\,dN-N\,dM,\cdot)\big).$$
+        Nel caso metrico $p$ è la metrica spaziale inversa. Sono **funzioni** di struttura, non costanti. La materia entra solo attraverso $p$ e il modo in cui le variabili della geometria si trasformano.
+    - label: Lo schema di Maxwell
+      steps: |
+        1. $P=g^{-1}$, iperbolico solo se $g$ è lorentziana (non lo si presuppone).
+        2. Si proietta $g$ sulle ipersuperfici: restano la metrica spaziale, il lapse e lo shift.
+        3. Si sviluppa la lagrangiana in potenze della velocità $K$: le equazioni uccidono tutti i coefficienti oltre il secondo.
+        4. La covarianza e il teorema di Lovelock in tre dimensioni fissano i tre restanti: viene la lagrangiana ADM, cioè Einstein-Hilbert.
+
+        Nella convenzione della carta rg-einstein-hilbert, $\alpha=-c^3/16\pi G$ e $\beta=2\Lambda$.
+  structures: |
+    Ipotesi: campo di materia lineare nelle derivate più alte, accoppiamento ultralocale, $P$ bi-iperbolico con energia distinta, evoluzione canonica comune. La strada metrica risale a Hojman, Kuchař e Teitelboim (1976); la novità è che vale per un tensore qualunque. È un **programma**: il sistema di equazioni si scrive sempre, ma esistenza, unicità e numero di costanti vanno stabiliti caso per caso.
+
+    Per l'area metrica le fonti contano le costanti in modo diverso: la rassegna MG15 dà "almeno $11$" in generale e $11$ parametri per il campo debole, la conferenza del 2025 ne dà $9$ per la soluzione perturbativa. Anche il conto perturbativo quindi non coincide. Non si è mostrato che le equazioni che vengono da $\{C,C\}$ siano in involuzione, e senza questo l'ordine successivo potrebbe correggere il primo.
+  applications: |
+    Se un giorno si osservasse birifrangenza nel vuoto, non basterebbe adattare i $21$ campi ai dati: la chiusura direbbe quale dinamica di $G$ è compatibile, e quindi **dove** aspettarsi l'effetto, per esempio nel campo debole di una massa. Sono previsioni condizionali a un'ipotesi sulla materia finora senza riscontro.
+  source: Schuller, Gravity and Light, cap. 30-32 (lavori con Düll, Witte, Wolz e altri)
+  connections:
+    - field: Meccanica classica
+      note: |
+        Vincoli che chiudono con le parentesi di Poisson generano le trasformazioni di gauge, qui le deformazioni dell'ipersuperficie (carta cm-poisson-lie).
+    - field: Geometria differenziale
+      note: |
+        La curvatura non è messa a mano: esce risolvendo le equazioni, e poi si riconosce con Lovelock (carta dg-curvatura).

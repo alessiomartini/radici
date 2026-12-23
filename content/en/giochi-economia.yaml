@@ -1,0 +1,686 @@
+# Games, economics, money. Games: notation of Hotz, A Short Introduction to Game Theory; also Osborne-Rubinstein and Hofbauer-Sigmund.
+# Money: Mehrling, Economics of Money and Banking. Schema in README.md.
+# Conventions: in payoff matrices rows are the strategies of the player who receives the payoff (in two-player games, player 1),
+# columns those of the other. In balance sheets assets are on the left, liabilities and capital on the right.
+
+- id: ge-nash
+  field: Games, economics, money
+  kind: definizione
+  title: Best response and Nash equilibrium
+  prereq: []
+  prompt: |
+    Two players, with $m$ and $n$ pure strategies. $A$ and $B$ are the $m\times n$ payoff matrices (rows: player 1, columns: player 2). With mixed strategies $x$ and $y$ the expected payoffs are
+    $$u_1=x^TAy,\qquad u_2=x^TBy .$$
+    1. Define **best response** and **Nash equilibrium**.
+    2. Prove the **indifference principle**: what do the pure strategies played with positive probability in an equilibrium have in common?
+    3. Zero-sum matching pennies (you win $1$ if the coins match, you lose $1$ otherwise): find the equilibrium. Which payoffs fix your probabilities?
+  answer: |
+    $x$ is a **best response** to $y$ if $x^TAy\ge x'^TAy$ for every $x'$ in the simplex. $(x^*,y^*)$ is a **Nash equilibrium** if each is a best response to the other: nobody gains by changing **alone**.
+
+    **Indifference**: all pure strategies in the support of $x^*$ give the same payoff against $y^*$, and it is the maximum:
+    $$x^*_i\gt0\ \Rightarrow\ (Ay^*)_i=\max_k(Ay^*)_k .$$
+    Matching pennies: no pure equilibrium, and the only mixed one is $(\tfrac12,\tfrac12)$ for both.
+
+    A player's probabilities make **the other** indifferent: they are fixed by the opponent's payoffs, not by one's own.
+  solutions:
+    - label: An average does not exceed the maximum
+      steps: |
+        $x^TAy=\sum_ix_i(Ay)_i$ is an average of the numbers $(Ay)_i$ with weights $x_i$. It equals the maximum only if every term with positive weight equals the maximum.
+
+        So the mixed best responses are exactly the mixtures of pure best responses.
+    - label: Matching pennies
+      steps: |
+        Player 2 plays Heads with probability $q$. Player 1 gets $2q-1$ with Heads and $1-2q$ with Tails: they are equal only for $q=\tfrac12$.
+
+        The same computation on the payoffs of 2 fixes $p=\tfrac12$ for 1.
+
+        If $q\ne\tfrac12$, player 1 has a pure best response, to which 2 responds by changing: no equilibrium there.
+  structures: |
+    You only need a set of strategies for each player and a payoff function. Mixed strategies turn the finite set into a **simplex**, which is convex, and make the payoff linear in one's own strategy. With $N$ players the payoff is multilinear (a tensor with $N$ indices).
+
+    Nash does not say **how** equilibrium is reached, nor which one is chosen if there are several.
+  applications: |
+    Recipe for a small game: delete strictly dominated strategies; mark in each column the maximum of $A$ and in each row the maximum of $B$ (cells with two marks are the pure equilibria); for mixed ones choose a support, impose indifference and check that nothing outside the support does better. Used in auctions, pricing, security (random inspections), networks and adversarial training.
+  source: Hotz, A Short Introduction to Game Theory, sec. 2; Osborne and Rubinstein, A Course in Game Theory, ch. 2 and 3
+  connections:
+    - field: Optimization
+      note: |
+        The best response is a linear program on the simplex; the equilibrium is a system of these, each depending on the others.
+
+- id: ge-esistenza
+  field: Games, economics, money
+  kind: teorema
+  title: Existence of Nash equilibrium
+  prereq: [ge-nash, to-compattezza]
+  prompt: |
+    A game with a finite number of players, each with a finite number of pure strategies.
+
+    1. State **Kakutani's** fixed point theorem with all its hypotheses.
+    2. Use it to prove that a Nash equilibrium in mixed strategies exists, pointing out where each hypothesis is needed.
+    3. Give a counterexample if mixed strategies are forbidden, and one with infinitely many strategies.
+  answer: |
+    **Kakutani**: $X\subset\mathbb R^d$ nonempty, compact and convex; $F$ assigns to every $x\in X$ a **nonempty and convex** subset $F(x)\subset X$; the graph of $F$ is **closed**. Then there exists $x^*$ with
+    $$x^*\in F(x^*) .$$
+    With $X$ the product of the simplices and $F(\sigma)=\prod_iBR_i(\sigma_{-i})$, the product of the best responses, a fixed point is exactly a Nash equilibrium.
+
+    Counterexamples: matching pennies has no pure equilibrium (the strategy set is not convex); in "whoever names the largest number wins" the one who is not winning can always name a larger number, so no profile is stable: the set is not compact (and mixed strategies do not rescue it).
+  figure_answer: The best responses of a 2x2 coordination game, with $p$ and $q$ the probabilities of the first strategy. The crossings of the two graphs are the fixed points, three here.
+  solutions:
+    - label: With Kakutani
+      steps: |
+        $X$: a product of simplices, hence nonempty, compact and convex.
+
+        $F(\sigma)$ **nonempty**: the payoff is continuous on a compact set, so the maximum exists.
+
+        $F(\sigma)$ **convex**: the payoff is linear in one's own strategy, and the set of maxima of a linear function on a simplex is a face.
+
+        **Closed graph**: if $\sigma^k\to\sigma$, $\tau^k\to\tau$ and $\tau^k_i$ is a best response to $\sigma^k_{-i}$, then $u_i(\tau^k_i,\sigma^k_{-i})\ge u_i(s,\sigma^k_{-i})$ for every $s$. The payoff is multilinear, hence continuous, and the inequality survives the limit.
+    - label: With Brouwer (Nash's map)
+      steps: |
+        The gain player $i$ would make by switching to the pure strategy $s$ is
+        $$g_{is}(\sigma)=\max\big(0,\,u_i(s,\sigma_{-i})-u_i(\sigma)\big).$$
+        The map $\sigma_{is}\mapsto(\sigma_{is}+g_{is})/(1+\sum_tg_{it})$ is continuous from the product of simplices into itself: by Brouwer it has a fixed point.
+
+        There $\sigma_{is}\sum_tg_{it}=g_{is}$. Among the played pure strategies one does no better than average, with $g_{is}=0$ and $\sigma_{is}\gt0$: hence $\sum_tg_{it}=0$, that is, nobody can gain.
+      uses:
+        - field: Topology
+          result: Brouwer fixed point theorem for a compact convex set.
+  structures: |
+    The theorem is about **existence**: it gives neither uniqueness nor an algorithm. Without convex values the graph can "jump over" the diagonal; without a closed graph too. With strategies in a compact convex set of $\mathbb R^d$, payoffs continuous and quasi-concave in one's own strategy, an equilibrium exists even in pure strategies (Debreu, Glicksberg, Fan).
+  applications: |
+    The same scheme (an optimal response correspondence and a fixed point) proves existence of competitive equilibrium in economics (Arrow and Debreu) and appears in self-consistent mean-field models. To **compute** an equilibrium other methods are needed (Lemke-Howson for two players): in general the problem is hard (PPAD-complete).
+  source: Osborne and Rubinstein, A Course in Game Theory, ch. 2 and 3
+  connections:
+    - field: Topology
+      note: |
+        Brouwer follows from the fact that the ball cannot be retracted onto its boundary (the idea of degree, card to-grado).
+    - field: Statistical mechanics
+      note: |
+        The mean-field self-consistency equation $m=\tanh(\beta Jzm)$ is a fixed point of "response to what others do" (card sm-campo-medio).
+
+- id: ge-minimax
+  field: Games, economics, money
+  kind: teorema
+  title: Zero-sum games and minimax as duality
+  prereq: [ge-nash]
+  prompt: |
+    In a zero-sum game player 1 receives $x^TAy$ and player 2 receives $-x^TAy$.
+
+    1. Prove that it always holds
+    $$\max_x\min_yx^TAy\le\min_y\max_xx^TAy .$$
+    2. Von Neumann's theorem says it is an equality. Derive it from linear programming duality.
+    3. Compute the value and the optimal strategies for
+    $$A=\begin{pmatrix}3&-1\\-2&1\end{pmatrix}.$$
+  answer: |
+    $$\max_x\min_yx^TAy=\min_y\max_xx^TAy=v$$
+    Player 1 solves: maximize $v$ with $A^Tx\ge v\mathbf 1$, $x$ in the simplex. The **dual** is player 2's problem: minimize $w$ with $Ay\le w\mathbf 1$, $y$ in the simplex. Strong duality gives $v=w$, and complementary slackness is the indifference principle.
+
+    Example: $v=1/7$, $x^*=(3/7,4/7)$, $y^*=(2/7,5/7)$.
+  solutions:
+    - label: The easy inequality
+      steps: |
+        For every $x,y$: $\min_{y'}x^TAy'\le x^TAy\le\max_{x'}x'^TAy$. Maximize over $x$ on the left, minimize over $y$ on the right.
+    - label: Linear duality
+      steps: |
+        $\min_yx^TAy$ is attained at a pure strategy: player 1 wants the largest $v$ with $(A^Tx)_j\ge v$ for every $j$. The Lagrangian is
+        $$\mathcal L=v+\sum_jy_j\big((A^Tx)_j-v\big)+w\Big(1-\sum_ix_i\Big),\quad y_j\ge0,\ x_i\ge0 .$$
+        The coefficient of $v$ must vanish: $\sum_jy_j=1$. That of $x_i$ must be $\le0$: $(Ay)_i\le w$. What is left is to minimize $w$.
+
+        Both problems are feasible and bounded, so they have the same optimum.
+    - label: From Nash existence
+      steps: |
+        Let $(x^*,y^*)$ be an equilibrium. Then $\max_xx^TAy^*=x^{*T}Ay^*=\min_yx^{*T}Ay$.
+
+        Hence $\min_y\max_x\le x^{*T}Ay^*\le\max_x\min_y$, and with the easy inequality they are equal.
+      uses:
+        - field: Topology
+          result: Kakutani fixed point (card ge-esistenza); the linear route does not need it.
+    - label: The 2x2 computation
+      steps: |
+        With $x=(p,1-p)$ the two columns give $5p-2$ and $1-2p$: equal for $p=3/7$, value $1/7$.
+
+        With $y=(q,1-q)$ the two rows give $4q-1$ and $1-3q$: equal for $q=2/7$, same value. **Check**: the value of the two computations must coincide.
+  structures: |
+    What matters is linearity in $x$ and in $y$ and convexity of the two sets (more generally: concave-convex on compact convex sets, Sion's theorem). At equilibrium $(x^*,y^*)$ is a **saddle point**; all equilibria have the same value and the optimal strategies are interchangeable. In non-zero-sum games all of this is false.
+  applications: |
+    Recipe: solve it with a linear program (`scipy.optimize.linprog`). Adding a constant to $A$ shifts $v$ by the same constant; if $A\gt0$ one can set $u=x/v$ and minimize $\mathbf 1^Tu$ with $A^Tu\ge\mathbf 1$. Used for worst-case decisions, robust optimization, abstract chess and poker, training of adversarial networks.
+  source: Hotz, A Short Introduction to Game Theory, sec. 2.4; Osborne and Rubinstein, A Course in Game Theory, ch. 2 and 3
+  connections:
+    - field: Classical mechanics
+      note: |
+        The Legendre-Fenchel transform is the convex duality of which the linear one is a case (card cm-legendre-fenchel).
+    - field: Finance
+      note: |
+        The fundamental theorem of asset pricing is the same duality: either there is an arbitrage, or there are risk-neutral probabilities (card fi-un-periodo).
+
+- id: ge-ess
+  field: Games, economics, money
+  kind: definizione
+  title: Evolutionarily stable strategy
+  prereq: [ge-nash]
+  prompt: |
+    A large population plays a **symmetric** game in random pairs. $E(\sigma,\tau)=\sigma^TA\tau$ is the payoff of one who uses $\sigma$ against $\tau$, and counts as fitness. Everyone uses $\sigma$, except a small fraction $\varepsilon$ of mutants using $\tau$.
+
+    1. Derive the two conditions for no mutant $\tau\ne\sigma$ to be able to invade (**ESS**).
+    2. How are ESS, symmetric Nash equilibrium and strict Nash related? Give the counterexamples.
+  answer: |
+    $\sigma$ is an **ESS** if for every $\tau\ne\sigma$:
+    $$E(\sigma,\sigma)\ge E(\tau,\sigma),$$
+    $$E(\sigma,\sigma)=E(\tau,\sigma)\ \Rightarrow\ E(\sigma,\tau)\gt E(\tau,\tau).$$
+    The first says $(\sigma,\sigma)$ is a Nash equilibrium; the second settles the ties.
+
+    **Strict Nash** $\Rightarrow$ **ESS** $\Rightarrow$ symmetric **Nash**, and neither arrow can be reversed.
+  solutions:
+    - label: Expansion in the mutant fraction
+      steps: |
+        The fitness of a strategy $s$ in the mixed population is
+        $$W(s)=W_0+(1-\varepsilon)E(s,\sigma)+\varepsilon E(s,\tau).$$
+        We need $W(\sigma)\gt W(\tau)$ for every small enough $\varepsilon\gt0$:
+        $$(1-\varepsilon)\big[E(\sigma,\sigma)-E(\tau,\sigma)\big]+\varepsilon\big[E(\sigma,\tau)-E(\tau,\tau)\big]\gt0 .$$
+        Order zero decides; if it vanishes, order one decides.
+    - label: The counterexamples
+      steps: |
+        **Nash but not ESS**: $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, strategy 2. $E(2,2)=0=E(1,2)$, so it is Nash; but $E(2,1)=0\lt E(1,1)=1$: strategy 1 invades.
+
+        **ESS but not strict Nash**: every mixed ESS. Against $\sigma$ all pure strategies in its support tie (indifference), so the second condition decides.
+
+        In rock-paper-scissors the Nash $(\tfrac13,\tfrac13,\tfrac13)$ is not an ESS: with $\tau$ = Rock, $E(\sigma,\tau)=0=E(\tau,\tau)$.
+  structures: |
+    You need a symmetric game, with a single population: $\sigma$ is both everyone's strategy and everyone's rival. The definition requires no dynamics; it is a static criterion, against one mutant type at a time. For matrix games it is equivalent to: for every $x\ne\sigma$ near $\sigma$,
+    $$\sigma^TAx\gt x^TAx .$$
+    In asymmetric games (two roles) an ESS is necessarily a strict Nash equilibrium, hence pure.
+  applications: |
+    Explaining stable behavior without assuming rationality: sex ratios, ritual conflicts, social norms. Recipe: find the symmetric Nash equilibria, discard those that fail the second condition.
+  source: Hotz, A Short Introduction to Game Theory, sec. 4.2 and A.3; Maynard Smith, Evolution and the Theory of Games
+  connections:
+    - field: Statistical mechanics
+      note: |
+        It resembles the stability of a phase against the nucleation of a small fraction of another: first order in the perturbation decides, and if it vanishes one goes to the next.
+
+- id: ge-replicatore
+  field: Games, economics, money
+  kind: derivazione
+  title: Replicator equation
+  prereq: [ge-ess]
+  prompt: |
+    There are $n$ types; type $i$ has $N_i$ individuals and grows at rate $f_i$:
+    $$\dot N_i=N_if_i .$$
+    1. Derive the equation for the fractions $x_i=N_i/N$. Specialize it to $f_i=(Ax)_i$.
+    2. Check that the simplex and its faces are invariant.
+    3. Which changes of $A$ leave the dynamics unchanged?
+    4. What are the interior fixed points?
+  answer: |
+    $$\dot x_i=x_i\big[(Ax)_i-x^TAx\big]$$
+    Whoever does better than average grows. $\sum_ix_i=1$ is conserved and $x_i=0$ stays zero: no new type is born.
+
+    Adding a constant to **one column** of $A$ changes nothing; multiplying $A$ by a positive number only rescales time.
+
+    In the interior the fixed points solve $(Ax)_1=\dots=(Ax)_n$: they are the mixed Nash equilibria with full support.
+  solutions:
+    - label: Derivative of a ratio
+      steps: |
+        $\dot N=\sum_jN_jf_j=N\bar f$ with $\bar f=\sum_jx_jf_j$. Hence
+        $$\dot x_i=\frac{\dot N_i}{N}-x_i\frac{\dot N}{N}=x_i(f_i-\bar f).$$
+        $\sum_i\dot x_i=\bar f(1-\sum_ix_i)=0$ on the simplex. With $A_{ij}\to A_{ij}+c_j$ every $(Ax)_i$ and also $\bar f$ increase by $\sum_jc_jx_j$, which cancels.
+    - label: In logarithmic coordinates
+      steps: |
+        For $x_i,x_j\gt0$:
+        $$\frac{d}{dt}\ln\frac{x_i}{x_j}=f_i-f_j .$$
+        With constant $f$ this integrates: $x_i(t)\propto x_i(0)e^{f_it}$, a Boltzmann weight in which time plays $\beta$ and $-f_i$ the energy (or a continuous Bayes update).
+    - label: If fitness is the relative payoff
+      steps: |
+        The discrete rule $x_i'=x_i(Ax)_i/x^TAx$, with positive payoffs, gives in the continuum limit the replicator divided by $x^TAx$. The factor is positive and the same for all: **same orbits**, run with a different clock.
+  structures: |
+    The right-hand side is cubic in $x$. With $n$ types the system is equivalent to a Lotka-Volterra with $n-1$ species, through $y_i=x_i/x_n$ and a change of time. If $A$ is symmetric the mean fitness never decreases:
+    $$\frac{d}{dt}\,x^TAx=2\sum_ix_i\big((Ax)_i-x^TAx\big)^2$$
+    (Fisher's fundamental theorem). If $A$ is not symmetric it can decrease. Other update rules (imitation, best response) give different dynamics.
+  applications: |
+    Population genetics, ecology, spread of behaviors. In machine learning **multiplicative weights** (experts, boosting) are its discrete version.
+  source: Hotz, A Short Introduction to Game Theory, sec. 4.3 and A.4; Hofbauer and Sigmund, Evolutionary Games and Population Dynamics
+  connections:
+    - field: Information theory
+      note: |
+        It is the natural gradient on the simplex, with the Fisher metric (card in-fisher), when $f=\nabla V$.
+    - field: Machine learning
+      note: |
+        Exponentiated descent $x_i\propto x_ie^{-\eta\,\partial_iL}$ is the replicator with fitness $-\partial_iL$ (card ml-discesa-gradiente).
+
+- id: ge-ess-stabilita
+  field: Games, economics, money
+  kind: teorema
+  title: ESS, Nash and stability in the replicator
+  prereq: [ge-replicatore, sd-lyapunov-funzione, in-kl]
+  prompt: |
+    For the replicator with matrix $A$:
+
+    1. Put in order: ESS, symmetric Nash, fixed point, asymptotically stable fixed point. Which implications hold?
+    2. Prove that an ESS $x^*$ is asymptotically stable using
+    $$V(x)=D(x^*\|x)=\sum_{i:\,x^*_i\gt0}x^*_i\ln\frac{x^*_i}{x_i}.$$
+    3. Give a counterexample for every converse that fails. What happens in rock-paper-scissors?
+  answer: |
+    $$\text{ESS}\ \Rightarrow\ \text{asympt. stable}\ \Rightarrow\ \text{Nash}\ \Rightarrow\ \text{fixed point}$$
+    (Lyapunov stable $\Rightarrow$ Nash holds too). **No** arrow can be reversed.
+
+    The key: $\dot V=-(x^*-x)^TAx$, negative near an ESS.
+
+    In rock-paper-scissors $(\tfrac13,\tfrac13,\tfrac13)$ is Nash and stable, but not asymptotically: $x_1x_2x_3$ is constant and the orbits are closed.
+  figure_answer: Left, rock-paper-scissors, closed orbits around the Nash equilibrium. Right, Zeeman's game, where the center attracts nearby orbits although it is not an ESS; other orbits go to vertex 1, which is an ESS.
+  solutions:
+    - label: The KL divergence is a Lyapunov function
+      steps: |
+        $V\ge0$ and $V=0$ only at $x=x^*$ (card in-kl; here in nats). Then
+        $$\dot V=-\sum_ix^*_i\frac{\dot x_i}{x_i}=-\sum_ix^*_i\big[(Ax)_i-x^TAx\big]=-\big(x^{*T}Ax-x^TAx\big).$$
+        For an ESS the bracket is positive for every nearby $x\ne x^*$: this is the local stability of card ge-ess. Hence $\dot V\lt0$.
+      uses:
+        - field: Dynamical systems
+          result: Lyapunov's theorem (card sd-lyapunov-funzione).
+        - field: Information theory
+          result: Gibbs inequality for the KL divergence.
+    - label: Stable implies Nash
+      steps: |
+        If the fixed point $x^*$ is not Nash, there is $i$ with $(Ax^*)_i\gt x^{*T}Ax^*$. Then $x^*_i=0$, and near $x^*$ one has $\dot x_i\gt\delta x_i$ with $\delta\gt0$: every interior orbit starting nearby moves away.
+
+        Nash implies fixed point by the indifference principle.
+    - label: The counterexamples
+      steps: |
+        **Fixed but not Nash**: every vertex is fixed; strategy 2 of $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ is not Nash.
+
+        **Nash but unstable**: the mixed equilibrium of a coordination game (card ge-ex-due-per-due).
+
+        **Asymptotically stable but not ESS** (needs $n\ge3$), Zeeman:
+        $$A=\begin{pmatrix}0&6&-4\\-3&0&5\\-1&3&0\end{pmatrix}.$$
+        At $c=(\tfrac13,\tfrac13,\tfrac13)$ all payoffs equal $\tfrac23$ and the eigenvalues tangent to the simplex are $-\tfrac13\pm i\sqrt2/3$. But with $z=(1,0,-1)$ one has $z^TAz=5\gt0$, hence $(c-x)^TAx=-\epsilon^2z^TAz\lt0$ for $x=c+\epsilon z$.
+      uses:
+        - field: Dynamical systems
+          result: Linearization (card sd-linearizzazione).
+  structures: |
+    KL is the right Lyapunov function because the replicator moves the **logarithms** of the fractions. For an ESS with full support, $z^TAz\lt0$ for every $z\ne0$ with $\sum_iz_i=0$, and stability is global in the interior of the simplex. With only two strategies ESS and asymptotic stability coincide.
+  applications: |
+    Recipe, for an interior (full support) point: check the sign of $z^TAz$ on the tangent plane. If it is negative the point is an ESS and stable; otherwise it is not an ESS and stability has to be decided by linearizing. For a point on the boundary check whether it is a strict Nash equilibrium, or the two ESS conditions. Beware of trusting statics when there are three or more types: cycles can appear.
+  source: Hofbauer and Sigmund, Evolutionary Games and Population Dynamics; Hotz, sec. 4.4
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The same KL that decreases in Markov chains with detailed balance (H theorem, card pr-markov).
+
+- id: ge-ex-due-per-due
+  field: Games, economics, money
+  kind: esercizio
+  title: A 2x2 game down to the replicator flow
+  prereq: [ge-replicatore, sd-linearizzazione]
+  prompt: |
+    The symmetric "stag hunt" game has, for the row player,
+    $$A=\begin{pmatrix}4&0\\3&2\end{pmatrix}.$$
+    1. Find all symmetric Nash equilibria and say which are ESS.
+    2. Write the replicator for the fraction $x$ using the first strategy, study stability and basins, and integrate the equation.
+    3. Classify **all** symmetric 2x2 games by the signs of $\alpha=a-c$ and $\beta=d-b$, with $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$.
+  answer: |
+    Nash: the two pure ones (strict, hence ESS) and the mixed one $x^*=2/3$ (not ESS).
+    $$\dot x=x(1-x)(3x-2)$$
+    $x=0$ and $x=1$ are stable, $x^*=2/3$ unstable: from $x_0\lt2/3$ one goes to $0$. The first integral is
+    $$\frac{|3x-2|^3}{x(1-x)^2}=C\,e^{2t}.$$
+    In general $\dot x=x(1-x)\big[\alpha x-\beta(1-x)\big]$:
+
+    1. $\alpha\gt0$, $\beta\lt0$: strategy 1 dominates (and the reverse for 2).
+    2. $\alpha,\beta\gt0$: coordination, bistable, unstable mixed point.
+    3. $\alpha,\beta\lt0$: anti-coordination, a single stable mixed state.
+
+    In cases 2 and 3 the mixed point is $x^*=\beta/(\alpha+\beta)$. If only one of $\alpha$ and $\beta$ is zero there is no interior mixed point and the sign of the other decides the direction of the flow; if both are zero every $x$ is fixed.
+  solutions:
+    - label: Reduce the matrix
+      steps: |
+        Subtracting $c$ from the first column and $b$ from the second (the dynamics does not change) leaves $\mathrm{diag}(\alpha,\beta)$, here $\alpha=1$, $\beta=2$.
+
+        Then $f_1-f_2=\alpha x-\beta(1-x)=3x-2$.
+
+        At the mixed point both strategies yield $4x^*=3x^*+2(1-x^*)=8/3$, less than the $4$ of the first pure one.
+    - label: Stability
+      steps: |
+        Derivatives of the right-hand side: $-2$ at $0$, $-1$ at $1$, $+2/3$ at $2/3$.
+
+        **Check**: in one dimension stable and unstable points alternate. The basin of $0$ has length $2/3$: it is the **risk dominant** equilibrium, although it pays less.
+    - label: Integration
+      steps: |
+        Partial fractions:
+        $$\frac1{x(1-x)(3x-2)}=-\frac1{2x}+\frac1{1-x}+\frac{9}{2(3x-2)}.$$
+        Integrating: $-\tfrac12\ln x-\ln(1-x)+\tfrac32\ln|3x-2|=t+\mathrm{cost}$. Multiplying by $2$ and exponentiating gives the formula.
+
+        **Check**: as $t\to-\infty$ one tends to $x=2/3$, as $t\to\infty$ to $0$ or $1$.
+  applications: |
+    Recipe for any symmetric 2x2: compute $\alpha$ and $\beta$, read off the case, done. Coordination is the model of standards and conventions (keyboards, units of measurement, accepted money): initial history matters.
+  source: Hotz, A Short Introduction to Game Theory, sec. 3.1; Hofbauer and Sigmund, Evolutionary Games and Population Dynamics
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Bistable coordination is the ferromagnet below the critical temperature: two stable phases separated by a threshold.
+
+- id: ge-ex-falco-colomba
+  field: Games, economics, money
+  kind: esercizio
+  title: Hawk and dove with numbers
+  prereq: [ge-replicatore]
+  prompt: |
+    Two animals contest a resource worth $V$. Hawk against hawk: they fight and the expected payoff is $(V-C)/2$. Hawk against dove: the hawk takes $V$, the dove $0$. Dove against dove: $V/2$ each.
+
+    Take $V=4$ and $C=6$.
+
+    1. Write the matrix and find the ESS.
+    2. Write the replicator for the fraction $p$ of hawks and study stability.
+    3. What is the mean fitness at equilibrium? Is it the maximum possible?
+    4. What changes if $V\ge C$?
+  answer: |
+    $$A=\begin{pmatrix}-1&4\\0&2\end{pmatrix}$$
+    Mixed ESS with $p^*=V/C=2/3$.
+    $$\dot p=\frac C2\,p(1-p)\Big(\frac VC-p\Big)=3p(1-p)\Big(\frac23-p\Big)$$
+    $p^*$ attracts the whole open interval; $0$ and $1$ are unstable. Mean fitness $2/3$, much less than the $V/2=2$ of a population of doves only.
+
+    If $V\ge C$ hawk is the only ESS and $p\to1$.
+  figure_answer: The velocity $\dot p$ as a function of the fraction of hawks. The arrows point from both sides toward $p^*=2/3$.
+  solutions:
+    - label: Mixed ESS
+      steps: |
+        Indifference against $p$:
+        $$\frac{V-C}2p+V(1-p)=\frac V2(1-p)\ \Rightarrow\ p=\frac VC .$$
+        Second condition, with a mutant playing hawk with probability $q$:
+        $$E(p,q)-E(q,q)=\frac C2\,(p-q)^2\gt0 .$$
+        So no $q\ne p$ invades.
+    - label: Replicator
+      steps: |
+        $f_H-f_D=\dfrac{V-C}2p+V(1-p)-\dfrac V2(1-p)=\dfrac{V-Cp}2$, and $\dot p=p(1-p)(f_H-f_D)$.
+
+        Derivatives: $+2$ at $p=0$, $+1$ at $p=1$, $-2/3$ at $p=2/3$.
+    - label: Mean fitness and limiting case
+      steps: |
+        The average in a population with fraction $p$ is $\bar f=\tfrac V2-\tfrac C2p^2$: at $p^*$ it equals $\tfrac V2(1-V/C)=2/3$. Selection does not maximize the good of the group.
+
+        For $V=C$ one has $E(H,H)=0=E(D,H)$, but $E(H,D)=V\gt E(D,D)=V/2$: hawk is still an ESS, by the second condition.
+  structures: |
+    The result holds for **one** population in which anyone can meet anyone in the same role. With two distinct populations (two roles) the equations are coupled and the mixed point becomes a **saddle**: in the end one population is all hawks and the other all doves.
+  applications: |
+    Ritual conflicts in biology, price wars, escalation between contenders. The same structure is the game of chicken: raising the cost $C$ of conflict lowers the fraction of aggressive players.
+  source: Hotz, A Short Introduction to Game Theory, sec. 4.2, 4.4 and A.5
+  connections:
+    - field: Dynamical systems
+      note: |
+        At the passage $V=C$ the interior point merges with the vertex $p=1$: a transcritical bifurcation (card sd-biforcazioni).
+
+- id: ge-ex-dilemma
+  field: Games, economics, money
+  kind: esercizio
+  title: Repeated prisoner's dilemma and critical discount factor
+  prereq: [ge-nash, fi-attualizzazione]
+  prompt: |
+    Prisoner's dilemma with $T\gt R\gt P\gt S$ and $2R\gt T+S$: $R$ if both cooperate, $P$ if both defect, $T$ to one who defects against a cooperator, $S$ to the latter. Take $T=5$, $R=3$, $P=1$, $S=0$.
+
+    1. What is the equilibrium in a single game? And in $N$ games, with $N$ known?
+    2. The game is repeated forever and the payoff at round $t$ weighs $\delta^t$. For which $\delta$ does the **grim** strategy (cooperate until someone defects, then defect forever) sustain cooperation?
+    3. Same question for **tit-for-tat** (start cooperating, then copy the other's previous move).
+  answer: |
+    One game: $(D,D)$, because $D$ dominates. With $N$ known backward induction still gives always $D$.
+
+    Grim:
+    $$\delta\ge\frac{T-R}{T-P}=\frac12 .$$
+    Tit-for-tat against tit-for-tat:
+    $$\delta\ge\max\Big(\frac{T-R}{T-P},\,\frac{T-R}{R-S}\Big)=\frac23 .$$
+  solutions:
+    - label: Grim
+      steps: |
+        Always cooperating: $R/(1-\delta)$. Defecting at round 0: $T+\delta P/(1-\delta)$.
+
+        $R\ge(1-\delta)T+\delta P$ gives $\delta\ge(T-R)/(T-P)$.
+
+        In the punishment phase defecting is already the best response to the other who always defects: the threat is **credible** and the equilibrium is subgame perfect.
+    - label: Tit-for-tat
+      steps: |
+        Against tit-for-tat the state is your last move. Two deviations are enough.
+
+        Always defecting: $T+\delta P/(1-\delta)$, same threshold as grim.
+
+        Alternating $D$, $C$: you collect $T,S,T,S,\dots$, that is $(T+\delta S)/(1-\delta^2)$. It does not pay if $T+\delta S\le R(1+\delta)$, that is $\delta\ge(T-R)/(R-S)$.
+
+        **Check**: if $T\to R$ both thresholds go to zero, because there is no temptation left.
+  structures: |
+    What matters is the uncertain or infinite horizon ($\delta$ can be the probability that there is another round) and the fact of **observing** past moves. The **folk theorem**: for $\delta$ close to 1 almost any feasible average payoff giving everyone more than their minmax can be sustained in equilibrium. So repetition allows cooperation but does not predict it. Tit-for-tat is Nash, but in general not subgame perfect.
+  applications: |
+    Cartels, trade agreements, reputation between seller and customer. Recipe: compare the immediate gain from defecting with the present value of what is lost afterward; cooperation holds if the future relationship weighs enough.
+  source: Hotz, A Short Introduction to Game Theory, sec. 3.1; Osborne and Rubinstein, A Course in Game Theory, ch. 8; Axelrod, The Evolution of Cooperation
+  connections:
+    - field: Finance
+      note: |
+        $\delta=1/(1+r)$ is the discount factor: with high rates the future weighs less and cooperation is more fragile (card fi-attualizzazione).
+
+- id: ge-prezzi
+  field: Games, economics, money
+  kind: derivazione
+  title: Prices as Lagrange multipliers and welfare theorems
+  prereq: [cm-legendre-fenchel]
+  prompt: |
+    One good. Consumers have concave utility $u_i(q_i)$, measured in money (**quasi-linear** utility); producers have convex costs $c_j(s_j)$. A planner solves
+    $$\max\ \sum_iu_i(q_i)-\sum_jc_j(s_j)\quad\text{with}\quad\sum_iq_i=\sum_js_j .$$
+    1. Show that the multiplier of the constraint is the price of a competitive market.
+    2. Write the dual problem: what does the price do?
+    3. State the two welfare theorems with their hypotheses, and prove the first.
+  answer: |
+    At an interior optimum
+    $$u_i'(q_i)=p=c_j'(s_j):$$
+    each one, taking $p$ as given, maximizes $u_i-pq_i$ or $ps_j-c_j$. Demand $=$ supply is the constraint.
+
+    The dual is $\min_p$ of the sum of the individual surpluses: its gradient is the **excess supply**.
+
+    **First**: if preferences are locally non-satiated, everyone takes prices as given, markets are complete and there are no externalities, every competitive equilibrium is **Pareto efficient**. **Second**: with **convex** preferences and production (plus continuity and interiority assumptions), every efficient allocation is an equilibrium after suitable lump-sum transfers of wealth.
+  figure_answer: Demand (marginal utility) and supply (marginal cost). The area between the two curves up to the crossing is the total surplus, split by the price between consumers and producers.
+  solutions:
+    - label: Lagrangian and dual
+      steps: |
+        $$\mathcal L=\sum_i\big[u_i(q_i)-pq_i\big]+\sum_j\big[ps_j-c_j(s_j)\big].$$
+        It splits into independent problems: knowing $p$ is enough. The dual function
+        $$g(p)=\sum_i\max_q\,[u_i(q)-pq]+\sum_j\max_s\,[ps-c_j(s)]$$
+        is a sum of Legendre-Fenchel transforms, convex. By the envelope theorem $g'(p)=\sum_js_j(p)-\sum_iq_i(p)$: minimizing $g$ is clearing the market.
+      uses:
+        - field: Classical mechanics
+          result: Legendre-Fenchel transform (card cm-legendre-fenchel).
+    - label: The shadow price
+      steps: |
+        With an extra endowment $e$ the constraint is $\sum q=\sum s+e$. The optimal value $W(e)$ satisfies $W'(e)=p$: the price is what **one more unit** of the good is worth.
+    - label: First theorem, by contradiction
+      steps: |
+        Let $x^*$ be the equilibrium at prices $p$, and $x$ a feasible allocation that everyone judges at least as good and someone better.
+
+        Whoever is better off has $p\cdot x_i\gt p\cdot x^*_i$, otherwise they would have chosen it. By non-satiation, whoever is equally well off has $p\cdot x_i\ge p\cdot x^*_i$.
+
+        Summing, $x$ costs more than the whole wealth: impossible, since producers already maximize profit at $p$. Convexity is not used.
+  structures: |
+    Convexity is needed for the **second** theorem (a separating hyperplane is the price vector) and for existence. Efficient does not mean fair: an allocation in which one person has everything can be Pareto efficient. With externalities (pollution), public goods, market power or asymmetric information the first theorem fails.
+  applications: |
+    Marginal electricity prices: they are the multipliers of the balance constraints in the dispatch optimization. Pigouvian taxes: add the external cost to the price. Recipe: to decentralize a problem with a common constraint, publish the multiplier and update it with the excess demand (dual decomposition).
+  source: Mas-Colell, Whinston and Green, Microeconomic Theory, ch. 16
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Temperature and chemical potential are multipliers of energy and particles: two systems in contact exchange them until the "prices" are equal (card sm-equivalenza).
+    - field: Machine learning
+      note: |
+        Regularization as a constraint: the multiplier is the price of one unit of weight norm (card ml-ex-ridge).
+
+- id: ge-ex-mercato
+  field: Games, economics, money
+  kind: esercizio
+  title: A two-good exchange equilibrium, and the planner
+  prereq: [ge-prezzi]
+  prompt: |
+    Two people and two goods. Anna starts with one unit of good 1, Bruno with one unit of good 2. The utilities are
+    $$u_A=0.6\ln q_1+0.4\ln q_2,\qquad u_B=0.2\ln q_1+0.8\ln q_2 .$$
+    Prices: $p_1=p$, $p_2=1$.
+
+    1. Find the equilibrium price and the allocation.
+    2. Which planning problem $\max\alpha_Au_A+\alpha_Bu_B$ gives the same allocation? Compute weights and multipliers.
+  answer: |
+    $p=0.5$. Anna consumes $(0.6;\,0.2)$, Bruno $(0.4;\,0.8)$.
+
+    The weights are the wealths, $\alpha_A=0.5$ and $\alpha_B=1$ (**Negishi** weights), and the multipliers of the resources are the prices: $(0.5;\,1)$.
+  solutions:
+    - label: Demands and market
+      steps: |
+        With Cobb-Douglas utility one spends a fixed share of wealth on each good. Anna has wealth $p$, Bruno $1$.
+
+        Demand for good 1: $0.6+0.2/p=1$, so $p=0.5$.
+
+        **Check** (Walras' law): for good 2 demand is $0.4p+0.8=1$. The second market clears by itself, and only relative prices matter.
+    - label: Planner
+      steps: |
+        From the consumer: the multiplier of the budget is the marginal utility of money, $\lambda_i=1/w_i$. The market allocation is the planner's optimum with $\alpha_i=1/\lambda_i=w_i$.
+
+        With $q_{A1}+q_{B1}=1$ the condition is $0.6\,\alpha_A/q_{A1}=0.2\,\alpha_B/q_{B1}=\mu_1$, that is $\mu_1=0.6\cdot0.5+0.2\cdot1=0.5$ and $q_{A1}=0.3/0.5=0.6$.
+
+        For good 2: $\mu_2=0.4\cdot0.5+0.8\cdot1=1$ and $q_{A2}=0.2$.
+  applications: |
+    It is the skeleton of computable equilibrium models: demands from utilities, one equation per market minus one, a numeraire. Changing the weights $\alpha$ traces the whole Pareto frontier: each point corresponds to a different initial transfer (second theorem).
+  source: Mas-Colell, Whinston and Green, Microeconomic Theory, ch. 16
+  connections:
+    - field: Information theory
+      note: |
+        The maximum of $\sum_ka_k\ln q_k$ under a budget, $q_k=a_kw/p_k$, is the same computation as the Kelly criterion and the Gibbs inequality (cards fi-kelly and in-kl).
+
+- id: ge-moneta
+  field: Games, economics, money
+  kind: definizione
+  title: Money as credit, a loan creates a deposit
+  prereq: []
+  prompt: |
+    A balance sheet has assets on the left, liabilities and capital on the right.
+
+    1. A bank lends $100$ to a firm. Write the changes in the balance sheets of bank and firm. Where does the money come from?
+    2. What happens when the loan is repaid?
+    3. Explain the **hierarchy of money**: why is what counts as money at one level credit at the level above?
+    4. What limits the creation of deposits?
+  answer: |
+    The bank writes an asset and a liability together:
+    $$\begin{array}{l|l}\text{Bank: assets}&\text{liabilities}\\\hline\text{loan }+100&\text{deposit }+100\end{array}$$
+    The firm has the deposit among its assets and the debt among its liabilities. No saver had to deposit anything first: the deposit **is born with the loan**. Repayment cancels both entries.
+
+    **Hierarchy**: gold (or international reserves), central bank money, deposits, securities. Each level is a promise to pay the one above. The gold step holds fully under a gold standard: today central bank money is not convertible and is itself the top level within a country. **Money** is what settles a debt, **credit** is the promise to pay it later.
+
+    Limits: required capital, the cost of obtaining reserves for payments (the policy rate), liquidity rules, and demand for loans from solvent customers.
+  solutions:
+    - label: The swap of promises
+      steps: |
+        Bank and firm exchange two IOUs: the firm's one pays interest and falls due later, the bank's one is payable on demand and accepted by everyone. The bank turns an illiquid claim into a means of payment.
+    - label: Why the hierarchy
+      steps: |
+        The deposit is money for the firm, but for the bank it is a debt to be paid in reserves when the customer withdraws or pays another bank. Reserves are money for the bank and a debt of the central bank.
+
+        In good times the levels look equivalent (exchange at par); in a crisis the difference shows again and everyone wants to move up.
+    - label: Against the textbook multiplier
+      steps: |
+        The idea "banks lend a fixed share of the reserves they receive" reverses the causality. The central bank sets a **rate** and supplies the reserves the system demands at that rate; banks decide whether the loan yields more than it costs to fund. When reserves are abundant, the rate is steered mainly by the interest the central bank pays on them.
+
+        In the United States the reserve requirement ratio has been zero since March 2020.
+  applications: |
+    Reading the creation and destruction of money: when credit contracts, deposits disappear. Recipe to understand any financial operation: write who adds or removes which asset and which liability, and check that every balance sheet still balances.
+  source: McLeay, Radia and Thomas, Money creation in the modern economy, Bank of England Quarterly Bulletin 2014 Q1; Mehrling, Economics of Money and Banking
+  connections:
+    - field: Finance
+      note: |
+        The loan is worth the present value of the promised payments (card fi-attualizzazione): if the probability of repayment changes, the asset changes, not the deposit already created.
+
+- id: ge-liquidita
+  field: Games, economics, money
+  kind: proposizione
+  title: Payments, settlement constraint, liquidity and solvency
+  prereq: [ge-moneta, fi-arbitraggio]
+  prompt: |
+    1. A customer of bank A pays a customer of bank B. What moves between the two banks?
+    2. State the **survival constraint** (or settlement constraint) and distinguish it from the intertemporal budget constraint.
+    3. Distinguish **illiquidity** from **insolvency**. Why can a solvent bank fail?
+    4. What is a **repo**? And why is an FX swap the same thing between two currencies?
+  answer: |
+    **Reserves** move: A reduces deposits and reserves, B increases them.
+
+    **Survival**: at every date
+    $$\text{inflows}+\text{money on hand}+\text{new borrowing}\ge\text{payments due}.$$
+    The intertemporal constraint compares total present values; this one holds **instant by instant**.
+
+    **Insolvent**: assets are worth less than debts, capital is negative. **Illiquid**: the means of payment are not there now, even if the assets are enough. A bank has debts payable on demand and assets with a maturity: if everyone asks at once, it must sell at fire-sale prices.
+
+    **Repo**: a loan of money secured by a security, sold today and bought back tomorrow at a set price. **FX swap**: two currencies are exchanged today and exchanged back at a forward date, so each is collateral for the other.
+  solutions:
+    - label: The money view
+      steps: |
+        Every agent is like a bank: it has flows in and out, and what counts is whether they meet. If cash is short it can spend reserves, borrow or sell assets; the last two need a counterparty, which in a crisis is missing.
+
+        Credit gives **elasticity** (it postpones settlement), settlement imposes **discipline**. The central bank sits at the top and decides how much elasticity to grant. Bagehot's rule: in a crisis lend without limit to the solvent, against good collateral, at a high rate.
+    - label: Repo on the balance sheet
+      steps: |
+        A security worth $100$ financed in repo with a **haircut** of two per cent: the loan is $98$ and the rest comes from capital.
+        $$\begin{array}{l|l}\text{Borrower}&\\\hline\text{security }100&\text{repo }98\\&\text{capital }2\end{array}$$
+        The security stays among its assets (follow the money). The lender has the repo as an asset in place of the money. If the price of the security falls or the haircut rises, more cash is needed: this is the channel of modern runs.
+    - label: FX swap and covered parity
+      steps: |
+        $S$ and $F$ are the spot and forward prices of one foreign unit in domestic currency, $r$ and $r^*$ the simple rates for the term $T$. Two riskless ways of investing one domestic unit must pay the same:
+        $$F=S\,\frac{1+rT}{1+r^*T}.$$
+        This is **covered parity**, a no-arbitrage argument. Since 2008 persistent deviations have been observed: arbitrage uses bank balance sheet, which is scarce.
+      uses:
+        - field: Finance
+          result: Replication and no-arbitrage argument (card fi-arbitraggio).
+  structures: |
+    Solvency is a property of the **stock** at given prices; liquidity is a property of **flows** over time. They are not independent: to find cash one sells at a loss, prices fall and an illiquid agent becomes insolvent. In a crisis it is hard to tell them apart precisely because the value of the assets is uncertain.
+  applications: |
+    Recipe to analyze an agent: list the payments due by date, the certain inflows, reserves, credit lines and assets that can be sold or pledged; check the constraint at the worst date, then capital. It applies to banks, funds, firms and households.
+  source: Mehrling, Economics of Money and Banking; Bagehot, Lombard Street (1873); Du, Tepper and Verdelhan, Deviations from Covered Interest Rate Parity, Journal of Finance 2018
+  connections:
+    - field: Game theory
+      note: |
+        A bank run is a coordination game with two equilibria (everyone stays or everyone withdraws): the Diamond-Dybvig model. A credible guarantor removes the bad one (card ge-ex-due-per-due).
+    - field: Probability
+      note: |
+        Surviving every date is a first-passage problem for a random reserve, like gambler's ruin (card pr-ex-rovina).
+
+- id: ge-ex-conti
+  field: Games, economics, money
+  kind: esercizio
+  title: T-accounts for a loan, a payment and the central bank
+  prereq: [ge-moneta, ge-liquidita]
+  prompt: |
+    Initial situation, in millions.
+
+    **Bank A**: reserves $10$, securities $20$, loans $70$; deposits $90$, capital $10$.
+    **Bank B**: reserves $10$, loans $40$; deposits $45$, capital $5$.
+    **Central bank**: securities $20$; bank reserves $20$.
+
+    1. A lends $20$ to a firm that is its customer.
+    2. The firm pays $20$ to a supplier with an account at B. A does not have enough reserves: the central bank lends it $10$ against securities.
+    3. Write the balance sheets after each step and check that they balance. What happened to deposits, reserves and capital?
+    4. What alternative did A have? And what happens if later $20$ of A's loans are not repaid?
+  answer: |
+    At the end:
+    $$\begin{array}{l|l}\text{Bank A}&\\\hline\text{reserves }0&\text{deposits }90\\\text{securities }20&\text{from the central bank }10\\\text{loans }90&\text{capital }10\end{array}$$
+    $$\begin{array}{l|l}\text{Bank B}&\\\hline\text{reserves }30&\text{deposits }65\\\text{loans }40&\text{capital }5\end{array}$$
+    $$\begin{array}{l|l}\text{Central bank}&\\\hline\text{securities }20&\text{reserves A }0\\\text{loan to A }10&\text{reserves B }30\end{array}$$
+    Total deposits from $135$ to $155$ (the loan), reserves from $20$ to $30$ (the central bank), capital unchanged.
+
+    If $20$ of loans are lost, A's capital becomes $-10$: **insolvent**, and no liquidity loan repairs that.
+  solutions:
+    - label: Step 1, the loan
+      steps: |
+        Only A changes: loans $70\to90$, deposits $90\to110$. Total $120$ on both sides. Reserves do not move.
+    - label: Step 2, settlement
+      steps: |
+        The payment needs $20$ of reserves and A has $10$: the central bank loan arrives **before** settlement.
+
+        Central bank: assets $+10$ (loan to A), liabilities $+10$ (A's reserves). A: reserves $+10$, debt $+10$; the securities remain its own, pledged as collateral.
+
+        Then A pays: reserves $-20$ and deposits $-20$; B: reserves $+20$ and deposits $+20$. In the central bank's balance sheet only the owner of the reserves changes.
+
+        **Check**: A $110=110$, B $70=70$, central bank $30=30$, and the banks' reserves coincide with its liabilities.
+    - label: The interbank alternative
+      steps: |
+        B receives excess reserves and can lend $10$ of them to A (interbank market). The payment goes through in two stages: A receives $10$ from B before paying (in practice with an intraday overdraft at the central bank). Total reserves stay at $20$ and A's debt is to B.
+
+        If B does not trust A, the central bank remains: that is its role as lender of last resort.
+  applications: |
+    The same technique for central bank asset purchases, government debt issuance, repos, international transfers. Every operation touches at least two entries for each balance sheet involved, and every liability of someone is an asset of someone else.
+  source: McLeay, Radia and Thomas, Bank of England Quarterly Bulletin 2014 Q1; Mehrling, Economics of Money and Banking
+  connections:
+    - field: Graph theory
+      note: |
+        Payments are flows on a network: what matters for liquidity is the net balance at each node, and netting cancels the cycles.

@@ -1,0 +1,441 @@
+# Logica e insiemi. Base: F. P. Schuller, Geometric Anatomy, cap. 1-3; Halmos, Naive Set Theory; Enderton. Schema in README.md.
+# Convenzioni: N contiene 0; "numerabile" vuol dire in biiezione con N; ZF = assiomi senza scelta, ZFC = con la scelta.
+
+- id: lo-proposizioni
+  field: Logica e insiemi
+  kind: definizione
+  title: Connettivi, implicazione, contronominale e assurdo
+  prereq: []
+  prompt: |
+    Una **proposizione** è un enunciato vero oppure falso.
+
+    1. Scrivi la tavola di verità di $p\Rightarrow q$. Perché è vera quando $p$ è falsa?
+    2. Mostra che l'implicazione equivale alla sua **contronominale** e non alla sua inversa.
+    3. Su quali tautologie si basano la dimostrazione per contronominale e quella per assurdo?
+  answer: |
+    $p\Rightarrow q$ è falsa **solo** se $p$ è vera e $q$ falsa. Equivale a $\neg p\vee q$.
+
+    Contronominale:
+    $$(p\Rightarrow q)\iff(\neg q\Rightarrow\neg p)$$
+    L'inversa $q\Rightarrow p$ è un'altra proposizione.
+
+    Per assurdo: da $\neg p$ si deduce un falso, quindi vale $p$. La tautologia è
+    $$\big(\neg p\Rightarrow(r\wedge\neg r)\big)\Rightarrow p .$$
+
+    Un'implicazione con premessa falsa è vera perché non promette nulla in quel caso: "se $n$ è multiplo di $4$ allora è pari" deve restare vera anche per $n=3$.
+  solutions:
+    - label: Tavole di verità
+      steps: |
+        Con $(p,q)$ nell'ordine VV, VF, FV, FF:
+
+        $p\Rightarrow q$ vale V, F, V, V.
+
+        $\neg q\Rightarrow\neg p$ vale V, F, V, V: stessa colonna.
+
+        $q\Rightarrow p$ vale V, V, F, V: diversa sulle righe VF e FV.
+    - label: Dai connettivi
+      steps: |
+        $\neg q\Rightarrow\neg p$ è $\neg\neg q\vee\neg p$, cioè $q\vee\neg p$, cioè $p\Rightarrow q$.
+
+        Per l'assurdo si usano la doppia negazione e il terzo escluso: i **matematici intuizionisti** li rifiutano in generale, e per loro "non è vero che non esiste" non costruisce l'oggetto.
+  structures: |
+    La logica proposizionale è decidibile: una formula con $n$ variabili si controlla con $2^n$ righe. Basta un solo connettivo, il **NAND** $\neg(p\wedge q)$: per esempio $\neg p$ è $p$ NAND $p$.
+  applications: |
+    Riconoscere gli errori di ragionamento: da "se il modello è giusto, la misura dà $x$" e "la misura dà $x$" **non** segue che il modello è giusto. Si può solo confutare, con la contronominale. Nei circuiti, l'universalità del NAND permette di costruire qualunque funzione logica con un solo tipo di porta.
+  source: Schuller, Geometric Anatomy, cap. 1
+  connections:
+    - field: Probabilità e processi stocastici
+      note: |
+        Con un dato osservato l'implicazione non si inverte, ma la probabilità si aggiorna: è il teorema di Bayes (carta pr-ex-bayes).
+
+- id: lo-quantificatori
+  field: Logica e insiemi
+  kind: proposizione
+  title: Quantificatori, negazione e ordine
+  prereq: [lo-proposizioni]
+  prompt: |
+    1. Come si negano $\forall x\,P(x)$ e $\exists x\,P(x)$?
+    2. Sia $P(x,y)$ un predicato. Che relazione c'è fra
+    $$\forall x\,\exists y\,P(x,y)\qquad\text{e}\qquad\exists y\,\forall x\,P(x,y)\,?$$
+    3. Riconosci in questa differenza la convergenza **puntuale** e quella **uniforme** di una successione $f_n$.
+  answer: |
+    $$\neg\forall x\,P(x)\iff\exists x\,\neg P(x),\qquad\neg\exists x\,P(x)\iff\forall x\,\neg P(x).$$
+    Vale $\exists y\,\forall x\Rightarrow\forall x\,\exists y$, **non** il viceversa: nel secondo caso $y$ può dipendere da $x$, nel primo è unico per tutti.
+
+    Puntuale: $\forall\varepsilon>0\ \forall x\ \exists N\ \forall n\ge N:\ |f_n(x)-f(x)|<\varepsilon$, con $N=N(\varepsilon,x)$.
+
+    Uniforme: $\forall\varepsilon>0\ \exists N\ \forall x\ \forall n\ge N:\ |f_n(x)-f(x)|<\varepsilon$, con $N=N(\varepsilon)$.
+  solutions:
+    - label: Controesempio per l'inverso
+      steps: |
+        Sugli interi, $\forall x\,\exists y\,(y>x)$ è vera ($y=x+1$), mentre $\exists y\,\forall x\,(y>x)$ è falsa.
+    - label: "$x^n$ su $[0,1)$"
+      steps: |
+        $f_n(x)=x^n\to0$ per ogni $x\in[0,1)$: la convergenza è puntuale.
+
+        Non è uniforme: per ogni $n$ esiste un punto, $x=2^{-1/n}$, in cui $f_n(x)=\tfrac12$. Infatti $\sup_{[0,1)}|f_n|=1$.
+
+        Su $[0,a]$ con $a<1$ invece $\sup|f_n|=a^n\to0$: uniforme.
+  structures: |
+    I quantificatori su un insieme sono abbreviazioni: $\forall x\in m\,P(x)$ vuol dire $\forall x\,(x\in m\Rightarrow P(x))$, mentre $\exists x\in m\,P(x)$ vuol dire $\exists x\,(x\in m\wedge P(x))$. La freccia per il "per ogni", la congiunzione per l'"esiste". La logica del **primo ordine** quantifica solo sugli elementi, non su proprietà o sottoinsiemi.
+  applications: |
+    Ogni volta che si scambiano due limiti si scambiano due quantificatori. Il limite uniforme di funzioni continue è continuo, quello puntuale no; lo stesso vale per limite e integrale (senza uniformità serve la convergenza dominata, carta pr-attesa). In fisica: "per ogni precisione esiste un tempo di termalizzazione" non dice che ce n'è uno per tutti gli stati iniziali.
+  source: Schuller, Geometric Anatomy, cap. 1
+  connections:
+    - field: Equazioni differenziali e Fourier
+      note: |
+        La serie di Fourier di un salto converge puntualmente ma non uniformemente: è il fenomeno di Gibbs (carta ed-serie-fourier).
+
+- id: lo-ex-continuita
+  field: Logica e insiemi
+  kind: esercizio
+  title: Negare la continuità
+  prereq: [lo-quantificatori]
+  prompt: |
+    Scrivi con i quantificatori "$f:\mathbb R\to\mathbb R$ è continua" e la sua negazione. Poi dimostra fino in fondo:
+
+    1. il gradino $f(x)=1$ per $x>0$ e $f(x)=0$ per $x\le0$ non è continuo;
+    2. $f(x)=x^2$ è continua;
+    3. $x^2$ **non** è uniformemente continua.
+  answer: |
+    Continuità:
+    $$\forall x_0\,\forall\varepsilon>0\,\exists\delta>0\,\forall x:\ |x-x_0|<\delta\Rightarrow|f(x)-f(x_0)|<\varepsilon .$$
+    Negazione: ogni quantificatore si scambia e l'implicazione $A\Rightarrow B$ diventa $A\wedge\neg B$:
+    $$\exists x_0\,\exists\varepsilon>0\,\forall\delta>0\,\exists x:\ |x-x_0|<\delta\wedge|f(x)-f(x_0)|\ge\varepsilon .$$
+    Uniforme: $\delta$ viene scelto **prima** di $x_0$.
+  solutions:
+    - label: Le tre dimostrazioni
+      steps: |
+        **Gradino.** $x_0=0$, $\varepsilon=\tfrac12$. Dato un qualunque $\delta>0$, prendi $x=\delta/2$: dista meno di $\delta$ da $0$ e $|f(x)-f(0)|=1\ge\tfrac12$.
+
+        **Continuità di $x^2$.** Dati $x_0$ ed $\varepsilon$, scegli $\delta=\min\big(1,\varepsilon/(2|x_0|+1)\big)$. Se $|x-x_0|<\delta$, allora $|x+x_0|<2|x_0|+1$, quindi
+        $$|x^2-x_0^2|=|x-x_0|\,|x+x_0|<\delta\,(2|x_0|+1)\le\varepsilon .$$
+
+        **Non uniforme.** $\varepsilon=1$. Dato $\delta>0$, prendi $x_0=1/\delta$ e $x=x_0+\delta/2$:
+        $$x^2-x_0^2=1+\frac{\delta^2}{4}\ge1 .$$
+
+        **Controllo**: il $\delta$ trovato per la continuità va a zero quando $|x_0|\to\infty$, come deve.
+  applications: |
+    Ricetta per confutare: scrivi l'enunciato con i quantificatori, negalo meccanicamente, poi costruisci il testimone di ogni $\exists$ in funzione di ciò che viene prima. Su un insieme **compatto** l'ultimo controesempio è impossibile: continua implica uniformemente continua (Heine-Cantor), perché da un ricoprimento si estrae un numero finito di $\delta$ (carta to-compattezza).
+  source: Schuller, Geometric Anatomy, cap. 1; Rudin, Principles of Mathematical Analysis
+  connections:
+    - field: Topologia
+      note: |
+        La definizione senza $\varepsilon$, "la preimmagine di un aperto è aperta", è quella della carta to-topologia.
+
+- id: lo-godel
+  field: Logica e insiemi
+  kind: teorema
+  title: Dimostrazioni, coerenza e teoremi di Gödel
+  prereq: [lo-quantificatori]
+  prompt: |
+    1. Che cos'è una **dimostrazione** formale da un sistema di assiomi $T$? Che cosa vuol dire che $T$ è coerente?
+    2. Perché da un sistema contraddittorio si dimostra qualunque cosa?
+    3. Enuncia i due teoremi di incompletezza di Gödel con **tutte le ipotesi**.
+    4. Che cosa **non** dicono?
+  answer: |
+    Una dimostrazione è una successione **finita** di formule in cui ognuna è un assioma, una verità logica, o segue dalle precedenti per **modus ponens** ($\varphi$ e $\varphi\Rightarrow\psi$ danno $\psi$). Si scrive $T\vdash\varphi$. $T$ è **coerente** se non dimostra sia $\varphi$ sia $\neg\varphi$.
+
+    Ipotesi comuni: $T$ coerente, con assiomi **riconoscibili da un algoritmo**, che contiene abbastanza aritmetica.
+
+    **Primo** (nella forma di Gödel e Rosser): esiste un enunciato $G$ con
+    $$T\nvdash G\qquad\text{e}\qquad T\nvdash\neg G .$$
+    **Secondo** (serve un po' più di aritmetica, per esempio quella di Peano):
+    $$T\nvdash\mathrm{Con}(T),$$
+    dove $\mathrm{Con}(T)$ è la formula aritmetica che esprime la coerenza di $T$.
+  solutions:
+    - label: Ex falso
+      steps: |
+        $(\varphi\wedge\neg\varphi)\Rightarrow\psi$ è una tautologia, perché la premessa è sempre falsa. Se $T\vdash\varphi$ e $T\vdash\neg\varphi$, il modus ponens dà $T\vdash\psi$ per **ogni** $\psi$.
+
+        Quindi "coerente" equivale a "esiste una formula non dimostrabile". La logica proposizionale senza assiomi dimostra solo tautologie, e $p\wedge\neg p$ non lo è: è coerente.
+    - label: L'idea della dimostrazione
+      steps: |
+        Ogni formula e ogni dimostrazione si codifica con un numero (**numerazione di Gödel**). Allora "$y$ è il codice di una dimostrazione della formula di codice $x$" è una proprietà aritmetica, decidibile perché gli assiomi lo sono.
+
+        Con un argomento diagonale si costruisce una $G$ che equivale, in $T$, a "$G$ non è dimostrabile". Se $T\vdash G$, allora $T$ dimostra anche che $G$ è dimostrabile: contraddizione. Per escludere $T\vdash\neg G$ Gödel chiedeva un'ipotesi più forte ($\omega$-coerenza); Rosser modifica l'enunciato e usa la sola coerenza.
+
+        Il secondo teorema formalizza dentro $T$ l'implicazione $\mathrm{Con}(T)\Rightarrow G$.
+  structures: |
+    Che cosa **non** dicono.
+
+    1. Non dicono che ogni teoria è incompleta: l'aritmetica con la sola somma (Presburger) e la teoria dei campi reali chiusi (Tarski) sono complete e decidibili, perché non possono codificare le dimostrazioni.
+    2. Non dicono che $G$ è indecidibile in senso assoluto: si dimostra in teorie più forti, per esempio $T+\mathrm{Con}(T)$.
+    3. Non dicono che la matematica è contraddittoria.
+    4. Senza l'ipotesi sull'algoritmo sono falsi: l'insieme di **tutti** gli enunciati veri sui naturali è coerente e completo, ma non è elencabile.
+
+    Il teorema di **completezza** (sempre di Gödel) è un'altra cosa: nella logica del primo ordine ciò che è vero in tutti i modelli di $T$ è dimostrabile da $T$. Quindi $G$ è falsa in qualche modello di $T$, diverso dai naturali usuali.
+  applications: |
+    Lo stesso argomento diagonale dà i limiti del calcolo: nessun programma decide per ogni programma se si ferma (Turing). In pratica: un verificatore di dimostrazioni (Lean, Coq) controlla una prova in modo meccanico, e provando tutte le stringhe si trova prima o poi una dimostrazione di ogni teorema; ma nessun algoritmo decide, per ogni enunciato, se una dimostrazione esiste.
+  source: Schuller, Geometric Anatomy, cap. 1; Franzén, Gödel's Theorem. An Incomplete Guide to Its Use and Abuse
+  connections:
+    - field: Teoria dell'informazione
+      note: |
+        La complessità di Kolmogorov dà un'altra via: in un dato $T$ corretto non si può dimostrare che una stringa ha complessità oltre una certa soglia, che dipende da $T$ (Chaitin).
+
+- id: lo-zfc
+  field: Logica e insiemi
+  kind: proposizione
+  title: ZFC, paradosso di Russell, insiemi e classi
+  prereq: [lo-quantificatori]
+  prompt: |
+    1. Perché "l'insieme di tutti gli $x$ che soddisfano $P$" non si può ammettere per ogni $P$?
+    2. Elenca gli assiomi di ZFC, dicendo a che cosa serve ciascuno.
+    3. Esiste l'insieme di tutti gli insiemi? E quello di tutti gli spazi vettoriali?
+  answer: |
+    Con $P(x)$ = "$x\notin x$" l'insieme $R=\{x\mid x\notin x\}$ darebbe
+    $$R\in R\iff R\notin R .$$
+    Perciò si ammette solo la **comprensione ristretta** $\{x\in m\mid P(x)\}$, dentro un insieme $m$ già dato.
+
+    ZFC: **estensionalità** (un insieme è determinato dai suoi elementi), **vuoto**, **coppia**, **unione**, **rimpiazzamento** (l'immagine di un insieme è un insieme), **parti**, **infinito**, **fondazione** (niente catene $\dots\in x_2\in x_1\in x_0$), **scelta**.
+
+    No in entrambi i casi: sono **classi proprie**, collezioni descritte da una formula che non sono insiemi.
+  solutions:
+    - label: Non esiste l'insieme universo
+      steps: |
+        Sia $m$ un insieme qualunque e $R_m=\{x\in m\mid x\notin x\}$. Se fosse $R_m\in m$, avremmo $R_m\in R_m\iff R_m\notin R_m$: assurdo. Quindi $R_m\notin m$: **a ogni insieme manca qualcosa**.
+
+        Per gli spazi vettoriali: a ogni insieme $s$ si associa lo spazio delle combinazioni formali di elementi di $s$; se tutti gli spazi formassero un insieme, con rimpiazzamento e unione si otterrebbero tutti gli insiemi.
+    - label: La comprensione ristretta dal rimpiazzamento
+      steps: |
+        Se nessun elemento di $m$ soddisfa $P$, l'insieme cercato è vuoto. Altrimenti fissa $y_0\in m$ con $P(y_0)$ e manda $x\mapsto x$ se $P(x)$, $x\mapsto y_0$ altrimenti. L'immagine di $m$ è $\{x\in m\mid P(x)\}$.
+  structures: |
+    ZFC è una teoria del primo ordine con un solo simbolo, $\in$. Il rimpiazzamento non è un assioma ma uno **schema**, uno per ogni formula: gli assiomi sono infiniti, ma un algoritmo li riconosce. Per Gödel (carta lo-godel), se ZFC è coerente non può dimostrarlo. In teorie come NBG le classi sono oggetti, ma quelle proprie non possono essere elementi.
+  applications: |
+    Serve saperlo quando si dice "lo spazio di tutte le teorie" o "l'insieme di tutti gli spazi di Hilbert": bisogna prima fissare un insieme ambiente (per esempio varietà dentro un $\mathbb R^N$, rappresentazioni di dimensione finita su $\mathbb C^n$) e poi quozientare. Nella teoria delle categorie gli oggetti formano in genere una classe (carta to-funtori).
+  source: Schuller, Geometric Anatomy, cap. 2; Halmos, Naive Set Theory
+  connections:
+    - field: Probabilità e processi stocastici
+      note: |
+        Anche l'insieme delle parti è a volte "troppo grande": la misura si definisce solo su una $\sigma$-algebra (carta pr-spazio).
+
+- id: lo-quozienti
+  field: Logica e insiemi
+  kind: definizione
+  title: Relazioni di equivalenza, quozienti e mappe ben definite
+  prereq: [lo-zfc]
+  prompt: |
+    1. Definisci relazione di equivalenza, classe e insieme quoziente $M/{\sim}$.
+    2. Quando la formula $\bar f([x])=f(x)$ definisce davvero una mappa $\bar f:M/{\sim}\to N$?
+    3. Che cosa si ottiene con $x\sim y\iff f(x)=f(y)$?
+  answer: |
+    Equivalenza: riflessiva, simmetrica, transitiva. La classe è $[x]=\{y\in M\mid y\sim x\}$; le classi sono **disgiunte** e coprono $M$. Il quoziente $M/{\sim}$ è l'insieme delle classi, con la proiezione $\pi(x)=[x]$.
+
+    $\bar f$ è **ben definita** se e solo se $f$ è costante sulle classi:
+    $$x\sim y\ \Rightarrow\ f(x)=f(y).$$
+    Allora $\bar f$ è l'unica mappa con $f=\bar f\circ\pi$.
+
+    Con $x\sim y\iff f(x)=f(y)$ si ottiene la biiezione $M/{\sim}\cong f(M)$: ogni mappa è una suriezione, poi una biiezione, poi un'inclusione.
+  figure_answer: Ogni mappa costante sulle classi passa per il quoziente, in un solo modo.
+  solutions:
+    - label: Due classi o coincidono o sono disgiunte
+      steps: |
+        Se $z\in[x]\cap[y]$, allora $x\sim z\sim y$ per simmetria e transitività, quindi $x\sim y$, e per la transitività $[x]=[y]$.
+
+        La riflessività dà $x\in[x]$: le classi coprono $M$. Viceversa, ogni partizione di $M$ viene da una sola relazione di equivalenza.
+  structures: |
+    Sugli insiemi basta che $f$ sia costante sulle classi. Se $M$ ha una struttura, il quoziente la eredita solo se $\sim$ è **compatibile**: per un gruppo serve un sottogruppo normale (carta gr-quoziente), per uno spazio vettoriale un sottospazio, per uno spazio topologico si mette la topologia quoziente, che può non essere di Hausdorff (carta to-quoziente).
+  applications: |
+    In fisica le grandezze fisiche sono funzioni su un quoziente: stati = vettori a meno di una fase, configurazioni di gauge = potenziali a meno di trasformazioni. Un osservabile deve essere gauge-invariante proprio perché deve essere **ben definito** sulle classi.
+  source: Schuller, Geometric Anatomy, cap. 3
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Lo stato è la classe $[\psi]$ con $\psi\sim\lambda\psi$, $\lambda\neq0$: $\langle\psi,A\psi\rangle/\langle\psi,\psi\rangle$ è ben definito sullo spazio proiettivo.
+
+- id: lo-ex-ben-definita
+  field: Logica e insiemi
+  kind: esercizio
+  title: Un'operazione sul quoziente è ben definita?
+  prereq: [lo-quozienti]
+  prompt: |
+    $\mathbb Q$ è il quoziente delle coppie $(a,b)$ di interi con $b\ne0$ rispetto a
+    $$(a,b)\sim(a',b')\iff ab'=a'b .$$
+    Quali di queste operazioni sono ben definite? Dimostralo o trova un controesempio.
+
+    1. $[a,b]+[c,d]=[ad+cb,\,bd]$
+    2. $[a,b]\oplus[c,d]=[a+c,\,b+d]$, quando $b+d\ne0$
+  answer: |
+    La somma **è** ben definita. $\oplus$ **non** lo è: con $[1,2]=[2,4]$ e $[1,1]$ dà $[2,3]$ con un rappresentante e $[3,5]$ con l'altro, e $2\cdot5\ne3\cdot3$.
+  solutions:
+    - label: La somma
+      steps: |
+        Siano $ab'=a'b$ e $cd'=c'd$. Il denominatore $bd$ è non nullo. Bisogna verificare
+        $$(ad+cb)\,b'd'=(a'd'+c'b')\,bd .$$
+        A sinistra: $ab'\,dd'+cd'\,bb'$. Sostituendo $ab'=a'b$ e $cd'=c'd$ si ottiene $a'b\,dd'+c'd\,bb'$, che è il membro di destra.
+
+        Non serve controllare nient'altro: cambiare un argomento alla volta basterebbe comunque.
+    - label: Perché la mediante fallisce
+      steps: |
+        $\oplus$ è la **mediante**: dipende dalla coppia, non dalla frazione, perché i rappresentanti fanno da pesi. $[2,4]$ pesa il doppio di $[1,2]$.
+
+        **Controllo**: la mediante sta sempre fra le due frazioni, con $b,d>0$; qui $2/3$ e $3/5$ stanno entrambi fra $1/2$ e $1$.
+  applications: |
+    La stessa verifica si fa ogni volta che si definisce qualcosa con un rappresentante: il prodotto di classi laterali, l'integrale di una classe di coomologia (cambiando la forma di $d\eta$ l'integrale su una varietà chiusa non cambia, per Stokes, carta dg-stokes), una funzione su un angolo (deve essere $2\pi$-periodica). La mediante ha senso dove i pesi contano: medie di rapporti su campioni di taglia diversa.
+  source: Schuller, Geometric Anatomy, cap. 3
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Un vettore tangente si può definire come classe di curve: bisogna controllare che la derivata di $f$ lungo la curva non dipenda dal rappresentante (carta dg-vettore).
+
+- id: lo-numeri
+  field: Logica e insiemi
+  kind: derivazione
+  title: Costruire N, Z, Q, R
+  prereq: [lo-quozienti]
+  prompt: |
+    Partendo dagli assiomi degli insiemi, costruisci in ordine $\mathbb N$, $\mathbb Z$, $\mathbb Q$, $\mathbb R$.
+
+    1. Quale assioma serve per $\mathbb N$?
+    2. Quali coppie e quale relazione danno $\mathbb Z$ e $\mathbb Q$?
+    3. Come si passa a $\mathbb R$, e che cosa si guadagna?
+  answer: |
+    **$\mathbb N$**: $0=\emptyset$ e un successore, per esempio $n+1=n\cup\{n\}$. L'assioma dell'infinito garantisce che esista un insieme che li contiene tutti.
+
+    **$\mathbb Z$** $=(\mathbb N\times\mathbb N)/{\sim}$, con la coppia $(m,n)$ che sta per $m-n$:
+    $$(m,n)\sim(p,q)\iff m+q=p+n .$$
+    **$\mathbb Q$** $=(\mathbb Z\times\mathbb Z\setminus\{0\})/{\sim}$, con $(a,b)\sim(c,d)\iff ad=cb$.
+
+    **$\mathbb R$**: successioni di Cauchy di razionali, a meno di quelle che differiscono per una successione infinitesima (oppure sezioni di Dedekind). Si guadagna la **completezza**: ogni successione di Cauchy converge e ogni insieme non vuoto e limitato dall'alto ha un estremo superiore.
+  solutions:
+    - label: Le operazioni passano al quoziente
+      steps: |
+        Somma su $\mathbb N$ per ricorsione: $m+0=m$ e $m+(n+1)=(m+n)+1$.
+
+        Su $\mathbb Z$: $[m,n]+[p,q]=[m+p,n+q]$. È ben definita: se $m+n'=m'+n$, aggiungendo $p+q$ ai due membri si ha la relazione per le somme.
+
+        L'opposto è $-[m,n]=[n,m]$, e $\mathbb N$ si immerge con $n\mapsto[n,0]$. Il prodotto è $[m,n][p,q]=[mp+nq,\,mq+np]$, come $(m-n)(p-q)$.
+
+        Su $\mathbb Q$ le operazioni sono quelle delle frazioni (carta lo-ex-ben-definita).
+    - label: Perché Q non basta
+      steps: |
+        La successione $x_{n+1}=\tfrac12\big(x_n+2/x_n\big)$, con $x_0=2$, è fatta di razionali ed è di Cauchy, ma il limite dovrebbe avere $x^2=2$: nessun razionale lo ha, perché in $p^2=2q^2$ l'esponente di $2$ è pari a sinistra e dispari a destra.
+  structures: |
+    Ogni passo risolve un'equazione che prima non aveva soluzione: $x+3=1$, poi $3x=1$, poi il limite di una successione di Cauchy. $\mathbb N$ è un semianello, $\mathbb Z$ un anello, $\mathbb Q$ e $\mathbb R$ campi. $\mathbb R$ è, a meno di isomorfismo, l'unico campo ordinato completo. L'inclusione $\mathbb N\subset\mathbb Z$ va intesa come immersione.
+  applications: |
+    La stessa ricetta "coppie o successioni, poi quoziente" ritorna ovunque: campo delle frazioni, completamento di uno spazio con prodotto scalare in uno di Hilbert (carta al-hilbert), $L^2$ come funzioni a meno di insiemi di misura nulla. Al computer i float non sono $\mathbb R$ e nemmeno un campo: la somma non è associativa.
+  source: Schuller, Geometric Anatomy, cap. 3; Enderton, Elements of Set Theory
+  connections:
+    - field: Teoria dell'informazione
+      note: |
+        Un numero reale generico richiede infiniti bit, e solo una quantità numerabile di reali è calcolabile.
+
+- id: lo-cantor
+  field: Logica e insiemi
+  kind: teorema
+  title: Cardinalità, diagonale di Cantor, Cantor-Bernstein
+  prereq: [lo-quozienti]
+  prompt: |
+    1. Che cosa vuol dire che due insiemi hanno la stessa cardinalità?
+    2. Dimostra che per ogni insieme $X$ non esiste una suriezione $X\to\mathcal P(X)$, e applica l'idea a $\mathbb R$.
+    3. Enuncia Cantor-Bernstein e costruisci la biiezione.
+  answer: |
+    $|A|=|B|$ se esiste una **biiezione** $A\to B$; $|A|\le|B|$ se esiste un'iniezione.
+
+    **Cantor**: $|X|<|\mathcal P(X)|$. Data $f:X\to\mathcal P(X)$, l'insieme
+    $$D=\{x\in X\mid x\notin f(x)\}$$
+    non è nell'immagine. Quindi ci sono infinite cardinalità, e $\mathbb R$ non è numerabile.
+
+    **Cantor-Bernstein**: se ci sono iniezioni $f:A\to B$ e $g:B\to A$, allora $|A|=|B|$. Non serve l'assioma di scelta.
+  figure_answer: "La diagonale: la successione ottenuta cambiando ogni cifra diagonale differisce da tutte le righe dell'elenco."
+  solutions:
+    - label: Diagonale
+      steps: |
+        Se fosse $D=f(d)$, allora $d\in D\iff d\notin f(d)=D$: assurdo. È lo stesso schema di Russell (carta lo-zfc).
+
+        Per i reali: dato un elenco $r_1,r_2,\dots$, costruisci $y\in(0,1)$ con la $n$-esima cifra $4$ se quella di $r_n$ è diversa da $4$, e $5$ altrimenti. $y$ differisce da $r_n$ nella cifra $n$. Usare solo $4$ e $5$ evita le doppie scritture del tipo $0{,}1999\dots=0{,}2$.
+    - label: Cantor-Bernstein
+      steps: |
+        Sia $C_0=A\setminus g(B)$, $C_{n+1}=g(f(C_n))$ e $C=\bigcup_nC_n$. Poni
+        $$h(a)=f(a)\ \text{ se }a\in C,\qquad h(a)=g^{-1}(a)\ \text{ altrimenti}.$$
+        Se $a\notin C$, allora $a\notin C_0$, quindi $a\in g(B)$ e $g^{-1}(a)$ ha senso.
+
+        Iniettiva: se $f(a)=g^{-1}(a')$ con $a\in C$, allora $a'=g(f(a))\in C$, contro $a'\notin C$. Suriettiva: dato $b$, se $g(b)\notin C$ allora $h(g(b))=b$; se $g(b)\in C$, non è in $C_0$, quindi $g(b)=g(f(a))$ con $a\in C$, e $b=f(a)$.
+  structures: |
+    $|\mathbb R|=|\mathcal P(\mathbb N)|$. Se esista una cardinalità intermedia fra $\mathbb N$ e $\mathbb R$ è l'**ipotesi del continuo**, indipendente da ZFC (Gödel, Cohen): se ZFC è coerente non si dimostra né la si confuta. La cardinalità ignora ordine, topologia e misura: $\mathbb R$ e $\mathbb R^2$ sono in biiezione, ma non omeomorfi.
+  applications: |
+    Argomenti di conteggio che danno esistenza senza esibire: i programmi sono numerabili e le funzioni $\mathbb N\to\{0,1\}$ no, quindi esistono funzioni non calcolabili. Uno spazio di Hilbert **separabile** ha una base numerabile, ed è il caso della meccanica quantistica ordinaria (carta al-hilbert).
+  source: Schuller, Geometric Anatomy, cap. 3; Halmos, Naive Set Theory
+  connections:
+    - field: Sistemi dinamici, caos e complessità
+      note: |
+        Le orbite periodiche della mappa logistica a $r=4$ sono numerabili; quasi tutti i punti stanno fuori di esse (carta sd-ex-logistica).
+
+- id: lo-ex-numerabile
+  field: Logica e insiemi
+  kind: esercizio
+  title: Numerabile o no?
+  prereq: [lo-cantor]
+  prompt: |
+    Decidi quali di questi insiemi sono numerabili, con una dimostrazione:
+
+    1. $\mathbb N\times\mathbb N$ e $\mathbb Q$;
+    2. i sottoinsiemi **finiti** di $\mathbb N$, e tutti i sottoinsiemi di $\mathbb N$;
+    3. i numeri algebrici, e quindi che cosa si può dire dei trascendenti;
+    4. le funzioni continue $\mathbb R\to\mathbb R$: hanno la cardinalità di $\mathbb R$ o di più?
+  answer: |
+    Numerabili: $\mathbb N\times\mathbb N$, $\mathbb Q$, i sottoinsiemi finiti, i numeri algebrici.
+
+    Non numerabili: $\mathcal P(\mathbb N)$, i trascendenti, le funzioni continue. Queste ultime hanno la cardinalità di $\mathbb R$, mentre **tutte** le funzioni $\mathbb R\to\mathbb R$ sono di più.
+  solutions:
+    - label: Le dimostrazioni
+      steps: |
+        **1.** La numerazione di Cantor per diagonali è una biiezione $\mathbb N^2\to\mathbb N$:
+        $$\pi(m,n)=\frac{(m+n)(m+n+1)}{2}+n .$$
+        $\mathbb Q$ contiene $\mathbb N$ e si inietta in $\mathbb Z\times\mathbb N$ con la frazione ridotta: Cantor-Bernstein conclude.
+
+        **2.** $F\mapsto\sum_{k\in F}2^k$ è una biiezione con $\mathbb N$ (scrittura binaria). Per tutti i sottoinsiemi vale Cantor.
+
+        **3.** I polinomi a coefficienti interi di grado $d$ sono numerabili come $\mathbb Z^{d+1}$, e ciascuno ha al più $d$ radici. Un'unione numerabile di insiemi finiti, qui ordinabili, è numerabile. Se i trascendenti fossero numerabili lo sarebbe anche $\mathbb R$.
+
+        **4.** Una funzione continua è determinata dai valori su $\mathbb Q$: sono al più $|\mathbb R^{\mathbb N}|=2^{|\mathbb N\times\mathbb N|}=|\mathbb R|$, e almeno tante quante le costanti. Tutte le funzioni sono $|\mathbb R|^{|\mathbb R|}\ge|\mathcal P(\mathbb R)|>|\mathbb R|$.
+  applications: |
+    Ricetta: per "numerabile" costruisci un codice finito per ogni elemento (stringa, tupla di interi); per "non numerabile" cerca un'iniezione di $\{0,1\}^{\mathbb N}$ e poi usa la diagonale. Il punto 3 prova che i trascendenti esistono senza esibirne uno.
+  source: Halmos, Naive Set Theory
+  connections:
+    - field: Topologia
+      note: |
+        Il passo 4 usa che $\mathbb Q$ è denso e che due funzioni continue in uno spazio di Hausdorff che coincidono su un denso coincidono ovunque (carta to-compattezza).
+
+- id: lo-scelta
+  field: Logica e insiemi
+  kind: teorema
+  title: Assioma di scelta, lemma di Zorn e dove si usano
+  prereq: [lo-cantor]
+  prompt: |
+    1. Enuncia l'assioma di scelta e il lemma di Zorn.
+    2. Con Zorn, dimostra che ogni spazio vettoriale ha una base.
+    3. Quali risultati usati in fisica matematica ne dipendono, e quanto?
+  answer: |
+    **Scelta**: per ogni famiglia di insiemi non vuoti esiste una funzione che prende un elemento da ciascuno.
+
+    **Zorn**: un insieme parzialmente ordinato, non vuoto, in cui ogni catena (sottoinsieme totalmente ordinato) ha un maggiorante, ha un elemento massimale.
+
+    Su ZF i due sono equivalenti, e sono equivalenti a: ogni insieme si può ben ordinare; ogni spazio vettoriale ha una base (Blass); il prodotto di compatti è compatto (Tychonoff).
+
+    **Hahn-Banach** è strettamente più debole della scelta, ma non si dimostra in ZF. Lo stesso vale per l'esistenza di insiemi **non misurabili** (il modello di Solovay che lo mostra presuppone un cardinale inaccessibile).
+  solutions:
+    - label: Esistenza di una base (di Hamel)
+      steps: |
+        Sia $S$ l'insieme dei sottoinsiemi linearmente indipendenti di $V$, ordinati per inclusione: non è vuoto, perché contiene $\emptyset$.
+
+        L'unione di una catena è indipendente: una relazione lineare usa **finitamente** molti vettori, che stanno tutti in uno stesso elemento della catena.
+
+        Zorn dà un massimale $B$. Se $v$ non fosse combinazione di $B$, allora $B\cup\{v\}$ sarebbe indipendente, contro la massimalità. Quindi $B$ genera $V$.
+    - label: Un insieme non misurabile (Vitali)
+      steps: |
+        Su $[0,1)$ sia $x\sim y$ se $x-y\in\mathbb Q$, e sia $V$ un insieme con un elemento per classe (qui serve la scelta).
+
+        I traslati $V+q$ modulo $1$, con $q\in\mathbb Q\cap[0,1)$, sono disgiunti e coprono $[0,1)$. Se $V$ avesse misura $\mu$, per invarianza e additività numerabile $1=\sum_q\mu$: la somma vale $0$ oppure $\infty$.
+  structures: |
+    La scelta è indipendente da ZF (Gödel, Cohen). Per un numero finito di scelte non serve, e nemmeno quando c'è una regola (la scarpa sinistra di ogni paio, ma non fra due calzini identici). Uno spazio di Hilbert separabile ha una base ortonormale numerabile con Gram-Schmidt, senza la scelta piena. L'esistenza della base di Hamel non ne fornisce una.
+  applications: |
+    **Hahn-Banach** (estensione di un funzionale continuo senza aumentare la norma) garantisce che il duale di uno spazio normato separa i punti: in Hilbert non serve, perché c'è Riesz (carta al-riesz). Con una base di Hamel di $\mathbb R$ su $\mathbb Q$ si costruiscono funzioni additive non lineari: "additiva implica lineare" richiede continuità o misurabilità, ipotesi che la fisica usa senza dirlo.
+  source: Schuller, Geometric Anatomy, cap. 2-3; Halmos, Naive Set Theory
+  connections:
+    - field: Algebra lineare e analisi funzionale
+      note: |
+        La base di Hamel usa solo somme finite ed è diversa dalla base ortonormale di uno spazio di Hilbert, che usa serie (carta al-hilbert).
+    - field: Probabilità e processi stocastici
+      note: |
+        Gli insiemi non misurabili sono il motivo per cui una probabilità si assegna solo agli eventi di una $\sigma$-algebra (carta pr-spazio).
