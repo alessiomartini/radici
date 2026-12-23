@@ -57,7 +57,7 @@ document.querySelector("#main").innerHTML = `<p class="hint">${t.loading}</p>`;
 const langSel = document.querySelector("#lang");
 langSel.innerHTML = Object.keys(T).map(k => `<option value="${k}"${k === lang ? " selected" : ""}>${T[k].name}</option>`).join("");
 langSel.addEventListener("change", () => { try { localStorage.setItem("radici-lang", langSel.value); } catch (e) {} location.reload(); });
-const widget = Object.assign(document.createElement("script"), { src: "js/notes-widget.js?v=2" });
+const widget = Object.assign(document.createElement("script"), { src: "js/notes-widget.js?v=3" });
 Object.assign(widget.dataset, { site: "radici", lang: lang === "it" ? "it" : "en" });  // il widget conosce solo it/en
 document.body.append(widget);
 // Niente passi di apprendimento in minuti: una sessione al giorno, intervalli in giorni.
