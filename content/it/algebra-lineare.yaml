@@ -1,0 +1,687 @@
+# Algebra lineare e analisi funzionale. Base: i corsi di F. P. Schuller (Quantum Theory, Geometric Anatomy). Schema in README.md.
+# Convenzioni: hbar = 1; prodotto scalare antilineare nel primo argomento.
+
+- id: al-duale
+  field: Algebra lineare e analisi funzionale
+  kind: definizione
+  title: Spazio duale
+  prereq: []
+  prompt: |
+    Sia $V$ uno spazio vettoriale di dimensione finita su un campo $K$.
+
+    1. Definisci $V^*$ e la base duale di una base $e_1,\dots,e_n$.
+    2. $V$ e $V^*$ hanno la stessa dimensione: perché allora non li si identifica una volta per tutte?
+    3. E $V$ con il biduale $(V^*)^*$?
+  answer: |
+    $V^*$ è lo spazio delle mappe lineari $V\to K$. La **base duale** $e^1,\dots,e^n$ è definita da
+    $$e^i(e_j)=\delta^i_j .$$
+    La mappa $e_i\mapsto e^i$ è un isomorfismo, ma **cambia se cambi base**: non dipende solo da $V$. Per identificare $V$ e $V^*$ serve un dato in più, una forma bilineare non degenere $g$, con $v\mapsto g(v,\cdot)$.
+
+    Con il biduale invece non si sceglie nulla: $v\mapsto\big(\omega\mapsto\omega(v)\big)$ è un isomorfismo **canonico** in dimensione finita.
+  solutions:
+    - label: Basta riscalare un vettore
+      steps: |
+        In $V=\mathbb R$ prendi la base $e$, con duale $e^*$: l'identificazione è $e\mapsto e^*$.
+
+        Con la base $e'=2e$ il duale è $e'^*=\tfrac12e^*$, e la nuova identificazione manda $2e\mapsto\tfrac12e^*$, cioè $e\mapsto\tfrac14e^*$. È un'altra mappa.
+
+        In generale $e_i\mapsto e^i$ è $v\mapsto g(v,\cdot)$ con il prodotto scalare per cui **quella** base è ortonormale: scegliere la base vuol dire scegliere $g$.
+  structures: |
+    Solo lo spazio vettoriale: niente prodotto scalare. In dimensione infinita $V\to(V^*)^*$ (duale algebrico) è iniettiva ma non suriettiva. Con una topologia si considera il duale dei soli funzionali continui, e in uno spazio di Hilbert torna un'identificazione (carta al-riesz).
+  applications: |
+    Riconoscere quale oggetto si ha davanti: un gradiente, un impulso, un vettore d'onda sono covettori, e diventano vettori solo dopo aver scelto una metrica. In un calcolo con basi non ortonormali (un cristallo) il reticolo reciproco è proprio la base duale, moltiplicata per $2\pi$.
+  source: Schuller, Geometric Anatomy, cap. 8; Quantum Theory, cap. 5
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Punto per punto è la coppia $T_pM$, $T^*_pM$ (carta dg-covettore); la scelta di $g$ è la metrica.
+    - field: Meccanica quantistica
+      note: |
+        Ket e bra sono un vettore e il suo funzionale $\langle\psi|$; la mappa fra i due è antilineare.
+
+- id: al-tensori
+  field: Algebra lineare e analisi funzionale
+  kind: proposizione
+  title: Vettori, forme ed endomorfismi sotto cambio di base
+  prereq: [al-duale]
+  prompt: |
+    Cambi base con una matrice invertibile $P$:
+    $$e'_j=e_i\,P^i{}_j .$$
+    Come si trasformano le componenti di un vettore, di un covettore, di una forma bilineare $B$ e di un endomorfismo $A$? Quali proprietà della matrice sono allora intrinseche per $A$ e quali per $B$?
+  answer: |
+    Vettore: $v'=P^{-1}v$. Covettore (riga): $\omega'=\omega P$.
+    $$B'=P^{T}BP,\qquad A'=P^{-1}AP .$$
+    Per un **endomorfismo** sono intrinseci traccia, determinante, autovalori. Per una **forma bilineare** no: $\det B'=(\det P)^2\det B$. Di una forma simmetrica reale restano invarianti rango e segnatura (legge di inerzia di Sylvester).
+    Se si usano solo basi ortonormali, $P^T=P^{-1}$ e le due leggi coincidono.
+  solutions:
+    - label: Dagli argomenti che l'oggetto mangia
+      steps: |
+        Il vettore non cambia: $v=e'_jv'^j=e_iP^i{}_jv'^j$, quindi $v=Pv'$.
+
+        $B(u,v)$ è un numero: $u^TBv=u'^T(P^TBP)v'$. $A$ restituisce un vettore: $(Av)'=P^{-1}APv'$.
+
+        Regola: ogni indice in basso prende un fattore $P$, ogni indice in alto un fattore $P^{-1}$. Un $(p,q)$-tensore (con $p$ indici in alto e $q$ in basso) ha quindi $p$ fattori $P^{-1}$ e $q$ fattori $P$.
+  structures: |
+    Stessa tabella di numeri, oggetti diversi: la matrice da sola non dice cosa rappresenta. La metrica permette di passare da $B_{ij}$ ad $A^i{}_j=g^{ik}B_{kj}$, e solo allora "gli autovalori di $B$" hanno senso.
+  applications: |
+    Ricetta prima di diagonalizzare: chiediti se la matrice è una mappa o una forma. Momento d'inerzia e massa in $T=\frac12\dot q^TM\dot q$ sono forme. Il problema delle piccole oscillazioni $Vx=\omega^2Mx$ è la diagonalizzazione dell'endomorfismo $M^{-1}V$, non di $V$.
+  source: Schuller, Geometric Anatomy, cap. 8
+  connections:
+    - field: Meccanica classica
+      note: |
+        Con $T$ e $V$ forme quadratiche si diagonalizzano insieme le due (carta cm-ex-modi).
+
+- id: al-determinante
+  field: Algebra lineare e analisi funzionale
+  kind: proposizione
+  title: Determinante come fattore di volume
+  prereq: [al-tensori]
+  prompt: |
+    Definisci $\det\Phi$ di un endomorfismo $\Phi$ di $V$, con $\dim V=n$, **senza** usare matrici. Ricava da lì $\det(\Phi\Psi)=\det\Phi\,\det\Psi$, e spiega perché $\Phi$ è invertibile se e solo se $\det\Phi\ne0$.
+  answer: |
+    Le $n$-forme totalmente antisimmetriche (**top forme**) formano uno spazio di dimensione 1. Scelta $\omega\ne0$ e una base qualunque,
+    $$\det\Phi=\frac{\omega(\Phi e_1,\dots,\Phi e_n)}{\omega(e_1,\dots,e_n)} .$$
+    Non dipende né da $\omega$ né dalla base. È il fattore per cui $\Phi$ moltiplica **ogni** volume orientato: per questo è moltiplicativo. È zero esattamente quando i $\Phi e_i$ sono dipendenti, cioè il parallelepipedo si schiaccia.
+  solutions:
+    - label: Una sola dimensione
+      steps: |
+        $(u_1,\dots,u_n)\mapsto\omega(\Phi u_1,\dots,\Phi u_n)$ è di nuovo una top forma, quindi è $c\,\omega$ con un numero $c$: questo è $\det\Phi$, e non dipende da $\omega$ perché cambiando $\omega$ si moltiplicano entrambi i membri per la stessa costante.
+
+        Applicando due volte: $\omega(\Phi\Psi u)=\det\Phi\,\omega(\Psi u)=\det\Phi\det\Psi\,\omega(u)$.
+
+        Antisimmetria e linearità su $\Phi e_j=e_i\Phi^i{}_j$ danno la formula di Leibniz $\det\Phi=\sum_\sigma\mathrm{sgn}(\sigma)\prod_j\Phi^{\sigma(j)}{}_j$.
+  structures: |
+    Nessuna metrica e nessuna unità di volume: il **rapporto** fra volumi è intrinseco, il volume no. Per una forma bilineare il determinante non è un numero intrinseco (carta al-tensori): serve una forma di volume.
+  applications: |
+    La jacobiana nei cambi di variabile è questo fattore di scala. In pratica non si usa la formula di Leibniz ($n!$ termini): si riduce a matrice triangolare (LU, circa $n^3$ operazioni) e si moltiplica la diagonale. Per decidere se una matrice è "quasi singolare" non guardare il determinante, che dipende dalle unità, ma il numero di condizionamento (carta al-svd).
+  source: Schuller, Geometric Anatomy, cap. 8
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Una top forma in ogni punto è ciò che si integra; con la metrica diventa $\sqrt{|g|}\,d^nx$ (carta dg-metrica).
+    - field: Meccanica quantistica
+      note: |
+        Il determinante di Slater è una forma antisimmetrica valutata su stati a una particella: due fermioni nello stesso stato danno zero.
+
+- id: al-autovalori
+  field: Algebra lineare e analisi funzionale
+  kind: teorema
+  title: Diagonalizzabile, normale e teorema spettrale in dimensione finita
+  prereq: [al-tensori]
+  prompt: |
+    Sia $A$ un operatore su $\mathbb C^n$.
+
+    1. Quando è diagonalizzabile? Dai un esempio in cui non lo è.
+    2. Cosa aggiunge la condizione $AA^\dagger=A^\dagger A$?
+    3. Enuncia il teorema spettrale per $A=A^\dagger$ con i proiettori, e dimostra che gli autovalori sono reali e gli autovettori di autovalori diversi ortogonali.
+  answer: |
+    **Diagonalizzabile** se esiste una base di autovettori: basta che gli $n$ autovalori siano distinti; non lo è $\begin{pmatrix}1&1\\0&1\end{pmatrix}$, che ha un solo autovettore.
+    **Normale** ($AA^\dagger=A^\dagger A$) se e solo se esiste una base **ortonormale** di autovettori. Autoaggiunti, antiautoaggiunti e unitari sono normali.
+    Per $A$ autoaggiunto
+    $$A=\sum_{a\in\sigma(A)}a\,P_a,\qquad P_aP_b=\delta_{ab}P_a,\qquad\sum_aP_a=1 .$$
+  solutions:
+    - label: Reali e ortogonali
+      steps: |
+        Se $Av=av$ con $\|v\|=1$: $a=\langle v,Av\rangle=\langle Av,v\rangle=\bar a$.
+
+        Se anche $Aw=bw$: $\;b\langle v,w\rangle=\langle v,Aw\rangle=\langle Av,w\rangle=a\langle v,w\rangle$, quindi per $a\ne b$ è $\langle v,w\rangle=0$.
+    - label: Esistenza della base, per induzione
+      steps: |
+        Su $\mathbb C$ il polinomio caratteristico ha una radice, quindi c'è un autovettore $v$. Se $w\perp v$, allora $\langle v,Aw\rangle=\langle Av,w\rangle=a\langle v,w\rangle=0$: il complemento ortogonale di $v$ è invariante.
+
+        $A$ ristretto lì è ancora autoaggiunto, e si ripete in dimensione $n-1$.
+      uses:
+        - field: Analisi complessa
+          result: Teorema fondamentale dell'algebra (dal teorema di Liouville, carta ca-liouville).
+  structures: |
+    "Diagonalizzabile" richiede solo lo spazio vettoriale; "autoaggiunto" e "normale" richiedono il prodotto scalare. Su $\mathbb R$ una rotazione non ha autovalori: serve un campo algebricamente chiuso, oppure $A$ simmetrica.
+  applications: |
+    Funzioni di una matrice: $f(A)=\sum_af(a)P_a$, per potenze, radici, esponenziali. Attenzione alle matrici non normali: autovalori che dicono "stabile" non impediscono una grande crescita transitoria, come in $\begin{pmatrix}-1&10\\0&-2\end{pmatrix}$, perché gli autovettori sono quasi paralleli. Succede in fluidodinamica e nelle reti ricorrenti.
+  source: Schuller, Quantum Theory, cap. 6
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Misurare $A$ dà un autovalore $a$ con probabilità $\langle\psi,P_a\psi\rangle$; la versione in dimensione infinita è nella carta al-pvm.
+    - field: Meccanica classica
+      note: |
+        I modi normali sono gli autovettori di una matrice simmetrica (carta cm-piccole-osc).
+
+- id: al-ex-ellisse
+  field: Algebra lineare e analisi funzionale
+  kind: esercizio
+  title: Diagonalizzare una forma quadratica
+  prereq: [al-autovalori]
+  prompt: |
+    Che curva è
+    $$5x^2-4xy+2y^2=6\,?$$
+    Scrivila con una matrice simmetrica, diagonalizza e trova direzioni e lunghezze dei semiassi. Disegnala.
+  answer: |
+    È un'ellisse. La matrice è $\begin{pmatrix}5&-2\\-2&2\end{pmatrix}$, con autovalori $6$ e $1$.
+    Semiasse $1$ lungo $(2,-1)/\sqrt5$, semiasse $\sqrt6$ lungo $(1,2)/\sqrt5$.
+  figure_answer: L'ellisse e i suoi assi principali, lungo gli autovettori. L'autovalore grande corrisponde all'asse corto.
+  solutions:
+    - label: Autovalori da traccia e determinante
+      steps: |
+        Il termine misto $-4xy$ si divide in due: $-2$ in ciascuna posizione.
+
+        Traccia $7$ e determinante $6$, quindi $\lambda=6$ e $\lambda=1$. Autovettori: $(2,-1)$ e $(1,2)$, ortogonali.
+
+        Nelle coordinate $u=(2x-y)/\sqrt5$, $w=(x+2y)/\sqrt5$ l'equazione è $6u^2+w^2=6$, cioè $u^2+w^2/6=1$.
+
+        **Controllo**: l'area di $x^TAx=c$ è $\pi c/\sqrt{\det A}=\pi\sqrt6$, uguale al prodotto dei semiassi per $\pi$.
+  applications: |
+    Stesso conto per gli assi principali d'inerzia, le direzioni principali degli sforzi e le curve di livello di una gaussiana. Segni degli autovalori: entrambi positivi ellisse o minimo, discordi iperbole o sella. Il rapporto fra il più grande e il più piccolo dice quanto la discesa del gradiente andrà a zigzag.
+  connections:
+    - field: Meccanica classica
+      note: |
+        Gli assi principali del tensore d'inerzia sono gli assi attorno a cui $L$ è parallelo a $\omega$.
+
+- id: al-svd
+  field: Algebra lineare e analisi funzionale
+  kind: teorema
+  title: Decomposizione ai valori singolari (SVD)
+  prereq: [al-autovalori]
+  prompt: |
+    1. Enuncia la SVD di una matrice $A$ di taglia $m\times n$ e dimostrane l'esistenza partendo da $A^\dagger A$.
+    2. Cosa fa $A$ alla sfera unitaria?
+    3. Calcola la SVD di
+    $$A=\begin{pmatrix}3&0\\4&5\end{pmatrix}.$$
+  answer: |
+    $A=U\Sigma V^\dagger$ con $U$ e $V$ unitarie e $\Sigma$ diagonale (rettangolare) con $\sigma_1\ge\sigma_2\ge\dots\ge0$. Equivale a $Av_i=\sigma_iu_i$: una base ortonormale va in vettori ancora **ortogonali**, allungati di $\sigma_i$. La sfera diventa un ellissoide con semiassi $\sigma_iu_i$.
+    Nell'esempio $\sigma=(3\sqrt5,\sqrt5)$, $v_{1,2}=(1,\pm1)/\sqrt2$, $u_1=(1,3)/\sqrt{10}$, $u_2=(3,-1)/\sqrt{10}$.
+  figure_answer: Il cerchio unitario e la sua immagine. I vettori ortonormali a sinistra vanno nei semiassi dell'ellisse a destra.
+  solutions:
+    - label: Dal teorema spettrale
+      steps: |
+        $A^\dagger A$ è autoaggiunto e $\langle v,A^\dagger Av\rangle=\|Av\|^2\ge0$: ha una base ortonormale $v_i$ con autovalori $\sigma_i^2$.
+
+        Per $\sigma_i>0$ si pone $u_i=Av_i/\sigma_i$; sono ortonormali perché $\langle Av_i,Av_j\rangle=\sigma_j^2\delta_{ij}$. Si completa a una base di $\mathbb C^m$.
+
+        Nell'esempio $A^TA=\begin{pmatrix}25&20\\20&25\end{pmatrix}$, autovalori $45$ e $5$. **Controllo**: $\sigma_1\sigma_2=15=\det A$.
+  structures: |
+    Servono due prodotti scalari, uno in partenza e uno in arrivo. A differenza della diagonalizzazione esiste **sempre**, anche per matrici rettangolari, e usa due basi diverse. I $\sigma_i$ non sono in generale i moduli degli autovalori (qui gli autovalori sono $3$ e $5$).
+  applications: |
+    **Approssimazione di rango basso** (Eckart-Young): troncare la somma $A=\sum\sigma_iu_iv_i^\dagger$ ai primi $k$ termini dà la migliore matrice di rango $k$. Serve a comprimere dati e reti. Il **numero di condizionamento** $\sigma_{\max}/\sigma_{\min}$ dice quanto si amplifica l'errore relativo risolvendo $Ax=b$. In codice: `numpy.linalg.svd`.
+  source: Trefethen e Bau, Numerical Linear Algebra
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        La decomposizione di Schmidt di uno stato a due sistemi è la SVD della matrice dei coefficienti; i $\sigma_i^2$ danno l'entropia di entanglement.
+
+- id: al-minimi-quadrati
+  field: Algebra lineare e analisi funzionale
+  kind: derivazione
+  title: Minimi quadrati e pseudoinversa
+  prereq: [al-svd]
+  prompt: |
+    Il sistema $Ax=b$ non ha soluzione. Cerchi $x$ che minimizza
+    $$\|Ax-b\|^2 .$$
+    1. Ricava le equazioni normali, per via geometrica e derivando.
+    2. Cos'è la pseudoinversa $A^+$ e quale soluzione sceglie se $x$ non è unico?
+    3. Applica alla retta $y=c+mx$ per i punti $(0,1)$, $(1,2)$, $(2,2)$.
+  answer: |
+    $$A^\dagger Ax=A^\dagger b$$
+    Il residuo $b-Ax$ è **ortogonale all'immagine** di $A$: $Ax$ è la proiezione di $b$.
+    Con $A=U\Sigma V^\dagger$, $A^+=V\Sigma^+U^\dagger$, dove $\Sigma^+$ traspone e inverte i soli $\sigma_i\ne0$. $x=A^+b$ è la soluzione ai minimi quadrati di **norma minima**.
+    Retta: $c=7/6$, $m=1/2$.
+  figure_answer: La proiezione di $b$ sull'immagine di $A$. Il residuo è perpendicolare, quindi ogni altro punto dell'immagine è più lontano (Pitagora).
+  solutions:
+    - label: Pitagora
+      steps: |
+        Sia $p$ la proiezione ortogonale di $b$ sull'immagine di $A$. Per ogni $x$: $\|Ax-b\|^2=\|Ax-p\|^2+\|p-b\|^2$, minimo quando $Ax=p$.
+
+        Ortogonalità a tutta l'immagine: $\langle Ay,b-Ax\rangle=0$ per ogni $y$, cioè $A^\dagger(b-Ax)=0$. Se le colonne sono indipendenti il proiettore è $A(A^\dagger A)^{-1}A^\dagger$.
+    - label: Derivata
+      steps: |
+        Nel caso reale $\nabla_x\|Ax-b\|^2=2A^T(Ax-b)=0$. L'hessiana $2A^TA$ è semidefinita positiva, quindi è un minimo.
+
+        Retta: $A$ ha righe $(1,x_k)$, $A^TA=\begin{pmatrix}3&3\\3&5\end{pmatrix}$, $A^Tb=(5,6)^T$. **Controllo**: i residui $(-\tfrac16,\tfrac13,-\tfrac16)$ hanno somma zero e sono ortogonali anche a $(0,1,2)$.
+  applications: |
+    Fit lineari di ogni tipo (anche polinomi: la linearità è nei coefficienti). In pratica non si forma $A^TA$, che eleva al quadrato il numero di condizionamento: si usa QR o SVD (`numpy.linalg.lstsq`). Se ci sono $\sigma_i$ piccoli, la **regolarizzazione di Tikhonov** (ridge) minimizza $\|Ax-b\|^2+\lambda\|x\|^2$ e sostituisce $1/\sigma_i$ con $\sigma_i/(\sigma_i^2+\lambda)$.
+  source: Trefethen e Bau, Numerical Linear Algebra
+  connections:
+    - field: Statistica
+      note: |
+        Con errori gaussiani indipendenti e di uguale varianza i minimi quadrati sono la massima verosimiglianza; la ridge è il massimo a posteriori con prior gaussiano.
+    - field: Analisi funzionale
+      note: |
+        Troncare una serie di Fourier è la stessa proiezione, in $L^2$ (carta al-hilbert).
+
+- id: al-ex-pca
+  field: Algebra lineare e analisi funzionale
+  kind: esercizio
+  title: PCA a mano e compressione di immagini
+  prereq: [al-svd]
+  prompt: |
+    Due pixel vicini di un'immagine, dopo aver sottratto la media, hanno matrice di covarianza
+    $$C=\begin{pmatrix}5&3\\3&5\end{pmatrix}.$$
+    1. Trova le componenti principali e la frazione di varianza della prima.
+    2. Comprimi la coppia $(3,1)$ tenendo un solo numero, poi ricostruiscila.
+    3. Qual è l'errore quadratico medio su tutte le coppie?
+  answer: |
+    Autovalori $8$ e $2$, con autovettori $(1,1)/\sqrt2$ e $(1,-1)/\sqrt2$: la prima componente spiega $8/10=0{,}8$ della varianza.
+    Si conserva $y_1=(3+1)/\sqrt2=2\sqrt2$ e si ricostruisce $(2,2)$.
+    L'errore quadratico medio per coppia è l'autovalore scartato, $2$.
+  figure_answer: L'ellisse di covarianza, gli assi principali e la coppia $(3,1)$ proiettata sul primo asse.
+  solutions:
+    - label: La varianza lungo una direzione
+      steps: |
+        La varianza di $n\cdot x$, con $\|n\|=1$, è $n^TCn$: è massima sull'autovettore con autovalore massimo. Per il teorema spettrale le altre direzioni sono ortogonali e scorrelate.
+
+        L'errore di ricostruzione è $x-(v_1\cdot x)v_1=(v_2\cdot x)v_2$, con media del quadrato $v_2^TCv_2=2$. Per la coppia $(3,1)$: errore $(1,-1)$, quadrato $2$.
+
+        **Controllo**: traccia $10=8+2$, la varianza totale non cambia ruotando.
+  applications: |
+    Ricetta della PCA: sottrai la media, fai la SVD della matrice dei dati $X$ (campioni sulle righe), le righe di $V^T$ sono le componenti, $\sigma_i^2/(N-1)$ le varianze. Se le unità sono diverse, prima standardizza. In JPEG si usa una base fissa (trasformata coseno) su blocchi $8\times8$, vicina alla PCA per immagini con pixel molto correlati; per due pixel è proprio somma e differenza.
+  connections:
+    - field: Statistica
+      note: |
+        La PCA è il teorema spettrale applicato alla matrice di covarianza; dice dove sta la varianza, non dove sta l'informazione utile.
+
+- id: al-esponenziale
+  field: Algebra lineare e analisi funzionale
+  kind: derivazione
+  title: Esponenziale di una matrice e sistemi lineari
+  prereq: [al-autovalori]
+  prompt: |
+    Risolvi il sistema con matrice costante $A$:
+    $$\dot x=Ax,\qquad x(0)=x_0 .$$
+    1. Mostra che la soluzione è $e^{tA}x_0$ ed è unica.
+    2. Come si calcola $e^{tA}$ se $A$ è diagonalizzabile? E per un blocco di Jordan?
+    3. Quando tutte le soluzioni tendono a zero?
+  answer: |
+    $e^{tA}=\sum_{k\ge0}t^kA^k/k!$ converge sempre. Se $A=SDS^{-1}$, $e^{tA}=Se^{tD}S^{-1}$.
+    Per un blocco di Jordan $J=\lambda1+N$, con $N^r=0$:
+    $$e^{tJ}=e^{\lambda t}\sum_{m=0}^{r-1}\frac{t^m}{m!}N^m .$$
+    Compaiono **potenze di $t$**. Tutte le soluzioni vanno a zero se e solo se $\mathrm{Re}\,\lambda<0$ per ogni autovalore.
+  solutions:
+    - label: Derivare la serie
+      steps: |
+        Termine a termine $\frac d{dt}e^{tA}=Ae^{tA}$. Unicità: se $\dot x=Ax$, allora $\frac d{dt}\big(e^{-tA}x\big)=e^{-tA}(-Ax+Ax)=0$.
+
+        In $J=\lambda1+N$ i due pezzi commutano, quindi $e^{tJ}=e^{\lambda t}e^{tN}$ e la serie di $N$ si ferma. Ogni matrice complessa è simile a una somma a blocchi di questo tipo (forma di Jordan).
+
+        Con una forzante: $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}f(s)\,ds$.
+  structures: |
+    Serve uno spazio completo con una norma: la stessa serie funziona per operatori **limitati** su uno spazio di Banach. Per quelli illimitati no (carta al-stone). $e^{A+B}=e^Ae^B$ vale se $[A,B]=0$, in generale no. $\det e^{A}=e^{\mathrm{tr}A}$.
+  applications: |
+    Ogni ODE lineare di ordine $n$ diventa un sistema del primo ordine con lo stato $(x,\dot x,\dots)$. Linearizzando attorno a un equilibrio, gli autovalori della jacobiana danno stabilità e tempi caratteristici. Numericamente si usa `scipy.linalg.expm`, non la serie troncata né la forma di Jordan, che è instabile a piccole perturbazioni.
+  source: Schuller, Quantum Theory, cap. 22 per le mappe limitate
+  connections:
+    - field: Meccanica classica
+      note: |
+        Il flusso lineare moltiplica i volumi per $e^{t\,\mathrm{tr}A}$; per un sistema hamiltoniano $\mathrm{tr}A=0$, che è Liouville (carta cm-liouville).
+    - field: Meccanica quantistica
+      note: |
+        $\psi(t)=e^{-itH}\psi(0)$ in dimensione finita è esattamente questo.
+
+- id: al-ex-smorzato
+  field: Algebra lineare e analisi funzionale
+  kind: esercizio
+  title: Esponenziale per rotazioni e oscillatore smorzato
+  prereq: [al-esponenziale]
+  prompt: |
+    Per l'oscillatore sottosmorzato
+    $$\ddot x+2\gamma\dot x+\omega_0^2x=0,\qquad0\le\gamma<\omega_0,$$
+    scrivi la matrice $A$ per lo stato $(x,\dot x)$ e calcola $e^{tA}$. Controlla il caso $\gamma=0$, $\omega_0=1$, e cosa succede per $\gamma\to\omega_0$.
+  answer: |
+    $A=\begin{pmatrix}0&1\\-\omega_0^2&-2\gamma\end{pmatrix}$ e, con $\omega=\sqrt{\omega_0^2-\gamma^2}$ e $B=A+\gamma1$,
+    $$e^{tA}=e^{-\gamma t}\Big(\cos\omega t\;1+\frac{\sin\omega t}{\omega}\,B\Big).$$
+    Per $\gamma=0$, $\omega_0=1$ è una rotazione. Per $\gamma\to\omega_0$ diventa $e^{-\gamma t}(1+tB)$: blocco di Jordan.
+  figure_answer: Traiettoria nel piano delle fasi per $\gamma=0{,}15$ e $\omega_0=1$, una spirale in senso orario. Tratteggiato il cerchio del caso senza smorzamento.
+  solutions:
+    - label: Il quadrato di B
+      steps: |
+        $B=\begin{pmatrix}\gamma&1\\-\omega_0^2&-\gamma\end{pmatrix}$ soddisfa $B^2=(\gamma^2-\omega_0^2)1=-\omega^21$, come $i\omega$.
+
+        La serie si separa in pari e dispari, come per la formula di Eulero: $e^{tB}=\cos\omega t+\frac{\sin\omega t}\omega B$. Poi $e^{tA}=e^{-\gamma t}e^{tB}$ perché $1$ commuta con $B$.
+
+        Caso $\gamma=0$, $\omega_0=1$: $\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}$.
+
+        **Controllo**: $\det e^{tA}=e^{-2\gamma t}=e^{t\,\mathrm{tr}A}$.
+  applications: |
+    Ricetta per ogni matrice $2\times2$: togli metà della traccia, il resto ha quadrato proporzionale all'identità, e si hanno seni, seni iperbolici o un termine lineare in $t$. La stessa matrice è il propagatore esatto da usare passo per passo per un circuito RLC o un filtro.
+  connections:
+    - field: Analisi complessa
+      note: |
+        Gli autovalori $-\gamma\pm i\omega$ sono i poli della risposta, ruotati di $i$ (carta ca-ex-green, dove lo smorzamento è chiamato $\gamma$ al posto di $2\gamma$).
+    - field: Meccanica quantistica
+      note: |
+        Per le matrici di Pauli è lo stesso trucco, $e^{-i\theta\,n\cdot\sigma/2}=\cos\frac\theta2-i\sin\frac\theta2\,n\cdot\sigma$.
+
+- id: al-ex-pagerank
+  field: Algebra lineare e analisi funzionale
+  kind: esercizio
+  title: Metodo delle potenze e PageRank
+  prereq: [al-autovalori]
+  prompt: |
+    Tre pagine con i link $1\to2$, $1\to3$, $2\to3$, $3\to1$. Un navigatore segue a caso uno dei link della pagina in cui si trova.
+
+    1. Scrivi la matrice di transizione e trova la distribuzione stazionaria.
+    2. Parti dalla distribuzione uniforme e fai due iterazioni.
+    3. Con che velocità converge l'iterazione?
+  answer: |
+    $$M=\begin{pmatrix}0&0&1\\\tfrac12&0&0\\\tfrac12&1&0\end{pmatrix},\qquad p=\tfrac15(2,1,2)^T .$$
+    Due passi: $(\tfrac13,\tfrac16,\tfrac12)$, poi $(\tfrac12,\tfrac16,\tfrac13)$.
+    L'errore si riduce in media di un fattore $|\lambda_2|=1/\sqrt2$ a passo.
+  solutions:
+    - label: Autovalori
+      steps: |
+        Ogni colonna somma a 1, quindi $1$ è autovalore. $Mp=p$ dà $p_1=p_3$ e $p_2=p_1/2$.
+
+        Il polinomio caratteristico è $\lambda^3-\tfrac12\lambda-\tfrac12=(\lambda-1)(\lambda^2+\lambda+\tfrac12)$, con $\lambda_{2,3}=(-1\pm i)/2$.
+
+        Scrivendo il vettore iniziale sugli autovettori, $M^kp_0=p+c_2\lambda_2^kv_2+c_3\lambda_3^kv_3$: resta solo il modo con $|\lambda|$ più grande.
+
+        **Controllo**: ogni iterata ha componenti a somma $1$.
+  applications: |
+    **PageRank** usa $G=dM+\frac{1-d}{n}J$, con $J$ matrice di tutti uno e $d\approx0{,}85$: rende la catena irriducibile e aperiodica, e gli altri autovalori hanno modulo al più $d$. Il metodo delle potenze costa un prodotto matrice-vettore sparso a passo, per questo scala a matrici enormi. La stessa idea, ortogonalizzando, è il metodo di Lanczos per i livelli più bassi di un hamiltoniano.
+  source: Trefethen e Bau, Numerical Linear Algebra, per il metodo delle potenze
+  connections:
+    - field: Probabilità
+      note: |
+        È una catena di Markov; il tempo di rilassamento è fissato da $|\lambda_2|$.
+    - field: Fisica statistica
+      note: |
+        Nella matrice di trasferimento, $\lambda_{\max}$ dà l'energia libera e il rapporto $|\lambda_2/\lambda_{\max}|$ la lunghezza di correlazione.
+
+- id: al-hilbert
+  field: Algebra lineare e analisi funzionale
+  kind: definizione
+  title: Spazi di Hilbert, basi ortonormali e Parseval
+  prereq: [al-autovalori]
+  prompt: |
+    1. Cos'è uno spazio di Hilbert? Perché la completezza non è automatica in dimensione infinita?
+    2. Cos'è una base ortonormale, e in che senso vale $\psi=\sum_n\langle e_n,\psi\rangle e_n$?
+    3. Enuncia l'identità di Parseval.
+  answer: |
+    Uno spazio con prodotto scalare **completo**: ogni successione di Cauchy converge a un elemento dello spazio. Le funzioni continue con la norma $L^2$ non lo sono: possono avvicinarsi a un gradino.
+    Base ortonormale: sistema ortonormale $e_n$ (numerabile negli spazi separabili) tale che la serie converge **in norma** a $\psi$; equivale a dire che solo $0$ è ortogonale a tutti gli $e_n$. Allora
+    $$\|\psi\|^2=\sum_{n}|\langle e_n,\psi\rangle|^2 .$$
+  solutions:
+    - label: Bessel e Parseval
+      steps: |
+        Per $N$ termini, $\psi-\sum_{n\le N}c_ne_n$ con $c_n=\langle e_n,\psi\rangle$ è ortogonale a $e_1,\dots,e_N$, quindi per Pitagora
+        $$\|\psi\|^2=\sum_{n\le N}|c_n|^2+\Big\|\psi-\sum_{n\le N}c_ne_n\Big\|^2 .$$
+        Da qui Bessel, $\sum|c_n|^2\le\|\psi\|^2$; Parseval è il caso in cui il resto va a zero.
+  structures: |
+    Una base di Hamel usa solo somme finite e in dimensione infinita è inutilizzabile; la base di Schauder usa serie, quindi ha bisogno di una norma. Tutti gli spazi di Hilbert separabili di dimensione infinita sono unitariamente equivalenti a $\ell^2$: la mappa è $\psi\mapsto(c_1,c_2,\dots)$.
+  applications: |
+    Sviluppare in una base adatta e troncare: Fourier, polinomi di Hermite e di Legendre, wavelet. Un conto con Parseval: per $f(x)=x$ su $[-\pi,\pi]$, con $e_n=e^{inx}/\sqrt{2\pi}$, si ha $|c_n|^2=2\pi/n^2$ per $n\ne0$ e $\|f\|^2=2\pi^3/3$, da cui $\sum_{n\ge1}1/n^2=\pi^2/6$.
+  source: Schuller, Quantum Theory, cap. 5 e 23
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Parseval è la conservazione della probabilità totale: le $|c_n|^2$ di uno stato normalizzato sommano a $1$.
+    - field: Analisi
+      note: |
+        La completezza di $L^2$ richiede l'integrale di Lebesgue; con quello di Riemann lo spazio ha "buchi".
+
+- id: al-riesz
+  field: Algebra lineare e analisi funzionale
+  kind: teorema
+  title: Teorema di rappresentazione di Riesz
+  prereq: [al-hilbert, al-duale]
+  prompt: |
+    Enuncia e dimostra il teorema di Riesz per un funzionale lineare continuo $f$ su uno spazio di Hilbert $H$. Dove servono continuità e completezza? Perché non si applica a $\psi\mapsto\psi(0)$?
+  answer: |
+    Esiste un unico $\lambda\in H$ tale che, per ogni $\psi$,
+    $$f(\psi)=\langle\lambda,\psi\rangle,\qquad\|f\|=\|\lambda\| .$$
+    Quindi $H^*$ si identifica con $H$, con una mappa **antilineare**.
+    $\psi\mapsto\psi(0)$ su $L^2$ non è nemmeno ben definita (le funzioni contano quasi ovunque), e sulle funzioni continue non è limitata in norma $L^2$: nessuna $\lambda\in L^2$ fa da "delta".
+  solutions:
+    - label: Il vettore ortogonale al nucleo
+      steps: |
+        Se $f=0$, $\lambda=0$. Altrimenti $\ker f$ è un sottospazio **chiuso** (continuità) e diverso da $H$, quindi (**completezza**, per il teorema di proiezione) esiste $n\perp\ker f$ con $\|n\|=1$.
+
+        Per ogni $\psi$ il vettore $f(n)\psi-f(\psi)n$ sta nel nucleo. Il prodotto scalare con $n$ dà $f(n)\langle n,\psi\rangle-f(\psi)=0$, cioè $\lambda=\overline{f(n)}\,n$.
+
+        Unicità: se $\langle\lambda-\lambda',\psi\rangle=0$ per ogni $\psi$, si prende $\psi=\lambda-\lambda'$. La norma segue da Cauchy-Schwarz, con uguaglianza per $\psi=\lambda$.
+  structures: |
+    Prodotto scalare e completezza. In uno spazio di Banach generico il duale può essere molto diverso dallo spazio: il duale di $L^p$ è $L^q$ con $1/p+1/q=1$, per $1<p<\infty$.
+  applications: |
+    È il passo che dà **esistenza di soluzioni deboli** (Lax-Milgram) per equazioni come quella di Poisson, e quindi fonda gli elementi finiti. In machine learning, in uno spazio con nucleo riproducente la valutazione in un punto è continua per definizione, e Riesz fornisce il kernel: $f(x)=\langle k_x,f\rangle$.
+  source: Schuller, Quantum Theory, cap. 24
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Giustifica i bra della notazione di Dirac, ma solo per funzionali limitati: $\langle x|$ non è di questo tipo (carta al-spettro).
+
+- id: al-limitati
+  field: Algebra lineare e analisi funzionale
+  kind: definizione
+  title: Operatori limitati e illimitati
+  prereq: [al-hilbert]
+  prompt: |
+    1. Cos'è la norma di un operatore, e perché "limitato" equivale a "continuo"?
+    2. Mostra che la posizione su $L^2(\mathbb R)$ è illimitata.
+    3. Dimostra che nessuna coppia di operatori limitati soddisfa $[Q,P]=i$.
+  answer: |
+    $$\|A\|=\sup_{\psi\ne0}\frac{\|A\psi\|}{\|\psi\|}$$
+    Se è finita, $\|A\psi-A\varphi\|\le\|A\|\,\|\psi-\varphi\|$, quindi $A$ è continuo; e un operatore lineare continuo in $0$ è limitato.
+    La posizione è illimitata: spostando un pacchetto normalizzato a distanza $L$, $\|x\psi\|$ cresce come $L$. Il suo dominio non può essere tutto $L^2$.
+    Quindi in $[Q,P]=i$ almeno uno dei due è illimitato.
+  solutions:
+    - label: Wintner e Wielandt
+      steps: |
+        Da $[Q,P]=i$, per induzione, $[Q,P^n]=inP^{n-1}$. Se $Q$ e $P$ fossero limitati:
+        $$n\,\|P^{n-1}\|=\|QP^n-P^nQ\|\le2\,\|Q\|\,\|P\|\,\|P^{n-1}\| .$$
+        $P^{n-1}$ non è mai zero (altrimenti la formula darebbe $P^{n-2}=0$, e così via fino a $1=0$), quindi $n\le2\|Q\|\|P\|$ per ogni $n$: assurdo.
+    - label: La traccia, in dimensione finita
+      steps: |
+        $\mathrm{tr}(QP-PQ)=0$ ma $\mathrm{tr}(i\,1)=i\,d\ne0$. Le regole di commutazione canoniche non si possono realizzare con matrici.
+  structures: |
+    In dimensione finita ogni operatore lineare è limitato. Un operatore limitato definito su un sottospazio denso si estende in modo unico a tutto lo spazio (teorema BLT). Un operatore simmetrico definito su tutto $H$ è per forza limitato (Hellinger-Toeplitz): per quelli illimitati il **dominio fa parte della definizione**.
+  applications: |
+    Quando si discretizza un operatore illimitato su una griglia di passo $h$, la norma della matrice cresce ($1/h$ per la derivata prima, $1/h^2$ per il laplaciano): per questo gli schemi espliciti per il calore richiedono $dt\lesssim h^2$.
+  source: Schuller, Quantum Theory, cap. 22; per Hellinger-Toeplitz Reed e Simon, vol. I
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Posizione, impulso ed energia sono illimitati; proiettori e operatori di evoluzione sono limitati.
+
+- id: al-autoaggiunto
+  field: Algebra lineare e analisi funzionale
+  kind: definizione
+  title: Simmetrico e autoaggiunto, il ruolo del dominio
+  prereq: [al-limitati, al-riesz]
+  prompt: |
+    Sia $A$ definito su un dominio denso $D_A\subset H$.
+
+    1. Definisci l'aggiunto $A^*$, dominio compreso.
+    2. Che differenza c'è fra simmetrico, autoaggiunto ed essenzialmente autoaggiunto?
+    3. Perché allargando $D_A$ il dominio di $A^*$ si restringe, e come si decide se esistono estensioni autoaggiunte?
+  answer: |
+    $\psi\in D_{A^*}$ se esiste $\eta$ con $\langle\psi,A\alpha\rangle=\langle\eta,\alpha\rangle$ per ogni $\alpha\in D_A$; allora $A^*\psi=\eta$.
+    **Simmetrico**: $A\subseteq A^*$. **Autoaggiunto**: $A=A^*$, stessi domini. **Essenzialmente** autoaggiunto: la chiusura $A^{**}$ è autoaggiunta, e allora l'estensione autoaggiunta è unica.
+    Un $D_A$ più grande impone più condizioni a $\psi$. Per $A$ simmetrico si contano gli **indici di difetto**
+    $$d_\pm=\dim\ker(A^*\mp i).$$
+    Estensioni autoaggiunte esistono se e solo se $d_+=d_-$; con $d_\pm=0$ ce n'è una sola.
+  structures: |
+    Serve $D_A$ denso, altrimenti $\eta$ non è unico. In dimensione finita simmetrico e autoaggiunto coincidono. Solo "autoaggiunto" garantisce spettro reale, teorema spettrale ed evoluzione unitaria: "simmetrico" non basta.
+  applications: |
+    Ricetta per un operatore differenziale: (1) verifica la simmetria con l'integrazione per parti; (2) trova $D_{A^*}$ chiedendo che i termini di bordo si annullino per ogni $\alpha\in D_A$; (3) se $D_{A^*}$ è più grande, conta $d_\pm$. In fisica la scelta dell'estensione è la scelta delle **condizioni al bordo**, cioè un dato sperimentale in più.
+  source: Schuller, Quantum Theory, cap. 27
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Le osservabili sono operatori autoaggiunti; i libri dicono "hermitiano" e tacciono il dominio (carta al-ex-impulso).
+
+- id: al-ex-impulso
+  field: Algebra lineare e analisi funzionale
+  kind: esercizio
+  title: Impulso su un intervallo e su una semiretta
+  prereq: [al-autoaggiunto]
+  prompt: |
+    Considera in $L^2([0,1])$ l'operatore
+    $$P=-i\frac{d}{dx},\qquad\psi(0)=\psi(1)=0$$
+    (con $\psi$ e $\psi'$ in $L^2$).
+
+    1. Calcola il termine di bordo in $\langle\varphi,P\psi\rangle-\langle P\varphi,\psi\rangle$ e trova il dominio di $P^*$.
+    2. Trova tutte le estensioni autoaggiunte e i loro spettri.
+    3. Cosa cambia sulla semiretta $[0,\infty)$?
+  answer: |
+    Il bordo è $-i\,\big[\bar\varphi\,\psi\big]_0^1$: con $\psi$ nullo agli estremi non impone nulla a $\varphi$, quindi $D_{P^*}$ non ha condizioni al bordo.
+    Estensioni autoaggiunte: una per ogni angolo $\theta\in[0,2\pi)$,
+    $$\psi(1)=e^{i\theta}\psi(0),\qquad p_n=\theta+2\pi n,\qquad\psi_n=e^{ip_nx}.$$
+    Sulla semiretta $(d_+,d_-)=(1,0)$: **nessuna** estensione, non esiste l'osservabile impulso.
+  solutions:
+    - label: Bordo e indici di difetto
+      steps: |
+        Per parti: $\langle\varphi,-i\psi'\rangle=-i\,[\bar\varphi\psi]_0^1+\langle-i\varphi',\psi\rangle$.
+
+        Indici: $-i\psi'=\pm i\psi$ dà $\psi=e^{\mp x}$. Su $[0,1]$ stanno entrambe in $L^2$, quindi $(1,1)$; sulla semiretta solo $e^{-x}$, quindi $(1,0)$.
+
+        Con $\psi(1)=e^{i\theta}\psi(0)$ il bordo è $\psi(0)\big(e^{i\theta}\overline{\varphi(1)}-\overline{\varphi(0)}\big)$, che si annulla per ogni $\psi$ solo se $\varphi(1)=e^{i\theta}\varphi(0)$: il dominio dell'aggiunto è lo stesso.
+  applications: |
+    $\theta$ è fisica: per una particella su un anello attraversato da un flusso magnetico è la fase di Aharonov-Bohm, e lo spettro si sposta con il flusso. La buca infinita ($\psi=0$ agli estremi) è un'estensione autoaggiunta di $-d^2/dx^2$, ma i suoi autostati $\sin(n\pi x)$ non sono autostati di nessun impulso $P_\theta$.
+  source: Schuller, Quantum Theory, cap. 29
+  connections:
+    - field: Fisica dello stato solido
+      note: |
+        La condizione $\psi(x+1)=e^{i\theta}\psi(x)$ è il teorema di Bloch, con $\theta$ il quasi-impulso.
+
+- id: al-spettro
+  field: Algebra lineare e analisi funzionale
+  kind: definizione
+  title: Spettro, autodistribuzioni e spazio di Hilbert attrezzato
+  prereq: [al-autoaggiunto]
+  prompt: |
+    1. Definisci lo spettro di un operatore autoaggiunto, distinguendo puntuale e continuo.
+    2. Perché $\hat x$ e $\hat p=-i\,d/dx$ su $L^2(\mathbb R)$ non hanno autovettori, pur avendo spettro $\mathbb R$?
+    3. Dove vivono allora $\delta(x-\lambda)$ e $e^{ikx}$?
+  answer: |
+    $\lambda\in\sigma(A)$ se $A-\lambda$ non ha un inverso limitato definito su tutto $H$. **Puntuale**: $\lambda$ è un autovalore. **Continuo** (qui nel senso puro): $A-\lambda$ è iniettivo, ha immagine densa ma non chiusa.
+    $(x-\lambda)\psi=0$ forza $\psi=0$ quasi ovunque, e $e^{ikx}$ non è a quadrato integrabile. Esistono solo autovettori **approssimati**, $\|\psi_n\|=1$ con $\|(A-\lambda)\psi_n\|\to0$ (criterio di Weyl).
+    Stanno nella **terna di Gelfand**
+    $$\mathcal S\subset L^2\subset\mathcal S^\times,$$
+    con $\mathcal S$ le funzioni di Schwartz e $\mathcal S^\times$ le distribuzioni temperate.
+  solutions:
+    - label: Autovettori approssimati ed equazione generalizzata
+      steps: |
+        Per $\hat x$ prendi $\psi_n=\sqrt n$ su un intervallo di ampiezza $1/n$ centrato in $\lambda$: $\|(x-\lambda)\psi_n\|^2=1/(12n^2)\to0$, ma $\psi_n$ non converge in $L^2$.
+
+        Per estendere $A$ a una distribuzione $\Phi$ si sposta l'operatore sulla funzione di prova integrando per parti: $(\hat A\Phi)(\varphi)=\Phi(A^T\varphi)$, con $x^T=x$ e $p^T=+i\,d/dx$, $\varphi\in\mathcal S$. Allora $\hat x\,\delta_\lambda=\lambda\,\delta_\lambda$ e, per $e_k(\varphi)=\int e^{ikx}\varphi\,dx$, $\hat p\,e_k=k\,e_k$.
+  structures: |
+    La terna richiede un sottospazio denso $\mathcal S$ stabile sotto $A$, con una topologia più fine di quella di $L^2$. La scelta di $\mathcal S$ dipende dall'operatore. Un autovalore può anche stare immerso nello spettro continuo: le due parti non sono per forza disgiunte.
+  applications: |
+    Si possono usare onde piane e $|x\rangle$ senza paura, ricordando che i coefficienti sono densità: $\langle k|k'\rangle=2\pi\,\delta(k-k')$ con $\psi_k=e^{ikx}$, e le probabilità si ottengono solo integrando su un intervallo. Nell'atomo di idrogeno lo spettro puntuale sono gli stati legati, quello continuo lo scattering: una base completa li richiede entrambi.
+  source: Schuller, Quantum Theory, cap. 8 e 28
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        La normalizzazione "a delta" degli stati di scattering è la versione operativa della terna.
+    - field: Analisi complessa
+      note: |
+        Lo spettro è dove il risolvente $(A-z)^{-1}$ non è analitico: poli per gli autovalori isolati, un taglio per lo spettro continuo (carta ca-ieps).
+
+- id: al-pvm
+  field: Algebra lineare e analisi funzionale
+  kind: teorema
+  title: Teorema spettrale con misure a valori proiettori
+  prereq: [al-spettro]
+  prompt: |
+    1. Cos'è una misura a valori proiettori (PVM)?
+    2. Enuncia il teorema spettrale per un operatore autoaggiunto qualsiasi, e scrivi $f(A)$.
+    3. Chi è la PVM in dimensione finita e per la posizione $\hat x$?
+  answer: |
+    Una PVM associa a ogni insieme di Borel $\Omega\subset\mathbb R$ un proiettore ortogonale $P(\Omega)$, con $P(\mathbb R)=1$ e additività numerabile su insiemi disgiunti (in senso forte, vettore per vettore).
+    Per ogni $A$ autoaggiunto esiste un'unica PVM con
+    $$A=\int_{\mathbb R}\lambda\,dP(\lambda),\qquad f(A)=\int_{\mathbb R}f(\lambda)\,dP(\lambda).$$
+    La probabilità di trovare il valore in $\Omega$ è $\langle\psi,P(\Omega)\psi\rangle$.
+    Dimensione finita: $P(\Omega)=\sum_{a\in\Omega}P_a$. Posizione: $P(\Omega)$ è la moltiplicazione per la funzione caratteristica di $\Omega$.
+  solutions:
+    - label: Dal risolvente alla PVM
+      steps: |
+        Per $z$ non reale $R(z)=(A-z)^{-1}$ è limitato, e $F(z)=\langle\psi,R(z)\psi\rangle$ è analitica con $\mathrm{Im}\,F>0$ nel semipiano superiore (funzione di Herglotz). Quindi $F(z)=\int d\mu_\psi(\lambda)/(\lambda-z)$ per una misura positiva $\mu_\psi$.
+
+        La misura si recupera dal salto sull'asse reale (inversione di Stieltjes):
+        $$\mu_\psi\big((a,b]\big)=\lim_{\delta\downarrow0}\lim_{\varepsilon\downarrow0}\frac1\pi\int_{a+\delta}^{b+\delta}\mathrm{Im}\,F(t+i\varepsilon)\,dt .$$
+        La polarizzazione dà gli elementi di matrice, cioè $P(\Omega)$.
+      uses:
+        - field: Analisi complessa
+          result: Rappresentazione delle funzioni di Herglotz e inversione di Stieltjes (la lorentziana che diventa una delta, carta ca-lorentziana).
+  structures: |
+    Spazio di Hilbert e autoaggiunzione: con la sola simmetria il teorema è falso. Spettro puntuale e continuo sono trattati insieme, come salti e parti continue di $\lambda\mapsto P((-\infty,\lambda])$. Lo spettro è il supporto di $P$.
+  applications: |
+    Definire $e^{-itH}$, $\sqrt{-\Delta+m^2}$ o $\theta(E_F-H)$ (proiettore sugli stati occupati). In pratica $\mu_\psi$ è la densità locale degli stati: $\frac1\pi\mathrm{Im}\,F(E+i\varepsilon)$ con $\varepsilon$ piccolo è ciò che si calcola con le funzioni di Green.
+  source: Schuller, Quantum Theory, cap. 30 e 31
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        È la regola di Born e il postulato di proiezione scritti una volta sola per ogni osservabile.
+    - field: Probabilità
+      note: |
+        Ogni stato $\psi$ trasforma la PVM in una misura di probabilità: $A$ diventa una variabile aleatoria, ma osservabili che non commutano non hanno una distribuzione congiunta comune.
+
+- id: al-stone
+  field: Algebra lineare e analisi funzionale
+  kind: teorema
+  title: Teorema di Stone
+  prereq: [al-pvm, al-esponenziale]
+  prompt: |
+    1. Enuncia il teorema di Stone per una famiglia $U(t)$ di operatori unitari.
+    2. Calcola il generatore delle traslazioni $(U(a)\psi)(x)=\psi(x-a)$ su $L^2(\mathbb R)$.
+    3. Perché sulla semiretta non funziona?
+  answer: |
+    Se $U(t)U(s)=U(t+s)$ e $t\mapsto U(t)\psi$ è continua per ogni $\psi$, esiste un unico $A$ **autoaggiunto** con $U(t)=e^{-itA}$, e
+    $$A\psi=i\lim_{\varepsilon\to0}\frac{U(\varepsilon)\psi-\psi}{\varepsilon}$$
+    sul dominio dei $\psi$ per cui il limite esiste. Vale anche il viceversa.
+    Traslazioni: $A\psi=-i\psi'$, l'impulso.
+    Sulla semiretta la traslazione verso destra non è suriettiva, quindi non è unitaria, e quella verso sinistra perde norma: non c'è un gruppo, coerentemente con gli indici $(1,0)$.
+  solutions:
+    - label: Idea della dimostrazione
+      steps: |
+        Dominio denso: $\psi_\tau=\int_0^\tau U(r)\psi\,dr$ è derivabile in $t$, e $\psi_\tau/\tau\to\psi$.
+
+        $A$ è simmetrico perché $U(\varepsilon)^\dagger=U(-\varepsilon)$. Se $A^*\varphi=\pm i\varphi$, la funzione $f(t)=\langle\varphi,U(t)\psi\rangle$ soddisfa $f'=\mp f$, ma è limitata: quindi $f=0$, cioè $\varphi=0$. Indici di difetto nulli, $A$ è essenzialmente autoaggiunto.
+
+        Infine $U(t)$ coincide con l'esponenziale della chiusura di $A$.
+    - label: Il viceversa dal teorema spettrale
+      steps: |
+        Data la PVM di $A$, $e^{-itA}=\int e^{-it\lambda}dP(\lambda)$: l'unitarietà viene da $|e^{-it\lambda}|=1$, la legge di gruppo dal prodotto degli esponenziali.
+  structures: |
+    Continuità **forte**, non in norma: in norma si avrebbe solo per $A$ limitato. La serie $\sum(-itA)^k/k!$ non definisce $e^{-itA}$ su tutto $H$ se $A$ è illimitato. Senza unitarietà la teoria è quella dei semigruppi (Hille-Yosida).
+  applications: |
+    Ricetta per costruire un'osservabile: scrivi la simmetria come operatore unitario e derivala. Traslazioni nel tempo danno $H$, nello spazio $p$, rotazioni il momento angolare. In simulazione, mantenere il propagatore unitario (Crank-Nicolson, split-step) conserva la probabilità esattamente.
+  source: Schuller, Quantum Theory, cap. 32
+  connections:
+    - field: Meccanica classica
+      note: |
+        È il lato quantistico di Noether: a un gruppo a un parametro corrisponde un generatore conservato se commuta con $H$ (carta cm-noether).
+    - field: Meccanica quantistica
+      note: |
+        L'evoluzione temporale deve essere $e^{-itH}$ con $H$ autoaggiunto: l'equazione di Schrödinger non ha alternative.
+
+- id: al-ex-ritz
+  field: Algebra lineare e analisi funzionale
+  kind: esercizio
+  title: Stima variazionale di Rayleigh-Ritz
+  prereq: [al-spettro]
+  prompt: |
+    Stima l'energia fondamentale dell'oscillatore quartico
+    $$H=-\frac12\frac{d^2}{dx^2}+x^4$$
+    con la funzione di prova $\psi_\alpha=e^{-\alpha x^2/2}$. Perché il risultato è un limite superiore? Come lo miglioreresti?
+  answer: |
+    $$E(\alpha)=\frac\alpha4+\frac{3}{4\alpha^2},\qquad\alpha_*=6^{1/3},\qquad E(\alpha_*)=\frac{3\cdot6^{1/3}}{8}\approx0{,}681 .$$
+    Il valore numerico esatto è circa $0{,}668$: errore di circa $2$ per cento.
+    È un limite superiore perché $\langle\psi,H\psi\rangle/\|\psi\|^2$ è una media pesata dello spettro, quindi $\ge E_0$.
+  solutions:
+    - label: Momenti gaussiani
+      steps: |
+        $|\psi_\alpha|^2$ è una gaussiana con $\langle x^2\rangle=1/(2\alpha)$, quindi $\langle x^4\rangle=3\langle x^2\rangle^2=3/(4\alpha^2)$. Il termine cinetico è $\frac12\|\psi'\|^2/\|\psi\|^2=\alpha/4$.
+
+        $E'(\alpha)=\frac14-\frac{3}{2\alpha^3}=0$.
+
+        **Controllo** (viriale per $V\propto x^4$): $2\langle T\rangle=4\langle V\rangle$, e infatti $\alpha_*/4=2\cdot3/(4\alpha_*^2)$.
+
+        Perché $\ge E_0$: su una base di autostati $\langle H\rangle=\sum|c_n|^2E_n\ge E_0\sum|c_n|^2$.
+  applications: |
+    **Rayleigh-Ritz**: scegli più funzioni $\phi_i$, calcola $H_{ij}=\langle\phi_i,H\phi_j\rangle$ e $S_{ij}=\langle\phi_i,\phi_j\rangle$, risolvi $Hc=ESc$ (`scipy.linalg.eigh(H, S)`). Gli autovalori sono limiti superiori dei primi livelli e scendono aggiungendo funzioni. È il metodo di chimica quantistica, elementi finiti per le frequenze proprie e Monte Carlo variazionale.
+  connections:
+    - field: Meccanica classica
+      note: |
+        $Hc=ESc$ ha la stessa forma del problema dei modi normali (carta cm-ex-modi).
+    - field: Machine learning
+      note: |
+        Usare una rete neurale come funzione di prova e minimizzare $E$ con il gradiente è il metodo degli stati quantistici neurali.
