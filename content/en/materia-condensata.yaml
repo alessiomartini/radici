@@ -1,0 +1,843 @@
+# Condensed matter. Schema in README.md.
+# Conventions: hbar written explicitly; k_B = 1 (T is an energy, beta = 1/T); e > 0 and the electron charge is -e; SI units.
+
+- id: mc-reticolo
+  field: Condensed matter
+  kind: proposizione
+  title: Reciprocal lattice, Brillouin zone and diffraction
+  prereq: [al-duale]
+  prompt: |
+    A crystal is invariant under the translations $R=n_1a_1+n_2a_2+n_3a_3$ with integer $n_i$.
+
+    1. Define the reciprocal lattice, its basis vectors and the first Brillouin zone.
+    2. Derive the condition for elastic diffraction of a wave and its link with the zone boundary.
+    3. Why are some peaks missing for a body-centered cubic lattice?
+  answer: |
+    The **reciprocal lattice** is the set of $G$ with $e^{iG\cdot R}=1$ for every $R$: the plane waves that have the periodicity of the crystal. It has the basis
+    $$b_i\cdot a_j=2\pi\delta_{ij},\qquad b_1=2\pi\,\frac{a_2\times a_3}{a_1\cdot(a_2\times a_3)}\quad(\text{and permutations}).$$
+
+    The **first Brillouin zone** is the Wigner-Seitz cell of the reciprocal lattice: the $k$ closer to $0$ than to any other $G$.
+
+    Elastic diffraction (**Laue**): $k'=k+G$ with $|k'|=|k|$, that is
+    $$2\,k\cdot G+|G|^2=0 .$$
+    The vector $k$ lies on the plane that bisects $-G$: zone boundaries are where Bragg reflection happens, $2d\sin\theta=n\lambda$.
+
+    Peaks are missing because of the **structure factor** of the basis of atoms.
+  solutions:
+    - label: Scattered amplitude
+      steps: |
+        In the first Born approximation the amplitude is the Fourier transform of the density, $\int n(x)e^{-iq\cdot x}d^3x$ with $q=k'-k$.
+
+        A periodic $n$ can be written $n(x)=\sum_Gn_Ge^{iG\cdot x}$: the integral vanishes unless $q$ is a $G$. Elastic scattering adds $|k+G|=|k|$.
+
+        **Bragg**: the family of planes perpendicular to $G$ has spacing $d=2\pi/|G_{min}|$ and $G=nG_{min}$. With $|G|=2|k|\sin\theta$ and $|k|=2\pi/\lambda$ one gets $2d\sin\theta=n\lambda$.
+    - label: Structure factor of bcc
+      steps: |
+        If the cell has atoms at positions $r_j$ with form factors $f_j$, the peak $G$ has amplitude
+        $$S_G=\sum_jf_j\,e^{-iG\cdot r_j}.$$
+
+        The bcc is a simple cubic of side $a$ with identical atoms at $0$ and $\tfrac a2(1,1,1)$. With $G=\tfrac{2\pi}a(h,k,l)$:
+        $$S_G=f\,\big(1+e^{-i\pi(h+k+l)}\big),$$
+        which vanishes if $h+k+l$ is odd.
+
+        The surviving $G$ form an fcc lattice: the reciprocal of bcc is fcc, and vice versa.
+  structures: |
+    The lattice is a discrete subgroup of $\mathbb R^3$. The reciprocal lattice lives in the **dual** space (card al-duale): $b_i/2\pi$ is the dual basis of $a_i$, and no metric is needed to define it. A metric is needed for $|k'|=|k|$ and for the Wigner-Seitz zone. Quasi-momenta live on the torus $\mathbb R^3/\text{reciprocal}$.
+  applications: |
+    Crystallography with X-rays, electrons and neutrons: peak positions give the lattice, intensities give the basis of atoms (as for the DNA double helix). One measures $|S_G|^2$, so the phase is lost: this is the **phase problem**. The Debye-Waller factor lowers the intensities with temperature without broadening the peaks.
+  source: Ashcroft and Mermin, ch. 4-6
+  connections:
+    - field: Functional analysis
+      note: |
+        It is the Fourier series in several dimensions: periodic functions only have the frequencies of the reciprocal lattice (card ed-serie-fourier).
+    - field: Quantum mechanics
+      note: |
+        The same condition opens the band gaps (card qm-bloch): at the zone boundary the waves $k$ and $k+G$ are degenerate.
+
+- id: mc-bande
+  field: Condensed matter
+  kind: derivazione
+  title: Bands from nearly free and tightly bound electrons, metals and insulators
+  prereq: [qm-bloch, mc-reticolo, qm-perturbazioni]
+  prompt: |
+    An electron moves in a periodic potential
+    $$V(x)=\sum_GV_G\,e^{iGx}.$$
+
+    1. For weak $V$, find the energies near the zone boundary $k=G/2$.
+    2. Starting instead from localized atomic orbitals, what form does the band take?
+    3. When is a crystal an insulator and when a metal? What is the effective mass in three dimensions?
+  answer: |
+    **Nearly free**: with $\varepsilon_k=\hbar^2k^2/2m$ only the nearly degenerate states $k$ and $k-G$ mix:
+    $$E_\pm=\frac{\varepsilon_k+\varepsilon_{k-G}}2\pm\sqrt{\Big(\frac{\varepsilon_k-\varepsilon_{k-G}}2\Big)^2+|V_G|^2}.$$
+    At the boundary a **gap** $2|V_G|$ opens.
+
+    **Tight binding**: with one orbital per cell and hopping integrals $t(R)$,
+    $$E(k)=\varepsilon_0-\sum_{R\ne0}t(R)\,e^{ik\cdot R}.$$
+
+    With $N$ cells a band holds $2N$ states (spin). An **odd** number of electrons per cell gives a **metal**; an even number gives an insulator if the filled bands are separated from the empty ones, otherwise a semimetal or a metal.
+
+    The **effective mass** is the tensor
+    $$(m^{*-1})_{ij}=\frac1{\hbar^2}\,\frac{\partial^2E}{\partial k_i\partial k_j}.$$
+  figure_answer: Nearly free electrons in one dimension, in the reduced zone. The potential opens a gap where the folded parabolas (dashed) cross at the boundary; at the center, at second order, it opens one too small to see.
+  solutions:
+    - label: Nearly degenerate perturbation theory
+      steps: |
+        $V$ couples $|k\rangle$ only to $|k-G\rangle$ with matrix element $V_G$. Away from the boundary the correction is second order, $\sum_G|V_G|^2/(\varepsilon_k-\varepsilon_{k-G})$, and it diverges when $\varepsilon_k=\varepsilon_{k-G}$.
+
+        There one diagonalizes the block
+        $$\begin{pmatrix}\varepsilon_k&V_G\\V_G^*&\varepsilon_{k-G}\end{pmatrix}.$$
+
+        At $k=G/2$ the eigenstates are standing waves, $\cos(Gx/2)$ and $\sin(Gx/2)$ (for real $V_G$): one piles up charge on the maxima and the other on the minima of the potential, hence the energy difference.
+
+        **Check**: for $V_G=0$ the two parabolas come back.
+    - label: Sum of orbitals
+      steps: |
+        The combination $\psi_k=N^{-1/2}\sum_Re^{ik\cdot R}\,\phi(x-R)$ satisfies Bloch's theorem (card qm-bloch).
+
+        Neglecting the overlaps $\langle\phi_R|\phi_0\rangle$, $E(k)=\langle\psi_k|H|\psi_k\rangle$ is the Fourier series written above, with $t(R)=-\langle\phi_0|H|\phi_R\rangle$. The nearest-neighbor chain is card qm-ex-tight-binding.
+
+        The bandwidth is proportional to $t$: inner orbitals, narrow bands.
+  structures: |
+    The band is a function on the Brillouin torus, and $u_k$ defines a bundle over it: beyond the spectrum, its topology and Berry curvature matter (cards mc-hall, mc-ex-ssh). The count "odd means metal" holds for independent electrons: **Mott insulators**, where repulsion dominates, violate it.
+  applications: |
+    Recipe for a material: count the electrons per cell, look at the bands at $T=0$, find the Fermi level. Semiconductors: gaps of order $1$ eV (silicon $1.1$ eV), and doping moves the Fermi level. For low-energy properties the band minima and effective masses, also called band masses, are enough.
+  source: Ashcroft and Mermin, ch. 8-10
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The gap at the zone boundary is the usual avoided crossing of two coupled levels (card qm-ex-rabi).
+    - field: Classical mechanics
+      note: |
+        Same computation for the instability zones of parametric resonance: the modulation frequency plays the role of $G$.
+
+- id: mc-ex-grafene
+  field: Condensed matter
+  kind: esercizio
+  title: Graphene and Dirac cones
+  prereq: [mc-bande]
+  prompt: |
+    Graphene has two sites per cell, A and B. Each A site has three B neighbors at positions $\delta_j$, at distance $a$ (the C-C bond). The hopping amplitude is $-t$.
+
+    1. Write $H(k)$ and the two bands.
+    2. Find the points where the bands touch.
+    3. Expand around those points and compute the velocity, for $t=2.7$ eV and $a=0.142$ nm.
+  figure: The honeycomb lattice, with A sites (filled), B sites (empty) and the three vectors from A sites to their nearest neighbors.
+  answer: |
+    $$H(k)=-t\begin{pmatrix}0&f(k)\\f^*(k)&0\end{pmatrix},\quad f(k)=\sum_{j=1}^3e^{ik\cdot\delta_j},\quad E_\pm=\pm t\,|f(k)|.$$
+
+    With $\delta_1=a(1,0)$ and $\delta_{2,3}=a(-\tfrac12,\pm\tfrac{\sqrt3}2)$, $f$ vanishes at the corners of the Brillouin zone, for example
+    $$K=\Big(\frac{2\pi}{3a},\frac{2\pi}{3\sqrt3\,a}\Big),$$
+    and at the point $K'=-K$. Near $K$
+    $$E_\pm\simeq\pm\hbar v_F|q|,\qquad v_F=\frac{3ta}{2\hbar}\approx8.7\times10^5\ \mathrm{m/s},$$
+    with $q=k-K$: massless **Dirac** cones, about $c/340$.
+
+    Check: $f(0)=3$ gives the band bottom at $-3t$, and $H$ anticommutes with $\sigma_z$, so the spectrum is symmetric.
+  solutions:
+    - label: Explicit computation
+      steps: |
+        Bloch waves on the two sublattices turn A-B hopping into the factor $f(k)$. Summing the three terms:
+        $$|f|^2=1+4\cos\tfrac{3k_xa}2\cos\tfrac{\sqrt3k_ya}2+4\cos^2\tfrac{\sqrt3k_ya}2 .$$
+
+        At $K$ the three phases differ by $2\pi/3$ and the sum is zero.
+
+        Differentiating, $\nabla_kf(K)=ia\sum_j\hat\delta_j e^{iK\cdot\delta_j}$ has components of modulus $3a/2$ out of phase by $\pi/2$: $f\simeq c\,(q_x\pm iq_y)$ with $|c|=3a/2$. The sign depends on the valley.
+    - label: Why the points are stable
+      steps: |
+        With spatial inversion and time reversal together, the two-band $H(k)$ can only contain $\sigma_x$ and $\sigma_y$, besides a term proportional to the identity, which opens no gap. Two components to set to zero in two dimensions: the zeros are isolated **points**, with phase winding $\pm1$ (opposite at $K$ and $K'$).
+
+        A small change of $t$ moves them but does not open them. A potential that differs between A and B adds $M\sigma_z$ and opens a gap: $E=\pm\sqrt{(\hbar v_Fq)^2+M^2}$, as in boron nitride.
+  applications: |
+    The density of states is linear, $g(E)=2|E|/(\pi\hbar^2v_F^2)$ per unit area (with spin and two valleys): the carrier number is tuned with a gate. The Berry phase $\pi$ around the cone gives Landau levels $\propto\sqrt{n}$, with one at zero energy, and suppresses backscattering.
+  source: Castro Neto et al., Rev. Mod. Phys. 81, 109 (2009)
+  connections:
+    - field: Quantum field theory
+      note: |
+        Near $K$ the Hamiltonian is the Dirac one in $2+1$ dimensions with $v_F$ in place of $c$ (card qf-dirac). The two valleys are lattice fermion doubling.
+    - field: Fiber bundles and gauge theories
+      note: |
+        The winding of $f$ is a Berry phase $\pm\pi$, as for a spin going around the equator (card fg-ex-berry).
+
+- id: mc-ex-fononi
+  field: Condensed matter
+  kind: esercizio
+  title: Phonons in a diatomic chain
+  prereq: [mc-reticolo, cm-piccole-osc, qm-oscillatore]
+  prompt: |
+    A chain alternates masses $M_1$ and $M_2$, with equal springs of constant $K$ between neighbors. The cell has length $a$ and contains one atom of each kind.
+
+    1. Find the dispersion $\omega(k)$.
+    2. Study $k\to0$ and the zone boundary: how do the two atoms move?
+    3. What happens for $M_1=M_2$? And upon quantization?
+  answer: |
+    $$\omega_\pm^2=K\Big(\frac1{M_1}+\frac1{M_2}\Big)\pm K\sqrt{\Big(\frac1{M_1}+\frac1{M_2}\Big)^2-\frac{4\sin^2(ka/2)}{M_1M_2}}.$$
+
+    **Acoustic** branch ($-$): for $k\to0$ it is $\omega\simeq c_s|k|$, with the atoms in phase,
+    $$c_s=a\sqrt{\frac K{2(M_1+M_2)}}.$$
+
+    **Optical** branch ($+$): for $k\to0$ it is $\omega^2=2K(1/M_1+1/M_2)$, with the atoms in opposition, $M_1u_1=-M_2u_2$.
+
+    At the boundary $k=\pi/a$ the frequencies are $\sqrt{2K/M_1}$ and $\sqrt{2K/M_2}$: only one species moves, and between them there is a gap.
+
+    Upon quantization each mode is an oscillator: the quanta of energy $\hbar\omega_\pm(k)$ are the **phonons**.
+  figure_answer: Acoustic and optical branches in the first zone, for two different masses. The dashed line is the folded monatomic chain, with the harmonic mean mass.
+  solutions:
+    - label: Plane waves in the cell
+      steps: |
+        The equations are $M_1\ddot u_n=K(v_n+v_{n-1}-2u_n)$ and $M_2\ddot v_n=K(u_{n+1}+u_n-2v_n)$.
+
+        With $u_n=Ue^{i(kna-\omega t)}$, $v_n=Ve^{i(kna-\omega t)}$:
+        $$\begin{pmatrix}2K-M_1\omega^2&-K(1+e^{-ika})\\-K(1+e^{ika})&2K-M_2\omega^2\end{pmatrix}\begin{pmatrix}U\\V\end{pmatrix}=0 .$$
+
+        Setting the determinant to zero gives a quadratic equation in $\omega^2$.
+
+        **Check**: with $M_1=M_2=M$ one gets $\omega^2=\frac{2K}M\big(1\pm\cos\frac{ka}2\big)$, that is the monatomic chain of spacing $a/2$, $\omega=2\sqrt{K/M}\,|\sin(qa/4)|$, folded into the halved zone. The gap closes.
+    - label: Why there is a gapless branch
+      steps: |
+        Translating the whole chain costs no energy: at $k=0$ there is a zero-frequency mode. It is the Goldstone mode of the translation broken by the crystal (card qf-goldstone).
+
+        In three dimensions with $p$ atoms per cell there are $3$ acoustic and $3p-3$ optical branches.
+  applications: |
+    Acoustic branches give the Debye $T^3$ specific heat (card sm-ex-debye) and sound. Optical ones, in ionic crystals, make a dipole oscillate and absorb in the infrared. They are measured with neutrons (the whole zone) and with light, Raman or infrared (only $k\approx0$). Electron-phonon scattering makes the resistivity of metals grow linearly in $T$ at room temperature.
+  source: Ashcroft and Mermin, ch. 22-23; Kittel, ch. 4
+  connections:
+    - field: Classical mechanics
+      note: |
+        It is the small oscillation problem, block diagonalized by translation symmetry (card cm-piccole-osc).
+    - field: Quantum field theory
+      note: |
+        At long wavelengths the acoustic branch is a massless scalar field with velocity $c_s$; the ultraviolet cutoff is physical, the lattice spacing.
+
+- id: mc-seconda-quantizzazione
+  field: Condensed matter
+  kind: definizione
+  title: Second quantization and many-body Hamiltonians
+  prereq: [qm-identiche, qm-oscillatore]
+  prompt: |
+    1. Define creation and annihilation operators for bosons and fermions on Fock space.
+    2. Write in this language a Hamiltonian with a one-body term $h$ and a two-body interaction $V$.
+    3. Specialize to particles in continuous space and to the Hubbard model.
+  answer: |
+    Given a basis of one-particle states $|i\rangle$, $a_i^\dagger$ adds a particle in $i$, with
+    $$[a_i,a_j^\dagger]=\delta_{ij}\ \ (\text{bosons}),\qquad\{c_i,c_j^\dagger\}=\delta_{ij}\ \ (\text{fermions}),$$
+    and the other (anti)commutators zero. The vacuum is annihilated by all $a_i$.
+
+    $$H=\sum_{ij}h_{ij}\,a_i^\dagger a_j+\frac12\sum_{ijkl}V_{ij,kl}\,a_i^\dagger a_j^\dagger a_la_k,\qquad V_{ij,kl}=\langle ij|V|kl\rangle .$$
+
+    The symmetry of the states is automatic: it sits in the commutation rules. Note the order $a_la_k$.
+
+    **Hubbard**: hopping between neighboring sites and repulsion on the same site,
+    $$H=-t\sum_{\langle ij\rangle\sigma}\big(c_{i\sigma}^\dagger c_{j\sigma}+\text{h.c.}\big)+U\sum_in_{i\uparrow}n_{i\downarrow}.$$
+  solutions:
+    - label: Continuum and momentum space
+      steps: |
+        With the fields $\psi(x)=\sum_i\phi_i(x)\,a_i$:
+        $$H=\int\psi^\dagger\Big(-\frac{\hbar^2\nabla^2}{2m}+U\Big)\psi+\frac12\iint\psi^\dagger(x)\psi^\dagger(y)\,V(x-y)\,\psi(y)\psi(x).$$
+
+        In plane waves on a volume $\mathcal V$, with $V_q=\int V(x)e^{-iq\cdot x}d^3x$:
+        $$H=\sum_k\varepsilon_ka_k^\dagger a_k+\frac1{2\mathcal V}\sum_{kpq}V_q\,a_{k+q}^\dagger a_{p-q}^\dagger a_pa_k .$$
+
+        Total momentum is conserved: $q$ is the transferred one.
+
+        **Check**: the interaction vanishes on one-particle states, because there are two annihilators on the right.
+    - label: Mean field
+      steps: |
+        The quartic term cannot be solved. One replaces a pair of operators with its expectation value plus the fluctuation, and drops the square of the fluctuation.
+
+        Depending on the pair chosen: $\langle c^\dagger c\rangle$ (**Hartree-Fock**), $\langle cc\rangle$ (**BCS**, card mc-bcs), $\langle a_0\rangle$ (**Bogoliubov**, card mc-ex-bogoliubov). What remains is a quadratic Hamiltonian, to be solved self-consistently.
+  structures: |
+    Fock space is the sum of the symmetric or antisymmetric powers of $\mathcal H$. A change of basis $a_\alpha=\sum_i\langle\alpha|i\rangle a_i$ preserves the commutation rules. Transformations that mix $a$ and $a^\dagger$ and preserve the rules (Bogoliubov) do not conserve the particle number nor, with infinitely many modes, necessarily the representation.
+  applications: |
+    Starting point of almost every computation: quantum chemistry, the Hubbard model (cuprates, cold atoms in optical lattices), thermal field theory. Numerically, fermions on a few sites are mapped to spins with Jordan-Wigner and diagonalized; the dimension grows as $4^N$ for $N$ Hubbard sites.
+  source: Altland and Simons, Condensed Matter Field Theory, ch. 2
+  connections:
+    - field: Quantum field theory
+      note: |
+        It is the same construction as for quantized fields (card qf-scalare); here the particle number is conserved and the equation is non-relativistic.
+    - field: Statistical mechanics
+      note: |
+        With $V=0$ in the grand canonical ensemble one recovers the ideal quantum gases (card sm-gas-quantistici).
+
+- id: mc-trasporto
+  field: Condensed matter
+  kind: derivazione
+  title: Semiclassical transport, Drude and Kubo
+  prereq: [mc-bande, sm-fdt]
+  prompt: |
+    An electron wave packet, of charge $-e$, in a band $E(k)$ is subject to slowly varying fields. Temperature is an energy ($k_B=1$, $\beta=1/T$).
+
+    1. Write the semiclassical equations. What does a constant electric field do without collisions?
+    2. With a relaxation time $\tau$ derive the Drude conductivity and estimate $\tau$ for copper ($\sigma=6.0\times10^7$ S/m, $n=8.5\times10^{28}\ \mathrm{m^{-3}}$).
+    3. Write the Kubo conductivity and check that it recovers Drude.
+  answer: |
+    Without Berry curvature:
+    $$\dot r=\frac1\hbar\nabla_kE,\qquad\hbar\dot k=-e\,(\mathbf E+\dot r\times\mathbf B).$$
+
+    With constant $\mathbf E$, $k$ moves uniformly on the Brillouin torus, and the velocity **oscillates** (Bloch oscillations), with period $h/(eEa)$.
+
+    **Drude**:
+    $$\sigma=\frac{ne^2\tau}m,\qquad\tau\approx2.5\times10^{-14}\ \mathrm s .$$
+
+    **Kubo**, with $J=-e\sum_iv_i$ the total current in a volume $\mathcal V$:
+    $$\mathrm{Re}\,\sigma_{xx}(\omega)=\frac{1-e^{-\beta\hbar\omega}}{2\hbar\omega\,\mathcal V}\int_{-\infty}^{\infty}e^{i\omega t}\langle J_x(t)J_x(0)\rangle\,dt .$$
+    The conductivity is given by the equilibrium current **fluctuations**.
+  solutions:
+    - label: Boltzmann
+      steps: |
+        With $\partial_tf+\dot k\cdot\nabla_kf=-(f-f_0)/\tau$, stationary and to first order in $\mathbf E$, $\delta f=e\tau\,\mathbf E\cdot v\,\partial_Ef_0$ (with $v$ the band velocity). Hence
+        $$\sigma_{ij}=e^2\tau\int\frac{2\,d^3k}{(2\pi)^3}\Big(-\frac{\partial f_0}{\partial E}\Big)v_iv_j .$$
+
+        Only the **Fermi surface** matters. Integrating by parts, for a parabolic band one gets $ne^2\tau/m^*$. A filled band gives zero.
+
+        Mean free path in copper: $v_F\tau\approx39$ nm, a hundred times the lattice spacing. Electrons do not collide with the ions: they collide with whatever breaks periodicity (phonons, impurities).
+    - label: Kubo in the classical limit
+      steps: |
+        For $\hbar\omega\ll T$ and $\omega\to0$ the formula becomes $\sigma=\frac\beta{\mathcal V}\int_0^\infty\langle J_x(t)J_x(0)\rangle\,dt$ (Green-Kubo).
+
+        With independent velocities and $\langle v_x(t)v_x(0)\rangle=(T/m)\,e^{-t/\tau}$, for $N$ particles:
+        $$\sigma=\frac{\beta}{\mathcal V}\,Ne^2\,\frac Tm\,\tau=\frac{ne^2\tau}m .$$
+      uses:
+        - field: Statistical mechanics
+          result: Fluctuation-dissipation theorem (card sm-fdt).
+  structures: |
+    The semiclassical equations are a flow in the phase space $(r,k)$ with periodic $k$; with Berry curvature the symplectic form changes and the anomalous velocity $-\dot k\times\Omega$ appears. They hold for fields slow on the lattice scale and too weak to cause interband jumps (Zener).
+  applications: |
+    Hall effect: $R_H=-1/(ne)$ measures density and sign of the carriers. Bloch oscillations are not seen in metals (collisions come long before one period), they are seen in superlattices and cold atoms. Kubo is the numerical and diagrammatic recipe when there are no quasiparticles. The ratio of thermal to electrical conductivity, $\pi^2T/3e^2$ (Wiedemann-Franz), follows from Boltzmann.
+  source: Ashcroft and Mermin, ch. 1, 12-13
+  connections:
+    - field: Classical mechanics
+      note: |
+        In a magnetic field the orbits in $k$ are sections of constant energy surfaces: their period gives the cyclotron mass, and their area the de Haas-van Alphen oscillations.
+    - field: Probability
+      note: |
+        Without fields the motion with random collisions is a random walk: $\sigma$ is linked to diffusion by the Einstein relation (card pr-ou).
+
+- id: mc-liquido-fermi
+  field: Condensed matter
+  kind: proposizione
+  title: Fermi liquid and screening
+  prereq: [sm-ex-fermi, mc-seconda-quantizzazione]
+  prompt: |
+    1. For electrons in a metal the Coulomb energy is comparable to the kinetic one. Why does the free Fermi gas work so well? (Temperatures in energy units, $k_B=1$.)
+    2. What is a quasiparticle and why does it live long?
+    3. An external charge $Q$ in a metal: what potential does it create? Estimate the screening length of copper ($E_F=7.0$ eV, $n=8.5\times10^{28}\ \mathrm{m^{-3}}$).
+  answer: |
+    **Fermi liquid** (Landau): switching on the interaction slowly, the excited states of the free gas turn one to one into excited states of the interacting system, with the same $k$, spin and charge, but a different mass $m^*$. These are the **quasiparticles**.
+
+    They live long near the Fermi surface because the Pauli principle leaves few final states:
+    $$\frac\hbar\tau\sim\frac{\xi^2+(\pi T)^2}{E_F},\qquad\xi=\varepsilon_k-\mu,$$
+    much smaller than their energy.
+
+    The charge is **screened** (Thomas-Fermi):
+    $$\phi(r)=\frac{Q}{4\pi\varepsilon_0r}\,e^{-q_{TF}r},\qquad q_{TF}^2=\frac{e^2g(E_F)}{\varepsilon_0}=\frac{3ne^2}{2\varepsilon_0E_F},$$
+    with $g$ the density of states per unit volume, spin included. In copper $1/q_{TF}\approx0.055$ nm: less than the distance between atoms.
+  solutions:
+    - label: Thomas-Fermi
+      steps: |
+        In a slowly varying potential the Fermi level is uniform, so the electron density shifts by $\delta n=g(E_F)\,e\phi$. The induced charge is $-e\,\delta n$, and Poisson gives
+        $$\nabla^2\phi=q_{TF}^2\,\phi-\frac Q{\varepsilon_0}\delta^3(x).$$
+
+        In Fourier space the interaction $e^2/\varepsilon_0q^2$ becomes $e^2/\varepsilon_0(q^2+q_{TF}^2)$: it no longer diverges as $q\to0$.
+
+        Beyond Thomas-Fermi (Lindhard) the response has a singularity at $q=2k_F$, the diameter of the Fermi sphere: far away the density oscillates as $\cos(2k_Fr)/r^3$ (**Friedel**).
+    - label: The Landau functional
+      steps: |
+        The energy is expanded in the variations $\delta n_k$ of the occupations:
+        $$\delta E=\sum_k\varepsilon_k\,\delta n_k+\frac1{2\mathcal V}\sum_{kk'}f_{kk'}\,\delta n_k\,\delta n_{k'} .$$
+
+        A few parameters of $f$ on the Fermi surface (the Legendre coefficients $F_l$) fix the responses. In a Galilean invariant liquid $m^*/m=1+F_1^s/3$; the compressibility is divided by $1+F_0^s$.
+
+        If $F_l^{s}\le-(2l+1)$ the Fermi surface deforms spontaneously (Pomeranchuk instability).
+      uses:
+        - field: Groups
+          result: Expansion of a function of the angle in representations of $SO(3)$ (Legendre polynomials).
+  structures: |
+    In the language of the renormalization group the Fermi surface is a fixed point: almost all interactions are irrelevant, what remains are the $f$ (marginal) and the Cooper channel, marginally relevant if attractive (card mc-bcs). In one dimension it does not work: one has the Luttinger liquid, without quasiparticles.
+  applications: |
+    It explains $C=\gamma T$ and the $T^2$ resistivity at low temperature, liquid helium-3 ($m^*/m\approx3$) and heavy fermions ($m^*/m$ up to about $1000$). Screening justifies models with local interaction (Hubbard). Where $T^2$ becomes $T$ (the "strange" metals of cuprates) the theory fails.
+  source: Ashcroft and Mermin, ch. 17; Altland and Simons
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The Sommerfeld expansion applies unchanged to quasiparticles (card sm-ex-fermi).
+    - field: Quantum field theory
+      note: |
+        Screening is the vacuum polarization of the metal: the effective charge depends on the scale (card qf-ex-running).
+
+- id: mc-superfluido
+  field: Condensed matter
+  kind: teorema
+  title: Superfluidity and the Landau criterion
+  prereq: [sm-bec]
+  prompt: |
+    A liquid at $T=0$ flows with velocity $v$ in a pipe at rest. Its excitations, in the frame of the liquid, have energy $E(p)$. Energies may be quoted in kelvin ($k_B=1$).
+
+    1. Below which velocity can it not dissipate?
+    2. What is the answer for the ideal Bose gas? And for helium-4, with phonons and **rotons** (minimum $\Delta\approx8.6$ K at $p_0=\hbar\cdot19\ \mathrm{nm^{-1}}$)?
+    3. Why does a condensate flow without curl, and what happens if it is set in rotation?
+  answer: |
+    $$v_c=\min_p\frac{E(p)}{p}.$$
+
+    For $v\lt v_c$ creating an excitation costs energy: there is no friction (**Landau criterion**).
+
+    Ideal gas: $E=p^2/2m$, so $v_c=0$. **Condensing is not enough**, interactions are needed, which make the spectrum linear, $E\simeq c\,p$ (card mc-ex-bogoliubov).
+
+    Helium: rotons give $v_c\approx\Delta/p_0\approx59$ m/s. Measured critical velocities are usually much lower, because vortices are nucleated.
+
+    The superfluid velocity is the gradient of a phase,
+    $$v_s=\frac\hbar m\nabla\theta,\qquad\oint v_s\cdot dl=n\,\frac hm,\quad n\in\mathbb Z .$$
+    Under rotation **vortices** with quantized circulation enter.
+  solutions:
+    - label: Galileo
+      steps: |
+        In the frame of the liquid an excitation of energy $E(p)$ and momentum $p$ appears. In the frame of the pipe, by the Galilean transformation, the energy changes by
+        $$\Delta E=E(p)+p\cdot v .$$
+
+        The pipe can absorb energy only if $\Delta E\lt0$, that is with $p$ opposite to $v$ and $v>E(p)/p$.
+
+        At $T>0$ thermal excitations form a **normal** fluid with friction, coexisting with the superfluid (two-fluid model).
+    - label: Order parameter
+      steps: |
+        The condensate has a macroscopic wave function $\psi=\sqrt{n_0}\,e^{i\theta}$. The probability current gives $v_s=\hbar\nabla\theta/m$.
+
+        $\psi$ is single valued, so around a closed path $\theta$ changes by $2\pi n$. In the vortex core $n_0\to0$, where $\theta$ is not defined.
+
+        It is the breaking of $U(1)$ symmetry (card sm-landau); sound is its Goldstone mode.
+  structures: |
+    Quantized circulation is a topological invariant: the class of $\theta$ as a map from the circle to the circle. In two dimensions there is no condensate at $T>0$, but there is superfluidity: the Berezinskii-Kosterlitz-Thouless transition is the unbinding of vortex pairs.
+  applications: |
+    Helium-4 below $2.17$ K (fountain effect, magnet cooling), cold atoms, where vortex lattices are photographed. The atomic mass gives the quantum $h/m$, used in superfluid gyroscopes. The same criterion, with $E=\sqrt{\xi^2+\Delta^2}$, gives the critical current of a superconductor.
+  source: Landau and Lifshitz, Statistical Physics part 2, ch. 3
+  connections:
+    - field: Electromagnetism
+      note: |
+        It is the Cherenkov condition: one emits only if the source exceeds the phase velocity $E/p$ of the excitation.
+    - field: Fiber bundles and gauge theories
+      note: |
+        The circulation is a winding number, the same as the Chern number on the boundary (card fg-chern).
+
+- id: mc-ex-bogoliubov
+  field: Condensed matter
+  kind: esercizio
+  title: The Bogoliubov transformation
+  prereq: [mc-superfluido, mc-seconda-quantizzazione]
+  prompt: |
+    Bosons with contact interaction $V_q=g$ and density $n$, almost all condensed. Replacing $a_0\approx\sqrt{N_0}$ and keeping the quadratic terms one has
+    $$H=E_0+\sum_{k\ne0}\Big[(\varepsilon_k+gn)\,a_k^\dagger a_k+\frac{gn}2\big(a_k^\dagger a_{-k}^\dagger+a_{-k}a_k\big)\Big],$$
+    with $\varepsilon_k=\hbar^2k^2/2m$.
+
+    1. Diagonalize it with $b_k=u_ka_k+v_ka_{-k}^\dagger$.
+    2. Study the limits of the spectrum and compute the speed of sound for rubidium-87 (scattering length $a_s=5.3$ nm, $n=10^{20}\ \mathrm{m^{-3}}$, $g=4\pi\hbar^2a_s/m$).
+    3. How many particles are outside the condensate at $T=0$?
+  answer: |
+    For $b$ to be bosonic one needs $u_k^2-v_k^2=1$. One gets $H=E_{GS}+\sum_{k\ne0}E_k\,b_k^\dagger b_k$ with
+    $$E_k=\sqrt{\varepsilon_k\,(\varepsilon_k+2gn)},\qquad u_k^2,v_k^2=\frac12\Big(\frac{\varepsilon_k+gn}{E_k}\pm1\Big).$$
+
+    For small $k$, $E_k\simeq\hbar ck$ (phonons) with $c=\sqrt{gn/m}$; for large $k$, $E_k\simeq\varepsilon_k+gn$. For rubidium $c\approx1.9$ mm/s, and $v_c=c$.
+
+    The **depletion** is $n'=\frac1{\mathcal V}\sum v_k^2$:
+    $$\frac{n'}n=\frac8{3\sqrt\pi}\,\sqrt{na_s^3}.$$
+    Even at $T=0$ the condensate is not everything: the ground state contains pairs $(k,-k)$.
+  figure_answer: The Bogoliubov spectrum, with the sound line (slope equal to the critical velocity) and the free parabola shifted by $gn$.
+  solutions:
+    - label: Equations of motion
+      steps: |
+        One looks for $b_k$ with $[b_k,H]=E_kb_k$. One has
+        $$[a_k,H]=(\varepsilon_k+gn)\,a_k+gn\,a_{-k}^\dagger,\qquad[a_{-k}^\dagger,H]=-(\varepsilon_k+gn)\,a_{-k}^\dagger-gn\,a_k .$$
+
+        Hence
+        $$\begin{pmatrix}\varepsilon_k+gn&-gn\\gn&-(\varepsilon_k+gn)\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}=E_k\begin{pmatrix}u\\v\end{pmatrix}.$$
+
+        The square of the matrix is $(\varepsilon_k+gn)^2-(gn)^2$ times the identity: hence $E_k$. With $u^2-v^2=1$ one gets $2u_kv_k=gn/E_k$.
+
+        **Check**: for $g=0$ one has $v=0$ and $E=\varepsilon$. For $k\to0$ the spectrum is gapless, as Goldstone requires.
+    - label: Hyperbolic parametrization and ground state
+      steps: |
+        Set $u=\cosh\theta_k$, $v=\sinh\theta_k$: the constraint is automatic, and the $b^\dagger b^\dagger$ term cancels if $\tanh2\theta_k=gn/(\varepsilon_k+gn)$.
+
+        The new vacuum, $b_k|GS\rangle=0$, is
+        $$|GS\rangle\propto\exp\Big(-\sum_{k>0}\frac{v_k}{u_k}\,a_k^\dagger a_{-k}^\dagger\Big)|0\rangle,$$
+        a two-mode squeezed state (here $k>0$ means one representative for each pair $\pm k$).
+
+        The mean number of particles in $k$ is $v_k^2$; the integral converges because $v_k^2\sim(gn/2\varepsilon_k)^2$.
+  applications: |
+    The depletion formula says when mean field (the Gross-Pitaevskii equation) is reliable: $na_s^3\ll1$. In cold atoms it is below 1 percent, in helium-4 the condensate is only about 10 percent. With $\hbar/\sqrt{2mgn}$ one has the **healing length**, that is the size of a vortex core.
+  source: Pitaevskii and Stringari, Bose-Einstein Condensation, ch. 4; Altland and Simons
+  connections:
+    - field: Group theory
+      note: |
+        For fermions the constraint is $u^2+v^2=1$, a rotation (card mc-bcs); for bosons it is hyperbolic, $Sp(2,\mathbb R)$ in place of $SO(2)$.
+    - field: General relativity
+      note: |
+        The same transformation between the vacua of different observers gives the Unruh effect and Hawking radiation (card rg-ex-hawking).
+
+- id: mc-bcs
+  field: Condensed matter
+  kind: derivazione
+  title: "BCS: Cooper instability and gap equation"
+  prereq: [mc-liquido-fermi, mc-seconda-quantizzazione]
+  prompt: |
+    Fermions of spin $1/2$ attract with strength $g>0$ only within $\hbar\omega_D$ of the Fermi surface. Let $N_0$ be the density of states per unit volume and **for a single spin**, and $\lambda=N_0g$. Temperature is in energy units ($k_B=1$).
+
+    1. Two electrons above a frozen Fermi sea: show that they bind for any $\lambda>0$.
+    2. In mean field derive the excitation spectrum and the gap equation.
+  answer: |
+    **Cooper**: the pair $(k\uparrow,-k\downarrow)$ has binding energy
+    $$E_b=\frac{2\hbar\omega_D}{e^{2/\lambda}-1}\simeq2\hbar\omega_D\,e^{-2/\lambda}.$$
+    The Fermi surface is unstable under an attraction however small.
+
+    **BCS**: with $\Delta=\frac g{\mathcal V}\sum_k\langle c_{-k\downarrow}c_{k\uparrow}\rangle$ and $\xi_k=\varepsilon_k-\mu$, the quasiparticles have
+    $$E_k=\sqrt{\xi_k^2+|\Delta|^2},$$
+    with a **gap** $|\Delta|$, and self-consistency gives
+    $$1=\lambda\int_0^{\hbar\omega_D}\frac{d\xi}{E}\,\tanh\frac{E}{2T}.$$
+
+    The exponential $e^{-1/\lambda}$ has no expansion in $\lambda$: no order of perturbation theory sees it.
+  solutions:
+    - label: The Cooper problem
+      steps: |
+        With $\psi=\sum_{k>k_F}\phi_k\,|k\uparrow,-k\downarrow\rangle$ and $\xi$ measured from the Fermi level, the Schrödinger equation is
+        $$(2\xi_k-E)\,\phi_k=\frac g{\mathcal V}\sum_{k'}\phi_{k'} .$$
+
+        The right-hand side is a constant $C$: $\phi_k=C/(2\xi_k-E)$, and summing again
+        $$1=\lambda\int_0^{\hbar\omega_D}\frac{d\xi}{2\xi-E}=\frac\lambda2\ln\frac{2\hbar\omega_D-E}{-E}.$$
+
+        The logarithm diverges as $E\to0^-$ because the density of states at the edge of the sea is finite, as in two dimensions.
+    - label: Bogoliubov-de Gennes
+      steps: |
+        Mean field gives, with $\Psi_k=(c_{k\uparrow},c_{-k\downarrow}^\dagger)^T$,
+        $$H=\sum_k\Psi_k^\dagger\begin{pmatrix}\xi_k&-\Delta\\-\Delta^*&-\xi_k\end{pmatrix}\Psi_k+\text{const}.$$
+
+        The eigenvalues are $\pm E_k$. The ground state is $\prod_k(u_k+v_kc_{k\uparrow}^\dagger c_{-k\downarrow}^\dagger)|0\rangle$ with
+        $$u_k^2,v_k^2=\frac12\Big(1\pm\frac{\xi_k}{E_k}\Big),\qquad u_kv_k=\frac{\Delta}{2E_k}$$
+        (for real $\Delta$), and $\langle c_{-k\downarrow}c_{k\uparrow}\rangle=(\Delta/2E_k)\tanh(E_k/2T)$: inserting it into the definition gives the gap equation.
+
+        **Check**: for $\Delta=0$ it is $v^2=1$ below the Fermi level and $0$ above, the Fermi sea.
+  structures: |
+    The order parameter $\Delta$ breaks number conservation, $U(1)\to\mathbb Z_2$. The attraction comes from phonons and is retarded: this is why it beats the Coulomb repulsion, screened and instantaneous. In a charged medium the Goldstone mode is absorbed by the electromagnetic field (card mc-ginzburg-landau).
+  applications: |
+    Conventional superconductors and superfluidity of helium-3 ($p$-wave pairing). **Isotope effect**: $\omega_D\propto M^{-1/2}$, hence $T_c\propto M^{-1/2}$, the sign that phonons are involved. The same equation describes pairing in nuclei and, with large $\lambda$, the BCS-BEC crossover in cold atoms.
+  source: Bardeen, Cooper and Schrieffer, Phys. Rev. 108, 1175 (1957); Altland and Simons, ch. 6
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Near $T_c$ mean field gives Landau theory with $\Delta$ as order parameter (cards sm-landau, sm-ginzburg): it is almost exact because the pairs overlap enormously.
+    - field: Quantum field theory
+      note: |
+        Nambu and Jona-Lasinio copied this equation to give mass to fermions through chiral symmetry breaking.
+
+- id: mc-ex-gap
+  field: Condensed matter
+  kind: esercizio
+  title: The BCS gap and the universal ratio 2Δ/Tc
+  prereq: [mc-bcs]
+  prompt: |
+    Start from the gap equation
+    $$1=\lambda\int_0^{\hbar\omega_D}\frac{d\xi}{E}\,\tanh\frac E{2T},\qquad E=\sqrt{\xi^2+\Delta^2},$$
+    with $\lambda\ll1$ and $T$ in energy units ($k_B=1$).
+
+    1. Find $\Delta_0=\Delta(T=0)$ and $T_c$.
+    2. For aluminum ($T_c=1.18$ K) what is $\Delta_0$, and at which frequency does it start to absorb at $T=0$?
+    3. How does $\Delta$ vanish near $T_c$?
+  answer: |
+    $$\Delta_0=\frac{\hbar\omega_D}{\sinh(1/\lambda)}\simeq2\hbar\omega_D\,e^{-1/\lambda},\qquad T_c=\frac{2e^\gamma}{\pi}\,\hbar\omega_D\,e^{-1/\lambda}\approx1.134\,\hbar\omega_D\,e^{-1/\lambda},$$
+    with $\gamma\approx0.577$ the Euler constant. Therefore
+    $$\frac{2\Delta_0}{T_c}=\frac{2\pi}{e^\gamma}\approx3.53,$$
+    independent of the material.
+
+    Aluminum: $\Delta_0\approx0.18$ meV; it absorbs for $h\nu\ge2\Delta_0$, that is $\nu\approx87$ GHz.
+
+    Near $T_c$: $\Delta\approx3.06\,T_c\sqrt{1-T/T_c}$, the mean field exponent $1/2$.
+  solutions:
+    - label: The two integrals
+      steps: |
+        At $T=0$ the hyperbolic tangent equals $1$:
+        $$\int_0^{\hbar\omega_D}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}}=\mathrm{arsinh}\,\frac{\hbar\omega_D}\Delta=\frac1\lambda .$$
+
+        At $T_c$ one has $\Delta=0$. For large $X=\hbar\omega_D/2T_c$
+        $$\int_0^X\frac{\tanh x}xdx\simeq\ln\frac{4e^\gamma X}\pi,$$
+        and setting it equal to $1/\lambda$ gives $T_c$.
+
+        **Check**: the prefactor $\hbar\omega_D$ and the exponential cancel in the ratio; only numbers remain.
+    - label: Near the critical temperature
+      steps: |
+        Subtracting the equation at $T_c$ and expanding in $\Delta$:
+        $$\ln\frac{T_c}T=\frac{7\zeta(3)}{8\pi^2}\,\frac{\Delta^2}{T^2}+\dots$$
+
+        hence $\Delta\simeq\pi T_c\sqrt{8(1-T/T_c)/7\zeta(3)}$.
+      uses:
+        - field: Complex analysis
+          result: Pole expansion of $\tanh$ (Matsubara frequencies), where $\zeta(3)$ comes from (card ca-residui).
+  applications: |
+    It is checked with tunneling and microwave absorption: aluminum is close to $3.53$, lead reaches about $4.3$ (strong coupling). The threshold $2\Delta$ is the principle of kinetic inductance detectors and the reason why superconducting qubits at a few GHz do not excite quasiparticles.
+  source: Tinkham, Introduction to Superconductivity, ch. 3
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Like $\Delta/T_c$, in Landau theory amplitude ratios are universal, critical temperatures are not (card sm-rg).
+
+- id: mc-ginzburg-landau
+  field: Condensed matter
+  kind: derivazione
+  title: Ginzburg-Landau, Meissner effect and flux quantum
+  prereq: [mc-bcs, sm-landau, em-potenziali]
+  prompt: |
+    Near $T_c$ a superconductor is described by a complex field $\psi$ of charge $q=-2e$:
+    $$F=\int\Big[\alpha|\psi|^2+\frac\beta2|\psi|^4+\frac{|(-i\hbar\nabla-qA)\psi|^2}{2m^*}+\frac{B^2}{2\mu_0}\Big]d^3x .$$
+    Here $\beta$ is a coefficient of the potential, not the inverse temperature.
+
+    1. Deduce that the magnetic field does not penetrate (Meissner) and find the penetration depth.
+    2. Show that the flux through a ring is quantized.
+    3. Which lengths are there and what distinguishes the two types of superconductors?
+  answer: |
+    For $\alpha\lt0$ one has $|\psi_0|^2=-\alpha/\beta$. The current inside the material obeys the **London** equation,
+    $$j=-\frac{q^2|\psi_0|^2}{m^*}\,A\qquad(\psi\ \text{real}),$$
+    and with Ampère
+    $$\nabla^2B=\frac B{\lambda_L^2},\qquad\lambda_L^2=\frac{m^*}{\mu_0q^2|\psi_0|^2}.$$
+
+    The field decays as $e^{-x/\lambda_L}$: the photon in the medium is massive.
+
+    In a thick ring $j=0$ in the interior, and the phase of $\psi$ is single valued:
+    $$|\Phi|=n\,\frac h{2e},\qquad\frac h{2e}\approx2.07\times10^{-15}\ \mathrm{Wb}.$$
+
+    The second length is the coherence length, $\xi^2=\hbar^2/2m^*|\alpha|$. With $\kappa=\lambda_L/\xi$: **type I** if $\kappa\lt1/\sqrt2$, **type II** (vortices enter) if $\kappa>1/\sqrt2$.
+  solutions:
+    - label: From the current
+      steps: |
+        Varying with respect to $A$, with $\psi=|\psi|e^{i\theta}$:
+        $$j=\frac{q}{m^*}|\psi|^2\,(\hbar\nabla\theta-qA),\qquad\nabla\times B=\mu_0j .$$
+
+        With $|\psi|=|\psi_0|$, the curl gives $\nabla\times j=-(q^2|\psi_0|^2/m^*)B$, and $\nabla\times\nabla\times B=-\nabla^2B$.
+
+        Flux: along an interior path $j=0$, so $\hbar\nabla\theta=qA$. Integrating, $2\pi n\hbar=q\,\Phi$.
+
+        **Check**: the quantum is half of $h/e$, and measuring it showed that the carriers are pairs.
+    - label: Higgs
+      steps: |
+        It is the abelian Higgs model (card qf-ex-higgs), static and non-relativistic: the phase of $\psi$ is absorbed by $A$, which becomes massive. $1/\lambda_L$ is the vector mass, $1/\xi$ that of the Higgs boson, up to $\sqrt2$.
+
+        The sign of the energy of an interface between normal and superconducting phase changes at $\kappa=1/\sqrt2$, where the two masses are equal.
+  structures: |
+    $\psi$ is a section of a $U(1)$ bundle (associated with charge $2$) and $A$ the connection: the Abrikosov vortex carries a winding number, as in card fg-chern. Gor'kov derived $F$ from BCS, with $\psi\propto\Delta$; $\alpha\propto T-T_c$, so $\lambda_L$ and $\xi$ diverge as $(1-T/T_c)^{-1/2}$.
+  applications: |
+    Type I: aluminum (coherence length about $1.6\ \mu$m). Type II: niobium alloys of MRI and accelerator magnets, cuprates. In magnets the vortices must be **pinned** to defects, otherwise they move and dissipate. The flux quantum underlies SQUIDs and Josephson junctions.
+  source: Tinkham, ch. 4; Kittel, ch. 10
+  connections:
+    - field: Electromagnetism
+      note: |
+        London replaces Ohm's law: a perfect conductor would keep the field it had, a superconductor expels it.
+    - field: Fiber bundles and gauge theories
+      note: |
+        It is Aharonov-Bohm with charge $2e$ and with the phase forced to close on itself (card fg-ex-aharonov-bohm).
+
+- id: mc-hall
+  field: Condensed matter
+  kind: teorema
+  title: Integer quantum Hall effect
+  prereq: [mc-bande, fg-chern]
+  prompt: |
+    Electrons (charge $-e$) in two dimensions, in a perpendicular field $B>0$, at low temperature.
+
+    1. Find the Landau levels and their degeneracy.
+    2. Why is $\sigma_{xy}$ quantized? Give Laughlin's argument and the formula with the Chern number.
+    3. In a gas with density $n=3.0\times10^{15}\ \mathrm{m^{-2}}$, at which field is the filling $\nu=2$ and what is the Hall resistance?
+  answer: |
+    $$E_n=\hbar\omega_c\Big(n+\frac12\Big),\quad\omega_c=\frac{eB}{m^*},\qquad N_{\text{states}}=\frac{B\cdot\text{area}}{h/e}.$$
+    A level holds one state per flux quantum $h/e$; the filling is $\nu=nh/eB$.
+
+    With the Fermi level where there are no extended states (mobility gap)
+    $$\sigma_{xy}=-C\,\frac{e^2}{h},\qquad C=\frac{i}{2\pi}\int_{T^2}F\in\mathbb Z,$$
+    with $j_x=\sigma_{xy}E_y$ and $F$ the Berry curvature of the filled bands. For $\nu$ full levels $C=\nu$, and $\sigma_{xx}=0$.
+
+    At $\nu=2$: $B=nh/2e\approx6.2$ T and
+    $$|R_{xy}|=\frac h{2e^2}\approx12.906\ \mathrm{k\Omega}.$$
+  solutions:
+    - label: Landau levels
+      steps: |
+        In the gauge $A=(0,Bx,0)$ the momentum $p_y=\hbar k$ is conserved, and what remains is an oscillator of frequency $\omega_c$ centered at $x_k=-\hbar k/eB$.
+
+        On $L_x\times L_y$ one has $k=2\pi j/L_y$ and $x_k$ must lie in $L_x$: the number of $j$ is $eBL_xL_y/h$. The magnetic length is $\ell_B=\sqrt{\hbar/eB}\approx26\ \mathrm{nm}/\sqrt{B[\mathrm T]}$.
+
+        Without disorder, by Galilean invariance, $\sigma_{xy}=-ne/B$: a straight line. The **plateaus** need disorder, which localizes states where the Fermi level can move without changing conduction.
+    - label: Laughlin
+      steps: |
+        Roll the sample into a cylinder, with voltage $V_H$ between the two edges, and thread through the axis an additional flux $\Delta\Phi=h/e$, slowly.
+
+        At the end the Hamiltonian is gauge equivalent to the initial one (card fg-ex-aharonov-bohm): the only possible effect is having moved an **integer** number $p$ of electrons from one edge to the other. The energy changes by $peV_H$.
+
+        The current around the cylinder is $I=\partial U/\partial\Phi$:
+        $$|I|=\frac{peV_H}{h/e}=p\,\frac{e^2}h\,V_H .$$
+
+        Here the flux changes by $h/e$, not by $h/2e$ as in superconductors.
+    - label: TKNN
+      steps: |
+        For one band, an electron of quasi-momentum $k$ has the anomalous velocity term $-\dot k\times\Omega$, with $\hbar\dot k=-e\mathbf E$ and $\Omega$ the curvature $\nabla_k\times i\langle u|\nabla_ku\rangle$.
+
+        Summing over the filled band only that term survives:
+        $$j_x=-\frac{e^2}{\hbar}E_y\int\frac{d^2k}{(2\pi)^2}\,\Omega=-\frac{e^2}h\,C\,E_y .$$
+
+        $C$ is the Chern number of the Bloch bundle on the torus (card fg-chern): an integer, stable as long as the gap stays open.
+  structures: |
+    Quantization is topological: a $U(1)$ (or $U(N)$) bundle on the torus of $k$, or of the two fluxes through the holes of a torus when there are disorder and interactions. At the edge, where $C$ changes, there are necessarily $|C|$ gapless **chiral** modes. $C\ne0$ requires breaking time reversal.
+  applications: |
+    Metrology: the von Klitzing constant $R_K=h/e^2=25812.807\ \Omega$ defines the resistance standard, reproducible to better than one part in $10^9$. In GaAs ($m^*=0.067\,m_e$) the gap at $6.2$ T is $\hbar\omega_c\approx10.7$ meV, about $124$ K, which is why one works at a few kelvin. Fractional fillings ($1/3$) require interactions.
+  source: Tong, Lectures on the Quantum Hall Effect, ch. 1-2; Thouless et al., Phys. Rev. Lett. 49, 405 (1982)
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Each Landau level is a harmonic oscillator (card qm-oscillatore), degenerate in the center of the orbit.
+    - field: Fiber bundles and gauge theories
+      note: |
+        The low-energy response is a Chern-Simons theory for the electromagnetic field, with integer level $C$.
+
+- id: mc-ex-ssh
+  field: Condensed matter
+  kind: esercizio
+  title: "Topological insulators: the SSH chain"
+  prereq: [mc-bande]
+  prompt: |
+    Chain with two sites per cell, A and B, hopping $v$ inside the cell and $w$ between neighboring cells ($v,w>0$):
+    $$H=\sum_n\big(v\,c_{nB}^\dagger c_{nA}+w\,c_{n+1,A}^\dagger c_{nB}+\text{h.c.}\big).$$
+
+    1. Find bands and gap.
+    2. Define the winding number and compute it in the two phases.
+    3. With $N$ whole cells and open ends, when are there zero-energy states? What do they look like?
+  figure: The SSH chain, with alternating intracell (thin line) and intercell (thick line) hopping. The box is one cell.
+  figure_answer: On the left the spectrum of an open chain as the ratio of the hoppings varies; on the right the modulus of the left edge state, on A sites only.
+  answer: |
+    $$H(k)=\begin{pmatrix}0&h^*(k)\\h(k)&0\end{pmatrix},\quad h=v+we^{ik},\qquad E=\pm|h(k)|.$$
+    The gap is $2|v-w|$ ($k$ in units of $1/$cell).
+
+    Winding of $h$ around the origin:
+    $$\nu=\frac1{2\pi i}\int_{-\pi}^{\pi}\frac{d}{dk}\ln h(k)\,dk=\begin{cases}0&v>w\\1&v\lt w\end{cases}$$
+
+    For $v\lt w$ the open chain has two states of almost zero energy, one per edge. On the left
+    $$\psi_{nA}\propto\Big(-\frac vw\Big)^n,\qquad\psi_{nB}=0,$$
+    with localization length $1/\ln(w/v)$ cells.
+
+    **Check**: for $v=0$ the two end sites are decoupled, at exactly zero energy.
+  solutions:
+    - label: Edge
+      steps: |
+        Look for $E=0$ on the half chain: the equation on the B sites is $v\,\psi_{nA}+w\,\psi_{n+1,A}=0$, hence the geometric sequence, normalizable only if $v\lt w$.
+
+        With $N$ cells the two edge states overlap and split into $\pm E$, with $E\simeq w\,(v/w)^N(1-v^2/w^2)$: exponentially small.
+    - label: Why it is topological
+      steps: |
+        $\sigma_zH\sigma_z=-H$ (**chiral symmetry**): $h(k)$ lives in $\mathbb C$, and as long as there is a gap $h\ne0$, so the winding cannot change without closing it.
+
+        A term $M\sigma_z$ breaks the symmetry: the two phases connect without closing the gap and the edge states move away from zero.
+
+        $\nu$ depends on where the cell is cut: the physical datum is the pair (bulk, edge). The cell must be chosen compatibly with the edges.
+      uses:
+        - field: Complex analysis
+          result: Argument principle (card ca-residui).
+  applications: |
+    Model of polyacetylene, where domain walls between the two dimerizations carry mid-gap states with unusual charge and spin. It is realized with cold atoms, waveguides, circuits and acoustic waves. It is the simplest case of a **topological insulator**: gapped bulk, integer invariant, protected edge states (in the chain, at zero energy and localized). In two and three dimensions, with time reversal, the invariant is in $\mathbb Z_2$ and the boundary conducts, with states with spin locked to the direction of motion (HgTe, Bi$_2$Se$_3$).
+  source: Su, Schrieffer and Heeger, Phys. Rev. Lett. 42, 1698 (1979); Asbóth, Oroszlány and Pályi, A Short Course on Topological Insulators, ch. 1
+  connections:
+    - field: Quantum field theory
+      note: |
+        Near $v=w$ it is a Dirac fermion in $1+1$ dimensions with mass $w-v$ that changes sign at the edge: the Jackiw-Rebbi zero mode.
+
+- id: mc-ex-toric
+  field: Condensed matter
+  kind: esercizio
+  title: Topological order and the toric code
+  prereq: [qm-composti, dg-derham]
+  prompt: |
+    A spin $1/2$ on every **link** of an $L\times L$ square lattice wrapped on a torus. For each vertex $s$ and plaquette $p$
+    $$A_s=\prod_{j\in s}\sigma^x_j,\qquad B_p=\prod_{j\in p}\sigma^z_j,\qquad H=-J_e\sum_sA_s-J_m\sum_pB_p,$$
+    with $J_e,J_m>0$.
+
+    1. Show that all terms commute and find the ground state degeneracy.
+    2. Describe the excitations and what happens when one is carried around another.
+    3. Why can no small local perturbation distinguish the ground states?
+  figure: The lattice with spins on the links, a vertex operator (the four links of a star) and a plaquette operator.
+  answer: |
+    A star and a plaquette share $0$ or $2$ links, so they commute. In the ground state $A_s=B_p=1$.
+
+    There are $2L^2$ spins and $2L^2-2$ independent constraints (because $\prod_sA_s=\prod_pB_p=1$):
+    $$\dim\mathcal H_0=2^{2L^2-(2L^2-2)}=4,$$
+    and $4^g$ on a surface of genus $g$. The degeneracy depends on the **topology**.
+
+    **Check**: for $L=2$ (8 spins, $J_e=J_m=1$) exact diagonalization gives $E=-8$ four times; the next level is $-4$, two excitations of $2J$.
+
+    Excitations: strings of $\sigma^z$ create two $e$ at their ends ($A_s=-1$), strings of $\sigma^x$ on the dual lattice two $m$ ($B_p=-1$). Carrying $e$ around $m$ gives a phase $-1$: they are mutual **anyons**.
+
+    The ground states differ only by operators along non-contractible cycles, of length at least $L$.
+  solutions:
+    - label: Logical operators
+      steps: |
+        Let $Z_i$ be the product of $\sigma^z$ along the two cycles of the torus ($i=1,2$) and $X_i$ the product of $\sigma^x$ along the dual cycles. They commute with $H$, and $X_i$ anticommutes with $Z_j$ only if $i=j$: two qubits, four states.
+
+        Deforming a cycle amounts to multiplying by some $B_p$ (or $A_s$), which equal $1$ on the ground state: only the homology class matters.
+
+        A perturbation $h$ connects the ground states only at order $L$: the splitting is $\sim(h/J)^L$. One excitation costs $2J$, and at least two are created.
+    - label: As a sum of loops
+      steps: |
+        In the $\sigma^z$ basis, $B_p=1$ says that the configurations of links with $\sigma^z=-1$ are unions of **closed** curves on the dual lattice. $A_s=1$ says they all have the same amplitude within each class.
+
+        The $A_s$ deform the curves without changing their class in $H_1(T^2,\mathbb Z_2)=\mathbb Z_2^2$: four classes, four states.
+      uses:
+        - field: Differential geometry
+          result: Homology and cohomology of the torus (card dg-derham).
+  applications: |
+    It is the prototype of surface error-correcting codes: one measures $A_s$ and $B_p$, which reveal errors without reading the protected information. As a phase of matter it is a **topological order**: no local order parameter, topology-dependent degeneracy, long-range entanglement. At $T>0$ in two dimensions anyons are created thermally and the memory is not stable by itself.
+  source: Kitaev, Ann. Phys. 303, 2 (2003)
+  connections:
+    - field: Quantum field theory
+      note: |
+        The $Z_i$ and $X_i$ are $1$-form $\mathbb Z_2$ symmetries, spontaneously broken (card qf-forme-superiori).
+    - field: Condensed matter
+      note: |
+        It is $\mathbb Z_2$ gauge theory in Hamiltonian form, with $A_s=1$ as Gauss law (card mc-gauge-reticolo).
+
+- id: mc-gauge-reticolo
+  field: Condensed matter
+  kind: teorema
+  title: "Z2 gauge theory: Elitzur, area and perimeter"
+  prereq: [sm-ising-trasferimento, fg-ex-placchetta]
+  prompt: |
+    Wegner: variables $\sigma_l=\pm1$ on the links of a hypercubic lattice in $d$ dimensions, with weight $e^{-S}$ and
+    $$S=-\beta\sum_p\prod_{l\in p}\sigma_l .$$
+    Here $\beta$ is a coupling.
+
+    1. What is the symmetry, and why is $\langle\sigma_l\rangle=0$ at every $\beta$?
+    2. How are the phases then distinguished?
+    3. What happens in $d=2,3,4$?
+  answer: |
+    **Local** symmetry: at any vertex one flips all the links meeting there; each plaquette contains zero or two of them.
+
+    **Elitzur**: a local symmetry is not spontaneously broken, hence $\langle\sigma_l\rangle=0$. Invariant observables survive, such as the **Wilson loop** $W(C)=\prod_{l\in C}\sigma_l$, and phases are distinguished by how it decays:
+    $$\langle W\rangle\sim e^{-\kappa\cdot\text{area}}\ \ (\text{confinement}),\qquad\langle W\rangle\sim e^{-\mu\cdot\text{perimeter}}\ \ (\text{deconfinement}).$$
+
+    $d=2$: always area, $\langle W\rangle=(\tanh\beta)^{A}$. $d=3$: continuous transition, dual to 3D Ising, at $\beta_c\approx0.761$. $d=4$: first-order transition at the self-dual point $\beta=\tfrac12\ln(1+\sqrt2)$.
+  solutions:
+    - label: Elitzur
+      steps: |
+        The change of variables that flips the links at a vertex of $l$ leaves $S$ (plus an external field $h$) almost invariant: it touches only a **finite** number of links, $2d$.
+
+        Hence $|\langle\sigma_l\rangle_h|$ is bounded by a quantity of order $h$, uniformly in the volume, and vanishes as $h\to0$. To break a global symmetry one would need to flip infinitely many spins, which is what allows order.
+    - label: Loop in two dimensions and at strong coupling
+      steps: |
+        Use $e^{\beta s}=\cosh\beta\,(1+s\tanh\beta)$ for $s=\pm1$. Summing over the links only the products of plaquettes whose boundary is $C$ survive.
+
+        In open $d=2$ there is only one such set: all the inner plaquettes, hence $(\tanh\beta)^A$. In $d>2$ it is the first term of the expansion: area at small $\beta$.
+
+        At large $\beta$ violated plaquettes are rare: only small ones near $C$ change it, hence the perimeter law (for $d\ge3$).
+
+        For a rectangular $R\times\tau$ loop, $\langle W\rangle\sim e^{-V(R)\,\tau}$: the area law means $V=\kappa R$, confinement.
+      uses:
+        - field: Statistical mechanics
+          result: High-temperature expansion, as in the Ising chain (card sm-ising-trasferimento).
+  structures: |
+    The gauge group is $\mathbb Z_2$ and the "field" is a $1$-cochain: the curvature is its coboundary on the plaquettes. The Hamiltonian version (Fradkin, Susskind, Kogut) is $H=-\sum_l\sigma^x_l-g_B\sum_p\prod_{l\in p}\sigma^z_l$ with the Gauss constraint $\prod_{l\ni s}\sigma^x_l=1$. The quantum model in $2+1$ dimensions is the classical one in $d=3$.
+  applications: |
+    First example of a phase transition without a local order parameter, and a laboratory for confinement before lattice QCD. The deconfined phase is that of the toric code (card mc-ex-toric). Emergent $\mathbb Z_2$ gauge fields appear in spin liquids and are simulated on quantum processors.
+  source: Wegner, J. Math. Phys. 12, 2259 (1971); Kogut, Rev. Mod. Phys. 51, 659 (1979); Elitzur, Phys. Rev. D 12, 3978 (1975)
+  connections:
+    - field: Fiber bundles and gauge theories
+      note: |
+        It is the Wilson action with group $\mathbb Z_2$ in place of $SU(N)$ (card fg-ex-placchetta).
+    - field: Quantum field theory
+      note: |
+        Perimeter and area are a broken or intact $1$-form symmetry (card qf-forme-superiori).
