@@ -1,0 +1,753 @@
+# Information theory, classical and quantum. Schema in README.md.
+# Conventions: in classical and quantum cards log is base 2 (bits) unless ln (nats) is written; 1 nat = 1/ln 2 bits.
+# H(p) = binary entropy when the argument is a single number; 0 log 0 = 0.
+
+- id: in-entropia
+  field: Information theory
+  kind: derivazione
+  title: Why Shannon entropy, and not something else
+  prereq: [pr-attesa]
+  prompt: |
+    You want a number $H(p_1,\dots,p_n)$ that measures the uncertainty about which of $n$ outcomes will happen. In this card $\log$ is base 2: the unit is the bit.
+
+    1. Which reasonable properties would you ask of it?
+    2. Show that they fix, up to the unit of measure,
+    $$H=-\sum_ip_i\log p_i .$$
+    3. What is the **surprise** of an outcome, and what is $H$ in terms of it?
+  answer: |
+    Requirements (Shannon): $H$ continuous in the $p_i$; for equally likely outcomes it grows with $n$; **grouping**: if a choice is made in two stages, the total uncertainty is that of the first plus the average of those of the second. The only solution is $H=-c\sum_ip_i\ln p_i$ with $c\gt0$; $c=1/\ln2$ gives bits.
+
+    The surprise of an outcome is $\log(1/p_i)$: zero for a certain event, additive for independent events. $H$ is the **average surprise**.
+
+    Always $0\le H\le\log n$.
+  solutions:
+    - label: From the axioms
+      steps: |
+        Let $f(n)$ be the uncertainty of $n$ equally likely outcomes. Choosing among $mn$ outcomes in two stages gives $f(mn)=f(m)+f(n)$; with monotonicity the only solution is $f(n)=c\log n$.
+
+        Take rational probabilities $p_i=n_i/N$: choose one of $N$ equally likely cases, first the group $i$ (of $n_i$ cases) and then the case within the group.
+        $$f(N)=H(p)+\sum_ip_if(n_i).$$
+        Hence $H=c\sum_ip_i\log(N/n_i)=-c\sum_ip_i\log p_i$. By continuity it holds for every $p$.
+    - label: From surprise
+      steps: |
+        Ask $s(p)$ to be continuous, decreasing and additive: $s(pq)=s(p)+s(q)$. Then $s(p)=-c\log p$, and the entropy is $E[s]$.
+    - label: Counting sequences
+      steps: |
+        In $N$ trials with frequencies $p_i$ the possible sequences are $N!/\prod_i(Np_i)!$. With Stirling
+        $$\frac1N\log\frac{N!}{\prod_i(Np_i)!}\to-\sum_ip_i\log p_i .$$
+        So saying which sequence occurred takes about $NH$ bits. It is the same count as Boltzmann's.
+      uses:
+        - field: Statistical mechanics
+          result: $S=k_B\ln\Omega$, with $\Omega$ the number of microstates.
+  applications: |
+    It is the limit of compression (card in-codifica) and the unit for how much a datum says. Quick recipe: $2^H$ is the "effective" number of outcomes (perplexity). A model with perplexity 20 on a vocabulary of 50000 words is as uncertain as a uniform choice among 20.
+  source: Cover and Thomas, ch. 2; Shannon 1948
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Gibbs entropy is $k_B\ln2$ times $H$; the canonical distribution maximizes it at fixed energy (card sm-entropia).
+
+- id: in-kl
+  field: Information theory
+  kind: teorema
+  title: Relative entropy, cross-entropy and the Gibbs inequality
+  prereq: [in-entropia]
+  prompt: |
+    The data follow $p$, you describe them with a model $q$. Define
+    $$D(p\|q)=\sum_ip_i\log\frac{p_i}{q_i}.$$
+    1. Prove that $D\ge0$, and say when it vanishes.
+    2. Relate $D$ to the **cross-entropy** $H(p,q)=-\sum_ip_i\log q_i$.
+    3. Is it a distance?
+
+    Here $\log$ is base 2 (bits).
+  answer: |
+    **Gibbs inequality**: $D(p\|q)\ge0$, with equality only if $p=q$.
+    $$H(p,q)=H(p)+D(p\|q).$$
+    $D$ is the extra you pay, in bits per symbol, when you use the optimal code for $q$ on data coming from $p$.
+
+    It is not a distance: it is not symmetric and the triangle inequality fails. If $q_i=0$ where $p_i\gt0$, it is infinite.
+  solutions:
+    - label: From ln x below x minus 1
+      steps: |
+        With $x=q_i/p_i$, summing only over the $i$ with $p_i\gt0$:
+        $$-D\ln2=\sum_ip_i\ln\frac{q_i}{p_i}\le\sum_ip_i\Big(\frac{q_i}{p_i}-1\Big)\le0 .$$
+        Equality if and only if $q_i=p_i$ for every $i$. It is also Jensen's inequality for the logarithm, which is concave.
+    - label: One-line consequences
+      steps: |
+        With $q$ uniform: $D=\log n-H(p)$, hence $H\le\log n$.
+
+        With $q_i=e^{-\beta E_i}/Z$ (in nats): $D=\beta\,(F[p]-F_{\rm eq})$ with $F[p]=U-TS$. Equilibrium minimizes the free energy.
+  applications: |
+    Training a classifier with cross-entropy, or doing maximum likelihood, means minimizing $D(\hat p\|q_\theta)$ where $\hat p$ is the empirical distribution. The direction matters: minimizing $D(p\|q)$ forces $q$ to cover all of $p$; minimizing $D(q\|p)$, as in variational inference, tends to pick a single peak.
+  source: Cover and Thomas, ch. 2; MacKay, ch. 2
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Positivity of $D$ is the variational principle for the free energy (Gibbs-Bogoliubov), which gives mean field theory (card sm-campo-medio).
+    - field: Probability
+      note: |
+        By Sanov's theorem the probability of observing frequencies close to $p$ when the law is $q$ decays like $2^{-ND(p\|q)}$.
+
+- id: in-codifica
+  field: Information theory
+  kind: teorema
+  title: Source coding theorem and Huffman code
+  prereq: [in-kl]
+  prompt: |
+    A source emits independent symbols with probabilities $p_i$. Here $\log$ is base 2 (bits). You encode them with binary words of length $\ell_i$, in a **prefix** code (no word is the beginning of another).
+
+    1. Which constraint do the $\ell_i$ satisfy?
+    2. Prove that the average length $L=\sum_ip_i\ell_i$ cannot go below $H$, and that one gets within one bit.
+    3. How do you build the optimal code?
+  answer: |
+    **Kraft inequality**: $\sum_i2^{-\ell_i}\le1$ (and if it holds, the code exists).
+    $$H\le L^*\lt H+1.$$
+    Encoding blocks of $n$ symbols divides the extra bit by $n$: the source can be compressed down to $H$ bits per symbol, not beyond.
+
+    **Huffman**: repeatedly merge the two least probable nodes into a node with the sum of their probabilities; 0 and 1 on the two branches.
+  solutions:
+    - label: Lower bound with Gibbs
+      steps: |
+        Kraft: a word of length $\ell$ corresponds in the binary tree to a dyadic interval of width $2^{-\ell}$ in $[0,1)$; for a prefix code the intervals are disjoint.
+
+        Set $q_i=2^{-\ell_i}/Z$ with $Z=\sum_i2^{-\ell_i}\le1$. Then
+        $$L-H=D(p\|q)-\log Z\ge0.$$
+    - label: Upper bound
+      steps: |
+        The lengths $\ell_i=\lceil\log(1/p_i)\rceil$ satisfy Kraft, and $\ell_i\lt\log(1/p_i)+1$. Huffman does at least as well.
+    - label: Why Huffman is optimal
+      steps: |
+        In an optimal code the two least probable symbols can be placed as siblings at maximum depth (swapping leaves does not increase $L$). Merging them leaves the same problem with one symbol fewer, and $L$ differs by the constant $p_a+p_b$: induction.
+    - label: Typical sequences
+      steps: |
+        By the law of large numbers $-\frac1n\log p(x_1,\dots,x_n)\to H$: almost all the probability sits in about $2^{nH}$ sequences, each of probability about $2^{-nH}$. It is enough to number those, with $nH$ bits.
+      uses:
+        - field: Probability
+          result: Law of large numbers (card pr-lln).
+  applications: |
+    Huffman is inside DEFLATE (zip, PNG) and JPEG. When a symbol has probability close to 1 it wastes almost a bit: then one uses arithmetic coding or ANS, which gets close to $H$ even without blocks. With a wrong model $q$ you pay about $D(p\|q)$ extra bits per symbol: compressing well and predicting well are the same problem.
+  source: Cover and Thomas, ch. 3 and 5; MacKay, ch. 4 and 5
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The typical set is the computer science version of the equivalence between microcanonical and canonical ensembles (card sm-equivalenza).
+
+- id: in-ex-huffman
+  field: Information theory
+  kind: esercizio
+  title: The Huffman code of a source
+  prereq: [in-codifica]
+  prompt: |
+    A source has five symbols $a,b,c,d,e$ with probabilities
+
+    $$0.38,\quad0.27,\quad0.17,\quad0.12,\quad0.06 .$$
+
+    1. Build the Huffman code and compute the average length $L$.
+    2. Compare with the entropy and with a fixed-length code.
+    3. What does the rule $\ell_i=\lceil\log_2(1/p_i)\rceil$ give instead?
+  answer: |
+    Lengths $(1,2,3,4,4)$, for instance `0`, `10`, `110`, `1110`, `1111`.
+    $$L=2.15,\qquad H\approx2.086\ \text{bit}.$$
+    With fixed length you need 3 bits. The ceiling rule gives lengths $(2,2,3,4,5)$ and $L=2.59$: within $H+1$, but far from optimal.
+  figure_answer: The Huffman tree, with the probability of each node and the bit of each branch.
+  solutions:
+    - label: The merges
+      steps: |
+        $0.06+0.12=0.18$, then $0.17+0.18=0.35$, then $0.27+0.35=0.62$, finally $0.38+0.62=1$.
+
+        $L$ is also the sum of the internal nodes: $0.18+0.35+0.62+1=2.15$.
+
+        **Check**: $\sum_i2^{-\ell_i}=1$ (complete tree) and $H\le L\lt H+1$.
+  applications: |
+    The sum of the internal nodes is the fast way to get $L$ without rebuilding the words. In a real format you must also transmit the code: for small files this cost can exceed the gain.
+  source: Cover and Thomas, ch. 5
+  connections:
+    - field: Computer science
+      note: |
+        With a priority queue (heap) the construction costs $O(n\log n)$.
+
+- id: in-mutua
+  field: Information theory
+  kind: proposizione
+  title: Mutual information and the data processing inequality
+  prereq: [in-kl, pr-indipendenza]
+  prompt: |
+    For two variables with joint law $p(x,y)$, in bits:
+
+    1. Define $I(X;Y)$ as a relative entropy and rewrite it with the entropies $H(X)$, $H(X\mid Y)$, $H(X,Y)$.
+    2. Why does conditioning never increase entropy on average?
+    3. If $X\to Y\to Z$ is a Markov chain, prove that
+    $$I(X;Z)\le I(X;Y).$$
+  answer: |
+    $$I(X;Y)=D\big(p(x,y)\,\|\,p(x)p(y)\big)=H(X)-H(X\mid Y)=H(X)+H(Y)-H(X,Y).$$
+    It is $\ge0$ (Gibbs), zero if and only if independent; hence $H(X\mid Y)\le H(X)$. On average: a single value $y$ can increase the uncertainty.
+
+    **Data processing**: processing $Y$, even randomly, creates no information about $X$. Equality if and only if $I(X;Y\mid Z)=0$, that is, $Z$ is a **sufficient statistic** for $X$.
+  figure_answer: Entropies as sets. It is an exact mnemonic for two variables; with three the central region can be negative.
+  solutions:
+    - label: Chain rule
+      steps: |
+        We have $I(X;Y,Z)=I(X;Y)+I(X;Z\mid Y)$ and also $I(X;Y,Z)=I(X;Z)+I(X;Y\mid Z)$.
+
+        Markov means that, given $Y$, $X$ and $Z$ are independent: $I(X;Z\mid Y)=0$. Hence $I(X;Y)=I(X;Z)+I(X;Y\mid Z)\ge I(X;Z)$.
+  applications: |
+    It measures any dependence, not only linear: variable selection, registration of medical images (one looks for the transformation that maximizes $I$). The inequality says that no preprocessing can add information about the target: it can only make it easier to use. Estimating it from data has traps (card in-ex-stima).
+  source: Cover and Thomas, ch. 2
+  connections:
+    - field: Probability
+      note: |
+        The general version: no stochastic map increases $D(p\|q)$. For a Markov chain with stationary $\pi$, $D(p_t\|\pi)$ does not grow: an H theorem (card pr-markov).
+
+- id: in-canale
+  field: Information theory
+  kind: teorema
+  title: Channel capacity and the noisy channel coding theorem
+  prereq: [in-mutua, pr-lln]
+  prompt: |
+    A memoryless channel takes $x$ and returns $y$ with probability $p(y\mid x)$. You send $2^{nR}$ messages using the channel $n$ times. Here $\log$ is base 2 (bits).
+
+    1. Define the capacity $C$.
+    2. State Shannon's theorem for a noisy channel.
+    3. Explain why the error can go to zero without the rate $R$ going to zero.
+  answer: |
+    $$C=\max_{p(x)}I(X;Y)\quad\text{bits per use}.$$
+    If $R\lt C$ there are codes whose error probability goes to zero as $n\to\infty$; if $R\gt C$ the error stays away from zero.
+
+    The idea is to use long blocks: the noise over $n$ uses becomes **typical** (law of large numbers) and the codewords can be chosen so far apart that their output "clouds" hardly overlap. About $2^{nH(Y)}/2^{nH(Y\mid X)}=2^{nI}$ clouds fit.
+  solutions:
+    - label: Achievability with random codes (sketch)
+      steps: |
+        Draw the $2^{nR}$ words at random from $p(x)$. The receiver looks for the word jointly typical with $y$.
+
+        The right word is so with probability going to 1; a wrong word, independent of $y$, with probability about $2^{-nI}$. Union over the wrong ones: $2^{n(R-I)}\to0$ if $R\lt I$.
+
+        The error averaged over codes goes to zero, so at least one good code exists. Discarding the worst half of the words, the bound also holds for the maximal error.
+    - label: Converse with Fano's inequality
+      steps: |
+        The message $W$ is uniform. **Fano**: with error probability $P_e$, $H(W\mid Y^n)\le1+P_e\,nR$. For a memoryless channel without feedback, $I(W;Y^n)\le nC$. Then
+        $$nR=H(W)=I(W;Y^n)+H(W\mid Y^n)\le nC+1+P_e\,nR,$$
+        hence $P_e\ge1-C/R-1/(nR)$.
+      uses:
+        - field: Information theory
+          result: Data processing inequality (card in-mutua).
+  applications: |
+    It is the target of modems, Wi-Fi, 5G and disks: LDPC, turbo and polar codes get close to it with practical decoding. Recipe: model the noise, compute $C$, and you know how much redundancy is unavoidable ($1-C$ for a binary channel) before designing the code. Feedback does not increase the capacity of a memoryless channel.
+  source: Cover and Thomas, ch. 7; MacKay, ch. 9 and 10
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Decoding a random code is a spin glass problem: the threshold of the theorem is a phase transition (random energy model).
+
+- id: in-ex-bsc
+  field: Information theory
+  kind: esercizio
+  title: Capacity of the binary symmetric channel
+  prereq: [in-canale]
+  prompt: |
+    The binary symmetric channel flips each bit with probability $f$. Use $\log$ in base 2 (bits).
+
+    1. Compute the capacity, and its value for $f=0.11$.
+    2. What does it mean for a disk holding 1 GB of useful data?
+    3. Compare with repetition: each bit sent three times, majority vote.
+  answer: |
+    With $H(f)=-f\log f-(1-f)\log(1-f)$ the binary entropy:
+    $$C=1-H(f),\qquad C(0.11)\approx0.500 .$$
+    For 1 useful GB you need to write at least about 2 GB, and in principle that is enough.
+
+    Threefold repetition has rate $1/3$ and error $3f^2-2f^3\approx0.034$: more redundancy and still 3 wrong bits in 100.
+  figure_answer: The capacity as a function of f. It is zero at f equal to one half and returns to one at f equal to one (just invert).
+  solutions:
+    - label: Maximize the mutual information
+      steps: |
+        $I=H(Y)-H(Y\mid X)=H(Y)-H(f)$, because given the input the only uncertainty is whether the flip happened.
+
+        $H(Y)\le1$, with equality for a uniform input.
+
+        **Checks**: $f=0$ gives $C=1$; $f=1/2$ gives $C=0$ (output independent of input); symmetry $f\to1-f$.
+  applications: |
+    Near $f=1/2$ one has $C\approx\frac{2}{\ln2}\big(\tfrac12-f\big)^2$: a very weak signal is recovered by repeating it a number of times that goes like the inverse square of the advantage. It is the same law as Monte Carlo precision.
+  source: Cover and Thomas, ch. 7; MacKay, ch. 1
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The repetition code is the starting point of the three-qubit code (card in-correzione).
+
+- id: in-ex-gaussiana
+  field: Information theory
+  kind: esercizio
+  title: Differential entropy and the Gaussian channel
+  prereq: [in-canale, pr-gaussiana]
+  prompt: |
+    For a continuous variable one sets $h(X)=-\int p\log p\,dx$. Use bits.
+
+    1. Compute $h$ for a Gaussian of variance $\sigma^2$, and show that at fixed variance it is the maximum. Can $h\lt0$?
+    2. $X,Y$ are jointly Gaussian with correlation $\rho$: compute $I(X;Y)$, also for $\rho=0.8$.
+    3. In the channel $Y=X+Z$, with Gaussian noise $Z$ of variance $N$ and power $E[X^2]\le P$, compute the capacity.
+  answer: |
+    $$h=\tfrac12\log(2\pi e\sigma^2),$$
+    negative if $\sigma^2\lt1/(2\pi e)$: it is not a number of bits and it depends on the unit of measure, $h(aX)=h(X)+\log|a|$.
+    $$I(X;Y)=-\tfrac12\log(1-\rho^2),$$
+    about $0.737$ bits for $\rho=0.8$.
+    $$C=\tfrac12\log\Big(1+\frac PN\Big),$$
+    reached with a Gaussian input. For $P/N=15$ it is 2 bits per use.
+  solutions:
+    - label: Maximum entropy with Gibbs
+      steps: |
+        Let $g$ be the Gaussian with the same mean and variance as $p$. $\ln g$ is quadratic, so $\int p\ln g=\int g\ln g$. Then
+        $$0\le D(p\|g)=\int p\ln\frac pg=h(g)-h(p)$$
+        in nats.
+      uses:
+        - field: Statistical mechanics
+          result: The Gaussian is the maximum entropy distribution at fixed quadratic energy (card sm-entropia).
+    - label: Mutual information
+      steps: |
+        $I=h(Y)-h(Y\mid X)$. With $\mathrm{Var}\,Y=\sigma^2$, given $X$ there remains a Gaussian of variance $(1-\rho^2)\sigma^2$: the difference of the logarithms gives the result, without $\sigma$.
+
+        **Check**: $\rho=0$ gives zero; $|\rho|\to1$ diverges, because an exact real number holds infinitely many bits.
+    - label: Channel
+      steps: |
+        $I=h(Y)-h(Z)$. $Y$ has variance at most $P+N$, so $h(Y)\le\frac12\log 2\pi e(P+N)$, with equality if $X$ is Gaussian.
+  applications: |
+    With bandwidth $B$ one has $2B$ samples per second, hence **Shannon-Hartley** $B\log(1+P/N)$ bits per second: power pays off logarithmically, bandwidth almost linearly as long as $P/N$ stays large. Over several parallel channels the power is distributed by "water filling". The formula for $I$ converts a correlation into bits, but **only** if the joint law is Gaussian.
+  source: Cover and Thomas, ch. 8 and 9
+  connections:
+    - field: Probability
+      note: |
+        Mutual information is invariant under separate changes of variable of $X$ and of $Y$, differential entropy is not.
+
+- id: in-ex-stima
+  field: Information theory
+  kind: esercizio
+  title: Estimating entropy and mutual information from data
+  prereq: [in-mutua]
+  prompt: |
+    You estimate $H$ by putting the observed frequencies, $\hat p_i=n_i/N$, into the formula (**plug-in** estimator). In this card use nats.
+
+    1. What sign does the bias have, and how large is it at order $1/N$ with $K$ possible values?
+    2. And for $\hat I(X;Y)$ with $K_x$ and $K_y$ values?
+    3. Independent variables, $K_x=K_y=8$, $N=1000$: what $\hat I$ do you expect? Write a practical recipe.
+  answer: |
+    Entropy is **underestimated**:
+    $$E[\hat H]-H\approx-\frac{K-1}{2N}.$$
+    Mutual information is **overestimated**:
+    $$E[\hat I]-I\approx\frac{(K_x-1)(K_y-1)}{2N}.$$
+    In the example about $49/2000\approx0.025$ nats even though the true $I$ is zero. The formulas hold with $N$ much larger than the number of cells.
+
+    **Recipe**: choose few bins; compute $\hat I$; shuffle $Y$ with respect to $X$ many times and recompute; the mean of the shuffles is the bias under independence, their quantiles the significance threshold; error bar with the bootstrap; repeat changing the bins.
+  figure_answer: Simulated bias of the plug-in estimator of H (8 equally likely values) as N grows, compared with the first order formula (dashed).
+  solutions:
+    - label: Second order expansion
+      steps: |
+        Set $\hat p_i=p_i+\delta_i$ with $E[\delta_i]=0$ and $E[\delta_i^2]=p_i(1-p_i)/N$. $H$ is concave:
+        $$\hat H\approx H-\sum_i(\ln p_i+1)\,\delta_i-\sum_i\frac{\delta_i^2}{2p_i}.$$
+        The mean of the first term is zero, that of the second is $-\sum_i(1-p_i)/2N=-(K-1)/2N$. Concavity gives the sign even without expanding (Jensen).
+
+        For $I=H_X+H_Y-H_{XY}$: $\frac{-(K_x-1)-(K_y-1)+(K_xK_y-1)}{2N}$.
+
+        The **Miller-Madow** correction adds $(\hat K-1)/2N$ to $\hat H$, with $\hat K$ the number of observed values.
+      uses:
+        - field: Statistics
+          result: Under independence $2N\hat I$ is asymptotically a $\chi^2$ with $(K_x-1)(K_y-1)$ degrees of freedom (G test).
+  applications: |
+    With many more values than data (words, sequences, neural spikes) the first order correction is not enough: one uses estimators such as NSB or Chao-Shen. For continuous variables: with bins of width $\Delta$ the discrete entropy is about $h-\ln\Delta$, so $h\approx\hat H+\ln\Delta$; or Kraskov's nearest neighbor estimator for $I$. Never compare two $\hat I$ obtained with different $N$ without correcting.
+  source: Cover and Thomas, ch. 8 (discretization); Paninski 2003, Estimation of entropy and mutual information
+  connections:
+    - field: Probability
+      note: |
+        Same mechanism as the bias of any nonlinear function of a mean: Jensen plus second order expansion.
+
+- id: in-fisher
+  field: Information theory
+  kind: derivazione
+  title: Fisher information, Cramér-Rao and geometry
+  prereq: [in-kl, pr-lln]
+  prompt: |
+    You have a sample from $p(x\mid\theta)$ and an unbiased estimator $\hat\theta$. Here logarithms are natural.
+
+    1. Define the Fisher information $F(\theta)$ and prove the Cramér-Rao bound.
+    2. Derive the relation between $F$ and the relative entropy between $p_\theta$ and $p_{\theta+d\theta}$.
+    3. Apply: mean of a Gaussian with known $\sigma$; phase $\varphi$ of a qubit $(|0\rangle+e^{i\varphi}|1\rangle)/\sqrt2$ measured in the basis $(|0\rangle\pm|1\rangle)/\sqrt2$.
+  answer: |
+    With $s=\partial_\theta\ln p$ (the **score**, with zero mean), $F=E[s^2]=-E[\partial_\theta^2\ln p]$. On $N$ independent data
+    $$\mathrm{Var}\,\hat\theta\ge\frac1{NF}.$$
+    $$D(p_\theta\|p_{\theta+d\theta})=\tfrac12F\,d\theta^2+O(d\theta^3).$$
+    $F$ is the **metric** that measures how distinguishable two nearby models are.
+
+    Gaussian: $F=1/\sigma^2$, and the sample mean saturates the bound. Qubit: $p_\pm=(1\pm\cos\varphi)/2$ and $F=1$, hence $\mathrm{Var}\,\hat\varphi\ge1/N$.
+  solutions:
+    - label: Cauchy-Schwarz
+      steps: |
+        Unbiasedness: $\int(\hat\theta-\theta)\,p\,dx=0$ for every $\theta$. Differentiating, with $x$ standing for the whole single datum and support independent of $\theta$:
+        $$E\big[(\hat\theta-\theta)\,s\big]=1.$$
+        Hence $1\le\mathrm{Var}\,\hat\theta\cdot E[s^2]$. With $N$ independent data the scores add and so do their variances.
+    - label: Expanding D
+      steps: |
+        $D=-E_\theta[\ln p_{\theta+d\theta}-\ln p_\theta]$. The linear term is $E[s]\,d\theta=0$, the quadratic one is $-\tfrac12E[\partial_\theta^2\ln p]\,d\theta^2$.
+
+        With several parameters $F_{ab}=E[s_as_b]$ is a Riemannian metric on the family, invariant under reparametrization (**information geometry**).
+      uses:
+        - field: Differential geometry
+          result: A symmetric positive definite tensor of type $(0,2)$ is a metric (card dg-metrica).
+    - label: The qubit phase
+      steps: |
+        $F=\sum_\pm(\partial_\varphi p_\pm)^2/p_\pm=\frac{\sin^2\varphi}{4}\Big(\frac1{p_+}+\frac1{p_-}\Big)=1$.
+
+        The quantum bound, optimized over all measurements, for a pure state $e^{-i\varphi G}\psi$ is $F_Q=4\,\mathrm{Var}\,G=1$: this measurement is optimal.
+
+        With $n$ independent qubits $F_Q=n$; with the entangled state $(|0\dots0\rangle+e^{in\varphi}|1\dots1\rangle)/\sqrt2$, $F_Q=n^2$ (Heisenberg limit).
+      uses:
+        - field: Quantum mechanics
+          result: Born rule and variance of the generator.
+  applications: |
+    Designing an experiment: compute $F$ before taking data and choose the working point that maximizes it. The error of maximum likelihood fits is estimated with the inverse of $F$ (saturated for large $N$, if the model is regular). The **natural gradient** $F^{-1}\nabla$ is the descent that does not depend on how you parametrized the model. A biased estimator can have variance below the bound.
+  source: Cover and Thomas, ch. 11; Amari, Information Geometry and Its Applications
+  connections:
+    - field: Differential geometry
+      note: |
+        The volume $\sqrt{\det F}$ is the Jeffreys prior.
+    - field: Statistical mechanics
+      note: |
+        For a canonical family with parameter $\beta$, $F$ is the energy variance, that is the heat capacity up to $k_BT^2$: it piles up where there are phase transitions.
+
+- id: in-landauer
+  field: Information theory
+  kind: derivazione
+  title: Landauer's principle and Maxwell's demon
+  prereq: [in-mutua, sm-entropia]
+  prompt: |
+    A demon measures on which side of a box the single molecule of a gas at temperature $T$ is, and uses the information to extract work.
+
+    1. How much work does it extract at most per cycle?
+    2. Why does it not violate the second law?
+    3. State Landauer's principle and compute the bound at 300 K.
+  answer: |
+    Isothermal expansion from $V/2$ to $V$:
+    $$W=k_BT\ln2 .$$
+    The books balance once you include the demon's **memory**: to close the cycle it must be returned to its initial state, and erasing a bit dumps into the bath a heat
+    $$Q\ge k_BT\ln2\approx2.9\cdot10^{-21}\ \text{J}\quad(300\ \text{K}),$$
+    about 18 meV. All the work gained is paid back.
+
+    The measurement itself can be done reversibly; it is **erasure**, logically irreversible, that has an unavoidable cost.
+  solutions:
+    - label: Second law for the memory
+      steps: |
+        The unknown bit has entropy $k_B\ln2$; after the reset it has zero entropy. The total entropy of memory plus bath does not decrease, so $Q/T\ge k_B\ln2$.
+
+        In general the minimal cost is $k_BT\ln2$ per bit of **entropy** erased: a bit you already know can be reset for free, with a reversible operation.
+    - label: With the Jarzynski equality
+      steps: |
+        From $\langle e^{-\beta W}\rangle=e^{-\beta\Delta F}$ and Jensen, $\langle W\rangle\ge\Delta F$. Erasing a bit goes from two states to one: $\Delta F=k_BT\ln2$.
+
+        The bound is reached only with slow protocols; single realizations can fall below it.
+      uses:
+        - field: Statistical mechanics
+          result: Jarzynski equality (card sm-jarzynski).
+    - label: With the measurement as mutual information
+      steps: |
+        With a measurement result $M$ on the state $X$, the extra extractable work is at most $k_BT\ln2\;I(X;M)$, with $I$ in bits. With a noisy measurement (error $f$) one has $I=1-H(f)$: if $f=1/2$ nothing is gained.
+  applications: |
+    It is the thermodynamic floor of irreversible computation: a present-day chip dissipates orders of magnitude more per operation, so today the practical limit is not Landauer. It matters for molecular motors and reversible computing. It has been verified with colloidal particles in optical tweezers (Bérut et al., 2012).
+  source: Landauer 1961; Bennett 1982
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Unitary gates are reversible: in a quantum computer heat is paid when resetting ancilla qubits, for instance in error correction.
+
+- id: in-von-neumann
+  field: Information theory
+  kind: proposizione
+  title: Von Neumann entropy and entanglement
+  prereq: [in-kl, qm-composti]
+  prompt: |
+    For a state $\rho$ one sets, in bits,
+    $$S(\rho)=-\mathrm{tr}\,\rho\log\rho .$$
+    1. What is it on pure states, at most in dimension $d$, under unitary evolution?
+    2. For pure $\Psi$ on $AB$, why is $S(\rho_A)=S(\rho_B)$, and what does it measure?
+    3. Which inequalities relate $S(AB)$, $S(A)$, $S(B)$? What is classically impossible?
+  answer: |
+    It is the Shannon entropy of the eigenvalues: zero if and only if $\rho$ is pure, at most $\log d$ (state $1/d$), invariant under $\rho\to U\rho U^\dagger$.
+
+    The Schmidt decomposition $\Psi=\sum_k\sqrt{p_k}\,|a_kb_k\rangle$ gives $\rho_A$ and $\rho_B$ the same eigenvalues $p_k$. $S(\rho_A)$ is the **entanglement entropy**: asymptotically, the number of Bell pairs per copy that can be obtained from $\Psi$ with local operations and classical communication.
+    $$|S(A)-S(B)|\le S(AB)\le S(A)+S(B).$$
+    Classically $H(X,Y)\ge H(X)$. Here a Bell pair has $S(AB)=0$ and $S(A)=1$: the conditional entropy $S(AB)-S(B)$ is $-1$ bit.
+  solutions:
+    - label: Klein's inequality
+      steps: |
+        The quantum relative entropy $S(\rho\|\sigma)=\mathrm{tr}\,\rho(\log\rho-\log\sigma)$ is $\ge0$, zero only if $\rho=\sigma$.
+
+        With $\sigma=1/d$: $S(\rho)\le\log d$. With $\sigma=\rho_A\otimes\rho_B$:
+        $$S(\rho_{AB}\|\rho_A\otimes\rho_B)=S(A)+S(B)-S(AB)\ge0,$$
+        which is **subadditivity**, that is positivity of the quantum mutual information.
+    - label: Purification
+      steps: |
+        Add $R$ so that $ABR$ is pure: $S(AB)=S(R)$ and $S(A)=S(BR)$. Subadditivity $S(BR)\le S(B)+S(R)$ gives $S(A)-S(B)\le S(AB)$ (Araki-Lieb).
+      uses:
+        - field: Linear algebra
+          result: Singular value decomposition, which gives Schmidt (card al-svd).
+  structures: |
+    One needs the functional calculus: $\log\rho$ is defined on the eigenvalues. A deeper inequality, **strong subadditivity** $S(ABC)+S(B)\le S(AB)+S(BC)$ (Lieb and Ruskai), is equivalent to the fact that no channel increases relative entropy.
+  applications: |
+    In the ground state of a gapped system the entanglement of a region typically grows like its boundary (**area law**, proven in one dimension): this is why tensor networks work. In one dimension at a critical point it grows like $\frac c3\ln\ell$ (in nats), and measures the central charge $c$.
+  source: Nielsen and Chuang, ch. 11; Preskill, Ph219, ch. 10
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The thermal state maximizes $S$ at fixed energy (card sm-entropia).
+    - field: General relativity
+      note: |
+        Bekenstein-Hawking entropy goes like the area, not the volume; in holography the Ryu-Takayanagi formula links entanglement to the area of minimal surfaces.
+
+- id: in-ex-entanglement
+  field: Information theory
+  kind: esercizio
+  title: Entanglement entropy of two qubits
+  prereq: [in-von-neumann]
+  prompt: |
+    Compute the entanglement entropy, in bits, of the state
+    $$|\Psi\rangle=\frac{|00\rangle+|01\rangle+|10\rangle}{\sqrt3}.$$
+    It is not already in Schmidt form. Find also a formula valid for every pure state of two qubits.
+  answer: |
+    With $C=\frac1{\sqrt3}\begin{pmatrix}1&1\\1&0\end{pmatrix}$ one has $\rho_A=CC^\dagger$, with eigenvalues
+    $$\lambda_\pm=\frac{3\pm\sqrt5}{6}\approx0.873,\ 0.127,$$
+    and $S\approx0.550$ bits.
+
+    In general $\lambda_\pm=\big(1\pm\sqrt{1-\mathcal C^2}\big)/2$ with $\mathcal C=2|\det C|$ (**concurrence**), here $2/3$.
+  solutions:
+    - label: Trace and determinant
+      steps: |
+        $\rho_A=\frac13\begin{pmatrix}2&1\\1&1\end{pmatrix}$: trace 1, determinant $1/9=|\det C|^2$. The eigenvalues solve $\lambda^2-\lambda+|\det C|^2=0$.
+
+        **Checks**: $\det C=0$ for product states, and $S=0$; the maximum $|\det C|=1/2$ gives $\lambda=1/2$ and 1 bit. The purity $\mathrm{tr}\,\rho_A^2=7/9$ lies between $1/2$ and $1$.
+  applications: |
+    For a large number $n$ of copies one gets about $0.55\,n$ Bell pairs. In a program: put the amplitudes in a $d_A\times d_B$ matrix, `s = numpy.linalg.svd(C, compute_uv=False)`, then the entropy of `s**2`.
+  source: Nielsen and Chuang, ch. 2 and 12; Preskill, Ph219, ch. 10
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The case $\cos\theta\,|00\rangle+\sin\theta\,|11\rangle$ is already in Schmidt form (card qm-ex-bell).
+
+- id: in-canali-quantistici
+  field: Information theory
+  kind: teorema
+  title: Quantum channels (Kraus, CPTP) and no-cloning
+  prereq: [qm-composti]
+  prompt: |
+    1. Which conditions must a map $\mathcal E$ taking states to states satisfy, even when the system is part of a larger one?
+    2. What form does the most general one have? Give an example of a positive map that is not allowed.
+    3. Prove that there is no device that copies an unknown state.
+  answer: |
+    Linear, trace preserving and **completely positive**: also $\mathcal E\otimes\mathrm{id}$ is positive (CPTP). **Kraus** form:
+    $$\mathcal E(\rho)=\sum_kK_k\,\rho\,K_k^\dagger,\qquad\sum_kK_k^\dagger K_k=1.$$
+    It is equivalent to a unitary evolution with an environment, followed by a partial trace.
+
+    **Transposition** is positive but not completely: on half of a Bell pair it gives an eigenvalue $-1/2$.
+
+    **No-cloning**: a unitary copying $\psi$ and $\varphi$ would preserve the inner product, hence $\langle\psi|\varphi\rangle=\langle\psi|\varphi\rangle^2$: only equal or orthogonal states.
+  solutions:
+    - label: From Stinespring to Kraus
+      steps: |
+        With the environment in $|0\rangle$ and a unitary $U$, $\mathcal E(\rho)=\mathrm{tr}_E\big[U(\rho\otimes|0\rangle\langle0|)U^\dagger\big]$, so $K_k=\langle k|_E\,U\,|0\rangle_E$, and unitarity gives $\sum_kK_k^\dagger K_k=1$.
+
+        Conversely, given the $K_k$, $|\psi\rangle|0\rangle\mapsto\sum_kK_k|\psi\rangle|k\rangle$ is an isometry, which extends to a unitary.
+    - label: Choi matrix
+      steps: |
+        $\mathcal E$ is completely positive if and only if $(\mathcal E\otimes\mathrm{id})$ applied to the maximally entangled state is positive. Its spectral decomposition provides the $K_k$, at most $d^2$.
+    - label: No-cloning from linearity
+      steps: |
+        If $|0\rangle\to|00\rangle$ and $|1\rangle\to|11\rangle$, linearity sends $|+\rangle$ to $(|00\rangle+|11\rangle)/\sqrt2$, which is not $|++\rangle$. Adding an environment does not help: with final environment states normalized, the modulus of $\langle\psi|\varphi\rangle$ gives the same conclusion.
+  structures: |
+    Linearity comes from having to respect mixtures. Complete positivity matters only because of the tensor product: classically every positive map is automatically completely positive (stochastic matrices).
+  applications: |
+    Noise models: **dephasing** (the off-diagonal coherence shrinks), **depolarizing**, **amplitude damping**, with $K_0=\mathrm{diag}(1,\sqrt{1-\gamma})$ and $K_1=\sqrt\gamma\,|0\rangle\langle1|$ ($T_1$ decay). No-cloning makes quantum key distribution secure and prevents correcting errors by simple copying.
+  source: Nielsen and Chuang, ch. 8 and 12; Preskill, Ph219, ch. 3; Wootters and Zurek 1982
+  connections:
+    - field: Probability
+      note: |
+        A channel is the analogue of a stochastic matrix; in continuous time without memory one has the Lindblad equation, analogue of Markov chains (card pr-markov).
+
+- id: in-holevo
+  field: Information theory
+  kind: teorema
+  title: The Holevo bound
+  prereq: [in-mutua, in-von-neumann, in-canali-quantistici]
+  prompt: |
+    Alice encodes $X$, with probabilities $p_x$, in the state $\rho_x$. Bob performs any measurement he likes and obtains $Y$.
+
+    1. What bounds $I(X;Y)$?
+    2. How many bits can be sent with $n$ qubits not entangled beforehand with Bob?
+    3. Evaluate the bound for $|0\rangle$ and $|+\rangle$ with equal probabilities.
+  answer: |
+    With $\rho=\sum_xp_x\rho_x$,
+    $$I(X;Y)\le\chi=S(\rho)-\sum_xp_xS(\rho_x).$$
+    Since $\chi\le S(\rho)\le n$, with $n$ qubits at most $n$ bits get through, although a state needs continuous parameters.
+
+    Example: $\rho$ has eigenvalues $\cos^2(\pi/8)$ and $\sin^2(\pi/8)$, and $\chi\approx0.601$ bits. The best projective measurement on the single qubit gets about $0.399$: the inequality is strict.
+  solutions:
+    - label: Monotonicity
+      steps: |
+        Build $\sigma_{XQ}=\sum_xp_x|x\rangle\langle x|\otimes\rho_x$. One finds $I(X;Q)=\chi$.
+
+        The measurement is a channel $Q\to Y$, and a channel does not increase the quantum mutual information: $I(X;Y)\le I(X;Q)$.
+      uses:
+        - field: Information theory
+          result: Monotonicity of relative entropy under CPTP channels, the quantum data processing inequality.
+    - label: The best measurement in the example
+      steps: |
+        The Helstrom measurement, symmetric with respect to the two states, errs with probability $(1-1/\sqrt2)/2\approx0.146$. It is a binary symmetric channel: $I=1-H(0.146)\approx0.399$.
+  applications: |
+    It prevents using a qubit as infinite memory. The bound $\chi$ is reached by measuring long blocks jointly (Holevo-Schumacher-Westmoreland theorem): $\chi$ maximized is the classical capacity for product inputs. It also bounds the information of an eavesdropper in quantum cryptography.
+  source: Nielsen and Chuang, ch. 12; Preskill, Ph219, ch. 10
+  connections:
+    - field: Information theory
+      note: |
+        With entanglement shared beforehand one reaches 2 bits per transmitted qubit (card in-teletrasporto).
+
+- id: in-ex-chsh
+  field: Information theory
+  kind: esercizio
+  title: CHSH, maximal violation and the Tsirelson bound
+  prereq: [qm-ex-bell]
+  prompt: |
+    Alice chooses between observables $A_0,A_1$, Bob between $B_0,B_1$, all with outcomes $\pm1$. One forms
+    $$S=\langle A_0B_0\rangle+\langle A_0B_1\rangle+\langle A_1B_0\rangle-\langle A_1B_1\rangle .$$
+    1. Prove that with local hidden variables $|S|\le2$.
+    2. Find angles that give the maximum on the state $(|00\rangle+|11\rangle)/\sqrt2$, and prove that no state exceeds that value.
+    3. What is the maximum on the state $\cos\theta\,|00\rangle+\sin\theta\,|11\rangle$?
+  answer: |
+    Locally $|S|\le2$. With $A_0=Z$, $A_1=X$, $B_{0,1}=(Z\pm X)/\sqrt2$:
+    $$S=2\sqrt2 .$$
+    This is the **Tsirelson bound**, for every state and every choice of quantum observables.
+
+    For the state with angle $\theta$ the maximum is $2\sqrt{1+\sin^22\theta}$: every entangled pure state of two qubits violates CHSH.
+  figure_answer: The maximum of S as theta varies, between the local bound and the Tsirelson bound.
+  solutions:
+    - label: Local bound
+      steps: |
+        For every value $\lambda$ of the hidden variables $a_0(b_0+b_1)+a_1(b_0-b_1)$ equals $\pm2$: one of the two brackets is zero, the other $\pm2$. The average has modulus at most 2.
+    - label: Tsirelson with the square
+      steps: |
+        Let $\mathcal B=A_0(B_0+B_1)+A_1(B_0-B_1)$, with $A_i^2=B_j^2=1$ and Alice's operators commuting with Bob's. Then
+        $$\mathcal B^2=4-[A_0,A_1]\,[B_0,B_1].$$
+        Each commutator has norm at most 2, so $\|\mathcal B\|^2\le8$. If Alice or Bob have commuting observables one is back to 2: you need incompatibility **and** entanglement.
+    - label: Correlation matrix
+      steps: |
+        On the given state $\langle\sigma_i\otimes\sigma_j\rangle=T_{ij}$ with $T=\mathrm{diag}(\sin2\theta,-\sin2\theta,1)$ for $(x,y,z)$. Choosing $B_0+B_1$ and $B_0-B_1$ orthogonal, the maximum is $2\sqrt{t_1^2+t_2^2}$ with $t_1,t_2$ the two largest singular values (Horodecki criterion).
+
+        **Check**: $\theta=0$ (product state) gives 2.
+  applications: |
+    Loophole-free experimental tests in 2015 (Delft, Vienna, NIST). In "device independent" cryptography an $S$ close to $2\sqrt2$ certifies that nobody is eavesdropping, without trusting the devices. Winning the CHSH game: at most $0.75$ classically, about $0.854$ quantum mechanically. It does not allow communication.
+  source: Nielsen and Chuang, ch. 2; Preskill, Ph219, ch. 4; Tsirelson 1980
+  connections:
+    - field: Probability
+      note: |
+        Violating CHSH means that there is no joint law for $A_0,A_1,B_0,B_1$ with those marginals.
+
+- id: in-teletrasporto
+  field: Information theory
+  kind: derivazione
+  title: Teleportation and superdense coding
+  prereq: [in-canali-quantistici, qm-ex-bell]
+  prompt: |
+    Alice and Bob share the pair $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$.
+
+    1. How does Alice transfer to Bob an unknown qubit $|\psi\rangle$? Derive the protocol.
+    2. How does she send him 2 classical bits by shipping a single qubit?
+    3. Why are relativity, no-cloning and Holevo not violated?
+  answer: |
+    **Teleportation**: Alice measures $\psi$ and her half in the Bell basis, communicates the 2 bits of the outcome, Bob applies $1$, $Z$, $X$ or $XZ$ and has $\psi$, up to a global phase.
+
+    **Superdense**: Alice applies $1$, $X$, $Z$ or $XZ$ to her half and sends it; the four states are the Bell basis, orthogonal: Bob reads 2 bits.
+
+    Without the 2 classical bits Bob sees $1/2$: no signal. The original is destroyed by the measurement: no copy. In superdense coding the qubits reaching Bob are two, one sent earlier: Holevo gives 2 bits.
+  solutions:
+    - label: Rewrite the state in the Bell basis
+      steps: |
+        With the Bell labels on the first two qubits:
+        $$|\psi\rangle|\Phi^+\rangle=\tfrac12\Big(|\Phi^+\rangle\,\psi+|\Phi^-\rangle\,Z\psi+|\Psi^+\rangle\,X\psi+|\Psi^-\rangle\,XZ\psi\Big).$$
+        Each outcome has probability $1/4$, independent of $\psi$. Bob's state averaged over the outcomes is $\tfrac14\sum_PP\rho P^\dagger=1/2$.
+    - label: Resource accounting
+      steps: |
+        Teleportation: 1 Bell pair + 2 classical bits $\ge$ 1 qubit. Superdense: 1 pair + 1 qubit $\ge$ 2 bits. The two protocols are inverse to each other, and none of the resources can be removed.
+  applications: |
+    Teleportation moves states between nodes of a quantum network and implements logic gates not directly available (**gate teleportation** with magic states). Entanglement can be distributed in advance, purified, and used when needed: the delicate part is done beforehand, and if it fails it is repeated without losing the data.
+  source: Nielsen and Chuang, ch. 1 and 2; Bennett et al. 1993
+  connections:
+    - field: Groups
+      note: |
+        $1,X,Y,Z$ form, up to phases, the group $\mathbb Z_2\times\mathbb Z_2$, and are an orthogonal basis of operators: that is why the four corrections suffice.
+
+- id: in-correzione
+  field: Information theory
+  kind: teorema
+  title: Quantum error correction
+  prereq: [in-canali-quantistici]
+  prompt: |
+    You want to protect a qubit without being able to copy it or look at it.
+
+    1. Describe the code $|0_L\rangle=|000\rangle$, $|1_L\rangle=|111\rangle$ and how $X$ errors are corrected.
+    2. What are **stabilizers**?
+    3. State the Knill-Laflamme condition. Does the three-qubit code correct a $Z$ error?
+  answer: |
+    One measures only the parities $Z_1Z_2$ and $Z_2Z_3$: the **syndrome** says which qubit flipped, without saying anything about $\alpha,\beta$ in $\alpha|000\rangle+\beta|111\rangle$.
+
+    A **stabilizer** is an abelian group of Pauli strings (without $-1$); the code is the space where all of them equal $+1$. An error anticommuting with a generator changes the syndrome.
+
+    **Knill-Laflamme**: the errors $E_i$ are correctable if and only if, with $P$ the projector on the code,
+    $$P\,E_i^\dagger E_j\,P=c_{ij}\,P .$$
+    No: $PZ_1P$ acts as a logical $Z$, it distinguishes $0_L$ from $1_L$. The error $Z_1$ is invisible and changes the data.
+  solutions:
+    - label: Syndromes
+      steps: |
+        Signs of $(Z_1Z_2,Z_2Z_3)$: no error $(+,+)$, $X_1$: $(-,+)$, $X_2$: $(-,-)$, $X_3$: $(+,-)$. One applies the indicated $X$ again.
+
+        A continuous error, for instance $e^{-i\epsilon X_1}=\cos\epsilon-i\sin\epsilon\,X_1$, gets discretized: the syndrome measurement projects onto "no error" or "$X_1$".
+    - label: Necessity of the condition
+      steps: |
+        $c_{ij}$ must not depend on the encoded state: otherwise the environment, recording which error occurred, learns something about the data, and by no-cloning the information cannot be fully recovered. Diagonalizing $c$ one gets errors that take the code into orthogonal subspaces, recognizable and invertible.
+      uses:
+        - field: Linear algebra
+          result: Spectral theorem for the hermitian matrix $c_{ij}$ (card al-autovalori).
+    - label: Against all single-qubit errors
+      steps: |
+        It is enough to correct $1,X,Y,Z$ on each qubit, which span all single-qubit operators. Shor's code (9 qubits) concatenates the protection against $X$ and against $Z$; the minimum is 5 qubits.
+  applications: |
+    **Surface codes** (local stabilizers on a lattice) have a threshold around 1 percent error per operation: below threshold, enlarging the code reduces the logical error exponentially. Recipe to analyze a code: list the errors, check which generators they anticommute with, verify that errors with the same syndrome differ by a stabilizer.
+  source: Nielsen and Chuang, ch. 10; Preskill, Ph219, ch. 7
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The threshold of many topological codes is the phase transition of a disordered Ising model.
+
+- id: in-ex-tre-qubit
+  field: Information theory
+  kind: esercizio
+  title: Logical error rate of the three-qubit code
+  prereq: [in-correzione]
+  prompt: |
+    In the three-qubit code each qubit independently suffers an $X$ error with probability $p$; the syndrome is measured without errors.
+
+    1. Compute the probability of a logical error $p_L$. For which $p$ is encoding worthwhile?
+    2. Evaluate at $p=0.01$, also with a second level of concatenation.
+    3. What if the errors were $Z$?
+  answer: |
+    One fails with two or three flips:
+    $$p_L=3p^2-2p^3 .$$
+    $p_L\lt p$ for $p\lt1/2$. With $p=0.01$: $p_L\approx3\cdot10^{-4}$, and at the second level $\approx2.7\cdot10^{-7}$.
+
+    With $Z$ errors of probability $p$ the code makes things worse: there is a logical error for an odd number of $Z$, $\big(1-(1-2p)^3\big)/2\approx3p$.
+  figure_answer: The logical error with one and two levels, compared with the bare qubit (dashed). The curves cross at p equal to one half.
+  solutions:
+    - label: Count the cases
+      steps: |
+        $3p^2(1-p)+p^3=3p^2-2p^3$. With two flips the majority correction flips the third qubit and applies in total $X_L=X_1X_2X_3$.
+
+        **Check**: $p=1/2$ gives $p_L=1/2$. $p_L-p=-p(1-p)(1-2p)$.
+
+        Concatenating $k$ times, $3p_k$ goes roughly like $(3p)^{2^k}$: doubly exponential in $k$, with $3^k$ qubits.
+  applications: |
+    The true threshold is much lower than $1/2$: also the gates, measurements and resets that extract the syndrome fail, and one needs **fault tolerant** circuits that do not spread one error to many qubits. The number to compare is $p_L$ per cycle against the error of the best physical qubit.
+  source: Nielsen and Chuang, ch. 10
+  connections:
+    - field: Information theory
+      note: |
+        It is the same polynomial as classical repetition (card in-ex-bsc).

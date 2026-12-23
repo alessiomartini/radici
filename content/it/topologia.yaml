@@ -1,0 +1,743 @@
+# Topologia. Base: F. P. Schuller (Geometric Anatomy, cap. 4-6), Munkres, Hatcher, Nakahara, Mermin. Schema in README.md.
+# Convenzioni: "mappa" = mappa continua; cammini su [0,1]; le omotopie di cappi tengono fisso il punto base; hbar = 1 salvo dove è scritto.
+
+- id: to-topologia
+  field: Topologia
+  kind: definizione
+  title: Topologia e continuità
+  prereq: []
+  prompt: |
+    Vuoi parlare di continuità senza avere distanze.
+
+    1. Definisci una topologia $\mathcal O$ su un insieme $M$, la continuità di una mappa e l'omeomorfismo.
+    2. Perché bastano gli aperti, cioè perché questa definizione coincide con quella con $\varepsilon$ e $\delta$?
+    3. Perché nell'assioma sulle intersezioni ci sono solo quelle finite?
+    4. Trova una biiezione continua che non è un omeomorfismo.
+  answer: |
+    $\mathcal O$ è una famiglia di sottoinsiemi, gli **aperti**, tale che $\emptyset,M\in\mathcal O$, ogni unione di aperti è aperta, ogni intersezione **finita** di aperti è aperta.
+    $f:M\to N$ è **continua** se la controimmagine di ogni aperto di $N$ è aperta in $M$. Un **omeomorfismo** è una biiezione continua con inversa continua.
+
+    Con intersezioni infinite si perderebbe la retta usuale:
+    $$\bigcap_{n\ge1}\Big(-\tfrac1n,\tfrac1n\Big)=\{0\}.$$
+
+    Esempio: $t\mapsto e^{2\pi it}$ da $[0,1)$ al cerchio è continua e biiettiva, ma l'inversa strappa il cerchio nel punto $1$.
+  solutions:
+    - label: Da epsilon-delta agli aperti
+      steps: |
+        In uno spazio metrico un aperto è un insieme che contiene una palla attorno a ogni suo punto.
+
+        **Da $\varepsilon$-$\delta$ agli aperti**: sia $V$ aperto e $f(x)\in V$. C'è una palla $B_\varepsilon(f(x))\subseteq V$, e per ipotesi un $\delta$ con $f(B_\delta(x))\subseteq B_\varepsilon(f(x))$. Quindi $B_\delta(x)\subseteq f^{-1}(V)$.
+
+        **Ritorno**: $f^{-1}(B_\varepsilon(f(x)))$ è aperta e contiene $x$, quindi contiene una palla $B_\delta(x)$.
+
+        La distanza è sparita: conta solo quali insiemi sono aperti. Distanze diverse con gli stessi aperti danno le stesse funzioni continue.
+  structures: |
+    È lo strato più povero in cui "continuo" ha senso. Non ci sono lunghezze, angoli né derivate: il cerchio e il quadrato sono lo stesso spazio.
+
+    Ai due estremi: nella topologia discreta (tutto è aperto) ogni mappa che parte da $M$ è continua; in quella indiscreta (solo $\emptyset$ e $M$) ogni mappa che arriva in $M$ è continua.
+
+    Le successioni bastano a descrivere chiusura e continuità negli spazi metrici, non in uno spazio topologico qualunque.
+  applications: |
+    Scegliere la topologia vuol dire decidere che cosa significa "vicino". Le convergenze puntuale, uniforme, in norma $L^2$ e debole sono topologie diverse, e uno stesso limite esiste in una e non in un'altra: la serie di Fourier di un'onda quadra converge in $L^2$ ma non uniformemente.
+
+    Ricetta per dire che due spazi **non** sono omeomorfi: trova una proprietà definita solo con gli aperti che uno ha e l'altro no (compattezza, connessione, gruppo fondamentale).
+  source: Schuller, Geometric Anatomy, cap. 4; Gravity and Light, cap. 1; Munkres, Topology, cap. 2
+  connections:
+    - field: Geometria differenziale
+      note: Una varietà è uno spazio topologico con in più delle carte verso $\mathbb R^d$ (carta dg-varieta).
+    - field: Probabilità
+      note: La $\sigma$-algebra ha assiomi parenti (unioni numerabili e complementi invece di unioni qualunque); quella generata dagli aperti è la $\sigma$-algebra di Borel.
+
+- id: to-compattezza
+  field: Topologia
+  kind: teorema
+  title: Compattezza e spazi di Hausdorff
+  prereq: [to-topologia]
+  prompt: |
+    1. Definisci spazio di Hausdorff e spazio compatto.
+    2. Enuncia Heine-Borel e dimostra che una funzione reale continua su un compatto $K$ ha massimo e minimo.
+    3. Cosa va storto in dimensione infinita? Dai un esempio di funzione continua e limitata sulla palla unitaria di $\ell^2$ che non ha massimo.
+  answer: |
+    **Hausdorff**: due punti distinti hanno intorni aperti disgiunti (così i limiti sono unici). **Compatto**: ogni ricoprimento aperto ha un sottoricoprimento finito.
+    **Heine-Borel**: in $\mathbb R^n$ un insieme è compatto se e solo se è chiuso e limitato.
+    Massimo e minimo: l'immagine continua di un compatto è compatta, quindi $f(K)\subset\mathbb R$ è chiuso e limitato e contiene il suo estremo superiore.
+
+    In $\ell^2$ i vettori $e_n$ di una base ortonormale distano $\sqrt2$ l'uno dall'altro: la palla chiusa è chiusa e limitata, ma non compatta. Su di essa
+    $$f(x)=\sum_{n\ge1}\Big(1-\frac1n\Big)|x_n|^2$$
+    ha estremo superiore $1$, mai raggiunto.
+  solutions:
+    - label: L'immagine di un compatto
+      steps: |
+        Sia $\{V_i\}$ un ricoprimento aperto di $f(K)$. Le controimmagini $f^{-1}(V_i)$ sono aperte e ricoprono $K$: ne bastano finite, e i $V_i$ corrispondenti ricoprono $f(K)$.
+
+        In $\mathbb R$ un compatto è chiuso e limitato, quindi $\sup f(K)$ è finito e appartiene a $f(K)$.
+    - label: Con le successioni
+      steps: |
+        In uno spazio metrico compatto equivale a: ogni successione ha una sottosuccessione convergente.
+
+        Prendi $x_k$ con $f(x_k)\to\sup f$, estrai $x_{k_j}\to x^*$: per continuità $f(x^*)=\sup f$. È il **metodo diretto** del calcolo delle variazioni.
+
+        Nell'esempio $f(e_n)=1-1/n\to1$, ma $e_n$ non ha sottosuccessioni convergenti. Inoltre $f(x)\le\|x\|^2\le1$, e per $x\ne0$ la prima disuguaglianza è stretta: $1$ non si raggiunge.
+      uses:
+        - field: Analisi
+          result: Negli spazi metrici compattezza e compattezza sequenziale coincidono.
+  structures: |
+    - Un chiuso in un compatto è compatto; un compatto in un Hausdorff è chiuso.
+    - Quindi una biiezione continua da un compatto a un Hausdorff è un **omeomorfismo**: l'inversa è continua gratis.
+    - Senza Hausdorff un compatto può non essere chiuso, e una successione può avere due limiti.
+    - In uno spazio metrico qualunque "chiuso e limitato" **non** basta.
+    - In uno spazio normato la palla chiusa è compatta solo in dimensione finita (teorema di Riesz).
+  applications: |
+    Prima di minimizzare chiediti se il minimo esiste: su un insieme non compatto serve un argomento in più, di solito che $f\to\infty$ all'infinito (coercività) in dimensione finita.
+
+    In dimensione infinita si cambia topologia: nella topologia **debole** la palla di uno spazio di Hilbert torna compatta, e il minimo esiste se la funzione è debolmente semicontinua inferiormente. È così che si dimostra l'esistenza di soluzioni di equazioni ellittiche e di stati fondamentali.
+  source: Schuller, Geometric Anatomy, cap. 5; Munkres, Topology, cap. 3
+  connections:
+    - field: Analisi funzionale
+      note: |
+        Un operatore compatto manda la palla in un insieme con chiusura compatta, e per questo ha uno spettro quasi come quello di una matrice (carta al-spettro).
+    - field: Meccanica quantistica
+      note: Su uno spazio compatto, come il cerchio o una scatola, l'energia cinetica ha spettro discreto; sulla retta è continuo.
+
+- id: to-connessione
+  field: Topologia
+  kind: proposizione
+  title: Connessione e connessione per archi
+  prereq: [to-topologia]
+  prompt: |
+    1. Definisci connesso e connesso per archi. Quale implica l'altro?
+    2. Perché da qui segue il teorema dei valori intermedi?
+    3. Dimostra che $\mathbb R$ e $\mathbb R^2$ non sono omeomorfi.
+  answer: |
+    **Connesso**: non si scrive come unione di due aperti disgiunti non vuoti; equivale a dire che solo $\emptyset$ e $M$ sono insieme aperti e chiusi. **Connesso per archi**: due punti qualunque sono uniti da un cammino.
+
+    Per archi implica connesso, non viceversa: la chiusura del grafico di $\sin(1/x)$, $x>0$, è connessa ma nessun cammino raggiunge il segmento su $x=0$.
+
+    L'immagine continua di un connesso è connessa, e i connessi di $\mathbb R$ sono gli intervalli: di qui i valori intermedi.
+
+    Togliendo un punto, $\mathbb R$ diventa sconnesso e $\mathbb R^2$ no.
+  solutions:
+    - label: Per archi implica connesso
+      steps: |
+        Supponi $M=A\cup B$ con $A,B$ aperti disgiunti non vuoti, e prendi un cammino $\gamma$ da un punto di $A$ a uno di $B$. Allora $\gamma^{-1}(A)$ e $\gamma^{-1}(B)$ spezzano $[0,1]$ in due aperti disgiunti non vuoti, impossibile perché $[0,1]$ è connesso.
+      uses:
+        - field: Analisi
+          result: L'intervallo $[0,1]$ è connesso (segue dall'esistenza dell'estremo superiore).
+    - label: Togliere un punto
+      steps: |
+        Se $h:\mathbb R\to\mathbb R^2$ fosse un omeomorfismo, ristretta sarebbe un omeomorfismo $\mathbb R\setminus\{0\}\to\mathbb R^2\setminus\{h(0)\}$. A sinistra ci sono due componenti, a destra una.
+
+        Lo stesso trucco con $\pi_1$ distingue $\mathbb R^2$ da $\mathbb R^3$: tolto un punto, il primo ha cappi non contraibili, il secondo no (carta to-pi1).
+  structures: |
+    Una funzione **localmente costante** su uno spazio connesso è costante: è il modo standard di dimostrare che qualcosa non cambia. Si mostra che l'insieme dove vale la proprietà è aperto, chiuso e non vuoto.
+
+    Per gli aperti di $\mathbb R^n$ (e per le varietà) connesso e connesso per archi coincidono.
+  applications: |
+    Contare le componenti dice che cosa non si raggiunge con continuità: $O(3)$ ne ha due ($\det=\pm1$), il gruppo di Lorentz quattro (carta gr-lorentz), quindi parità e inversione temporale non si ottengono componendo trasformazioni infinitesime.
+
+    Lo zero di una funzione continua si trova per bisezione proprio grazie ai valori intermedi.
+  source: Schuller, Geometric Anatomy, cap. 5; Munkres, Topology, cap. 3
+  connections:
+    - field: Meccanica statistica
+      note: Due fasi distinte da un invariante discreto non si collegano con continuità senza attraversare un punto in cui l'invariante non è definito, di solito una transizione.
+
+- id: to-quoziente
+  field: Topologia
+  kind: definizione
+  title: Topologia quoziente e incollamenti
+  prereq: [to-compattezza, gr-quoziente]
+  prompt: |
+    Hai uno spazio $X$ con una relazione di equivalenza e la proiezione $\pi:X\to X/{\sim}$.
+
+    1. Quale topologia si mette su $X/{\sim}$ e quale proprietà la caratterizza?
+    2. Come si ottengono cerchio, toro, nastro di Möbius, bottiglia di Klein e $\mathbb{RP}^2$? Disegna i quadrati con i lati da incollare.
+    3. Un quoziente di uno spazio di Hausdorff è sempre di Hausdorff?
+  answer: |
+    $U$ è aperto in $X/{\sim}$ se $\pi^{-1}(U)$ è aperto in $X$. **Proprietà universale**:
+    $$g:X/{\sim}\to Y\ \text{è continua}\iff g\circ\pi\ \text{è continua.}$$
+
+    Cerchio: $[0,1]$ con $0\sim1$. Toro: lati opposti del quadrato nello stesso verso. Nastro di Möbius: una sola coppia di lati, con verso opposto. Klein: una coppia nello stesso verso, l'altra opposta. $\mathbb{RP}^2$: entrambe opposte, cioè $S^2$ con $x\sim-x$.
+
+    No: la retta con l'origine raddoppiata (due copie di $\mathbb R$ identificate per $x\ne0$) non è di Hausdorff.
+  figure_answer: |-
+    Toro, bottiglia di Klein e piano proiettivo come quadrati: i lati con la stessa lettera si incollano facendo coincidere le frecce.
+  solutions:
+    - label: Riconoscere il quoziente
+      steps: |
+        La mappa $t\mapsto e^{2\pi it}$ su $[0,1]$ rispetta $0\sim1$, quindi scende a una biiezione continua $[0,1]/{\sim}\to S^1$. Il quoziente è compatto e $S^1$ è di Hausdorff: è un omeomorfismo (carta to-compattezza).
+
+        È la ricetta generale: trova una mappa su $X$ costante sulle classi, usa la proprietà universale, poi compatto più Hausdorff.
+  structures: |
+    Il quoziente è il duale del sottospazio: là la topologia più povera che rende continua l'inclusione, qui la più ricca che rende continua la proiezione.
+
+    Il nastro di Möbius è un fibrato non banale sul cerchio (carta fg-fibrato). Il quoziente di una varietà per un gruppo resta una varietà se l'azione è libera e abbastanza regolare (propria); con punti fissi nascono punte coniche (orbifold).
+  applications: |
+    **Condizioni periodiche** al bordo vuol dire lavorare su un toro. La **zona di Brillouin** è un toro di impulsi. Lo spazio degli stati puri di un qubit è $\mathbb C^2\setminus0$ modulo fasi e moduli, cioè la sfera di Bloch. L'orientazione di un bastoncino senza verso vive in $\mathbb{RP}^2$ (carta to-difetti).
+
+    In pratica, per lavorare su un quoziente si lavora su $X$ con funzioni invarianti.
+  source: Schuller, Geometric Anatomy, cap. 4; Munkres, Topology, cap. 2; Nakahara, cap. 2
+  connections:
+    - field: Gruppi e algebre di Lie
+      note: |
+        Gli spazi omogenei $G/H$ sono quozienti, per esempio $S^2=SO(3)/SO(2)$ (carta gr-azione).
+
+- id: to-pi1
+  field: Topologia
+  kind: derivazione
+  title: Gruppo fondamentale e il cerchio
+  prereq: [to-connessione, to-quoziente]
+  prompt: |
+    1. Definisci l'omotopia fra cappi in $x_0$ e il gruppo $\pi_1(X,x_0)$. Perché serve passare alle classi per avere un gruppo?
+    2. Dimostra la parte essenziale di $$\pi_1(S^1)\cong\mathbb Z.$$
+  answer: |
+    Un'**omotopia** fra cappi è $H(s,t)$ continua con $H(0,t)=\gamma_0(t)$, $H(1,t)=\gamma_1(t)$ e $H(s,0)=H(s,1)=x_0$. $\pi_1$ è l'insieme delle classi, con la concatenazione. Sui cappi la concatenazione non è associativa e il cammino inverso non annulla: lo fanno solo a meno di omotopia.
+
+    Per $S^1$ si usa $p(t)=e^{2\pi it}$: ogni cappio in $1$ ha un unico **sollevamento** $\tilde\gamma$ con $p\circ\tilde\gamma=\gamma$ e $\tilde\gamma(0)=0$. Il numero di avvolgimento
+    $$n=\tilde\gamma(1)\in\mathbb Z$$
+    dipende solo dalla classe ed è un isomorfismo $\pi_1(S^1)\to\mathbb Z$.
+  figure_answer: |-
+    La retta avvolta a elica sopra il cerchio. Un cappio che fa due giri si solleva in un cammino che finisce due fogli più in alto.
+  solutions:
+    - label: Sollevare cammini e omotopie
+      steps: |
+        **Esistenza**: $p$ è un omeomorfismo da ogni intervallo aperto di lunghezza $<1$ sul suo arco. Per compattezza si taglia $[0,1]$ in pezzi finiti, ognuno con immagine in un arco, e si solleva un pezzo alla volta, incollando.
+
+        **Omotopie**: lo stesso sul quadrato $[0,1]^2$. Il punto finale $\tilde H(s,1)$ dipende con continuità da $s$ e sta in $\mathbb Z$, quindi è **costante**.
+
+        **Suriettiva**: $t\mapsto e^{2\pi int}$ ha numero $n$. **Iniettiva**: se $\tilde\gamma(1)=0$, $\tilde\gamma$ è un cappio in $\mathbb R$, contraibile con $(1-s)\tilde\gamma$; proiettando si contrae $\gamma$.
+
+        **Morfismo**: il secondo sollevamento parte da dove finisce il primo, quindi i numeri si sommano.
+      uses:
+        - field: Analisi
+          result: Compattezza di $[0,1]$ (numero di Lebesgue di un ricoprimento).
+    - label: Un integrale
+      steps: |
+        Per cappi regolari,
+        $$n=\frac1{2\pi i}\oint\frac{dz}{z}.$$
+        La forma è chiusa, quindi l'integrale non cambia deformando il cappio; scrivendo $z=e^{2\pi i\tilde\gamma}$ dà $\tilde\gamma(1)-\tilde\gamma(0)$.
+      uses:
+        - field: Analisi complessa
+          result: Invarianza dell'integrale di una funzione olomorfa per deformazione del contorno (carta ca-deformazione).
+  structures: |
+    Serve uno spazio topologico con un punto base. Se $X$ è connesso per archi, punti base diversi danno gruppi isomorfi, ma l'isomorfismo dipende dal cammino scelto. Per questo i cappi **liberi**, senza punto base, corrispondono alle **classi di coniugio** di $\pi_1$.
+
+    $\pi_1$ non è abeliano in generale. Se $X$ si deforma su $Y$ (stesso tipo di omotopia), i gruppi coincidono.
+  applications: |
+    Ovunque si conti quante volte si gira: vortici, fase di Aharonov-Bohm, classi di cammini nel path integral. Sul cerchio si sommano tutti i settori $n$, ciascuno con la fase $e^{in\theta}$.
+
+    In un calcolo, per estrarre $n$ da dati campionati si sommano le differenze di fase riportate in $(-\pi,\pi]$ (carta to-ex-skyrmione).
+  source: Schuller, Geometric Anatomy, cap. 5; Hatcher, Algebraic Topology, cap. 1; Nakahara, cap. 4
+  connections:
+    - field: Analisi complessa
+      note: È l'indice di avvolgimento che pesa i residui (carta ca-residui).
+    - field: Meccanica classica
+      note: Sul cerchio c'è una traiettoria stazionaria per ogni classe di cammini fra due punti (carta cm-el-varieta).
+
+- id: to-rivestimenti
+  field: Topologia
+  kind: teorema
+  title: Rivestimenti e rivestimento universale
+  prereq: [to-pi1, gr-su2-so3]
+  prompt: |
+    1. Cos'è un rivestimento $p:E\to B$? Cos'è quello universale?
+    2. Che legame c'è fra la fibra sopra un punto e $\pi_1(B)$?
+    3. Trova il rivestimento universale di $S^1$, del toro, di $\mathbb{RP}^2$ e di $SO(3)$, e ricava i loro $\pi_1$.
+  answer: |
+    Ogni punto di $B$ ha un intorno $U$ la cui controimmagine è un'unione disgiunta di copie di $U$, ciascuna omeomorfa a $U$ tramite $p$. **Universale**: $E$ è semplicemente connesso (connesso per archi, $\pi_1=1$).
+
+    Allora la fibra è in biiezione con $\pi_1(B)$, che agisce su $E$ con le **trasformazioni di rivestimento** (mappe $f$ con $p\circ f=p$):
+    $$B\cong E/\pi_1(B).$$
+
+    $\mathbb R\to S^1$, gruppo $\mathbb Z$. $\mathbb R^2\to T^2$, gruppo $\mathbb Z^2$. $S^2\to\mathbb{RP}^2$, gruppo $\mathbb Z_2$. $SU(2)\to SO(3)$, gruppo $\mathbb Z_2$.
+  solutions:
+    - label: La monodromia
+      steps: |
+        Cammini e omotopie si sollevano in modo unico, come per $\mathbb R\to S^1$. Fissa $e_0$ sopra $b_0$ e manda $[\gamma]\in\pi_1(B,b_0)$ nel punto finale $\tilde\gamma(1)$.
+
+        **Ben definita** perché le omotopie si sollevano a estremi fissi. **Suriettiva** perché $E$ è connesso per archi: proietta un cammino da $e_0$ al punto voluto. **Iniettiva** perché in $E$ due cammini con gli stessi estremi sono omotopi, e proiettando l'omotopia si trova in $B$.
+    - label: Il caso dei gruppi di Lie
+      steps: |
+        Per un gruppo di Lie connesso $G$ il rivestimento universale $\tilde G$ è un gruppo, il nucleo di $p$ è discreto e **centrale** (un sottogruppo normale discreto di un gruppo connesso non si muove per coniugazione), e $\ker p\cong\pi_1(G)$. Quindi $\pi_1$ di un gruppo di Lie è abeliano.
+
+        $SU(2)\cong S^3$ è semplicemente connesso e il nucleo su $SO(3)$ è $\{\pm1\}$ (carta gr-su2-so3).
+      uses:
+        - field: Gruppi, algebre di Lie, rappresentazioni
+          result: |
+            L'omomorfismo $SU(2)\to SO(3)$ ha nucleo $\{\pm1\}$ (carta gr-su2-so3).
+  structures: |
+    Il rivestimento universale esiste se $B$ è connesso per archi, localmente connesso per archi e semilocalmente semplicemente connesso (ogni punto ha un intorno i cui cappi si contraggono in $B$). Le varietà connesse soddisfano tutto.
+
+    I rivestimenti connessi corrispondono ai sottogruppi di $\pi_1(B)$, a meno di coniugio: è lo stesso schema della corrispondenza di Galois. Un rivestimento è un fibrato con fibra discreta, quindi ha un trasporto parallelo senza curvatura e solo olonomia.
+  applications: |
+    **Spin**: le rappresentazioni proiettive di $SO(3)$ sono rappresentazioni di $SU(2)$, e quelle con spin semintero non scendono a $SO(3)$.
+
+    **Funzioni multivalore**: $\ln z$ e $\sqrt z$ sono funzioni vere su un rivestimento del piano bucato. **Teorema di Bloch** e domini fondamentali: si lavora sul rivestimento e si impone come i campi trasformano sotto $\pi_1$.
+  source: Hatcher, Algebraic Topology, cap. 1; Munkres, Topology, cap. 9 e 13; Nakahara, cap. 4
+  connections:
+    - field: Meccanica quantistica
+      note: Per particelle identiche in 2D il gruppo fondamentale dello spazio delle configurazioni è il gruppo delle trecce, non le permutazioni; per questo esistono gli anioni (carta qm-identiche).
+
+- id: to-van-kampen
+  field: Topologia
+  kind: teorema
+  title: Teorema di Seifert-van Kampen
+  prereq: [to-pi1]
+  prompt: |
+    $X=U\cup V$ con $U$, $V$ aperti e $x_0\in U\cap V$.
+
+    1. Enuncia il teorema che calcola $\pi_1(X)$, con le ipotesi.
+    2. Perché $S^n$ è semplicemente connessa per $n\ge2$ ma l'argomento fallisce per $S^1$?
+    3. Cosa succede a $\pi_1$ quando si incolla un disco lungo un cappio?
+  answer: |
+    Se $U$, $V$ e $U\cap V$ sono connessi per archi, $\pi_1(X)$ è il **prodotto amalgamato**: generatori di $\pi_1(U)$ e di $\pi_1(V)$, le loro relazioni, e in più
+    $$i_*(c)=j_*(c)\quad\text{per ogni }c\in\pi_1(U\cap V),$$
+    dove $i_*$, $j_*$ sono indotte dalle inclusioni dell'intersezione in $U$ e in $V$.
+
+    $S^n$ è l'unione di due dischi un po' allargati con intersezione che si deforma su $S^{n-1}$, connessa per $n\ge2$. Per $S^1$ l'intersezione ha due pezzi: l'ipotesi manca, e infatti $\pi_1\ne1$.
+
+    Incollare un disco lungo il cappio $w$ aggiunge la relazione $w=1$.
+  solutions:
+    - label: Idea della dimostrazione
+      steps: |
+        **Generatori**: per compattezza un cappio si taglia in pezzi ognuno in $U$ o in $V$. Ai punti di taglio, che stanno in $U\cap V$, si va a $x_0$ e si torna (qui serve $U\cap V$ connesso per archi). Il cappio diventa un prodotto di cappi in $U$ e in $V$.
+
+        **Relazioni**: si taglia allo stesso modo il quadrato di un'omotopia in quadratini. Attraversare un quadratino è una relazione dentro $U$ o dentro $V$; cambiare idea su un lato comune è l'identificazione $i_*(c)=j_*(c)$.
+      uses:
+        - field: Analisi
+          result: Numero di Lebesgue di un ricoprimento di un compatto.
+    - label: Il disco incollato
+      steps: |
+        $U$ è il disco aperto incollato, contraibile. $V$ è $X$ senza il centro del disco, che si deforma sullo spazio di partenza. $U\cap V$ è un disco bucato, con $\pi_1=\mathbb Z$ generato da un giro lungo $w$. In $U$ quel giro è banale: resta $w=1$.
+  structures: |
+    Senza la connessione per archi dell'intersezione servono i gruppoidi (cappi con più punti base). Le celle di dimensione $\ge3$ non cambiano $\pi_1$: contano solo lo scheletro di dimensione 1 (generatori) e le 2-celle (relazioni).
+
+    Ogni gruppo con presentazione finita è $\pi_1$ di uno spazio fatto così. Per questo non esiste un algoritmo generale per decidere se uno spazio è semplicemente connesso.
+  applications: |
+    Ricetta per $\pi_1$ di uno spazio disegnato come poligono con lati incollati: un generatore per lettera (contando i vertici che restano dopo l'incollamento) e la parola del bordo come relazione (carta to-ex-pi1). Stesso schema per superfici, nodi (presentazione di Wirtinger) e grafi.
+  source: Hatcher, Algebraic Topology, cap. 1; Munkres, Topology, cap. 11
+  connections:
+    - field: Fibrati e teorie di gauge
+      note: Su un reticolo le connessioni piatte sono assegnazioni di elementi del gruppo ai lati che rispettano la relazione di ogni faccia, cioè omomorfismi $\pi_1\to G$ modulo coniugio.
+
+- id: to-ex-pi1
+  field: Topologia
+  kind: esercizio
+  title: Quattro gruppi fondamentali
+  prereq: [to-van-kampen]
+  prompt: |
+    Calcola $\pi_1$ di:
+
+    1. il piano senza l'origine;
+    2. la figura a otto (due cerchi uniti in un punto);
+    3. il toro, dal quadrato con bordo $aba^{-1}b^{-1}$;
+    4. il piano proiettivo, con bordo $aa$, e la bottiglia di Klein, con bordo $abab^{-1}$.
+
+    Per gli ultimi tre controlla se il gruppo è abeliano.
+  answer: |
+    1. $\mathbb Z$: il piano bucato si deforma sul cerchio.
+    2. Il gruppo libero $F_2=\langle a,b\rangle$: non abeliano, $ab\ne ba$.
+    3. $$\pi_1(T^2)=\langle a,b\mid aba^{-1}b^{-1}\rangle\cong\mathbb Z^2.$$
+    4. $$\pi_1(\mathbb{RP}^2)=\langle a\mid a^2\rangle\cong\mathbb Z_2,\qquad\pi_1(K)=\langle a,b\mid abab^{-1}\rangle.$$
+
+    Il gruppo di Klein non è abeliano: $bab^{-1}=a^{-1}$.
+  figure_answer: |-
+    Il rivestimento universale della figura a otto è un albero in cui da ogni vertice escono quattro rami. Parole ridotte diverse portano in vertici diversi.
+  solutions:
+    - label: Poligoni e van Kampen
+      steps: |
+        **Deformazione**: $H(s,x)=(1-s)x+s\,x/|x|$ schiaccia $\mathbb R^2\setminus0$ su $S^1$.
+
+        **Otto**: $U$ e $V$ sono un cerchio più un pezzetto dell'altro; l'intersezione è una crocetta contraibile, quindi nessuna relazione.
+
+        **Poligoni**: nel toro i quattro vertici diventano uno solo, il bordo è un otto e si incolla un disco lungo $aba^{-1}b^{-1}$. In $\mathbb{RP}^2$ con bordo $aa$ c'è un vertice e un solo lato.
+
+        **Klein**: $abab^{-1}=1$ dà $a\,(bab^{-1})=1$. Le immagini in $\mathbb Z\times\mathbb Z_2$ non bastano a vedere che non è abeliano. Ma $a\mapsto$ rotazione di ordine 3, $b\mapsto$ riflessione in $S_3$ rispetta la relazione, e l'immagine è tutto $S_3$.
+
+        **Controllo**: abelianizzando si ottengono $\mathbb Z^2$, $\mathbb Z^2$, $\mathbb Z_2$ e $\mathbb Z\times\mathbb Z_2$, cioè i gruppi $H_1$ calcolati con le matrici (carta to-ex-catene).
+    - label: Con i rivestimenti
+      steps: |
+        $\mathbb R^2\to T^2$ ha trasformazioni di rivestimento date dalle traslazioni intere: $\mathbb Z^2$. $S^2\to\mathbb{RP}^2$ ha $\{\pm1\}$.
+
+        La bottiglia di Klein è $\mathbb R^2$ modulo il gruppo generato da una traslazione e da una glissoriflessione (traslazione con specchio), che non commutano.
+      uses:
+        - field: Geometria
+          result: Isometrie del piano senza punti fissi.
+  applications: |
+    Lo spazio delle configurazioni di due angoli (un pendolo doppio) è il toro: una traiettoria chiusa è classificata da due interi. In una rete di fili o in un piano con più buchi l'ordine in cui si gira attorno ai buchi conta, perché $F_n$ non è abeliano: è la base delle porte topologiche con anioni non abeliani.
+  source: Hatcher, Algebraic Topology, cap. 1
+  connections:
+    - field: Meccanica quantistica
+      note: Con due solenoidi le fasi di Aharonov-Bohm sono solo abeliane e vedono l'abelianizzato di $F_2$; una connessione non abeliana vede anche l'ordine dei giri.
+
+- id: to-omologia
+  field: Topologia
+  kind: derivazione
+  title: Omologia, caratteristica di Eulero e de Rham
+  prereq: [to-quoziente, dg-derham, al-duale]
+  prompt: |
+    Uno spazio è diviso in celle (punti, lati, facce, ...), con $c_n$ celle di dimensione $n$.
+
+    1. Definisci l'operatore di bordo sui simplessi, mostra che $\partial^2=0$ e definisci $H_n$.
+    2. Dimostra che $$\chi=\sum_n(-1)^nc_n=\sum_n(-1)^nb_n.$$
+    3. Che legame c'è con la coomologia di de Rham?
+  answer: |
+    Sulle combinazioni intere di simplessi orientati,
+    $$\partial[v_0,\dots,v_n]=\sum_i(-1)^i[v_0,\dots,\hat v_i,\dots,v_n].$$
+    Vale $\partial^2=0$, quindi i bordi sono cicli, e $H_n=\ker\partial_n/\mathrm{im}\,\partial_{n+1}$ conta i cicli che non sono bordi: i buchi di dimensione $n$. $H_n\cong\mathbb Z^{b_n}\oplus\text{torsione}$, con $b_n$ i **numeri di Betti**.
+
+    $\chi$ non dipende dalla suddivisione. Per una varietà liscia compatta, **de Rham**:
+    $$H^n_{dR}(M)\cong\mathrm{Hom}(H_n(M),\mathbb R),\qquad\dim H^n_{dR}=b_n.$$
+    L'accoppiamento è $\int_c\omega$. La torsione, con coefficienti reali, si perde.
+  solutions:
+    - label: Algebra lineare
+      steps: |
+        **$\partial^2=0$**: togliendo $v_i$ e poi $v_j$ (con $i<j$) si ha il segno $(-1)^{i+j-1}$, nell'ordine opposto $(-1)^{i+j}$: si cancellano a coppie.
+
+        **Eulero**: sui razionali sia $r_n$ il rango di $\partial_n$. Allora $\dim\ker\partial_n=c_n-r_n$ e $b_n=c_n-r_n-r_{n+1}$. Nella somma alterna i ranghi si cancellano.
+      uses:
+        - field: Algebra lineare
+          result: Teorema rango più nullità.
+    - label: Stokes
+      steps: |
+        $\int_c d\omega=\int_{\partial c}\omega$ dice che $d$ è il **trasposto** di $\partial$. Se $\omega$ è chiusa, $\int_c\omega$ non cambia sommando a $c$ un bordo; se $c$ è un ciclo, non cambia sommando a $\omega$ una forma esatta. L'accoppiamento $H^n_{dR}\times H_n\to\mathbb R$ è ben definito.
+
+        Che sia non degenere è la parte difficile (teorema di de Rham).
+      uses:
+        - field: Geometria differenziale
+          result: Teorema di Stokes (carta dg-stokes).
+  structures: |
+    I simplessi servono solo per calcolare: l'omologia **singolare** (tutte le mappe di simplessi in $X$) mostra che il risultato dipende solo da $X$, anzi solo dal suo tipo di omotopia. Con le celle (complessi CW) si usano matrici molto più piccole.
+
+    $H_1$ è l'**abelianizzato** di $\pi_1$ (teorema di Hurewicz): l'omologia è più grossolana dell'omotopia ma calcolabile. Per varietà chiuse orientabili di dimensione $d$ vale la dualità di Poincaré $b_n=b_{d-n}$.
+  applications: |
+    **Calcolo**: $\partial_n$ sono matrici sparse; il rango dà i Betti, la forma normale di Smith anche la torsione. Su una mesh, il nucleo del laplaciano $\partial^T\partial+\partial\partial^T$ sulle $n$-celle ha dimensione $b_n$: in elettromagnetismo numerico sono le soluzioni che il solo potenziale non descrive.
+
+    **Analisi dei dati**: l'omologia **persistente** costruisce complessi su una nuvola di punti a scale crescenti e tiene i buchi che sopravvivono a lungo.
+  source: Hatcher, Algebraic Topology, cap. 2; Nakahara, cap. 3 e 6
+  connections:
+    - field: Elettromagnetismo
+      note: Le leggi di Kirchhoff sono omologia di un grafo; le maglie indipendenti di un circuito sono $b_1=E-V+1$ (grafo connesso).
+    - field: QFT
+      note: Le cariche di una simmetria di forma superiore si integrano su cicli e dipendono solo dalla classe di omologia (carta qf-forme-superiori).
+
+- id: to-ex-catene
+  field: Topologia
+  kind: esercizio
+  title: Omologia di toro, Klein e piano proiettivo
+  prereq: [to-omologia]
+  prompt: |
+    Un poligono con i lati incollati ha una sola faccia $F$. I bordi sono: toro $aba^{-1}b^{-1}$, Klein $abab^{-1}$, $\mathbb{RP}^2$ $aa$ (un solo lato). In tutti e tre resta un solo vertice. Il bordo $aa$ è un disco con due lati: si ottiene dal quadrato di $\mathbb{RP}^2$ unendo due lati consecutivi in uno solo.
+
+    Scrivi $\partial_1$ e $\partial_2$, calcola $H_0$, $H_1$, $H_2$ a coefficienti interi e $\chi$.
+  answer: |
+    Con un solo vertice $\partial_1=0$. $\partial_2F$ conta ogni lato con il suo verso:
+    $$\partial_2^{T^2}=\begin{pmatrix}0\\0\end{pmatrix},\quad\partial_2^{K}=\begin{pmatrix}2\\0\end{pmatrix},\quad\partial_2^{\mathbb{RP}^2}=(2).$$
+
+    - Toro: $H_0=\mathbb Z$, $H_1=\mathbb Z^2$, $H_2=\mathbb Z$, $\chi=0$.
+    - Klein: $H_0=\mathbb Z$, $H_1=\mathbb Z\oplus\mathbb Z_2$, $H_2=0$, $\chi=0$.
+    - $\mathbb{RP}^2$: $H_0=\mathbb Z$, $H_1=\mathbb Z_2$, $H_2=0$, $\chi=1$.
+  solutions:
+    - label: Leggere le matrici
+      steps: |
+        $H_2=\ker\partial_2$ (non ci sono 3-celle): $\mathbb Z$ se $\partial_2=0$, altrimenti $0$. $H_1$ è il quoziente di $\mathbb Z^{\text{lati}}$ per l'immagine di $\partial_2$.
+
+        Klein: $\mathbb Z^2/\langle2a\rangle\cong\mathbb Z_2\oplus\mathbb Z$. La matrice è già in forma di Smith; in generale si riduce con operazioni **intere** e invertibili su righe e colonne fino a una diagonale.
+
+        **Controllo**: $\chi=V-E+F$ dà $1-2+1=0$, $0$, e $1-1+1=1$; coincide con $b_0-b_1+b_2$.
+    - label: Triangolazione al computer
+      steps: |
+        Il toro si triangola con 7 vertici, 21 lati, 14 triangoli: $\chi=0$, e i ranghi sono $r_1=6$, $r_2=13$, quindi $b=(1,2,1)$. $\mathbb{RP}^2$ con 6 vertici, 15 lati, 10 triangoli: $r_1=5$, $r_2=10$, $b=(1,0,0)$, e la forma di Smith di $\partial_2$ ha un $2$ sulla diagonale.
+      uses:
+        - field: Algebra lineare
+          result: Forma normale di Smith di una matrice intera (`sympy.matrices.normalforms`).
+  applications: |
+    $H_2=\mathbb Z$ vuol dire che la superficie è orientabile e ha una classe fondamentale su cui integrare. Sulla bottiglia di Klein e su $\mathbb{RP}^2$ non si può definire il flusso totale di una 2-forma. La torsione $\mathbb Z_2$ è invisibile a qualunque integrale di forme ma compare nelle fasi discrete, per esempio nei difetti dei nematici.
+  source: Hatcher, Algebraic Topology, cap. 2; Nakahara, cap. 3
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Su $T^2$ le forme $dx$ e $dy$ generano $H^1_{dR}=\mathbb R^2$, duali ai due lati (carta dg-derham).
+
+- id: to-ex-gauss-bonnet
+  field: Topologia
+  kind: esercizio
+  title: Gauss-Bonnet su una superficie triangolata
+  prereq: [to-omologia, dg-curvatura]
+  prompt: |
+    In una superficie chiusa triangolata la curvatura sta nei vertici, come **difetto angolare**: $\delta_v=2\pi$ meno la somma degli angoli dei triangoli in $v$.
+
+    1. Dimostra che $$\sum_v\delta_v=2\pi\chi.$$
+    2. Controlla su un cubo (facce divise in due triangoli).
+    3. Confronta con $\oint K\,dA$ sul toro di rivoluzione di raggi $R>r$.
+  answer: |
+    La somma di tutti gli angoli è $\pi F$, quindi $\sum\delta_v=2\pi V-\pi F$. Ogni lato sta su due triangoli, $3F=2E$, quindi
+    $$2\pi\chi=2\pi(V-E+F)=2\pi V-\pi F.$$
+
+    Cubo: ogni vertice ha tre angoli retti, $\delta=\pi/2$, e $8\cdot\pi/2=4\pi$, cioè $\chi=2$.
+
+    Toro: $K=\cos v/\big(r(R+r\cos v)\big)$ e $dA=r(R+r\cos v)\,du\,dv$, quindi $\oint K\,dA=0=2\pi\chi$.
+  figure_answer: |-
+    Il difetto angolare in un vertice del cubo: le tre facce, aperte sul piano, lasciano un angolo vuoto di un quarto di giro.
+  solutions:
+    - label: Conto combinatorio
+      steps: |
+        Gli angoli di ogni triangolo sommano a $\pi$. Raggruppandoli per vertice si ha $\sum_v(2\pi-\delta_v)=\pi F$.
+
+        **Controllo**: dividere un triangolo aggiungendo un punto interno crea un vertice piatto, $\delta=0$, e lascia $\chi$ invariata ($V+1$, $E+3$, $F+2$).
+    - label: Toro liscio
+      steps: |
+        $\int_0^{2\pi}\!\int_0^{2\pi}\cos v\,du\,dv=0$. La curvatura è positiva sul lato esterno, negativa su quello interno, e si compensa esattamente, qualunque siano $R$ e $r$.
+      uses:
+        - field: Geometria differenziale
+          result: Curvatura gaussiana di una superficie di rivoluzione.
+  structures: |
+    A sinistra c'è la geometria (dipende dalla forma), a destra solo la topologia. Deformando la superficie la curvatura si sposta ma il totale non cambia. Con un bordo si aggiunge l'integrale della curvatura geodetica.
+
+    È il primo di una famiglia: numeri di Chern (carta fg-chern) e teorema dell'indice.
+  applications: |
+    In grafica il difetto angolare è la curvatura discreta di una mesh, e la somma è un test di coerenza (un buco spurio cambia $\chi$). Una superficie chiusa di genere $g$ ha $\chi=2-2g$: su una sfera un reticolo esagonale ha per forza dei difetti, i 12 pentagoni di un pallone o di un fullerene.
+  source: do Carmo, Differential Geometry of Curves and Surfaces, cap. 4; Nakahara, cap. 11
+  connections:
+    - field: Relatività generale
+      note: In due dimensioni l'azione di Einstein-Hilbert è un multiplo di $\chi$, quindi non dà equazioni del moto; nella teoria delle stringhe pesa ogni genere.
+
+- id: to-grado
+  field: Topologia
+  kind: teorema
+  title: Grado di una mappa, Brouwer e sfera pelosa
+  prereq: [to-omologia]
+  prompt: |
+    $f:M\to N$ è liscia fra varietà chiuse, orientate, connesse, della stessa dimensione.
+
+    1. Definisci il grado in due modi.
+    2. Dimostra il teorema del punto fisso di Brouwer per il disco $D^n$.
+    3. Dimostra che su $S^2$ ogni campo di vettori tangente continuo si annulla da qualche parte.
+  answer: |
+    Per un valore regolare $y$, e per una forma di volume $\omega$ su $N$,
+    $$\deg f=\sum_{x\in f^{-1}(y)}\mathrm{sgn}\det df_x,\qquad\int_Mf^*\omega=\deg f\int_N\omega.$$
+    È un intero, invariante per omotopia.
+
+    **Brouwer**: ogni mappa continua $D^n\to D^n$ ha un punto fisso. Altrimenti si costruirebbe una retrazione $r:D^n\to S^{n-1}$ (l'identità sul bordo), che non esiste.
+
+    **Sfera pelosa**: un campo mai nullo darebbe un'omotopia fra identità e antipodale, che hanno gradi $1$ e $-1$.
+  solutions:
+    - label: Retrazione, con l'omologia
+      steps: |
+        Se $f(x)\ne x$ ovunque, $r(x)$ è il punto in cui la semiretta da $f(x)$ verso $x$ esce dal disco.
+
+        Per $n\ge2$, la composizione $S^{n-1}\hookrightarrow D^n\xrightarrow{r}S^{n-1}$ è l'identità, quindi su $H_{n-1}$ l'identità di $\mathbb Z$ passerebbe per $H_{n-1}(D^n)=0$. Per $n=1$ è il teorema dei valori intermedi.
+    - label: Retrazione, con Stokes
+      steps: |
+        Sia $r$ liscia e $\omega$ la forma di volume di $S^{n-1}$, con $d\omega=0$ per motivi di grado. Allora
+        $$\int_{S^{n-1}}\omega=\int_{D^n}d(r^*\omega)=\int_{D^n}r^*d\omega=0,$$
+        assurdo. Il caso continuo segue per approssimazione.
+      uses:
+        - field: Geometria differenziale
+          result: Stokes e commutazione di $d$ con il pull-back (carta dg-stokes).
+    - label: La sfera
+      steps: |
+        Con $\hat v=v/|v|$ tangente e unitario,
+        $$H(x,t)=\cos(\pi t)\,x+\sin(\pi t)\,\hat v(x)$$
+        sta su $S^2$ e va da $x$ a $-x$. L'antipodale in $\mathbb R^3$ è tre riflessioni, quindi su $S^2$ ha grado $(-1)^3=-1$.
+  structures: |
+    Servono $M$ compatta senza bordo e $N$ connessa; per il segno, le orientazioni (senza, resta il grado modulo 2). Due mappe $M\to S^d$, con $\dim M=d$, sono omotope se e solo se hanno lo stesso grado (Hopf).
+
+    Generalizzazione della sfera pelosa: **Poincaré-Hopf**, la somma degli indici degli zeri di un campo vettoriale è $\chi$. Sul toro ($\chi=0$) si può pettinare.
+  applications: |
+    Brouwer (e la versione di Kakutani) garantisce equilibri: esistenza dell'equilibrio di Nash, stati stazionari di una catena di Markov (matrice stocastica sul simplesso). Non dà un algoritmo né l'unicità.
+
+    Il grado conta gli zeri che non possono sparire: cambiando i parametri nascono o muoiono solo a coppie di segno opposto, come i punti di Weyl nei semimetalli.
+  source: Milnor, Topology from the Differentiable Viewpoint; Hatcher, Algebraic Topology, cap. 2
+  connections:
+    - field: Analisi complessa
+      note: Il principio dell'argomento è il grado di $f/|f|$ sul contorno, cioè zeri meno poli; ne segue anche il teorema fondamentale dell'algebra (carta ca-liouville).
+    - field: Probabilità
+      note: L'esistenza di una distribuzione stazionaria di una catena finita si ottiene da Brouwer (carta pr-markov).
+
+- id: to-ex-skyrmione
+  field: Topologia
+  kind: esercizio
+  title: Numero di avvolgimento e skyrmione
+  prereq: [to-grado, to-pi1]
+  prompt: |
+    Un campo di spin unitari nel piano, uguale a $(0,0,1)$ all'infinito:
+    $$\mathbf n=(\sin f\cos m\varphi,\ \sin f\sin m\varphi,\ \cos f),\qquad f(0)=\pi,\ f(\infty)=0.$$
+
+    1. Perché è una mappa $S^2\to S^2$? Calcola il grado $$Q=\frac1{4\pi}\int\mathbf n\cdot(\partial_x\mathbf n\times\partial_y\mathbf n)\,dx\,dy.$$
+    2. Come calcoleresti al computer un intero esatto, per questo $Q$ e per l'avvolgimento di una curva $z_k\in\mathbb C\setminus0$ campionata?
+  answer: |
+    Il campo ha lo stesso valore all'infinito in tutte le direzioni, quindi il piano più un punto è $S^2$.
+    $$Q=\frac m2\big[\cos f(0)-\cos f(\infty)\big]=-m.$$
+    Il segno dipende dalle convenzioni: centro in giù, sfondo in su, orientazione $dx\,dy$.
+
+    Curva chiusa: $w=\frac1{2\pi}\sum_k\arg(z_{k+1}/z_k)$, con $\arg\in(-\pi,\pi]$. Skyrmione: si triangola il reticolo e si sommano gli **angoli solidi** orientati dei triangoli sferici $(\mathbf n_1,\mathbf n_2,\mathbf n_3)$, divisi per $4\pi$.
+  figure_answer: |-
+    Lo skyrmione con $m=1$: la freccia è la componente nel piano, il colore la componente verticale (rosso in giù, blu in su).
+  solutions:
+    - label: In polari
+      steps: |
+        $dx\,dy$ e le derivate trasformano insieme: $\partial_x\mathbf n\times\partial_y\mathbf n\,dx\,dy=\partial_r\mathbf n\times\partial_\varphi\mathbf n\,dr\,d\varphi$.
+
+        Si trova $\mathbf n\cdot(\partial_r\mathbf n\times\partial_\varphi\mathbf n)=m\,f'\sin f$, cioè l'elemento di area della sfera. Integrando, $Q=\frac m2[-\cos f]_0^\infty=-m$.
+
+        **Controllo**: $|Q|=|m|$ è il numero di volte che la sfera viene coperta; lo sfondo uniforme $f=0$ dà $Q=0$.
+    - label: Somma sul reticolo
+      steps: |
+        L'angolo solido di un triangolo sferico è dato da
+        $$\tan\frac\Omega2=\frac{\mathbf n_1\cdot(\mathbf n_2\times\mathbf n_3)}{1+\mathbf n_1\cdot\mathbf n_2+\mathbf n_2\cdot\mathbf n_3+\mathbf n_3\cdot\mathbf n_1}.$$
+        In codice si usa `arctan2(num, den)`. Se il bordo è fissato a $(0,0,1)$ i triangoli sferici chiudono la sfera e la somma divisa per $4\pi$ è un intero a precisione di macchina, anche con un reticolo grossolano (purché spin vicini siano vicini).
+      uses:
+        - field: Geometria sferica
+          result: Formula di Van Oosterom e Strackee per l'angolo solido.
+  applications: |
+    Gli **skyrmioni magnetici** si leggono in simulazioni micromagnetiche proprio con questa somma; $Q\ne0$ dà agli elettroni un campo magnetico emergente (effetto Hall topologico). La somma degli argomenti è il test standard per trovare vortici in un campo di fase (un giro su ogni placchetta del reticolo).
+
+    Sul reticolo la protezione non è assoluta: una configurazione molto ripida può saltare di settore.
+  source: Nagaosa e Tokura, Nat. Nanotech. 8, 899 (2013); Nakahara, cap. 4
+  connections:
+    - field: Fibrati e teorie di gauge
+      note: |
+        L'integrando è la curvatura di Berry di uno spin che segue $\mathbf n$, e $Q$ un numero di Chern (carte fg-ex-berry e fg-chern).
+
+- id: to-difetti
+  field: Topologia
+  kind: derivazione
+  title: Gruppi di omotopia superiori e difetti
+  prereq: [to-rivestimenti, gr-azione]
+  prompt: |
+    Un sistema ordinato ha simmetria $G$, rotta a $H$ (quella che lascia fisso lo stato ordinato).
+
+    1. Qual è lo spazio del parametro d'ordine? Definisci $\pi_n$.
+    2. Perché un difetto di dimensione $p$ in $d$ dimensioni spaziali è classificato da $\pi_{d-p-1}$?
+    3. Sotto quali ipotesi valgono $$\pi_1(G/H)\cong\pi_0(H),\qquad\pi_2(G/H)\cong\pi_1(H)?$$
+  answer: |
+    Lo spazio dei valori possibili è $\mathcal M=G/H$. $\pi_n(X)$ sono le classi di omotopia (a punto base fisso) delle mappe $S^n\to X$; per $n\ge2$ il gruppo è abeliano.
+
+    Attorno a un difetto di dimensione $p$ si disegna una sfera $S^{d-p-1}$ che lo circonda; il campo vi definisce una mappa in $\mathcal M$. Se non è deformabile a una costante, il difetto non si toglie con modifiche continue locali.
+
+    Le due formule valgono per $G$ di Lie connesso e **semplicemente connesso** ($\pi_0=\pi_1=1$): se serve, si sostituisce $G$ con il suo rivestimento universale, per esempio $SO(3)$ con $SU(2)$, e $H$ con la sua controimmagine.
+  solutions:
+    - label: La successione esatta
+      steps: |
+        $H\to G\to G/H$ è un fibrato, quindi c'è la successione esatta lunga (l'immagine di ogni freccia è il nucleo della successiva)
+        $$\dots\to\pi_n(H)\to\pi_n(G)\to\pi_n(G/H)\to\pi_{n-1}(H)\to\pi_{n-1}(G)\to\dots$$
+        Con $\pi_1(G)=\pi_0(G)=1$ il termine $\pi_1(G/H)$ è isomorfo a $\pi_0(H)$. Inoltre $\pi_2(G)=0$ per ogni gruppo di Lie, quindi $\pi_2(G/H)\cong\pi_1(H)$.
+
+        La mappa $\pi_n(G/H)\to\pi_{n-1}(H)$: si solleva il campo da $S^n$ a $G$ su un disco, e sul bordo il sollevamento sta in $H$.
+      uses:
+        - field: Fibrati
+          result: Sollevamento delle omotopie in un fibrato (carta fg-fibrato).
+    - label: Perché abeliano per n maggiore di 1
+      steps: |
+        Una mappa $S^2\to X$ è una mappa del quadrato con il bordo in $x_0$. Due di esse si compongono affiancandole. Restringendole in quadratini c'è spazio per farle ruotare una attorno all'altra, quindi $\alpha\beta=\beta\alpha$. In dimensione 1 non c'è spazio per scambiarle.
+  structures: |
+    Utili da ricordare: $\pi_n(S^n)=\mathbb Z$, $\pi_k(S^n)=0$ per $k<n$, ma $\pi_3(S^2)=\mathbb Z$ (fibrazione di Hopf). Per $n\ge2$ i rivestimenti non cambiano $\pi_n$: $\pi_2(\mathbb{RP}^2)=\pi_2(S^2)$.
+
+    I difetti liberi (senza punto base) sono classificati dalle classi di coniugio di $\pi_1$, e da $\pi_n$ modulo l'azione di $\pi_1$. Se $p=-1$, cioè nessuna singolarità, $\pi_d(\mathcal M)$ classifica le **tessiture**, come gli skyrmioni per $d=2$.
+  applications: |
+    Ricetta: trova $G$, $H$ e $\mathcal M=G/H$; calcola $\pi_0$ (pareti di dominio), $\pi_1$, $\pi_2$; leggi la dimensione del difetto da $p=d-n-1$. La topologia dice quali difetti **possono** essere stabili: se abbiano energia finita o siano favoriti lo decide l'energia libera.
+
+    In cosmologia lo stesso schema (meccanismo di Kibble) prevede monopoli, stringhe e pareti dopo una rottura di simmetria.
+  source: Mermin, Rev. Mod. Phys. 51, 591 (1979); Nakahara, cap. 4; Hatcher, Algebraic Topology, cap. 4
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Il parametro d'ordine di Landau prende valori in $G/H$ sul fondo del potenziale (carta sm-landau).
+    - field: QFT
+      note: |
+        $G/H$ è lo spazio in cui vivono i bosoni di Goldstone (carta qf-goldstone).
+
+- id: to-ex-difetti
+  field: Topologia
+  kind: esercizio
+  title: Difetti in quattro sistemi
+  prereq: [to-difetti, to-ex-pi1]
+  prompt: |
+    Trova lo spazio del parametro d'ordine e i difetti stabili (in 2 o 3 dimensioni spaziali) per:
+
+    1. modello XY e superfluido; ricava la quantizzazione della circolazione;
+    2. nematico (bastoncini senza verso) nel piano e nello spazio;
+    3. $SU(2)$ con un Higgs reale in tripletto $\phi^a$ (monopolo di 't Hooft-Polyakov).
+  answer: |
+    1. $\mathcal M=S^1$, $\pi_1=\mathbb Z$: vortici (punti in 2D, linee in 3D). Con $\mathbf v=\frac\hbar m\nabla\theta$, $$\oint\mathbf v\cdot d\mathbf l=n\frac hm.$$
+    2. Nel piano $\mathcal M=\mathbb{RP}^1\cong S^1$: difetti di carica semintera $k\in\frac12\mathbb Z$. Nello spazio $\mathcal M=\mathbb{RP}^2$: linee con $\pi_1=\mathbb Z_2$ e punti con $\pi_2=\mathbb Z$, definiti a meno del segno.
+    3. $\mathcal M=S^2=SU(2)/U(1)$, $\pi_2=\mathbb Z$: monopoli puntiformi in 3D, con flusso magnetico di modulo $$|\Phi|=\frac{4\pi}{e}|n|.$$
+  figure_answer: |-
+    Direttori di un nematico piano attorno a difetti di carica $+\frac12$, $-\frac12$ e $+1$: girando una volta, il bastoncino ruota di mezzo giro o di un giro.
+  solutions:
+    - label: Vortici
+      steps: |
+        La fase $\theta$ è definita modulo $2\pi$, quindi attorno a un cappio $\oint\nabla\theta\cdot d\mathbf l=2\pi n$. Nel nucleo il modulo del parametro d'ordine va a zero.
+
+        Energia per unità di lunghezza, con densità di massa superfluida $\rho_s$:
+        $$\frac E L\simeq\pi\rho_s\frac{\hbar^2}{m^2}n^2\ln\frac{R}{\xi}.$$
+        Cresce come $n^2$: un vortice con $n=2$ si divide in due da $n=1$. **Controllo**: $h/m$ ha le dimensioni di velocità per lunghezza.
+    - label: Nematico
+      steps: |
+        $\mathbf n\sim-\mathbf n$. Nel piano il direttore è un angolo modulo $\pi$: dopo un giro può ruotare di $2\pi k$ con $k$ semintero.
+
+        Nello spazio $\mathbb{RP}^2=S^2/\mathbb Z_2$: un $k=+\frac12$ si trasforma con continuità in un $-\frac12$ ruotando i bastoncini fuori dal piano, e due linee si annullano. Una linea con $k=1$ si può eliminare ("fuga nella terza dimensione").
+      uses:
+        - field: Topologia
+          result: |
+            $\pi_1(\mathbb{RP}^2)=\mathbb Z_2$ e $\pi_2(\mathbb{RP}^2)=\mathbb Z$ (rivestimento $S^2$).
+    - label: Monopolo
+      steps: |
+        Il vuoto ha $|\phi|=v$. $H=U(1)$, le rotazioni attorno a $\phi$. Energia finita richiede $|\phi|\to v$ all'infinito, e la direzione $\hat\phi:S^2_\infty\to S^2$ ha un grado $n$: per il "riccio" $\hat\phi=\hat r$, $n=1$.
+
+        Qui $\hbar=1$ ed $e$ è l'accoppiamento di gauge (i bosoni $W$ hanno carica $e$, un doppietto $e/2$). La carica minima possibile è quella di un doppietto, $q=e/2$, e la condizione di Dirac $q\Phi=2\pi n$ dà il flusso (carta fg-ex-monopolo).
+      uses:
+        - field: Fibrati
+          result: |
+            Quantizzazione di Dirac (carta fg-ex-monopolo).
+  applications: |
+    I vortici quantizzati si vedono nell'elio e nei condensati atomici (reticoli di vortici in rotazione). Nel modello XY in 2D la loro slegatura è la transizione di Berezinskii-Kosterlitz-Thouless. Le texture dei cristalli liquidi fra polarizzatori incrociati mostrano i difetti $\pm\frac12$ e $\pm1$ come punti da cui escono due o quattro frange scure.
+
+    Un nematico **biassiale** ha $\pi_1=Q_8$, non abeliano: due linee non sempre si possono attraversare.
+  source: Mermin, Rev. Mod. Phys. 51, 591 (1979); Nakahara, cap. 4
+  connections:
+    - field: Elettromagnetismo
+      note: In un superconduttore il campo di gauge scherma il vortice, che ha energia finita per unità di lunghezza e porta un flusso quantizzato $h/2e$ (qui $e$ è la carica dell'elettrone).
+
+- id: to-funtori
+  field: Topologia
+  kind: definizione
+  title: Categorie e funtori
+  prereq: [to-pi1, to-omologia]
+  prompt: |
+    1. Definisci categoria e funtore.
+    2. Perché $\pi_1$ e $H_n$ sono funtori, e perché è questo a renderli utili?
+    3. Cosa cambia per un funtore controvariante? Dai un esempio.
+  answer: |
+    Una **categoria** ha oggetti, morfismi $X\to Y$, una composizione associativa e le identità. Un **funtore** $F$ manda oggetti in oggetti e morfismi in morfismi con
+    $$F(g\circ f)=F(g)\circ F(f),\qquad F(\mathrm{id}_X)=\mathrm{id}_{F(X)}.$$
+
+    $\pi_1$ va dagli spazi con punto base ai gruppi, $f\mapsto f_*[\gamma]=[f\circ\gamma]$; $H_n$ dagli spazi ai gruppi abeliani. Così una domanda su mappe continue, difficile, diventa una domanda su omomorfismi: se non esiste l'omomorfismo, non esiste la mappa.
+
+    **Controvariante**: rovescia le frecce, $F(g\circ f)=F(f)\circ F(g)$. Esempi: il duale $V\mapsto V^*$, il pull-back delle forme, la coomologia.
+  solutions:
+    - label: L'argomento tipico
+      steps: |
+        Non c'è retrazione $r:D^2\to S^1$. Si avrebbe $r\circ i=\mathrm{id}_{S^1}$, quindi $r_*\circ i_*=\mathrm{id}_{\mathbb Z}$. Ma $i_*$ va in $\pi_1(D^2)=1$: l'identità di $\mathbb Z$ passerebbe per il gruppo banale.
+
+        Sono stati usati solo i due assiomi del funtore.
+    - label: Naturale
+      steps: |
+        Una **trasformazione naturale** $\eta:F\Rightarrow G$ è una famiglia $\eta_X:F(X)\to G(X)$ che commuta con ogni morfismo, $\eta_Y\circ F(f)=G(f)\circ\eta_X$.
+
+        $V\to V^{**}$ è naturale; un isomorfismo $V\to V^*$ no, perché richiede una scelta (carta al-duale). La mappa di Hurewicz $\pi_1\to H_1$ è naturale.
+      uses:
+        - field: Algebra lineare
+          result: |
+            Spazio duale e biduale (carta al-duale).
+  structures: |
+    Contano le frecce, non gli elementi. $\pi_1$ non distingue mappe omotope: è un funtore dalla categoria in cui i morfismi sono classi di omotopia, e per questo spazi omotopicamente equivalenti hanno gruppi isomorfi.
+  applications: |
+    Ricetta per un risultato di impossibilità: applica un funtore e guarda se il diagramma algebrico può esistere. In fisica, una **teoria di campo topologica** è per definizione un funtore dai cobordismi (spazi e storie fra di essi) agli spazi vettoriali e alle mappe lineari: comporre le storie è comporre gli operatori. In programmazione funzionale il `map` su liste è un funtore.
+  source: Hatcher, Algebraic Topology, cap. 2; Mac Lane, Categories for the Working Mathematician, cap. 1
+  connections:
+    - field: Geometria differenziale
+      note: |
+        Il push-forward è covariante e il pull-back controvariante (carta dg-push-pull).
+    - field: Gruppi e algebre di Lie
+      note: Un gruppo è una categoria con un solo oggetto e frecce invertibili, e una rappresentazione è un funtore verso gli spazi vettoriali; gli intertwiner sono le trasformazioni naturali.

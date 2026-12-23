@@ -43,9 +43,9 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Relatività generale (21 carte)
 - [x] Fibrati e teorie di gauge (17 carte)
 - [x] QFT (23 carte)
-- [ ] Topologia e topologia algebrica
-- [ ] Materia condensata
-- [ ] Informazione, classica e quantistica
+- [x] Topologia e topologia algebrica (16 carte)
+- [x] Materia condensata (16 carte)
+- [x] Informazione, classica e quantistica (19 carte)
 - [ ] Machine learning
 - [ ] Sistemi dinamici, caos, RMT, complessità
 - [ ] Finanza quantitativa ed econofisica
@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-23: topologia (16 carte, 6 figure), materia condensata (16, 7), teoria dell'informazione (19, 6)
 - 2026-12-23: teoria quantistica dei campi (23 carte, 5 figure)
 - 2026-12-23: relatività generale (21 carte, 6 figure); fibrati e teorie di gauge (17 carte, 4 figure)
 - 2026-12-23: elettromagnetismo e relatività ristretta (19 carte, 5 figure)

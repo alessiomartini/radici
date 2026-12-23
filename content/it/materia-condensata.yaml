@@ -1,0 +1,843 @@
+# Materia condensata. Schema in README.md.
+# Convenzioni: hbar scritto esplicitamente; k_B = 1 (T è un'energia, beta = 1/T); e > 0 e la carica dell'elettrone è -e; unità SI.
+
+- id: mc-reticolo
+  field: Materia condensata
+  kind: proposizione
+  title: Reticolo reciproco, zona di Brillouin e diffrazione
+  prereq: [al-duale]
+  prompt: |
+    Un cristallo è invariante per le traslazioni $R=n_1a_1+n_2a_2+n_3a_3$ con $n_i$ interi.
+
+    1. Definisci il reticolo reciproco, i suoi vettori di base e la prima zona di Brillouin.
+    2. Ricava la condizione di diffrazione elastica di un'onda e il suo legame con il bordo della zona.
+    3. Perché in un reticolo cubico a corpo centrato alcuni picchi mancano?
+  answer: |
+    Il **reticolo reciproco** è l'insieme dei $G$ con $e^{iG\cdot R}=1$ per ogni $R$: le onde piane che hanno la periodicità del cristallo. Ha base
+    $$b_i\cdot a_j=2\pi\delta_{ij},\qquad b_1=2\pi\,\frac{a_2\times a_3}{a_1\cdot(a_2\times a_3)}\quad(\text{e permutazioni}).$$
+
+    La **prima zona di Brillouin** è la cella di Wigner-Seitz del reticolo reciproco: i $k$ più vicini a $0$ che a ogni altro $G$.
+
+    Diffrazione elastica (**Laue**): $k'=k+G$ con $|k'|=|k|$, cioè
+    $$2\,k\cdot G+|G|^2=0 .$$
+    Il vettore $k$ sta sul piano che biseca $-G$: i bordi delle zone sono i luoghi della riflessione di Bragg, $2d\sin\theta=n\lambda$.
+
+    I picchi mancano per il **fattore di struttura** della base di atomi.
+  solutions:
+    - label: Ampiezza diffusa
+      steps: |
+        In prima approssimazione di Born l'ampiezza è la trasformata di Fourier della densità, $\int n(x)e^{-iq\cdot x}d^3x$ con $q=k'-k$.
+
+        $n$ periodica si scrive $n(x)=\sum_Gn_Ge^{iG\cdot x}$: l'integrale è nullo se $q$ non è un $G$. Lo scattering elastico aggiunge $|k+G|=|k|$.
+
+        **Bragg**: la famiglia di piani perpendicolare a $G$ ha distanza $d=2\pi/|G_{min}|$ e $G=nG_{min}$. Con $|G|=2|k|\sin\theta$ e $|k|=2\pi/\lambda$ si ha $2d\sin\theta=n\lambda$.
+    - label: Fattore di struttura del bcc
+      steps: |
+        Se la cella ha atomi nelle posizioni $r_j$ con fattori di forma $f_j$, il picco $G$ ha ampiezza
+        $$S_G=\sum_jf_j\,e^{-iG\cdot r_j}.$$
+
+        Il bcc è un cubico semplice di lato $a$ con atomi uguali in $0$ e $\tfrac a2(1,1,1)$. Con $G=\tfrac{2\pi}a(h,k,l)$:
+        $$S_G=f\,\big(1+e^{-i\pi(h+k+l)}\big),$$
+        nullo se $h+k+l$ è dispari.
+
+        I $G$ che restano formano un reticolo fcc: il reciproco del bcc è l'fcc, e viceversa.
+  structures: |
+    Il reticolo è un sottogruppo discreto di $\mathbb R^3$. Il reciproco sta nello spazio **duale** (carta al-duale): $b_i/2\pi$ è la base duale di $a_i$, e non serve una metrica per definirlo. La metrica serve per $|k'|=|k|$ e per la zona di Wigner-Seitz. I quasi-impulsi vivono nel toro $\mathbb R^3/\text{reciproco}$.
+  applications: |
+    Cristallografia con raggi X, elettroni e neutroni: la posizione dei picchi dà il reticolo, le intensità la base di atomi (come nella doppia elica del DNA). Si misura $|S_G|^2$, quindi la fase si perde: è il **problema della fase**. Il fattore di Debye-Waller riduce le intensità con la temperatura senza allargare i picchi.
+  source: Ashcroft e Mermin, cap. 4-6
+  connections:
+    - field: Analisi funzionale
+      note: |
+        È la serie di Fourier in più dimensioni: le funzioni periodiche hanno solo le frequenze del reticolo reciproco (carta ed-serie-fourier).
+    - field: Meccanica quantistica
+      note: |
+        La stessa condizione apre le lacune nelle bande (carta qm-bloch): al bordo della zona le onde $k$ e $k+G$ sono degeneri.
+
+- id: mc-bande
+  field: Materia condensata
+  kind: derivazione
+  title: Bande da elettroni quasi liberi e da legami forti, metalli e isolanti
+  prereq: [qm-bloch, mc-reticolo, qm-perturbazioni]
+  prompt: |
+    Un elettrone si muove in un potenziale periodico
+    $$V(x)=\sum_GV_G\,e^{iGx}.$$
+
+    1. Con $V$ debole, trova le energie vicino al bordo di zona $k=G/2$.
+    2. Partendo invece da orbitali atomici localizzati, che forma ha la banda?
+    3. Quando un cristallo è isolante e quando metallo? Cos'è la massa efficace in tre dimensioni?
+  answer: |
+    **Quasi liberi**: con $\varepsilon_k=\hbar^2k^2/2m$ si mescolano solo gli stati quasi degeneri $k$ e $k-G$:
+    $$E_\pm=\frac{\varepsilon_k+\varepsilon_{k-G}}2\pm\sqrt{\Big(\frac{\varepsilon_k-\varepsilon_{k-G}}2\Big)^2+|V_G|^2}.$$
+    Al bordo si apre una **lacuna** $2|V_G|$.
+
+    **Legami forti**: con un orbitale per cella e integrali di salto $t(R)$,
+    $$E(k)=\varepsilon_0-\sum_{R\ne0}t(R)\,e^{ik\cdot R}.$$
+
+    Con $N$ celle una banda contiene $2N$ stati (spin). Un numero **dispari** di elettroni per cella dà un **metallo**; uno pari dà un isolante se le bande occupate sono separate dalle vuote, altrimenti un semimetallo o un metallo.
+
+    La **massa efficace** è il tensore
+    $$(m^{*-1})_{ij}=\frac1{\hbar^2}\,\frac{\partial^2E}{\partial k_i\partial k_j}.$$
+  figure_answer: Elettroni quasi liberi in una dimensione, nella zona ridotta. Il potenziale apre una lacuna dove le parabole ripiegate (tratteggiate) si incrociano al bordo; al centro, al secondo ordine, ne apre una troppo piccola per vedersi.
+  solutions:
+    - label: Perturbazione quasi degenere
+      steps: |
+        $V$ accoppia $|k\rangle$ solo a $|k-G\rangle$ con elemento $V_G$. Lontano dal bordo la correzione è del secondo ordine, $\sum_G|V_G|^2/(\varepsilon_k-\varepsilon_{k-G})$, e diverge quando $\varepsilon_k=\varepsilon_{k-G}$.
+
+        Lì si diagonalizza il blocco
+        $$\begin{pmatrix}\varepsilon_k&V_G\\V_G^*&\varepsilon_{k-G}\end{pmatrix}.$$
+
+        In $k=G/2$ gli autostati sono onde stazionarie, $\cos(Gx/2)$ e $\sin(Gx/2)$ (per $V_G$ reale): accumulano carica una sui massimi e una sui minimi del potenziale, da cui la differenza di energia.
+
+        **Controllo**: per $V_G=0$ tornano le due parabole.
+    - label: Somma di orbitali
+      steps: |
+        La combinazione $\psi_k=N^{-1/2}\sum_Re^{ik\cdot R}\,\phi(x-R)$ soddisfa il teorema di Bloch (carta qm-bloch).
+
+        Trascurando le sovrapposizioni $\langle\phi_R|\phi_0\rangle$, $E(k)=\langle\psi_k|H|\psi_k\rangle$ è la serie di Fourier scritta sopra, con $t(R)=-\langle\phi_0|H|\phi_R\rangle$. Il caso della catena a primi vicini è la carta qm-ex-tight-binding.
+
+        La larghezza di banda è proporzionale a $t$: orbitali interni, bande strette.
+  structures: |
+    La banda è una funzione sul toro di Brillouin, e $u_k$ definisce un fibrato sopra di esso: oltre allo spettro contano la sua topologia e la curvatura di Berry (carte mc-hall, mc-ex-ssh). La conta "dispari quindi metallo" vale per elettroni indipendenti: gli **isolanti di Mott**, dove domina la repulsione, la violano.
+  applications: |
+    Ricetta per un materiale: conta gli elettroni per cella, guarda le bande a $T=0$, trova il livello di Fermi. Semiconduttori: lacune di ordine $1$ eV (silicio $1{,}1$ eV), e il drogaggio sposta il livello di Fermi. Per le proprietà a bassa energia bastano i minimi delle bande e le masse efficaci, dette anche masse di banda.
+  source: Ashcroft e Mermin, cap. 8-10
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        La lacuna al bordo è il solito anticrossing di due livelli accoppiati (carta qm-ex-rabi).
+    - field: Meccanica classica
+      note: |
+        Stesso conto per le zone di instabilità della risonanza parametrica: la frequenza di modulazione fa la parte di $G$.
+
+- id: mc-ex-grafene
+  field: Materia condensata
+  kind: esercizio
+  title: Grafene e coni di Dirac
+  prereq: [mc-bande]
+  prompt: |
+    Il grafene ha due siti per cella, A e B. Ogni sito A ha tre vicini B nelle posizioni $\delta_j$, a distanza $a$ (il legame C-C). L'ampiezza di salto è $-t$.
+
+    1. Scrivi $H(k)$ e le due bande.
+    2. Trova i punti in cui le bande si toccano.
+    3. Sviluppa attorno a quei punti e calcola la velocità, per $t=2{,}7$ eV e $a=0{,}142$ nm.
+  figure: Il reticolo a nido d'ape, con i siti A (pieni), i siti B (vuoti) e i tre vettori dai siti A ai primi vicini.
+  answer: |
+    $$H(k)=-t\begin{pmatrix}0&f(k)\\f^*(k)&0\end{pmatrix},\quad f(k)=\sum_{j=1}^3e^{ik\cdot\delta_j},\quad E_\pm=\pm t\,|f(k)|.$$
+
+    Con $\delta_1=a(1,0)$ e $\delta_{2,3}=a(-\tfrac12,\pm\tfrac{\sqrt3}2)$, $f$ si annulla nei vertici della zona di Brillouin, per esempio
+    $$K=\Big(\frac{2\pi}{3a},\frac{2\pi}{3\sqrt3\,a}\Big),$$
+    e nel punto $K'=-K$. Vicino a $K$
+    $$E_\pm\simeq\pm\hbar v_F|q|,\qquad v_F=\frac{3ta}{2\hbar}\approx8{,}7\times10^5\ \mathrm{m/s},$$
+    con $q=k-K$: coni di **Dirac** senza massa, circa $c/340$.
+
+    Controllo: $f(0)=3$ dà il fondo della banda in $-3t$, e $H$ anticommuta con $\sigma_z$, quindi lo spettro è simmetrico.
+  solutions:
+    - label: Conto esplicito
+      steps: |
+        Le onde di Bloch sui due sottoreticoli trasformano il salto A-B nel fattore $f(k)$. Sommando i tre termini:
+        $$|f|^2=1+4\cos\tfrac{3k_xa}2\cos\tfrac{\sqrt3k_ya}2+4\cos^2\tfrac{\sqrt3k_ya}2 .$$
+
+        In $K$ le tre fasi differiscono di $2\pi/3$ e la somma è zero.
+
+        Derivando, $\nabla_kf(K)=ia\sum_j\hat\delta_j e^{iK\cdot\delta_j}$ ha componenti di modulo $3a/2$ sfasate di $\pi/2$: $f\simeq c\,(q_x\pm iq_y)$ con $|c|=3a/2$. Il segno dipende dalla valle.
+    - label: Perché i punti sono stabili
+      steps: |
+        Con inversione spaziale e inversione temporale insieme, $H(k)$ a due bande può avere solo $\sigma_x$ e $\sigma_y$, oltre a un termine proporzionale all'identità che non apre la lacuna. Due componenti da annullare in due dimensioni: gli zeri sono **punti** isolati, con avvolgimento di fase $\pm1$ (opposto in $K$ e $K'$).
+
+        Un piccolo cambiamento di $t$ li sposta ma non li apre. Un potenziale diverso fra A e B aggiunge $M\sigma_z$ e apre la lacuna: $E=\pm\sqrt{(\hbar v_Fq)^2+M^2}$, come nel nitruro di boro.
+  applications: |
+    La densità degli stati è lineare, $g(E)=2|E|/(\pi\hbar^2v_F^2)$ per unità di area (con spin e due valli): il numero di portatori si regola con un gate. La fase di Berry $\pi$ attorno al cono dà livelli di Landau $\propto\sqrt{n}$, con uno a energia zero, e sopprime la retrodiffusione.
+  source: Castro Neto e coll., Rev. Mod. Phys. 81, 109 (2009)
+  connections:
+    - field: Teoria quantistica dei campi
+      note: |
+        Vicino a $K$ l'hamiltoniana è quella di Dirac in $2+1$ dimensioni con $v_F$ al posto di $c$ (carta qf-dirac). Le due valli sono il raddoppio dei fermioni sul reticolo.
+    - field: Fibrati e teorie di gauge
+      note: |
+        L'avvolgimento di $f$ è una fase di Berry $\pm\pi$, come per lo spin lungo l'equatore (carta fg-ex-berry).
+
+- id: mc-ex-fononi
+  field: Materia condensata
+  kind: esercizio
+  title: Fononi in una catena biatomica
+  prereq: [mc-reticolo, cm-piccole-osc, qm-oscillatore]
+  prompt: |
+    Una catena alterna masse $M_1$ e $M_2$, con molle uguali di costante $K$ fra vicini. La cella ha lunghezza $a$ e contiene un atomo di ogni tipo.
+
+    1. Trova la dispersione $\omega(k)$.
+    2. Studia $k\to0$ e il bordo di zona: come si muovono i due atomi?
+    3. Cosa succede per $M_1=M_2$? E quando si quantizza?
+  answer: |
+    $$\omega_\pm^2=K\Big(\frac1{M_1}+\frac1{M_2}\Big)\pm K\sqrt{\Big(\frac1{M_1}+\frac1{M_2}\Big)^2-\frac{4\sin^2(ka/2)}{M_1M_2}}.$$
+
+    Ramo **acustico** ($-$): per $k\to0$ è $\omega\simeq c_s|k|$, con gli atomi in fase,
+    $$c_s=a\sqrt{\frac K{2(M_1+M_2)}}.$$
+
+    Ramo **ottico** ($+$): per $k\to0$ è $\omega^2=2K(1/M_1+1/M_2)$, con gli atomi in opposizione, $M_1u_1=-M_2u_2$.
+
+    Al bordo $k=\pi/a$ le frequenze sono $\sqrt{2K/M_1}$ e $\sqrt{2K/M_2}$: si muove una sola specie, e fra le due c'è una lacuna.
+
+    Quantizzando, ogni modo è un oscillatore: i quanti di energia $\hbar\omega_\pm(k)$ sono i **fononi**.
+  figure_answer: Ramo acustico e ottico nella prima zona, per due masse diverse. Il tratteggio è la catena monoatomica ripiegata, con la massa media armonica.
+  solutions:
+    - label: Onde piane nella cella
+      steps: |
+        Le equazioni sono $M_1\ddot u_n=K(v_n+v_{n-1}-2u_n)$ e $M_2\ddot v_n=K(u_{n+1}+u_n-2v_n)$.
+
+        Con $u_n=Ue^{i(kna-\omega t)}$, $v_n=Ve^{i(kna-\omega t)}$:
+        $$\begin{pmatrix}2K-M_1\omega^2&-K(1+e^{-ika})\\-K(1+e^{ika})&2K-M_2\omega^2\end{pmatrix}\begin{pmatrix}U\\V\end{pmatrix}=0 .$$
+
+        Il determinante nullo è un'equazione di secondo grado in $\omega^2$.
+
+        **Controllo**: con $M_1=M_2=M$ viene $\omega^2=\frac{2K}M\big(1\pm\cos\frac{ka}2\big)$, cioè la catena monoatomica di passo $a/2$, $\omega=2\sqrt{K/M}\,|\sin(qa/4)|$, ripiegata nella zona dimezzata. La lacuna si chiude.
+    - label: Perché esiste un ramo senza lacuna
+      steps: |
+        Traslare tutta la catena non costa energia: a $k=0$ c'è un modo a frequenza zero. È il modo di Goldstone della traslazione rotta dal cristallo (carta qf-goldstone).
+
+        In tre dimensioni con $p$ atomi per cella ci sono $3$ rami acustici e $3p-3$ ottici.
+  applications: |
+    I rami acustici danno il calore specifico $T^3$ di Debye (carta sm-ex-debye) e il suono. Quelli ottici, in cristalli ionici, oscillano un dipolo e assorbono nell'infrarosso. Si misurano con neutroni (tutta la zona) e con luce, Raman o infrarosso (solo $k\approx0$). La diffusione elettrone-fonone fa crescere la resistività dei metalli linearmente in $T$ a temperatura ambiente.
+  source: Ashcroft e Mermin, cap. 22-23; Kittel, cap. 4
+  connections:
+    - field: Meccanica classica
+      note: |
+        È il problema delle piccole oscillazioni, diagonalizzato a blocchi dalla simmetria di traslazione (carta cm-piccole-osc).
+    - field: Teoria quantistica dei campi
+      note: |
+        Nel limite di lunghe onde il ramo acustico è un campo scalare senza massa con velocità $c_s$; il taglio ultravioletto è fisico, il passo reticolare.
+
+- id: mc-seconda-quantizzazione
+  field: Materia condensata
+  kind: definizione
+  title: Seconda quantizzazione e hamiltoniane a molti corpi
+  prereq: [qm-identiche, qm-oscillatore]
+  prompt: |
+    1. Definisci gli operatori di creazione e distruzione per bosoni e fermioni sullo spazio di Fock.
+    2. Scrivi in questo linguaggio un'hamiltoniana con un termine a un corpo $h$ e un'interazione a due corpi $V$.
+    3. Specializza a particelle su uno spazio continuo e al modello di Hubbard.
+  answer: |
+    Scelta una base di stati a una particella $|i\rangle$, $a_i^\dagger$ aggiunge una particella in $i$, con
+    $$[a_i,a_j^\dagger]=\delta_{ij}\ \ (\text{bosoni}),\qquad\{c_i,c_j^\dagger\}=\delta_{ij}\ \ (\text{fermioni}),$$
+    e gli altri (anti)commutatori nulli. Il vuoto è annullato da tutti gli $a_i$.
+
+    $$H=\sum_{ij}h_{ij}\,a_i^\dagger a_j+\frac12\sum_{ijkl}V_{ij,kl}\,a_i^\dagger a_j^\dagger a_la_k,\qquad V_{ij,kl}=\langle ij|V|kl\rangle .$$
+
+    La simmetria degli stati è automatica: sta nelle regole di commutazione. Si noti l'ordine $a_la_k$.
+
+    **Hubbard**: salto fra siti vicini e repulsione sullo stesso sito,
+    $$H=-t\sum_{\langle ij\rangle\sigma}\big(c_{i\sigma}^\dagger c_{j\sigma}+\text{h.c.}\big)+U\sum_in_{i\uparrow}n_{i\downarrow}.$$
+  solutions:
+    - label: Continuo e spazio degli impulsi
+      steps: |
+        Con i campi $\psi(x)=\sum_i\phi_i(x)\,a_i$:
+        $$H=\int\psi^\dagger\Big(-\frac{\hbar^2\nabla^2}{2m}+U\Big)\psi+\frac12\iint\psi^\dagger(x)\psi^\dagger(y)\,V(x-y)\,\psi(y)\psi(x).$$
+
+        In onde piane su un volume $\mathcal V$, con $V_q=\int V(x)e^{-iq\cdot x}d^3x$:
+        $$H=\sum_k\varepsilon_ka_k^\dagger a_k+\frac1{2\mathcal V}\sum_{kpq}V_q\,a_{k+q}^\dagger a_{p-q}^\dagger a_pa_k .$$
+
+        L'impulso totale è conservato: $q$ è quello scambiato.
+
+        **Controllo**: l'interazione si annulla sugli stati con una sola particella, perché ci sono due distruttori a destra.
+    - label: Campo medio
+      steps: |
+        Il termine quartico non si risolve. Si sostituisce una coppia di operatori con il suo valor medio più la fluttuazione, e si trascura il quadrato della fluttuazione.
+
+        Secondo la coppia scelta: $\langle c^\dagger c\rangle$ (**Hartree-Fock**), $\langle cc\rangle$ (**BCS**, carta mc-bcs), $\langle a_0\rangle$ (**Bogoliubov**, carta mc-ex-bogoliubov). Resta un'hamiltoniana quadratica, da risolvere in modo autoconsistente.
+  structures: |
+    Lo spazio di Fock è la somma delle potenze simmetriche o antisimmetriche di $\mathcal H$. Un cambio di base $a_\alpha=\sum_i\langle\alpha|i\rangle a_i$ conserva le regole di commutazione. Trasformazioni che mescolano $a$ e $a^\dagger$ e conservano le regole (Bogoliubov) non conservano il numero di particelle né, con infiniti modi, per forza la rappresentazione.
+  applications: |
+    Punto di partenza di quasi ogni conto: chimica quantistica, modello di Hubbard (cuprati, atomi freddi in reticoli ottici), teoria di campo termica. Numericamente, per fermioni su pochi siti si mappa in spin con Jordan-Wigner e si diagonalizza; la dimensione cresce come $4^N$ per $N$ siti di Hubbard.
+  source: Altland e Simons, Condensed Matter Field Theory, cap. 2
+  connections:
+    - field: Teoria quantistica dei campi
+      note: |
+        È la stessa costruzione dei campi quantizzati (carta qf-scalare); qui il numero di particelle è conservato e l'equazione è non relativistica.
+    - field: Meccanica statistica
+      note: |
+        Con $V=0$ e nel gran canonico si ritrovano i gas quantistici ideali (carta sm-gas-quantistici).
+
+- id: mc-trasporto
+  field: Materia condensata
+  kind: derivazione
+  title: Trasporto semiclassico, Drude e Kubo
+  prereq: [mc-bande, sm-fdt]
+  prompt: |
+    Un pacchetto d'onda di elettrone, di carica $-e$, in una banda $E(k)$ è sottoposto a campi lenti. La temperatura è un'energia ($k_B=1$, $\beta=1/T$).
+
+    1. Scrivi le equazioni semiclassiche. Cosa fa un campo elettrico costante senza urti?
+    2. Con un tempo di rilassamento $\tau$ ricava la conducibilità di Drude e stima $\tau$ per il rame ($\sigma=6{,}0\times10^7$ S/m, $n=8{,}5\times10^{28}\ \mathrm{m^{-3}}$).
+    3. Scrivi la conducibilità di Kubo e verifica che ritrova Drude.
+  answer: |
+    Senza curvatura di Berry:
+    $$\dot r=\frac1\hbar\nabla_kE,\qquad\hbar\dot k=-e\,(\mathbf E+\dot r\times\mathbf B).$$
+
+    Con $\mathbf E$ costante $k$ scorre uniformemente nel toro di Brillouin, e la velocità **oscilla** (oscillazioni di Bloch), con periodo $h/(eEa)$.
+
+    **Drude**:
+    $$\sigma=\frac{ne^2\tau}m,\qquad\tau\approx2{,}5\times10^{-14}\ \mathrm s .$$
+
+    **Kubo**, con $J=-e\sum_iv_i$ la corrente totale in un volume $\mathcal V$:
+    $$\mathrm{Re}\,\sigma_{xx}(\omega)=\frac{1-e^{-\beta\hbar\omega}}{2\hbar\omega\,\mathcal V}\int_{-\infty}^{\infty}e^{i\omega t}\langle J_x(t)J_x(0)\rangle\,dt .$$
+    La conducibilità è data dalle **fluttuazioni** di corrente all'equilibrio.
+  solutions:
+    - label: Boltzmann
+      steps: |
+        Con $\partial_tf+\dot k\cdot\nabla_kf=-(f-f_0)/\tau$, al primo ordine in $\mathbf E$ e stazionario, $\delta f=e\tau\,\mathbf E\cdot v\,\partial_Ef_0$ (con $v$ la velocità di banda). Quindi
+        $$\sigma_{ij}=e^2\tau\int\frac{2\,d^3k}{(2\pi)^3}\Big(-\frac{\partial f_0}{\partial E}\Big)v_iv_j .$$
+
+        Conta solo la **superficie di Fermi**. Integrando per parti, per una banda parabolica si ottiene $ne^2\tau/m^*$. Una banda piena dà zero.
+
+        Libero cammino medio nel rame: $v_F\tau\approx39$ nm, cento volte il passo reticolare. Gli elettroni non urtano gli ioni: urtano ciò che rompe la periodicità (fononi, impurezze).
+    - label: Kubo nel limite classico
+      steps: |
+        Per $\hbar\omega\ll T$ e $\omega\to0$ la formula diventa $\sigma=\frac\beta{\mathcal V}\int_0^\infty\langle J_x(t)J_x(0)\rangle\,dt$ (Green-Kubo).
+
+        Con velocità indipendenti e $\langle v_x(t)v_x(0)\rangle=(T/m)\,e^{-t/\tau}$, per $N$ particelle:
+        $$\sigma=\frac{\beta}{\mathcal V}\,Ne^2\,\frac Tm\,\tau=\frac{ne^2\tau}m .$$
+      uses:
+        - field: Meccanica statistica
+          result: Teorema di fluttuazione-dissipazione (carta sm-fdt).
+  structures: |
+    Le equazioni semiclassiche sono un flusso nello spazio delle fasi $(r,k)$ con $k$ periodico; con curvatura di Berry la forma simplettica si modifica e compare la velocità anomala $-\dot k\times\Omega$. Valgono per campi lenti sulla scala del reticolo e troppo deboli per provocare salti fra bande (Zener).
+  applications: |
+    Effetto Hall: $R_H=-1/(ne)$ misura densità e segno dei portatori. Le oscillazioni di Bloch non si vedono nei metalli (gli urti arrivano molto prima del periodo), si vedono in superreticoli e atomi freddi. Kubo è la ricetta numerica e diagrammatica quando non ci sono quasiparticelle. Il rapporto fra conducibilità termica ed elettrica, $\pi^2T/3e^2$ (Wiedemann-Franz), segue da Boltzmann.
+  source: Ashcroft e Mermin, cap. 1, 12-13
+  connections:
+    - field: Meccanica classica
+      note: |
+        In un campo magnetico le orbite in $k$ sono le sezioni delle superfici di energia costante: il loro periodo dà la massa di ciclotrone, e l'area le oscillazioni di de Haas-van Alphen.
+    - field: Probabilità
+      note: |
+        Senza campo il moto con urti casuali è una passeggiata aleatoria: $\sigma$ è legata alla diffusione dalla relazione di Einstein (carta pr-ou).
+
+- id: mc-liquido-fermi
+  field: Materia condensata
+  kind: proposizione
+  title: Liquido di Fermi e schermatura
+  prereq: [sm-ex-fermi, mc-seconda-quantizzazione]
+  prompt: |
+    1. Negli elettroni di un metallo l'energia coulombiana è paragonabile a quella cinetica. Perché il gas di Fermi libero funziona così bene? (Temperature in unità di energia, $k_B=1$.)
+    2. Cos'è una quasiparticella e perché vive a lungo?
+    3. Una carica esterna $Q$ in un metallo: che potenziale crea? Stima la lunghezza di schermatura del rame ($E_F=7{,}0$ eV, $n=8{,}5\times10^{28}\ \mathrm{m^{-3}}$).
+  answer: |
+    **Liquido di Fermi** (Landau): accendendo lentamente l'interazione, gli stati eccitati del gas libero si trasformano uno a uno in stati eccitati del sistema interagente, con gli stessi $k$, spin e carica, ma massa $m^*$ diversa. Sono le **quasiparticelle**.
+
+    Vivono a lungo vicino alla superficie di Fermi perché il principio di Pauli lascia pochi stati finali:
+    $$\frac\hbar\tau\sim\frac{\xi^2+(\pi T)^2}{E_F},\qquad\xi=\varepsilon_k-\mu,$$
+    molto più piccolo della loro energia.
+
+    La carica è **schermata** (Thomas-Fermi):
+    $$\phi(r)=\frac{Q}{4\pi\varepsilon_0r}\,e^{-q_{TF}r},\qquad q_{TF}^2=\frac{e^2g(E_F)}{\varepsilon_0}=\frac{3ne^2}{2\varepsilon_0E_F},$$
+    con $g$ la densità degli stati per unità di volume, spin incluso. Nel rame $1/q_{TF}\approx0{,}055$ nm: meno della distanza fra atomi.
+  solutions:
+    - label: Thomas-Fermi
+      steps: |
+        In un potenziale lento il livello di Fermi è uniforme, quindi la densità elettronica si sposta di $\delta n=g(E_F)\,e\phi$. La carica indotta è $-e\,\delta n$, e Poisson dà
+        $$\nabla^2\phi=q_{TF}^2\,\phi-\frac Q{\varepsilon_0}\delta^3(x).$$
+
+        In Fourier l'interazione $e^2/\varepsilon_0q^2$ diventa $e^2/\varepsilon_0(q^2+q_{TF}^2)$: non diverge più per $q\to0$.
+
+        Oltre Thomas-Fermi (Lindhard) la risposta ha una singolarità in $q=2k_F$, il diametro della sfera di Fermi: da lontano la densità oscilla come $\cos(2k_Fr)/r^3$ (**Friedel**).
+    - label: Il funzionale di Landau
+      steps: |
+        L'energia si sviluppa nelle variazioni $\delta n_k$ delle occupazioni:
+        $$\delta E=\sum_k\varepsilon_k\,\delta n_k+\frac1{2\mathcal V}\sum_{kk'}f_{kk'}\,\delta n_k\,\delta n_{k'} .$$
+
+        Pochi parametri di $f$ sulla superficie di Fermi (i coefficienti di Legendre $F_l$) fissano le risposte. In un liquido invariante di Galileo $m^*/m=1+F_1^s/3$; la compressibilità è divisa per $1+F_0^s$.
+
+        Se $F_l^{s}\le-(2l+1)$ la superficie di Fermi si deforma spontaneamente (instabilità di Pomeranchuk).
+      uses:
+        - field: Gruppi
+          result: Sviluppo di una funzione dell'angolo in rappresentazioni di $SO(3)$ (polinomi di Legendre).
+  structures: |
+    Nel linguaggio del gruppo di rinormalizzazione la superficie di Fermi è un punto fisso: quasi tutte le interazioni sono irrilevanti, restano le $f$ (marginali) e il canale di Cooper, marginalmente rilevante se attrattivo (carta mc-bcs). In una dimensione non funziona: si ha il liquido di Luttinger, senza quasiparticelle.
+  applications: |
+    Spiega $C=\gamma T$ e la resistività $T^2$ a bassa temperatura, l'elio-3 liquido ($m^*/m\approx3$) e i fermioni pesanti ($m^*/m$ fino a circa $1000$). La schermatura giustifica i modelli a interazione locale (Hubbard). Dove $T^2$ diventa $T$ (metalli "strani" dei cuprati) la teoria fallisce.
+  source: Ashcroft e Mermin, cap. 17; Altland e Simons
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Lo sviluppo di Sommerfeld si applica tale e quale alle quasiparticelle (carta sm-ex-fermi).
+    - field: Teoria quantistica dei campi
+      note: |
+        La schermatura è la polarizzazione del vuoto del metallo: la carica efficace dipende dalla scala (carta qf-ex-running).
+
+- id: mc-superfluido
+  field: Materia condensata
+  kind: teorema
+  title: Superfluidità e criterio di Landau
+  prereq: [sm-bec]
+  prompt: |
+    Un liquido a $T=0$ scorre con velocità $v$ in un tubo fermo. Le sue eccitazioni, nel riferimento del liquido, hanno energia $E(p)$. Le energie si possono dare in kelvin ($k_B=1$).
+
+    1. Sotto quale velocità non può dissipare?
+    2. Cosa risponde il gas di Bose ideale? E l'elio-4, con fononi e **rotoni** (minimo $\Delta\approx8{,}6$ K in $p_0=\hbar\cdot19\ \mathrm{nm^{-1}}$)?
+    3. Perché un condensato scorre senza rotazionale, e cosa succede se lo si fa ruotare?
+  answer: |
+    $$v_c=\min_p\frac{E(p)}{p}.$$
+
+    Per $v\lt v_c$ creare un'eccitazione costa energia: non c'è attrito (**criterio di Landau**).
+
+    Gas ideale: $E=p^2/2m$, quindi $v_c=0$. **Condensare non basta**, servono le interazioni, che rendono lo spettro lineare, $E\simeq c\,p$ (carta mc-ex-bogoliubov).
+
+    Elio: i rotoni danno $v_c\approx\Delta/p_0\approx59$ m/s. Le velocità critiche misurate sono di solito molto più basse, perché nascono vortici.
+
+    La velocità del superfluido è il gradiente di una fase,
+    $$v_s=\frac\hbar m\nabla\theta,\qquad\oint v_s\cdot dl=n\,\frac hm,\quad n\in\mathbb Z .$$
+    Ruotando entrano **vortici** con circolazione quantizzata.
+  solutions:
+    - label: Galileo
+      steps: |
+        Nel riferimento del liquido compare un'eccitazione di energia $E(p)$ e impulso $p$. Nel riferimento del tubo, per la trasformazione di Galileo, l'energia cambia di
+        $$\Delta E=E(p)+p\cdot v .$$
+
+        Il tubo può assorbire energia solo se $\Delta E\lt0$, cioè con $p$ opposto a $v$ e $v>E(p)/p$.
+
+        A $T>0$ le eccitazioni termiche formano un fluido **normale** con attrito, che convive col superfluido (modello a due fluidi).
+    - label: Parametro d'ordine
+      steps: |
+        Il condensato ha una funzione d'onda macroscopica $\psi=\sqrt{n_0}\,e^{i\theta}$. La corrente di probabilità dà $v_s=\hbar\nabla\theta/m$.
+
+        $\psi$ è a un sol valore, quindi su un cammino chiuso $\theta$ cambia di $2\pi n$. Nel nucleo del vortice $n_0\to0$, dove $\theta$ non è definita.
+
+        È la rottura della simmetria $U(1)$ (carta sm-landau); il suono è il suo modo di Goldstone.
+  structures: |
+    La circolazione quantizzata è un invariante topologico: la classe di $\theta$ come mappa dal cerchio al cerchio. In due dimensioni non c'è condensato a $T>0$, ma c'è superfluidità: la transizione di Berezinskii-Kosterlitz-Thouless è lo slegarsi delle coppie di vortici.
+  applications: |
+    Elio-4 sotto $2{,}17$ K (effetto fontana, raffreddamento di magneti), atomi freddi, dove i reticoli di vortici si fotografano. La massa dell'atomo dà il quanto $h/m$, usato nei giroscopi superfluidi. Lo stesso criterio, con $E=\sqrt{\xi^2+\Delta^2}$, dà la corrente critica di un superconduttore.
+  source: Landau e Lifshitz, Statistical Physics parte 2, cap. 3
+  connections:
+    - field: Elettromagnetismo
+      note: |
+        È la condizione Cherenkov: si emette solo se la sorgente supera la velocità di fase $E/p$ dell'eccitazione.
+    - field: Fibrati e teorie di gauge
+      note: |
+        La circolazione è il numero di avvolgimento, lo stesso del numero di Chern sul bordo (carta fg-chern).
+
+- id: mc-ex-bogoliubov
+  field: Materia condensata
+  kind: esercizio
+  title: La trasformazione di Bogoliubov
+  prereq: [mc-superfluido, mc-seconda-quantizzazione]
+  prompt: |
+    Bosoni con interazione di contatto $V_q=g$ e densità $n$, quasi tutti condensati. Sostituendo $a_0\approx\sqrt{N_0}$ e tenendo i termini quadratici si ha
+    $$H=E_0+\sum_{k\ne0}\Big[(\varepsilon_k+gn)\,a_k^\dagger a_k+\frac{gn}2\big(a_k^\dagger a_{-k}^\dagger+a_{-k}a_k\big)\Big],$$
+    con $\varepsilon_k=\hbar^2k^2/2m$.
+
+    1. Diagonalizzala con $b_k=u_ka_k+v_ka_{-k}^\dagger$.
+    2. Studia i limiti dello spettro e calcola la velocità del suono per il rubidio-87 (lunghezza di scattering $a_s=5{,}3$ nm, $n=10^{20}\ \mathrm{m^{-3}}$, $g=4\pi\hbar^2a_s/m$).
+    3. Quante particelle stanno fuori dal condensato a $T=0$?
+  answer: |
+    Perché $b$ sia bosonico serve $u_k^2-v_k^2=1$. Si ottiene $H=E_{GS}+\sum_{k\ne0}E_k\,b_k^\dagger b_k$ con
+    $$E_k=\sqrt{\varepsilon_k\,(\varepsilon_k+2gn)},\qquad u_k^2,v_k^2=\frac12\Big(\frac{\varepsilon_k+gn}{E_k}\pm1\Big).$$
+
+    Per $k$ piccoli $E_k\simeq\hbar ck$ (fononi) con $c=\sqrt{gn/m}$; per $k$ grandi $E_k\simeq\varepsilon_k+gn$. Per il rubidio $c\approx1{,}9$ mm/s, e $v_c=c$.
+
+    La **deplezione** è $n'=\frac1{\mathcal V}\sum v_k^2$:
+    $$\frac{n'}n=\frac8{3\sqrt\pi}\,\sqrt{na_s^3}.$$
+    Anche a $T=0$ il condensato non è tutto: il fondamentale contiene coppie $(k,-k)$.
+  figure_answer: Lo spettro di Bogoliubov, con la retta del suono (pendenza uguale alla velocità critica) e la parabola libera spostata di $gn$.
+  solutions:
+    - label: Equazioni del moto
+      steps: |
+        Si cerca $b_k$ con $[b_k,H]=E_kb_k$. Si ha
+        $$[a_k,H]=(\varepsilon_k+gn)\,a_k+gn\,a_{-k}^\dagger,\qquad[a_{-k}^\dagger,H]=-(\varepsilon_k+gn)\,a_{-k}^\dagger-gn\,a_k .$$
+
+        Quindi
+        $$\begin{pmatrix}\varepsilon_k+gn&-gn\\gn&-(\varepsilon_k+gn)\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}=E_k\begin{pmatrix}u\\v\end{pmatrix}.$$
+
+        Il quadrato della matrice è $(\varepsilon_k+gn)^2-(gn)^2$ per l'identità: di qui $E_k$. Con $u^2-v^2=1$ viene $2u_kv_k=gn/E_k$.
+
+        **Controllo**: per $g=0$ si ha $v=0$ e $E=\varepsilon$. Per $k\to0$ lo spettro è senza lacuna, come vuole Goldstone.
+    - label: Parametrizzazione iperbolica e fondamentale
+      steps: |
+        Poni $u=\cosh\theta_k$, $v=\sinh\theta_k$: il vincolo è automatico, e il termine $b^\dagger b^\dagger$ si annulla se $\tanh2\theta_k=gn/(\varepsilon_k+gn)$.
+
+        Il nuovo vuoto, $b_k|GS\rangle=0$, è
+        $$|GS\rangle\propto\exp\Big(-\sum_{k>0}\frac{v_k}{u_k}\,a_k^\dagger a_{-k}^\dagger\Big)|0\rangle,$$
+        uno stato compresso a due modi (qui $k>0$ indica un rappresentante per ogni coppia $\pm k$).
+
+        Il numero medio di particelle in $k$ è $v_k^2$; l'integrale converge perché $v_k^2\sim(gn/2\varepsilon_k)^2$.
+  applications: |
+    La formula della deplezione dice quando il campo medio (equazione di Gross-Pitaevskii) è affidabile: $na_s^3\ll1$. Negli atomi freddi è sotto l'1 per cento, nell'elio-4 il condensato è solo circa il 10 per cento. Con $\hbar/\sqrt{2mgn}$ si ha la **lunghezza di risanamento**, cioè la dimensione del nucleo di un vortice.
+  source: Pitaevskii e Stringari, Bose-Einstein Condensation, cap. 4; Altland e Simons
+  connections:
+    - field: Teoria dei gruppi
+      note: |
+        Per i fermioni il vincolo è $u^2+v^2=1$, una rotazione (carta mc-bcs); per i bosoni è iperbolico, $Sp(2,\mathbb R)$ al posto di $SO(2)$.
+    - field: Relatività generale
+      note: |
+        La stessa trasformazione fra vuoti di osservatori diversi dà l'effetto Unruh e la radiazione di Hawking (carta rg-ex-hawking).
+
+- id: mc-bcs
+  field: Materia condensata
+  kind: derivazione
+  title: "BCS: instabilità di Cooper ed equazione del gap"
+  prereq: [mc-liquido-fermi, mc-seconda-quantizzazione]
+  prompt: |
+    Fermioni di spin $1/2$ si attraggono con intensità $g>0$ solo entro $\hbar\omega_D$ dalla superficie di Fermi. Sia $N_0$ la densità degli stati per unità di volume e **per un solo spin**, e $\lambda=N_0g$. La temperatura è in unità di energia ($k_B=1$).
+
+    1. Due elettroni sopra un mare di Fermi fermo: mostra che si legano per qualunque $\lambda>0$.
+    2. Con il campo medio ricava lo spettro delle eccitazioni e l'equazione del gap.
+  answer: |
+    **Cooper**: la coppia $(k\uparrow,-k\downarrow)$ ha un legame
+    $$E_b=\frac{2\hbar\omega_D}{e^{2/\lambda}-1}\simeq2\hbar\omega_D\,e^{-2/\lambda}.$$
+    La superficie di Fermi è instabile per un'attrazione comunque piccola.
+
+    **BCS**: con $\Delta=\frac g{\mathcal V}\sum_k\langle c_{-k\downarrow}c_{k\uparrow}\rangle$ e $\xi_k=\varepsilon_k-\mu$, le quasiparticelle hanno
+    $$E_k=\sqrt{\xi_k^2+|\Delta|^2},$$
+    con una **lacuna** $|\Delta|$, e l'autoconsistenza dà
+    $$1=\lambda\int_0^{\hbar\omega_D}\frac{d\xi}{E}\,\tanh\frac{E}{2T}.$$
+
+    L'esponenziale $e^{-1/\lambda}$ non ha sviluppo in $\lambda$: nessun ordine della teoria perturbativa lo vede.
+  solutions:
+    - label: Il problema di Cooper
+      steps: |
+        Con $\psi=\sum_{k>k_F}\phi_k\,|k\uparrow,-k\downarrow\rangle$ e $\xi$ misurata dal livello di Fermi, l'equazione di Schrödinger è
+        $$(2\xi_k-E)\,\phi_k=\frac g{\mathcal V}\sum_{k'}\phi_{k'} .$$
+
+        Il membro destro è una costante $C$: $\phi_k=C/(2\xi_k-E)$, e risommando
+        $$1=\lambda\int_0^{\hbar\omega_D}\frac{d\xi}{2\xi-E}=\frac\lambda2\ln\frac{2\hbar\omega_D-E}{-E}.$$
+
+        Il logaritmo diverge per $E\to0^-$ perché la densità degli stati al bordo del mare è finita, come in due dimensioni.
+    - label: Bogoliubov-de Gennes
+      steps: |
+        Il campo medio dà, con $\Psi_k=(c_{k\uparrow},c_{-k\downarrow}^\dagger)^T$,
+        $$H=\sum_k\Psi_k^\dagger\begin{pmatrix}\xi_k&-\Delta\\-\Delta^*&-\xi_k\end{pmatrix}\Psi_k+\text{cost}.$$
+
+        Gli autovalori sono $\pm E_k$. Il fondamentale è $\prod_k(u_k+v_kc_{k\uparrow}^\dagger c_{-k\downarrow}^\dagger)|0\rangle$ con
+        $$u_k^2,v_k^2=\frac12\Big(1\pm\frac{\xi_k}{E_k}\Big),\qquad u_kv_k=\frac{\Delta}{2E_k}$$
+        (per $\Delta$ reale), e $\langle c_{-k\downarrow}c_{k\uparrow}\rangle=(\Delta/2E_k)\tanh(E_k/2T)$: sostituendolo nella definizione si ha l'equazione del gap.
+
+        **Controllo**: per $\Delta=0$ è $v^2=1$ sotto il livello di Fermi e $0$ sopra, il mare di Fermi.
+  structures: |
+    Il parametro d'ordine $\Delta$ rompe la conservazione del numero, $U(1)\to\mathbb Z_2$. L'attrazione viene dai fononi, ritardata: per questo batte la repulsione coulombiana, schermata e istantanea. In un mezzo carico il modo di Goldstone è assorbito dal campo elettromagnetico (carta mc-ginzburg-landau).
+  applications: |
+    Superconduttori convenzionali e superfluidità dell'elio-3 (accoppiamento in onda $p$). **Effetto isotopico**: $\omega_D\propto M^{-1/2}$, quindi $T_c\propto M^{-1/2}$, il segno che c'entrano i fononi. La stessa equazione descrive l'accoppiamento nei nuclei e, con $\lambda$ grande, il passaggio BCS-BEC negli atomi freddi.
+  source: Bardeen, Cooper e Schrieffer, Phys. Rev. 108, 1175 (1957); Altland e Simons, cap. 6
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Vicino a $T_c$ il campo medio dà la teoria di Landau con $\Delta$ come parametro d'ordine (carte sm-landau, sm-ginzburg): è quasi esatto perché le coppie si sovrappongono moltissimo.
+    - field: Teoria quantistica dei campi
+      note: |
+        Nambu e Jona-Lasinio hanno copiato questa equazione per dare massa ai fermioni con la rottura chirale.
+
+- id: mc-ex-gap
+  field: Materia condensata
+  kind: esercizio
+  title: Il gap BCS e il rapporto universale 2Δ/Tc
+  prereq: [mc-bcs]
+  prompt: |
+    Parti dall'equazione del gap
+    $$1=\lambda\int_0^{\hbar\omega_D}\frac{d\xi}{E}\,\tanh\frac E{2T},\qquad E=\sqrt{\xi^2+\Delta^2},$$
+    con $\lambda\ll1$ e $T$ in unità di energia ($k_B=1$).
+
+    1. Trova $\Delta_0=\Delta(T=0)$ e $T_c$.
+    2. Per l'alluminio ($T_c=1{,}18$ K) quanto vale $\Delta_0$, e a che frequenza comincia ad assorbire a $T=0$?
+    3. Come si annulla $\Delta$ vicino a $T_c$?
+  answer: |
+    $$\Delta_0=\frac{\hbar\omega_D}{\sinh(1/\lambda)}\simeq2\hbar\omega_D\,e^{-1/\lambda},\qquad T_c=\frac{2e^\gamma}{\pi}\,\hbar\omega_D\,e^{-1/\lambda}\approx1{,}134\,\hbar\omega_D\,e^{-1/\lambda},$$
+    con $\gamma\approx0{,}577$ la costante di Eulero. Quindi
+    $$\frac{2\Delta_0}{T_c}=\frac{2\pi}{e^\gamma}\approx3{,}53,$$
+    indipendente dal materiale.
+
+    Alluminio: $\Delta_0\approx0{,}18$ meV; assorbe per $h\nu\ge2\Delta_0$, cioè $\nu\approx87$ GHz.
+
+    Vicino a $T_c$: $\Delta\approx3{,}06\,T_c\sqrt{1-T/T_c}$, l'esponente $1/2$ del campo medio.
+  solutions:
+    - label: I due integrali
+      steps: |
+        A $T=0$ la tangente iperbolica vale $1$:
+        $$\int_0^{\hbar\omega_D}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}}=\mathrm{arsinh}\,\frac{\hbar\omega_D}\Delta=\frac1\lambda .$$
+
+        A $T_c$ è $\Delta=0$. Per $X=\hbar\omega_D/2T_c$ grande
+        $$\int_0^X\frac{\tanh x}xdx\simeq\ln\frac{4e^\gamma X}\pi,$$
+        e uguagliando a $1/\lambda$ si ha $T_c$.
+
+        **Controllo**: il prefattore $\hbar\omega_D$ e l'esponenziale si cancellano nel rapporto; restano solo numeri.
+    - label: Vicino alla temperatura critica
+      steps: |
+        Sottraendo l'equazione a $T_c$ e sviluppando in $\Delta$:
+        $$\ln\frac{T_c}T=\frac{7\zeta(3)}{8\pi^2}\,\frac{\Delta^2}{T^2}+\dots$$
+
+        da cui $\Delta\simeq\pi T_c\sqrt{8(1-T/T_c)/7\zeta(3)}$.
+      uses:
+        - field: Analisi complessa
+          result: Sviluppo di $\tanh$ in poli (frequenze di Matsubara), da cui nasce $\zeta(3)$ (carta ca-residui).
+  applications: |
+    Si controlla con l'effetto tunnel e l'assorbimento di microonde: l'alluminio è vicino a $3{,}53$, il piombo arriva a circa $4{,}3$ (accoppiamento forte). La soglia $2\Delta$ è il principio dei rivelatori a induttanza cinetica e il motivo per cui i qubit superconduttori a pochi GHz non eccitano quasiparticelle.
+  source: Tinkham, Introduction to Superconductivity, cap. 3
+  connections:
+    - field: Meccanica statistica
+      note: |
+        Come $\Delta/T_c$, in teoria di Landau sono universali i rapporti di ampiezze, non le temperature critiche (carta sm-rg).
+
+- id: mc-ginzburg-landau
+  field: Materia condensata
+  kind: derivazione
+  title: Ginzburg-Landau, effetto Meissner e quanto di flusso
+  prereq: [mc-bcs, sm-landau, em-potenziali]
+  prompt: |
+    Vicino a $T_c$ un superconduttore è descritto da un campo complesso $\psi$ di carica $q=-2e$:
+    $$F=\int\Big[\alpha|\psi|^2+\frac\beta2|\psi|^4+\frac{|(-i\hbar\nabla-qA)\psi|^2}{2m^*}+\frac{B^2}{2\mu_0}\Big]d^3x .$$
+    Qui $\beta$ è un coefficiente del potenziale, non l'inverso della temperatura.
+
+    1. Deduci che il campo magnetico non penetra (Meissner) e trova la lunghezza di penetrazione.
+    2. Dimostra che il flusso in un anello è quantizzato.
+    3. Quali lunghezze ci sono e cosa distingue i due tipi di superconduttori?
+  answer: |
+    Per $\alpha\lt0$ è $|\psi_0|^2=-\alpha/\beta$. La corrente dentro il materiale obbedisce all'equazione di **London**,
+    $$j=-\frac{q^2|\psi_0|^2}{m^*}\,A\qquad(\psi\ \text{reale}),$$
+    e con Ampère
+    $$\nabla^2B=\frac B{\lambda_L^2},\qquad\lambda_L^2=\frac{m^*}{\mu_0q^2|\psi_0|^2}.$$
+
+    Il campo decade come $e^{-x/\lambda_L}$: il fotone nel mezzo è massivo.
+
+    In un anello spesso $j=0$ nell'interno, e la fase di $\psi$ è a un sol valore:
+    $$|\Phi|=n\,\frac h{2e},\qquad\frac h{2e}\approx2{,}07\times10^{-15}\ \mathrm{Wb}.$$
+
+    La seconda lunghezza è quella di coerenza, $\xi^2=\hbar^2/2m^*|\alpha|$. Con $\kappa=\lambda_L/\xi$: **tipo I** se $\kappa\lt1/\sqrt2$, **tipo II** (entrano vortici) se $\kappa>1/\sqrt2$.
+  solutions:
+    - label: Dalla corrente
+      steps: |
+        Variando rispetto ad $A$, con $\psi=|\psi|e^{i\theta}$:
+        $$j=\frac{q}{m^*}|\psi|^2\,(\hbar\nabla\theta-qA),\qquad\nabla\times B=\mu_0j .$$
+
+        Con $|\psi|=|\psi_0|$, il rotore dà $\nabla\times j=-(q^2|\psi_0|^2/m^*)B$, e $\nabla\times\nabla\times B=-\nabla^2B$.
+
+        Flusso: lungo un cammino interno $j=0$, quindi $\hbar\nabla\theta=qA$. Integrando, $2\pi n\hbar=q\,\Phi$.
+
+        **Controllo**: il quanto è la metà di $h/e$, e misurarlo ha mostrato che i portatori sono coppie.
+    - label: Higgs
+      steps: |
+        È il modello di Higgs abeliano (carta qf-ex-higgs) statico e non relativistico: la fase di $\psi$ è assorbita da $A$, che prende massa. $1/\lambda_L$ è la massa del vettore, $1/\xi$ quella del bosone di Higgs, a meno di $\sqrt2$.
+
+        Il segno dell'energia di un'interfaccia fra fase normale e superconduttrice cambia a $\kappa=1/\sqrt2$, dove le due masse sono uguali.
+  structures: |
+    $\psi$ è una sezione di un fibrato $U(1)$ (associato con carica $2$) e $A$ la connessione: il vortice di Abrikosov porta un numero di avvolgimento, come nella carta fg-chern. Gor'kov ha ricavato $F$ da BCS, con $\psi\propto\Delta$; $\alpha\propto T-T_c$, quindi $\lambda_L$ e $\xi$ divergono come $(1-T/T_c)^{-1/2}$.
+  applications: |
+    Tipo I: alluminio (coerenza di circa $1{,}6\ \mu$m). Tipo II: leghe di niobio dei magneti per risonanza magnetica e acceleratori, cuprati. Nei magneti i vortici vanno **ancorati** ai difetti, altrimenti si muovono e dissipano. Il quanto di flusso è alla base di SQUID e giunzioni Josephson.
+  source: Tinkham, cap. 4; Kittel, cap. 10
+  connections:
+    - field: Elettromagnetismo
+      note: |
+        London sostituisce la legge di Ohm: un conduttore perfetto manterrebbe il campo che aveva, il superconduttore lo espelle.
+    - field: Fibrati e teorie di gauge
+      note: |
+        È Aharonov-Bohm con carica $2e$ e con la fase obbligata a richiudersi (carta fg-ex-aharonov-bohm).
+
+- id: mc-hall
+  field: Materia condensata
+  kind: teorema
+  title: Effetto Hall quantistico intero
+  prereq: [mc-bande, fg-chern]
+  prompt: |
+    Elettroni (carica $-e$) in due dimensioni, in un campo $B>0$ perpendicolare, a bassa temperatura.
+
+    1. Trova i livelli di Landau e la loro degenerazione.
+    2. Perché $\sigma_{xy}$ è quantizzata? Dai l'argomento di Laughlin e la formula con il numero di Chern.
+    3. In un gas con densità $n=3{,}0\times10^{15}\ \mathrm{m^{-2}}$, a che campo si ha il riempimento $\nu=2$ e quanto vale la resistenza di Hall?
+  answer: |
+    $$E_n=\hbar\omega_c\Big(n+\frac12\Big),\quad\omega_c=\frac{eB}{m^*},\qquad N_{\text{stati}}=\frac{B\cdot\text{area}}{h/e}.$$
+    Un livello contiene uno stato per quanto di flusso $h/e$; il riempimento è $\nu=nh/eB$.
+
+    Con il livello di Fermi dove non ci sono stati estesi (lacuna di mobilità)
+    $$\sigma_{xy}=-C\,\frac{e^2}{h},\qquad C=\frac{i}{2\pi}\int_{T^2}F\in\mathbb Z,$$
+    con $j_x=\sigma_{xy}E_y$ e $F$ la curvatura di Berry delle bande occupate. Per $\nu$ livelli pieni $C=\nu$, e $\sigma_{xx}=0$.
+
+    A $\nu=2$: $B=nh/2e\approx6{,}2$ T e
+    $$|R_{xy}|=\frac h{2e^2}\approx12{,}906\ \mathrm{k\Omega}.$$
+  solutions:
+    - label: Livelli di Landau
+      steps: |
+        In gauge $A=(0,Bx,0)$ l'impulso $p_y=\hbar k$ è conservato, e resta un oscillatore di frequenza $\omega_c$ centrato in $x_k=-\hbar k/eB$.
+
+        Su $L_x\times L_y$ è $k=2\pi j/L_y$ e $x_k$ deve stare in $L_x$: il numero di $j$ è $eBL_xL_y/h$. La lunghezza magnetica è $\ell_B=\sqrt{\hbar/eB}\approx26\ \mathrm{nm}/\sqrt{B[\mathrm T]}$.
+
+        Senza disordine, per Galileo, $\sigma_{xy}=-ne/B$: una retta. I **plateau** richiedono il disordine, che localizza stati in cui il livello di Fermi può muoversi senza cambiare la conduzione.
+    - label: Laughlin
+      steps: |
+        Avvolgi il campione a cilindro, con tensione $V_H$ fra i due bordi, e fai passare nell'asse un flusso supplementare $\Delta\Phi=h/e$, lentamente.
+
+        Alla fine l'hamiltoniana è equivalente di gauge a quella iniziale (carta fg-ex-aharonov-bohm): l'unico effetto possibile è aver trasportato un numero **intero** $p$ di elettroni da un bordo all'altro. L'energia cambia di $peV_H$.
+
+        La corrente attorno al cilindro è $I=\partial U/\partial\Phi$:
+        $$|I|=\frac{peV_H}{h/e}=p\,\frac{e^2}h\,V_H .$$
+
+        Il flusso qui cambia di $h/e$, non di $h/2e$ come nei superconduttori.
+    - label: TKNN
+      steps: |
+        Per una banda, con un elettrone di quasi-impulso $k$, la velocità ha il termine anomalo $-\dot k\times\Omega$, con $\hbar\dot k=-e\mathbf E$ e $\Omega$ la curvatura $\nabla_k\times i\langle u|\nabla_ku\rangle$.
+
+        Sommando sulla banda piena resta solo quel termine:
+        $$j_x=-\frac{e^2}{\hbar}E_y\int\frac{d^2k}{(2\pi)^2}\,\Omega=-\frac{e^2}h\,C\,E_y .$$
+
+        $C$ è il numero di Chern del fibrato di Bloch sul toro (carta fg-chern): un intero, stabile finché la lacuna resta aperta.
+  structures: |
+    La quantizzazione è topologica: un fibrato $U(1)$ (o $U(N)$) sul toro dei $k$, o dei due flussi attraverso i buchi di un toro quando c'è disordine e interazione. Al bordo, dove $C$ cambia, ci sono per forza $|C|$ modi **chirali** senza lacuna. $C\ne0$ richiede di rompere l'inversione temporale.
+  applications: |
+    Metrologia: la costante di von Klitzing $R_K=h/e^2=25812{,}807\ \Omega$ definisce lo standard di resistenza, riproducibile a meglio di una parte su $10^9$. In GaAs ($m^*=0{,}067\,m_e$) la lacuna a $6{,}2$ T è $\hbar\omega_c\approx10{,}7$ meV, circa $124$ K, per questo si lavora a pochi kelvin. A riempimenti frazionari ($1/3$) servono le interazioni.
+  source: Tong, Lectures on the Quantum Hall Effect, cap. 1-2; Thouless e coll., Phys. Rev. Lett. 49, 405 (1982)
+  connections:
+    - field: Meccanica quantistica
+      note: |
+        Ogni livello di Landau è un oscillatore armonico (carta qm-oscillatore), degenere nel centro dell'orbita.
+    - field: Fibrati e teorie di gauge
+      note: |
+        La risposta a bassa energia è una teoria di Chern-Simons per il campo elettromagnetico, con livello intero $C$.
+
+- id: mc-ex-ssh
+  field: Materia condensata
+  kind: esercizio
+  title: "Isolanti topologici: la catena SSH"
+  prereq: [mc-bande]
+  prompt: |
+    Catena con due siti per cella, A e B, salto $v$ dentro la cella e $w$ fra celle vicine ($v,w>0$):
+    $$H=\sum_n\big(v\,c_{nB}^\dagger c_{nA}+w\,c_{n+1,A}^\dagger c_{nB}+\text{h.c.}\big).$$
+
+    1. Trova bande e lacuna.
+    2. Definisci il numero di avvolgimento e calcolalo nelle due fasi.
+    3. Con $N$ celle intere e bordi aperti, quando ci sono stati a energia zero? Che forma hanno?
+  figure: La catena SSH, con salto intracella (linea sottile) e intercella (linea spessa) alternati. Il riquadro è una cella.
+  figure_answer: A sinistra lo spettro di una catena aperta al variare del rapporto fra i salti; a destra il modulo dello stato di bordo sinistro, solo sui siti A.
+  answer: |
+    $$H(k)=\begin{pmatrix}0&h^*(k)\\h(k)&0\end{pmatrix},\quad h=v+we^{ik},\qquad E=\pm|h(k)|.$$
+    La lacuna è $2|v-w|$ ($k$ in unità di $1/$cella).
+
+    Avvolgimento di $h$ attorno all'origine:
+    $$\nu=\frac1{2\pi i}\int_{-\pi}^{\pi}\frac{d}{dk}\ln h(k)\,dk=\begin{cases}0&v>w\\1&v\lt w\end{cases}$$
+
+    Per $v\lt w$ la catena aperta ha due stati a energia quasi nulla, uno per bordo. A sinistra
+    $$\psi_{nA}\propto\Big(-\frac vw\Big)^n,\qquad\psi_{nB}=0,$$
+    con lunghezza di localizzazione $1/\ln(w/v)$ celle.
+
+    **Controllo**: per $v=0$ i due siti estremi restano staccati, a energia esattamente zero.
+  solutions:
+    - label: Bordo
+      steps: |
+        Cerca $E=0$ sulla semicatena: l'equazione sui siti B è $v\,\psi_{nA}+w\,\psi_{n+1,A}=0$, da cui la successione geometrica, normalizzabile solo se $v\lt w$.
+
+        Con $N$ celle i due stati di bordo si sovrappongono e si separano in $\pm E$, con $E\simeq w\,(v/w)^N(1-v^2/w^2)$: esponenzialmente piccolo.
+    - label: Perché è topologico
+      steps: |
+        $\sigma_zH\sigma_z=-H$ (**simmetria chirale**): $h(k)$ sta in $\mathbb C$, e finché c'è lacuna $h\ne0$, quindi l'avvolgimento non può cambiare senza chiuderla.
+
+        Un termine $M\sigma_z$ rompe la simmetria: le due fasi si collegano senza chiudere la lacuna e gli stati di bordo si spostano da zero.
+
+        $\nu$ dipende da dove si taglia la cella: il dato fisico è la coppia (volume, bordo). La cella va scelta compatibile con i bordi.
+      uses:
+        - field: Analisi complessa
+          result: Principio dell'argomento (carta ca-residui).
+  applications: |
+    Modello del poliacetilene, dove i domini fra le due dimerizzazioni portano stati a metà lacuna con carica e spin insoliti. Si realizza con atomi freddi, guide d'onda, circuiti e onde acustiche. È il caso più semplice di **isolante topologico**: volume con lacuna, invariante intero, stati di bordo protetti (nella catena, a energia zero e localizzati). In due e tre dimensioni, con inversione temporale, l'invariante è in $\mathbb Z_2$ e il bordo conduce, con stati con spin legato al verso (HgTe, Bi$_2$Se$_3$).
+  source: Su, Schrieffer e Heeger, Phys. Rev. Lett. 42, 1698 (1979); Asbóth, Oroszlány e Pályi, A Short Course on Topological Insulators, cap. 1
+  connections:
+    - field: Teoria quantistica dei campi
+      note: |
+        Vicino a $v=w$ è un fermione di Dirac in $1+1$ dimensioni con massa $w-v$ che cambia segno al bordo: il modo zero di Jackiw-Rebbi.
+
+- id: mc-ex-toric
+  field: Materia condensata
+  kind: esercizio
+  title: Ordine topologico e codice torico
+  prereq: [qm-composti, dg-derham]
+  prompt: |
+    Uno spin $1/2$ su ogni **legame** di un reticolo quadrato $L\times L$ avvolto su un toro. Per ogni vertice $s$ e placchetta $p$
+    $$A_s=\prod_{j\in s}\sigma^x_j,\qquad B_p=\prod_{j\in p}\sigma^z_j,\qquad H=-J_e\sum_sA_s-J_m\sum_pB_p,$$
+    con $J_e,J_m>0$.
+
+    1. Mostra che tutti i termini commutano e trova la degenerazione del fondamentale.
+    2. Descrivi le eccitazioni e cosa succede portandone una attorno a un'altra.
+    3. Perché nessuna perturbazione locale piccola distingue i fondamentali?
+  figure: Il reticolo con gli spin sui legami, un operatore di vertice (i quattro legami di una stella) e uno di placchetta.
+  answer: |
+    Una stella e una placchetta hanno in comune $0$ o $2$ legami, quindi commutano. Nel fondamentale $A_s=B_p=1$.
+
+    Ci sono $2L^2$ spin e $2L^2-2$ vincoli indipendenti (perché $\prod_sA_s=\prod_pB_p=1$):
+    $$\dim\mathcal H_0=2^{2L^2-(2L^2-2)}=4,$$
+    e $4^g$ su una superficie di genere $g$. La degenerazione dipende dalla **topologia**.
+
+    **Controllo**: per $L=2$ (8 spin, $J_e=J_m=1$) la diagonalizzazione esatta dà $E=-8$ quattro volte; il livello successivo è $-4$, due eccitazioni da $2J$.
+
+    Eccitazioni: stringhe di $\sigma^z$ creano agli estremi due $e$ ($A_s=-1$), stringhe di $\sigma^x$ sul reticolo duale due $m$ ($B_p=-1$). Portare $e$ attorno a $m$ dà fase $-1$: sono **anioni** reciproci.
+
+    Gli stati fondamentali differiscono solo per operatori lungo cicli non contraibili, di lunghezza almeno $L$.
+  solutions:
+    - label: Operatori logici
+      steps: |
+        Sia $Z_i$ il prodotto di $\sigma^z$ lungo i due cicli del toro ($i=1,2$) e $X_i$ il prodotto di $\sigma^x$ lungo i cicli duali. Commutano con $H$, e $X_i$ anticommuta con $Z_j$ solo se $i=j$: due qubit, quattro stati.
+
+        Deformare un ciclo equivale a moltiplicare per dei $B_p$ (o $A_s$), che valgono $1$ sul fondamentale: conta solo la classe di omologia.
+
+        Una perturbazione $h$ collega i fondamentali solo all'ordine $L$: la separazione è $\sim(h/J)^L$. Una eccitazione costa $2J$, e se ne creano almeno due.
+    - label: Come una somma di cicli
+      steps: |
+        Nella base $\sigma^z$, $B_p=1$ dice che le configurazioni di legami con $\sigma^z=-1$ sono unioni di curve **chiuse** sul reticolo duale. $A_s=1$ dice che hanno tutte la stessa ampiezza all'interno di ogni classe.
+
+        Gli $A_s$ deformano le curve senza cambiarne la classe in $H_1(T^2,\mathbb Z_2)=\mathbb Z_2^2$: quattro classi, quattro stati.
+      uses:
+        - field: Geometria differenziale
+          result: Omologia e coomologia del toro (carta dg-derham).
+  applications: |
+    È il prototipo dei codici correttori di superficie: si misurano $A_s$ e $B_p$, che rivelano gli errori senza leggere l'informazione protetta. Come fase di materia è un **ordine topologico**: nessun parametro d'ordine locale, degenerazione dipendente dalla topologia, entanglement a lungo raggio. A $T>0$ in due dimensioni gli anioni si creano termicamente e la memoria non è stabile da sola.
+  source: Kitaev, Ann. Phys. 303, 2 (2003)
+  connections:
+    - field: Teoria quantistica dei campi
+      note: |
+        Gli $Z_i$ e $X_i$ sono simmetrie di $1$-forma $\mathbb Z_2$, rotte spontaneamente (carta qf-forme-superiori).
+    - field: Materia condensata
+      note: |
+        È la teoria di gauge $\mathbb Z_2$ in forma hamiltoniana, con $A_s=1$ come legge di Gauss (carta mc-gauge-reticolo).
+
+- id: mc-gauge-reticolo
+  field: Materia condensata
+  kind: teorema
+  title: "Teoria di gauge Z2: Elitzur, area e perimetro"
+  prereq: [sm-ising-trasferimento, fg-ex-placchetta]
+  prompt: |
+    Wegner: variabili $\sigma_l=\pm1$ sui legami di un reticolo ipercubico in $d$ dimensioni, con peso $e^{-S}$ e
+    $$S=-\beta\sum_p\prod_{l\in p}\sigma_l .$$
+    Qui $\beta$ è un accoppiamento.
+
+    1. Qual è la simmetria, e perché $\langle\sigma_l\rangle=0$ a ogni $\beta$?
+    2. Come si distinguono allora le fasi?
+    3. Cosa succede in $d=2,3,4$?
+  answer: |
+    Simmetria **locale**: in un vertice qualunque si invertono tutti i legami che vi arrivano; ogni placchetta ne contiene zero o due.
+
+    **Elitzur**: una simmetria locale non si rompe spontaneamente, quindi $\langle\sigma_l\rangle=0$. Sopravvivono gli osservabili invarianti, come il **loop di Wilson** $W(C)=\prod_{l\in C}\sigma_l$, e le fasi si distinguono da come decade:
+    $$\langle W\rangle\sim e^{-\kappa\cdot\text{area}}\ \ (\text{confinamento}),\qquad\langle W\rangle\sim e^{-\mu\cdot\text{perimetro}}\ \ (\text{deconfinamento}).$$
+
+    $d=2$: sempre area, $\langle W\rangle=(\tanh\beta)^{A}$. $d=3$: transizione continua, duale di Ising 3D, a $\beta_c\approx0{,}761$. $d=4$: transizione del primo ordine al punto autoduale $\beta=\tfrac12\ln(1+\sqrt2)$.
+  solutions:
+    - label: Elitzur
+      steps: |
+        Il cambio di variabili che inverte i legami in un vertice di $l$ lascia $S$ (più un campo esterno $h$) quasi invariato: tocca solo un numero **finito** di legami, $2d$.
+
+        Quindi $|\langle\sigma_l\rangle_h|$ è limitato da una quantità di ordine $h$, uniformemente nel volume, e va a zero per $h\to0$. Nella rottura di una simmetria globale servirebbe capovolgere infiniti spin, ed è ciò che permette l'ordine.
+    - label: Loop in due dimensioni e a forte accoppiamento
+      steps: |
+        Usa $e^{\beta s}=\cosh\beta\,(1+s\tanh\beta)$ per $s=\pm1$. Sommando sui legami sopravvivono solo i prodotti di placchette il cui bordo è $C$.
+
+        In $d=2$ aperto c'è un solo insieme: tutte le placchette interne, da cui $(\tanh\beta)^A$. In $d>2$ è il primo termine dello sviluppo: area a piccolo $\beta$.
+
+        A grande $\beta$ le placchette violate sono rare: solo quelle piccole vicino a $C$ lo cambiano, da cui la legge del perimetro (per $d\ge3$).
+
+        Per un loop rettangolare $R\times\tau$, $\langle W\rangle\sim e^{-V(R)\,\tau}$: la legge dell'area vuol dire $V=\kappa R$, confinamento.
+      uses:
+        - field: Meccanica statistica
+          result: Sviluppo di alta temperatura, come nella catena di Ising (carta sm-ising-trasferimento).
+  structures: |
+    Il gruppo di gauge è $\mathbb Z_2$ e il "campo" è una $1$-cocatena: la curvatura è il suo cobordo sulle placchette. La versione hamiltoniana (Fradkin, Susskind, Kogut) è $H=-\sum_l\sigma^x_l-g_B\sum_p\prod_{l\in p}\sigma^z_l$ con il vincolo di Gauss $\prod_{l\ni s}\sigma^x_l=1$. Il quantistico in $2+1$ dimensioni è il classico in $d=3$.
+  applications: |
+    Primo esempio di transizione di fase senza parametro d'ordine locale, e laboratorio per il confinamento prima della QCD su reticolo. La fase deconfinata è quella del codice torico (carta mc-ex-toric). Gauge $\mathbb Z_2$ emergenti compaiono nei liquidi di spin e si simulano su processori quantistici.
+  source: Wegner, J. Math. Phys. 12, 2259 (1971); Kogut, Rev. Mod. Phys. 51, 659 (1979); Elitzur, Phys. Rev. D 12, 3978 (1975)
+  connections:
+    - field: Fibrati e teorie di gauge
+      note: |
+        È l'azione di Wilson con gruppo $\mathbb Z_2$ al posto di $SU(N)$ (carta fg-ex-placchetta).
+    - field: Teoria quantistica dei campi
+      note: |
+        Perimetro e area sono simmetria di $1$-forma rotta o intatta (carta qf-forme-superiori).
