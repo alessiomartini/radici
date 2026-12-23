@@ -42,7 +42,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Equazioni differenziali e Fourier (17 carte)
 - [x] Relatività generale (21 carte)
 - [x] Fibrati e teorie di gauge (17 carte)
-- [ ] QFT
+- [x] QFT (23 carte)
 - [ ] Topologia e topologia algebrica
 - [ ] Materia condensata
 - [ ] Informazione, classica e quantistica
@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-23: teoria quantistica dei campi (23 carte, 5 figure)
 - 2026-12-23: relatività generale (21 carte, 6 figure); fibrati e teorie di gauge (17 carte, 4 figure)
 - 2026-12-23: elettromagnetismo e relatività ristretta (19 carte, 5 figure)
 - 2026-12-23: equazioni differenziali e Fourier (17 carte, 5 figure)

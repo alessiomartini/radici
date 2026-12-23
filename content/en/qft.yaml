@@ -1,0 +1,940 @@
+# Quantum field theory. Based on: Peskin and Schroeder; Schwartz; Weinberg; Srednicki; Zee. Schema in README.md.
+# Conventions: hbar = c = 1; signature (+,-,-,-); L = (1/2)(dphi)^2 - (1/2) m^2 phi^2 - lambda phi^4/4!; Z = integral of e^{iS};
+# propagator i/(p^2 - m^2 + i eps); vertex -i lambda; [a_p, a^+_q] = (2 pi)^3 delta^3(p - q);
+# D_mu = d_mu + i e Q A_mu with e > 0 (electron Q = -1), Heaviside-Lorentz units, alpha = e^2/4 pi.
+
+- id: qf-perche
+  field: Quantum field theory
+  kind: proposizione
+  title: Why fields are needed
+  prereq: [qm-identiche, qm-composti]
+  prompt: |
+    Take a free relativistic particle, in the quantum mechanics of a single particle, with
+    $$H=\sqrt{\mathbf p^2+m^2}.$$
+    Units $\hbar=c=1$.
+
+    1. What goes wrong with causality?
+    2. Why can the number of particles not stay fixed?
+    3. How does the quantum field solve both problems?
+  answer: |
+    The amplitude $\langle\mathbf x|e^{-iHt}|\mathbf 0\rangle$ **is not zero outside the light cone**: for $r\gg t$ it decays only as $e^{-m\sqrt{r^2-t^2}}$.
+
+    Localizing a particle within $\Delta x\lesssim1/m$ requires momenta $\Delta p\gtrsim m$, that is, enough energy to **create pairs**: the state does not remain a one-particle state.
+
+    The field $\phi(x)$ is an operator at every point of spacetime, acting on **Fock space** (all particle numbers). Causality becomes a requirement on observables, $[\phi(x),\phi(y)]=0$ at spacelike separation, and satisfying it requires antiparticles.
+  solutions:
+    - label: The amplitude outside the cone
+      steps: |
+        $$\langle\mathbf x|e^{-iHt}|\mathbf 0\rangle=\int\frac{d^3p}{(2\pi)^3}\,e^{i\mathbf p\cdot\mathbf x-it\sqrt{p^2+m^2}}=\frac{1}{2\pi^2r}\int_0^\infty dp\;p\,\sin(pr)\,e^{-it\sqrt{p^2+m^2}}.$$
+
+        The integrand has cuts from $p=\pm im$. For $r>t$ one deforms the contour around the upper cut, where a factor $e^{-\kappa r}$ with $\kappa\ge m$ remains: the integral is small but not zero.
+
+        The underlying reason: $\sqrt{p^2+m^2}$ contains only positive frequencies, and a function made of positive frequencies only cannot stay zero over a time interval.
+    - label: Cancellation by antiparticles
+      steps: |
+        In field theory the observable that tests causality is the commutator. For a complex field
+        $$[\phi(x),\phi^\dagger(y)]=D(x-y)-D(y-x),$$
+        where the first term propagates a particle from $y$ to $x$ and the second an antiparticle from $x$ to $y$.
+
+        At spacelike separation the two **cancel** (card qf-propagatore). So an antiparticle with the same mass and opposite charge is needed.
+  applications: |
+    Rule of thumb: the one-particle description holds as long as the energies involved are much smaller than $2m$ and the distances much larger than $1/m$ (for the electron $1/m\approx386$ fm, to be compared with the Bohr radius $\approx53$ pm). Below that scale field corrections appear: vacuum polarization, the Lamb shift. The same second quantization, without relativity, describes many-body systems (phonons, superfluids).
+  source: Peskin and Schroeder, ch. 2; Weinberg, The Quantum Theory of Fields, vol. 1
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The bosons and fermions of card qm-identiche become Fock states: symmetrization is automatic in the commutation rules of $a$ and $a^\dagger$.
+
+- id: qf-scalare
+  field: Quantum field theory
+  kind: derivazione
+  title: Quantizing the free scalar field and the vacuum energy
+  prereq: [qf-perche, qm-oscillatore, cm-legendre]
+  prompt: |
+    The free real scalar field has
+    $$\mathcal L=\tfrac12\,\partial_\mu\phi\,\partial^\mu\phi-\tfrac12m^2\phi^2 .$$
+    Signature $(+,-,-,-)$, $\hbar=c=1$.
+
+    1. Quantize canonically and write $\phi$ in terms of $a_{\mathbf p}$ and $a^\dagger_{\mathbf p}$.
+    2. Write the Hamiltonian: what are the states?
+    3. How large is the vacuum energy, and what part of it can be measured?
+  answer: |
+    $\pi=\dot\phi$, $[\phi(t,\mathbf x),\pi(t,\mathbf y)]=i\delta^3(\mathbf x-\mathbf y)$. With $E_p=\sqrt{\mathbf p^2+m^2}$ and $p^0=E_p$
+    $$\phi(x)=\int\frac{d^3p}{(2\pi)^3}\frac1{\sqrt{2E_p}}\Big(a_{\mathbf p}e^{-ip\cdot x}+a^\dagger_{\mathbf p}e^{ip\cdot x}\Big),\qquad[a_{\mathbf p},a^\dagger_{\mathbf q}]=(2\pi)^3\delta^3(\mathbf p-\mathbf q).$$
+    $$H=\int\frac{d^3p}{(2\pi)^3}\,E_p\Big(a^\dagger_{\mathbf p}a_{\mathbf p}+\tfrac12(2\pi)^3\delta^3(0)\Big).$$
+    These are **infinitely many oscillators**, one per mode: $a^\dagger_{\mathbf p}|0\rangle$ is a particle with momentum $\mathbf p$ and energy $E_p$.
+
+    The vacuum energy per unit volume, $\tfrac12\int\frac{d^3p}{(2\pi)^3}E_p$, diverges. Without gravity only its **differences** matter (Casimir effect).
+  solutions:
+    - label: One oscillator per mode
+      steps: |
+        The Euler-Lagrange equation is Klein-Gordon, $(\partial_t^2-\nabla^2+m^2)\phi=0$. In Fourier space, $\ddot\phi_{\mathbf p}+E_p^2\phi_{\mathbf p}=0$: an oscillator of frequency $E_p$ for every $\mathbf p$, with the constraint $\phi_{-\mathbf p}=\phi_{\mathbf p}^\dagger$.
+
+        Each one is quantized with ladder operators (card qm-oscillatore). The expansion above, with $\pi=\dot\phi$, gives the canonical commutator:
+        $$[\phi(\mathbf x),\pi(\mathbf y)]=\frac i2\int\frac{d^3p}{(2\pi)^3}\Big(e^{i\mathbf p\cdot(\mathbf x-\mathbf y)}+e^{-i\mathbf p\cdot(\mathbf x-\mathbf y)}\Big)=i\delta^3(\mathbf x-\mathbf y).$$
+
+        Relativistic normalization: $|p\rangle=\sqrt{2E_p}\,a^\dagger_{\mathbf p}|0\rangle$, with $\langle p|q\rangle=2E_p(2\pi)^3\delta^3(\mathbf p-\mathbf q)$, which is Lorentz invariant.
+    - label: How large the vacuum is
+      steps: |
+        With a cutoff $|\mathbf p|<\Lambda\gg m$
+        $$\rho_{\text{vac}}\approx\frac12\int_0^\Lambda\frac{4\pi p^2\,dp}{(2\pi)^3}\,p=\frac{\Lambda^4}{16\pi^2}.$$
+
+        With $\Lambda$ at the Planck mass ($1.2\times10^{19}$ GeV) it exceeds the observed dark energy density, about $(2.2\ \text{meV})^4$, by a factor of about $10^{120}$. The number depends on the regulator (with a Lorentz-preserving one a term in $m^4\ln m$ remains), but the problem of principle does not: gravity sees $\rho_{\text{vac}}$, and nothing explains why it is so small.
+
+        **Casimir**: two conducting plates a distance $a$ apart remove modes between them, and the energy depends on $a$. The attractive pressure is $\pi^2/(240\,a^4)$, about $1.3$ mPa for $a=1\ \mu$m.
+  structures: |
+    Fock space $\bigoplus_n\mathrm{Sym}^n\mathcal H_1$. Normal ordering $:\,:$ puts all $a^\dagger$ to the left and removes the constant: it is a choice of the additive part of $H$. In infinite volume, Fock spaces built with different masses are not unitarily equivalent (Haag's theorem).
+  applications: |
+    Phonons in a solid, photons in a cavity, Bogoliubov modes: same recipe, only the dispersion relation changes. In cosmology the vacuum fluctuations of a scalar field during inflation become the primordial density perturbations.
+  source: Peskin and Schroeder, ch. 2; Zee, Quantum Field Theory in a Nutshell
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The same mode counting gives the Debye specific heat (card sm-ex-debye), where the cutoff $\Lambda$ is physical: the lattice spacing.
+
+- id: qf-propagatore
+  field: Quantum field theory
+  kind: derivazione
+  title: Feynman propagator and microcausality
+  prereq: [qf-scalare, ca-ieps]
+  prompt: |
+    For the free scalar field define $D(x-y)=\langle0|\phi(x)\phi(y)|0\rangle$.
+
+    1. Compute $D$ and show that the commutator vanishes at spacelike separation, even though $D$ does not.
+    2. Prove that the time-ordered product is
+    $$\langle0|T\,\phi(x)\phi(y)|0\rangle=\int\frac{d^4p}{(2\pi)^4}\,\frac{i\,e^{-ip\cdot(x-y)}}{p^2-m^2+i\epsilon}.$$
+    3. Which prescription gives the retarded propagator instead?
+  answer: |
+    $$D(x-y)=\int\frac{d^3p}{(2\pi)^3}\,\frac{e^{-ip\cdot(x-y)}}{2E_p}.$$
+    At equal times and distance $r$ it equals $D=\dfrac{m\,K_1(mr)}{4\pi^2r}\ne0$, but $[\phi(x),\phi(y)]=D(x-y)-D(y-x)=0$ for $(x-y)^2<0$: this is **microcausality**.
+
+    The Feynman propagator $\Delta_F=\langle T\phi\phi\rangle$ is the Green function
+    $$(\square+m^2)\,\Delta_F(x)=-i\,\delta^4(x),$$
+    with poles at $p^0=\pm(E_p-i\epsilon)$. The **retarded** one, $\theta(x^0-y^0)\langle[\phi(x),\phi(y)]\rangle$, has both poles below the real axis.
+  solutions:
+    - label: Lorentz invariance kills the commutator
+      steps: |
+        The measure $d^3p/2E_p$ is invariant, so $D(x)$ depends only on $x^2$ (and on the sign of $x^0$ if $x$ is inside the cone).
+
+        If $x$ is spacelike, a Lorentz transformation connected to the identity takes $x$ to $-x$ (in a frame with $x^0=0$ a rotation is enough). So $D(x)=D(-x)$ and the commutator is zero.
+
+        If $x$ is timelike, future and past cannot be exchanged, and the commutator survives.
+    - label: The contour in the $p^0$ plane
+      steps: |
+        The denominator is $(p^0)^2-(E_p-i\epsilon')^2$: poles at $E_p-i\epsilon'$ and $-E_p+i\epsilon'$.
+
+        For $x^0>y^0$ one closes below and picks up the pole $E_p$; for $x^0\lt y^0$ one closes above. The residue is the one of card ca-ieps with $\omega=E_p$:
+        $$\int\frac{dp^0}{2\pi}\frac{i\,e^{-ip^0t}}{p^2-m^2+i\epsilon}=\frac{e^{-iE_p|t|}}{2E_p}.$$
+
+        Integrating over $\mathbf p$ gives $\theta(t)D(x)+\theta(-t)D(-x)$.
+  structures: |
+    $\Delta_F$ is a **distribution**: as $x\to0$ it behaves like $1/x^2$, and its square is not defined without regularization. This is the origin of loop divergences (card qf-ex-bolla). The Wick rotation $p^0=ip^4$, allowed precisely by the position of the poles, turns it into the Euclidean propagator $1/(p_E^2+m^2)$.
+  applications: |
+    It is the internal line of every diagram. The retarded part gives the linear response of a system (Kubo formula): susceptibilities, conductivity. The imaginary part of a propagator is the spectral density, what is measured in neutron scattering or ARPES.
+  source: Peskin and Schroeder, ch. 2
+  connections:
+    - field: Complex analysis
+      note: |
+        Poles below the axis mean causal response (card ca-ex-green): the same analyticity gives the Kramers-Kronig relations.
+    - field: Probability
+      note: |
+        In Euclidean signature the propagator is the covariance of a Gaussian field (card pr-gaussiana).
+
+- id: qf-ex-yukawa
+  field: Quantum field theory
+  kind: esercizio
+  title: The Yukawa potential from the propagator
+  prereq: [qf-propagatore]
+  prompt: |
+    A scalar field of mass $m$ is coupled to two static point sources,
+    $$\mathcal L=\tfrac12(\partial\phi)^2-\tfrac12m^2\phi^2+J\phi,\qquad J(\mathbf x)=g_1\delta^3(\mathbf x-\mathbf x_1)+g_2\delta^3(\mathbf x-\mathbf x_2).$$
+    Find the interaction energy between the sources. Is it attractive or repulsive? What is its range if $m$ is the pion mass, $139.6$ MeV?
+  answer: |
+    $$V(r)=-\frac{g_1g_2}{4\pi}\,\frac{e^{-mr}}{r}.$$
+    Charges of the same sign **attract**. The range is $1/m=\hbar c/mc^2\approx1.41$ fm, the scale of nuclear forces.
+  solutions:
+    - label: Static classical solution
+      steps: |
+        The static field equation is $(-\nabla^2+m^2)\phi=J$, with Green function
+        $$\int\frac{d^3k}{(2\pi)^3}\frac{e^{i\mathbf k\cdot\mathbf r}}{k^2+m^2}=\frac{e^{-mr}}{4\pi r}$$
+        (residue at the pole $k=im$).
+
+        The energy is $H=\int d^3x\,\big[\tfrac12(\nabla\phi)^2+\tfrac12m^2\phi^2-J\phi\big]$; on the solution, integrating by parts, it equals $-\tfrac12\int J\phi$. The cross term is $V(r)$.
+    - label: From the generating functional
+      steps: |
+        The free field is Gaussian, so (card qf-funzionali)
+        $$Z[J]=\exp\Big[-\tfrac12\int d^4x\,d^4y\;J(x)\,\Delta_F(x-y)\,J(y)\Big]=e^{-iE_0T}.$$
+
+        For static sources switched on for a time $T$, the integral over the relative time sets $k^0$ to zero: $\int dt\,\Delta_F=\int\frac{d^3k}{(2\pi)^3}\frac{-i\,e^{i\mathbf k\cdot\mathbf r}}{k^2+m^2}$. Hence $E_0=-\tfrac12\int J\,\frac{e^{-mr}}{4\pi r}\,J$, as above.
+
+        **Check**: for $m\to0$ one gets a $1/r$ potential. For a vector field the sign flips (like charges repel), for the graviton it is attractive again.
+  applications: |
+    General recipe: non-relativistic potential $=$ Fourier transform of the one-boson exchange amplitude. It gives the long-range nuclear forces (one pion), Debye and Thomas-Fermi screening in plasmas and metals, experimental bounds on short-range "fifth forces".
+  source: Zee, Quantum Field Theory in a Nutshell; Peskin and Schroeder, ch. 4
+  connections:
+    - field: Electromagnetism
+      note: |
+        It is the Poisson equation with a mass term; the Green function at $m=0$ is the Coulomb potential.
+
+- id: qf-dirac
+  field: Quantum field theory
+  kind: derivazione
+  title: The Dirac equation and gamma matrices
+  prereq: [gr-lorentz]
+  prompt: |
+    You look for a relativistic equation of **first order**,
+    $$(i\gamma^\mu\partial_\mu-m)\,\psi=0 .$$
+    1. What algebra must the $\gamma^\mu$ satisfy?
+    2. What is the conserved current, and why is $\bar\psi=\psi^\dagger\gamma^0$ needed?
+    3. What happens for $m=0$?
+    4. Compute $\mathrm{tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)$.
+  answer: |
+    $$\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu},$$
+    so that applying $(i\gamma^\nu\partial_\nu+m)$ one gets Klein-Gordon. The minimal realization is $4\times4$.
+
+    The current is $j^\mu=\bar\psi\gamma^\mu\psi$, with $j^0=\psi^\dagger\psi\ge0$. $\bar\psi\psi$ is a Lorentz scalar, $\psi^\dagger\psi$ is not, because boosts are not unitary on spinors.
+
+    For $m=0$ the two **chiralities**, $\gamma^5=\pm1$ with $\gamma^5=i\gamma^0\gamma^1\gamma^2\gamma^3$, decouple (Weyl equations).
+    $$\mathrm{tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)=4\big(\eta^{\mu\nu}\eta^{\rho\sigma}-\eta^{\mu\rho}\eta^{\nu\sigma}+\eta^{\mu\sigma}\eta^{\nu\rho}\big).$$
+  solutions:
+    - label: Algebra and Lorentz
+      steps: |
+        $(i\gamma^\nu\partial_\nu+m)(i\gamma^\mu\partial_\mu-m)=-\gamma^\nu\gamma^\mu\partial_\nu\partial_\mu-m^2$; the derivatives commute, so only the anticommutator counts.
+
+        $S^{\mu\nu}=\tfrac i4[\gamma^\mu,\gamma^\nu]$ satisfies the Lorentz algebra and $\psi\to\Lambda_{1/2}\psi$. In the Weyl basis it reduces to $(\tfrac12,0)\oplus(0,\tfrac12)$ (card gr-lorentz).
+
+        With $\gamma^{\mu\dagger}=\gamma^0\gamma^\mu\gamma^0$ one has $\bar\psi(i\gamma^\mu\overleftarrow\partial_\mu+m)=0$, and adding the two equations $\partial_\mu j^\mu=0$.
+    - label: The traces
+      steps: |
+        Move $\gamma^\mu$ to the end by anticommuting three times:
+        $$\mathrm{tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)=2\eta^{\mu\nu}\mathrm{tr}(\gamma^\rho\gamma^\sigma)-2\eta^{\mu\rho}\mathrm{tr}(\gamma^\nu\gamma^\sigma)+2\eta^{\mu\sigma}\mathrm{tr}(\gamma^\nu\gamma^\rho)-\mathrm{tr}(\gamma^\nu\gamma^\rho\gamma^\sigma\gamma^\mu).$$
+        By cyclicity the last one is the trace we started from, and $\mathrm{tr}(\gamma^\rho\gamma^\sigma)=4\eta^{\rho\sigma}$.
+
+        An **odd** number of $\gamma$ has zero trace: insert $(\gamma^5)^2=1$ and move one $\gamma^5$ around.
+  structures: |
+    It is the Clifford algebra of $(1,3)$. Spinors are not representations of the Lorentz group but of its cover $SL(2,\mathbb C)$: on a manifold a spin structure is needed.
+  applications: |
+    The non-relativistic limit with an electromagnetic field gives the Pauli equation with $g=2$ and the spin-orbit correction. The same massless equation describes electrons in graphene and Weyl semimetals. The trace identities are the everyday tool for $|\mathcal M|^2$: $\sum_su_s\bar u_s=\gamma^\mu p_\mu+m$, $\sum_sv_s\bar v_s=\gamma^\mu p_\mu-m$.
+  source: Peskin and Schroeder, ch. 3
+  connections:
+    - field: Groups
+      note: |
+        The splitting into two Weyl blocks is the decomposition of the Lorentz algebra into two copies of $\mathfrak{su}(2)$ (card gr-lorentz).
+
+- id: qf-spin-statistica
+  field: Quantum field theory
+  kind: teorema
+  title: Quantizing the spinor, spin and statistics
+  prereq: [qf-dirac, qf-propagatore]
+  prompt: |
+    Expand the Dirac field in plane waves,
+    $$\psi(x)=\int\frac{d^3p}{(2\pi)^3}\frac1{\sqrt{2E_p}}\sum_s\Big(a_{\mathbf p}^su^s(p)e^{-ip\cdot x}+b_{\mathbf p}^{s\dagger}v^s(p)e^{ip\cdot x}\Big).$$
+    1. What goes wrong if you impose commutators on $a$ and $b$? And with anticommutators?
+    2. State the spin-statistics theorem and its assumptions.
+    3. Write the Dirac propagator.
+  answer: |
+    With commutators $H=\int\sum E\,(a^\dagger a-b^\dagger b)$ plus a constant: the energy is **not bounded from below**. With anticommutators $H=\int\sum E\,(a^\dagger a+b^\dagger b)$ plus a constant, and the commutator of local observables vanishes outside the cone.
+
+    **Theorem**: in a local, Lorentz-invariant field theory with a vacuum, energy bounded from below and positive norm, integer-spin fields are bosonic and half-integer-spin fields fermionic.
+    $$S_F(p)=\frac{i(\gamma^\mu p_\mu+m)}{p^2-m^2+i\epsilon}.$$
+  solutions:
+    - label: Spin 1/2, energy and causality
+      steps: |
+        $H=\int d^3x\,\psi^\dagger(-i\gamma^0\gamma^i\partial_i+m\gamma^0)\psi$. On the modes $e^{ip\cdot x}$ the operator equals $-E_p$, hence the minus sign in front of $bb^\dagger$. Reordering $-bb^\dagger=+b^\dagger b-\text{const}$ requires $\{b,b^\dagger\}$.
+
+        Then $\{a,a^\dagger\}=\{b,b^\dagger\}=(2\pi)^3\delta$ and
+        $$\{\psi_a(x),\bar\psi_b(y)\}=(i\gamma^\mu\partial_\mu+m)_{ab}\big[D(x-y)-D(y-x)\big],$$
+        which is zero at spacelike separation. Observables are bilinear in $\psi$, so they commute.
+
+        The fermion vacuum has energy $-4\times\tfrac12\int E_p$ per volume: opposite sign to bosons.
+    - label: Spin 0 with the wrong statistics
+      steps: |
+        If you impose anticommutators on the real scalar field,
+        $$\{\phi(x),\phi(y)\}=D(x-y)+D(y-x),$$
+        which at spacelike separation equals $2D\ne0$: two causally disconnected measurements disturb each other.
+  structures: |
+    The general case uses the analyticity of Wightman functions and the complex Lorentz group (Wightman axioms). In $2+1$ dimensions **anyons** are possible: exchange gives an arbitrary phase, because trajectories form braids rather than permutations. Ghost fields violate the theorem because they give up positive norm (card qf-gauge).
+  applications: |
+    It is what justifies the Pauli principle (card qm-identiche): periodic table, degeneracy pressure of white dwarfs and neutron stars, the Fermi sea in metals.
+  source: Peskin and Schroeder, ch. 3; Schwartz, Quantum Field Theory and the Standard Model
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The sign of the anticommutator produces the Fermi-Dirac distribution instead of Bose-Einstein (card sm-gas-quantistici).
+
+- id: qf-funzionali
+  field: Quantum field theory
+  kind: definizione
+  title: Path integral and the functionals Z, W, Gamma
+  prereq: [qf-propagatore, pr-gaussiana]
+  prompt: |
+    For a scalar field with a source,
+    $$Z[J]=\frac{\int\mathcal D\phi\;e^{i\int(\mathcal L+J\phi)}}{\int\mathcal D\phi\;e^{i\int\mathcal L}} .$$
+    1. What do $Z$, $W=-i\ln Z$ and the Legendre transform $\Gamma$ of $W$ generate?
+    2. Compute all three for the free field.
+    3. What does $\Gamma$ become at zeroth order and at one loop?
+  answer: |
+    $$\langle T\phi(x_1)\cdots\phi(x_n)\rangle=(-i)^n\frac{\delta^nZ}{\delta J(x_1)\cdots\delta J(x_n)}\Big|_{J=0}.$$
+    $Z$ generates all Green functions, $W$ the **connected** ones, and
+    $$\Gamma[\varphi]=W[J]-\int J\varphi,\qquad\varphi=\frac{\delta W}{\delta J},\qquad\frac{\delta\Gamma}{\delta\varphi}=-J,$$
+    the **one-particle irreducible** (1PI) ones. Free field: $Z=e^{-\frac12\int J\Delta_FJ}$, $W=\tfrac i2\int J\Delta_FJ$, $\Gamma=S[\varphi]$.
+
+    In general $\Gamma$ is the classical action plus quantum corrections; at one loop
+    $$\Gamma[\varphi]=S[\varphi]+\frac i2\,\mathrm{Tr}\ln\big(\square+V''(\varphi)\big)+\dots$$
+  solutions:
+    - label: Completing the square
+      steps: |
+        $S=-\tfrac12\int\phi(\square+m^2-i\epsilon)\phi$. Shift $\phi\to\phi+i\int\Delta_FJ$, with $(\square+m^2)\Delta_F=-i\delta$: what remains is $Z=e^{-\frac12\int J\Delta_FJ}$.
+
+        Then $\varphi=i\int\Delta_FJ$, that is $(\square+m^2)\varphi=J$. In momentum space the second derivative of $W$ is $i\Delta_F=-1/(p^2-m^2)$ and that of $\Gamma$ is its inverse with the sign changed:
+        $$\Gamma^{(2)}(p)=p^2-m^2 .$$
+
+        **Check**: in general $\Gamma^{(2)}=-\big(W^{(2)}\big)^{-1}$, from differentiating $\delta\Gamma/\delta\varphi=-J$ with respect to $J$.
+    - label: The loop as a determinant
+      steps: |
+        Write $\phi=\varphi+\eta$ and keep second order in $\eta$ (stationary phase). The Gaussian integral gives $\det(\square+V'')^{-1/2}$, that is the term $\frac i2\mathrm{Tr}\ln$.
+
+        The loop expansion is an expansion in $\hbar$: with $e^{iS/\hbar}$ the contributions to $\Gamma$ with $L$ loops are of order $\hbar^L$.
+  structures: |
+    The measure $\mathcal D\phi$ in Minkowski space is not a measure: it is defined by Wick rotation, where $e^{-S_E}$ is a true density (in low dimensions), or on the lattice. $\Gamma$ is a Legendre transform: the same structure as thermodynamics.
+  applications: |
+    $\Gamma$ on constant $\varphi$ gives the **effective potential**: its minima tell whether a symmetry is broken, also by quantum effects (Coleman-Weinberg). On the lattice one samples $e^{-S_E}$ with Monte Carlo (QCD: hadron masses). The same $\ln\det$ appears in Gaussian processes and in the Bayesian Laplace approximation.
+  source: Peskin and Schroeder, ch. 9 and 11
+  connections:
+    - field: Statistical mechanics
+      note: |
+        After rotating time, $Z$ is a partition function, $\ln Z$ the free energy and $\Gamma$ the Ginzburg-Landau functional (card sm-ginzburg, with $c=T=1$: its term $\frac u4\phi^4$ corresponds to $\lambda=6u$).
+    - field: Probability
+      note: |
+        $Z$ is the moment generating function, $\ln Z$ the cumulant generating function.
+
+- id: qf-wick
+  field: Quantum field theory
+  kind: proposizione
+  title: Wick's theorem and Feynman rules for phi^4
+  prereq: [qf-funzionali, pr-wick]
+  prompt: |
+    The theory is
+    $$\mathcal L=\tfrac12(\partial\phi)^2-\tfrac12m^2\phi^2-\frac{\lambda}{4!}\phi^4 .$$
+    1. How does a Green function reduce to propagators only?
+    2. Write the momentum-space Feynman rules.
+    3. What are symmetry factors and vacuum diagrams? How many loops does a diagram with $V$ vertices and $E$ external legs have?
+  answer: |
+    Expand the exponential of the interaction and use **Wick**: the free expectation value of a product of fields is the sum over all pairings of $\Delta_F$.
+    $$\langle T\phi_1\cdots\phi_n\rangle=\frac{\langle0|T\{\phi_1\cdots\phi_n\,e^{-i\int d^4x\,\frac{\lambda}{4!}\phi^4}\}|0\rangle}{\langle0|T\{e^{-i\int d^4x\,\frac{\lambda}{4!}\phi^4}\}|0\rangle}.$$
+    Rules: line $i/(p^2-m^2+i\epsilon)$; vertex $-i\lambda$ with momentum conservation; $\int d^4k/(2\pi)^4$ for every loop; divide by the **symmetry factor**.
+
+    The denominator cancels the vacuum diagrams. For a connected diagram $L=V-E/2+1$.
+  solutions:
+    - label: Pairings
+      steps: |
+        It is Isserlis' theorem (card pr-wick) with covariance $\Delta_F$. The $4!$ in the interaction compensates the ways of attaching four lines to a vertex: what is not compensated is the symmetry factor $S$.
+
+        Two-point examples: the "tadpole" has $S=2$, the "sunset" $S=6$. The tadpole equals
+        $$\frac{-i\lambda}{2}\int\frac{d^4k}{(2\pi)^4}\frac{i}{k^2-m^2+i\epsilon}.$$
+        For four legs, the loop of two propagators in one channel has $S=2$.
+    - label: Counting loops
+      steps: |
+        $L=I-V+1$ (internal lines minus constraints, plus overall conservation). Every vertex has four ends: $4V=E+2I$. So $L=V-E/2+1$: at fixed legs, expanding in $\lambda$ is expanding in loops.
+  structures: |
+    The logarithm of the sum of all diagrams is the sum of the connected ones (linked cluster theorem): this is the step from $Z$ to $W$. The series does not converge, it is asymptotic (card qf-ex-zerodim).
+  applications: |
+    Recipe: draw all connected amputated diagrams at the desired order, write the factors, integrate the loops. The same scheme works for perturbation theory in statistical mechanics, for stochastic differential equations (MSR formalism) and for the large-width limits of neural networks.
+  source: Peskin and Schroeder, ch. 4; Srednicki, Quantum Field Theory
+  connections:
+    - field: Probability
+      note: |
+        In one variable it is the computation of $\langle x^2\rangle$ for a nearly Gaussian density (card pr-ex-wick4).
+
+- id: qf-ex-zerodim
+  field: Quantum field theory
+  kind: esercizio
+  title: phi^4 in zero dimensions, counting diagrams
+  prereq: [qf-wick, pr-ex-wick4]
+  prompt: |
+    In zero dimensions the path integral is an ordinary integral, here with a **Euclidean** weight $e^{-S}$:
+    $$Z(\lambda)=\int_{-\infty}^{\infty}\frac{dx}{\sqrt{2\pi}}\,e^{-\frac{x^2}2-\frac{\lambda}{24}x^4}.$$
+    1. Expand in $\lambda$ up to $\lambda^2$ and check $\ln Z$ with diagrams.
+    2. Does the series converge? With $\lambda=0.1$, at which order is it best to stop, and with what error?
+  answer: |
+    $$Z=\sum_n\Big(-\frac{\lambda}{24}\Big)^n\frac{(4n-1)!!}{n!}=1-\frac\lambda8+\frac{35}{384}\lambda^2-\dots,\qquad\ln Z=-\frac\lambda8+\frac{\lambda^2}{12}+\dots$$
+    **Zero radius of convergence**: the series is asymptotic. With $\lambda=0.1$ the error is smallest around $n=15$, about $2\times10^{-8}$; then it grows.
+  figure_answer: Absolute error of the partial sum as a function of the order, for two values of the coupling. The error decreases, reaches a minimum around three halves divided by lambda and then blows up.
+  solutions:
+    - label: Expansion and diagrams
+      steps: |
+        The Gaussian moment is $\langle x^{4n}\rangle=(4n-1)!!$, the number of pairings.
+
+        Order $\lambda$: a single figure-eight diagram, with $S=8$. Connected ones at order $\lambda^2$: a chain of three rings ($S=16$) and two vertices joined by four lines ($S=48$). Indeed $\frac1{16}+\frac1{48}=\frac1{12}$.
+
+        Every vertex carries $-\lambda$. **Check**: in the same way $\langle x^2\rangle=1-\frac\lambda2+\frac23\lambda^2+\dots$
+    - label: Why it diverges
+      steps: |
+        The ratio of consecutive terms is $\frac{\lambda(4n+1)(4n+3)}{24(n+1)}\approx\frac23\lambda n$: it exceeds $1$ for $n\approx3/(2\lambda)$.
+
+        Physically (Dyson's argument): for $\lambda<0$ the integral does not exist, so $\lambda=0$ cannot be a point of analyticity.
+
+        The optimal error is about $\frac12\sqrt{\frac{2\lambda}{3\pi}}\,e^{-3/(2\lambda)}$. The modulus of the exponent, $3/(2\lambda)$, is that of the action at the nontrivial saddle point $x^2=-6/\lambda$, an **instanton**.
+    - label: The exact answer
+      steps: |
+        $$Z=\sqrt{\frac{3}{2\pi\lambda}}\;e^{3/(4\lambda)}\,K_{1/4}\Big(\frac{3}{4\lambda}\Big),$$
+        with $K$ the modified Bessel function: useful to check the series numerically. Borel summation reconstructs it for $\lambda>0$.
+  applications: |
+    In field theories the series are asymptotic in the same way: in QED $\alpha\approx1/137$ and the optimal order is very far away, in a strong regime (low-energy QCD) the first terms are not enough. The same integrals count graphs and surfaces (matrix models).
+  source: Zee, Quantum Field Theory in a Nutshell, ch. I.7
+  connections:
+    - field: Analysis
+      note: |
+        Saddle point method and asymptotic series, as for Stirling's formula.
+
+- id: qf-qed
+  field: Quantum field theory
+  kind: formula
+  title: Gauge invariance and Feynman rules of QED
+  prereq: [qf-spin-statistica, qf-wick, em-azione]
+  prompt: |
+    Start from the free Dirac field and require invariance under a **local** phase of $\psi$.
+
+    1. Write the QED Lagrangian and the gauge transformations.
+    2. Write the Feynman rules: vertex, propagators, external lines, signs.
+    3. Why does the photon propagator require gauge fixing?
+  answer: |
+    With $D_\mu=\partial_\mu+ieQA_\mu$ ($e>0$, $Q=-1$ for the electron)
+    $$\mathcal L=\bar\psi(i\gamma^\mu D_\mu-m)\psi-\tfrac14F_{\mu\nu}F^{\mu\nu},$$
+    invariant under $A_\mu\to A_\mu-\partial_\mu\chi$, $\psi\to e^{ieQ\chi}\psi$. Vertex: $-ieQ\gamma^\mu$. Photon:
+    $$\frac{-i}{k^2+i\epsilon}\Big(\eta_{\mu\nu}-(1-\xi)\frac{k_\mu k_\nu}{k^2}\Big).$$
+    Electron: $S_F(p)$ of card qf-spin-statistica. External lines: $u,\bar u$ for incoming and outgoing particles, $\bar v,v$ for antiparticles, $\epsilon_\mu,\epsilon^*_\mu$ for photons. A sign $-1$ for every fermion loop and a relative sign between diagrams that exchange external fermions.
+  solutions:
+    - label: The covariant derivative
+      steps: |
+        Under $\psi\to e^{ieQ\chi}\psi$ the derivative produces $ieQ(\partial_\mu\chi)\psi$, which the change of $A_\mu$ cancels: $D_\mu\psi\to e^{ieQ\chi}D_\mu\psi$.
+
+        The interaction term is $-eQ\,\bar\psi\gamma^\mu\psi A_\mu$: multiplied by $i$ it gives the vertex.
+    - label: Why fix the gauge
+      steps: |
+        In momentum space $-\tfrac14F^2$ gives the operator $k^2\eta_{\mu\nu}-k_\mu k_\nu$, which annihilates $k^\nu$: it is **not invertible**, because pure gauge modes have no action.
+
+        Adding $-\frac1{2\xi}(\partial_\mu A^\mu)^2$ makes it invertible and gives the propagator above ($\xi=1$: Feynman gauge). Physical amplitudes do not depend on $\xi$ thanks to the Ward identity (card qf-noether-ward).
+  structures: |
+    $A$ is a connection and $F$ its curvature: $[D_\mu,D_\nu]=ieQF_{\mu\nu}$. The fine structure constant is $\alpha=e^2/4\pi\approx1/137.036$, in Heaviside-Lorentz units.
+  applications: |
+    Compton, Møller and Bhabha cross sections, pair annihilation; radiative corrections such as $(g-2)/2=\alpha/2\pi+\dots$, tested to many digits. In a material, the same minimal coupling $\mathbf p\to\mathbf p-q\mathbf A$ (Peierls phases) describes lattice electrons in a magnetic field.
+  source: Peskin and Schroeder, ch. 4, 5 and 9
+  connections:
+    - field: Electromagnetism
+      note: |
+        The equations of motion for $A$ are $\partial_\mu F^{\mu\nu}=eQ\,\bar\psi\gamma^\nu\psi$: Maxwell with the Dirac current (card em-azione).
+
+- id: qf-noether-ward
+  field: Quantum field theory
+  kind: teorema
+  title: Noether currents and Ward identities
+  prereq: [qf-funzionali, qf-qed, cm-noether]
+  prompt: |
+    A global transformation $\delta\phi=\varepsilon\,\Delta\phi$ changes the Lagrangian by $\delta\mathcal L=\varepsilon\,\partial_\mu K^\mu$.
+
+    1. Find the conserved current.
+    2. What remains of conservation inside quantum correlation functions?
+    3. What are its consequences in QED?
+  answer: |
+    $$j^\mu=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}\Delta\phi-K^\mu,\qquad\partial_\mu j^\mu=0\ \text{on solutions}.$$
+    At the quantum level the **Ward identity** holds
+    $$\partial_\mu\langle j^\mu(x)\,\phi(x_1)\cdots\rangle=-i\sum_k\delta^4(x-x_k)\,\langle\phi(x_1)\cdots\Delta\phi(x_k)\cdots\rangle,$$
+    if the measure is invariant (otherwise there is an **anomaly**). In QED: $k_\mu\mathcal M^\mu=0$, the photon stays massless, and
+    $$q_\mu\Gamma^\mu(p+q,p)=S^{-1}(p+q)-S^{-1}(p),$$
+    with exact propagator $iS$ and vertex $-ieQ\Gamma^\mu$.
+  solutions:
+    - label: Position-dependent parameter
+      steps: |
+        Promote $\varepsilon\to\varepsilon(x)$. The action is no longer invariant and $\delta S=\int j^\mu\partial_\mu\varepsilon=-\int\varepsilon\,\partial_\mu j^\mu$. On solutions $\delta S=0$ for every $\varepsilon$, hence conservation.
+
+        In the path integral a change of variable does not change the result:
+        $$0=\int\mathcal D\phi\;\delta\Big(e^{iS}\phi(x_1)\cdots\Big),$$
+        and the term $i\,\delta S$ plus the variations of the inserted fields give the identity. The deltas are the **contact terms**.
+    - label: What it guarantees in QED
+      steps: |
+        At tree level $S^{-1}=\gamma^\mu p_\mu-m$ and $\Gamma^\mu=\gamma^\mu$: the identity is immediate.
+
+        At higher orders it implies $Z_1=Z_2$: the vertex and the electron field renormalize in the same way, so the charge renormalizes only through the photon and is **universal** (electron and muon keep the same charge).
+
+        The vacuum polarization has the form $\Pi^{\mu\nu}=(q^2\eta^{\mu\nu}-q^\mu q^\nu)\,\Pi(q^2)$: no photon mass as long as $\Pi$ has no pole at $q^2=0$.
+  structures: |
+    A **global** symmetry gives a conserved charge that labels states. A gauge "symmetry" is a redundancy of the description: it does not classify different states, it imposes constraints (Gauss's law).
+  applications: |
+    Translations give the energy-momentum tensor. Ward identities fix exact relations that no approximation may violate: charge conservation in transport (conductivity), a correctness check for a loop computation, constraints on counterterms.
+  source: Peskin and Schroeder, ch. 2, 7 and 9
+  connections:
+    - field: Classical mechanics
+      note: |
+        It is Noether's theorem of card cm-noether with time replaced by the four $x^\mu$.
+
+- id: qf-lsz
+  field: Quantum field theory
+  kind: teorema
+  title: LSZ, cross sections and the optical theorem
+  prereq: [qf-wick]
+  prompt: |
+    1. What is the relation between Green functions and the elements of the $S$ matrix (LSZ)?
+    2. Write the $2\to2$ differential cross section in the center of mass frame.
+    3. Prove the optical theorem from unitarity.
+  answer: |
+    Define $\langle f|S-1|i\rangle=i(2\pi)^4\delta^4(P_f-P_i)\,\mathcal M$. **LSZ**: $i\mathcal M$ is the connected Green function, with external legs **amputated** and on-shell momenta, multiplied by $\sqrt Z$ for each leg ($Z$ is the residue of the pole of the exact propagator, $m$ the physical mass).
+    $$\frac{d\sigma}{d\Omega}\Big|_{CM}=\frac{|\mathcal M|^2}{64\pi^2s}\,\frac{p_f}{p_i}.$$
+    **Optical theorem**, for forward scattering:
+    $$\mathrm{Im}\,\mathcal M(i\to i)=2\,p_i\sqrt s\;\sigma_{\text{tot}}(i\to\text{anything}).$$
+  solutions:
+    - label: The idea of LSZ
+      steps: |
+        The Fourier transform of $\langle T\phi\cdots\phi\rangle$ in one variable has a pole as $p^2\to m^2$, produced by very distant times, where the field creates a free particle: $\langle0|\phi(0)|p\rangle=\sqrt Z$.
+
+        The residue of the multiple pole is the $S$ matrix element:
+        $$\prod_k\int d^4x_k\,e^{\pm ip_k\cdot x_k}\,\langle T\phi\cdots\rangle\;\sim\;\prod_k\frac{i\sqrt Z}{p_k^2-m^2+i\epsilon}\;\langle f|S|i\rangle.$$
+    - label: From probability to cross section
+      steps: |
+        $$d\sigma=\frac{|\mathcal M|^2}{4\sqrt{(p_1\cdot p_2)^2-m_1^2m_2^2}}\,d\Phi_n,\qquad d\Phi_n=(2\pi)^4\delta^4\Big(P-\sum q\Big)\prod_k\frac{d^3q_k}{(2\pi)^32E_k}.$$
+        In the center of mass frame the flux is $4p_i\sqrt s$ and $d\Phi_2=\frac{p_f}{16\pi^2\sqrt s}d\Omega$. For identical final particles the total is divided by $2$.
+
+        For $\phi^4$ at tree level $\mathcal M=-\lambda$ and $\sigma=\lambda^2/(32\pi s)$.
+    - label: Unitarity
+      steps: |
+        With $S=1+iT$, $S^\dagger S=1$ gives $-i(T-T^\dagger)=T^\dagger T$. Inserting a complete set between $T^\dagger$ and $T$ and taking the initial state on both sides,
+        $$2\,\mathrm{Im}\,\mathcal M(i\to i)=\sum_f\int d\Phi_f\,|\mathcal M(i\to f)|^2 .$$
+        The right-hand side is the flux times $\sigma_{\text{tot}}$. At order $\lambda^2$ the imaginary part on the left comes from one loop (card qf-ex-bolla).
+  structures: |
+    Free asymptotic states and a gap are needed: with massless particles (QED, gluons) the $S$ matrix has infrared divergences, and only inclusive cross sections are finite; quarks are not asymptotic states.
+  applications: |
+    It is the bridge between diagrams and experiment: events $=\sigma\times$ luminosity. The optical theorem links absorption and refractive index, gives unitarity bounds on the growth of amplitudes (for the scattering of $W$ bosons they indicated something new within about a TeV) and underlies dispersion relation methods.
+  source: Peskin and Schroeder, ch. 4 and 7; Schwartz, Quantum Field Theory and the Standard Model
+  connections:
+    - field: Quantum mechanics
+      note: |
+        In potential scattering it reads $\mathrm{Im}\,f(0)=k\,\sigma_{\text{tot}}/4\pi$.
+    - field: Complex analysis
+      note: |
+        The imaginary part is the jump across a cut in the complex $s$ plane.
+
+- id: qf-ex-decadimento
+  field: Quantum field theory
+  kind: esercizio
+  title: Phase space and decay width
+  prereq: [qf-lsz, qf-dirac]
+  prompt: |
+    The Higgs boson ($m_H=125$ GeV) decays into $b\bar b$ through
+    $$\mathcal L_{int}=-\frac{m_b}{v}\,h\,\bar bb,\qquad v=246\ \text{GeV},$$
+    with $3$ colors.
+
+    1. Derive the two-body phase space for equal final masses.
+    2. Compute $\Gamma$ at tree level, with $m_b=2.8$ GeV (running mass at the scale $m_H$).
+  answer: |
+    $$\int d\Phi_2=\frac{\beta}{8\pi},\qquad\beta=\sqrt{1-\frac{4m_b^2}{m_H^2}},$$
+    $$\Gamma=\frac{3\,m_b^2\,m_H}{8\pi v^2}\,\beta^3\approx1.9\ \text{MeV}.$$
+  solutions:
+    - label: Phase space
+      steps: |
+        In the rest frame, integrating out $\delta^3$ leaves
+        $$d\Phi_2=\frac{d^3q}{(2\pi)^2\,4E^2}\,\delta(M-2E).$$
+        With $q^2dq=qE\,dE$ and $\delta(M-2E)$ giving $\tfrac12$: $d\Phi_2=\frac{q}{16\pi^2M}d\Omega$, and $q=M\beta/2$.
+    - label: Amplitude
+      steps: |
+        $\mathcal M=-\frac{m_b}{v}\,\bar u(q_1)v(q_2)$. The spin sum is
+        $$\sum|\mathcal M|^2=\frac{m_b^2}{v^2}\,\mathrm{tr}\big[(\gamma^\mu q_{1\mu}+m_b)(\gamma^\nu q_{2\nu}-m_b)\big]=\frac{2m_b^2}{v^2}\,m_H^2\beta^2.$$
+        Then $\Gamma=\frac{3}{2m_H}\sum|\mathcal M|^2\,\frac\beta{8\pi}$.
+
+        **Check**: $\beta^3$ is the $p$ wave of a scalar decaying into fermion and antifermion, and $\Gamma\to0$ at threshold. QCD corrections raise the result by about twenty percent, towards the expected $2.4$ MeV. With the pole mass, $4.8$ GeV, one would get almost three times as much: the scale of the mass matters.
+  applications: |
+    The same recipe works for every lifetime: $\tau=\hbar/\Gamma$, with $\hbar=6.58\times10^{-22}$ MeV s. For the Higgs the total width is about $4$ MeV, that is $\tau\approx1.6\times10^{-22}$ s. A useful variant: for a scalar decaying into two identical scalars with vertex $-i\mu$, $\Gamma=\mu^2\beta/(32\pi M)$.
+  source: Peskin and Schroeder, ch. 4 and 20
+  connections:
+    - field: Quantum mechanics
+      note: |
+        It is Fermi's golden rule in relativistic form.
+
+- id: qf-ex-mumu
+  field: Quantum field theory
+  kind: esercizio
+  title: Cross section for e+e- to mu+mu-
+  prereq: [qf-qed, qf-lsz]
+  prompt: |
+    Compute at tree level the unpolarized cross section of
+    $$e^+e^-\to\mu^+\mu^-,$$
+    neglecting $m_e$ but not $m_\mu$. Then give the number in nanobarn at $\sqrt s=10$ GeV.
+  answer: |
+    $$\frac{d\sigma}{d\Omega}=\frac{\alpha^2}{4s}\,\beta\,\Big[1+\cos^2\theta+(1-\beta^2)\sin^2\theta\Big],\qquad\beta=\sqrt{1-\frac{4m_\mu^2}{s}},$$
+    $$\sigma=\frac{4\pi\alpha^2}{3s}\,\beta\,\frac{3-\beta^2}{2}.$$
+    At $10$ GeV: $\sigma\approx0.87$ nb.
+  figure_answer: The only tree-level diagram, with a photon in the s channel. Time runs from left to right.
+  solutions:
+    - label: Traces
+      steps: |
+        There is a single diagram:
+        $$\mathcal M=\frac{e^2}{s}\,\big[\bar v(p')\gamma^\mu u(p)\big]\big[\bar u(k)\gamma_\mu v(k')\big]$$
+        (up to a phase). Averaging over initial spins and summing over final ones gives two traces:
+        $$\overline{|\mathcal M|^2}=\frac{8e^4}{s^2}\Big[(p\cdot k)(p'\cdot k')+(p\cdot k')(p'\cdot k)+m_\mu^2\,(p\cdot p')\Big]=e^4\Big[1+\frac{4m_\mu^2}{s}+\beta^2\cos^2\theta\Big].$$
+        Then use $\frac{d\sigma}{d\Omega}=\frac{\overline{|\mathcal M|^2}}{64\pi^2s}\,\beta$.
+    - label: Check with helicities
+      steps: |
+        At high energy the photon has $J_z=\pm1$ along the beam, and the amplitude into opposite final helicities goes as $1\pm\cos\theta$. The sum of the squares is proportional to $1+\cos^2\theta$.
+
+        Number: $4\pi\alpha^2/3s=86.8\ \text{nb}/(s/\text{GeV}^2)$, using $1\ \text{GeV}^{-2}=0.389$ mb.
+  applications: |
+    It is the unit of measure at $e^+e^-$ colliders: the ratio $R$ of hadrons to muons equals $3\sum_qQ_q^2$ away from resonances, and the factor $3$ is the evidence for color. Near threshold $\sigma\propto\beta$, which allows a mass measurement (as done for the $\tau$).
+  source: Peskin and Schroeder, ch. 5
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The angular distribution is that of the spin $1$ rotation matrices.
+
+- id: qf-ex-bolla
+  field: Quantum field theory
+  kind: esercizio
+  title: The one-loop bubble in dimensional regularization
+  prereq: [qf-wick, qf-lsz]
+  prompt: |
+    In $\lambda\phi^4/4!$ compute the loop of two propagators in the channel $s=p^2$,
+    $$i\mathcal M_s=\frac{(-i\lambda)^2}{2}\int\frac{d^4k}{(2\pi)^4}\,\frac{i}{k^2-m^2+i\epsilon}\,\frac{i}{(k+p)^2-m^2+i\epsilon},$$
+    in $d=4-\varepsilon$ dimensions. Then extract $\mathrm{Im}\,\mathcal M_s$ for $s>4m^2$ and compare it with the optical theorem.
+  answer: |
+    $$\mathcal M_s=\frac{\lambda^2}{32\pi^2}\int_0^1dx\Big[\frac2{\varepsilon}-\gamma_E+\ln4\pi-\ln\frac{\Delta(x)}{\mu^2}\Big],\qquad\Delta=m^2-x(1-x)s-i\epsilon.$$
+    $$\mathrm{Im}\,\mathcal M_s=\frac{\lambda^2}{32\pi}\,\sqrt{1-\frac{4m^2}{s}}\qquad(s>4m^2),$$
+    equal to $2p\sqrt s\,\sigma_{\text{tot}}$ with the tree-level $\sigma_{\text{tot}}$.
+  solutions:
+    - label: Feynman, Wick, dimensions
+      steps: |
+        **Feynman parameter**: $\frac1{AB}=\int_0^1\frac{dx}{[xA+(1-x)B]^2}$. With $l=k+(1-x)p$ the denominator is $(l^2-\Delta)^2$.
+
+        **Wick rotation** $l^0=il^4$:
+        $$\int\frac{d^dl}{(2\pi)^d}\frac1{(l^2-\Delta)^2}=i\int\frac{d^dl_E}{(2\pi)^d}\frac1{(l_E^2+\Delta)^2}=\frac{i\,\Gamma(\varepsilon/2)}{(4\pi)^{d/2}\,\Delta^{\varepsilon/2}}.$$
+
+        Expanding $\Gamma(\varepsilon/2)\approx2/\varepsilon-\gamma_E$ gives the result; $\mu$ keeps $\lambda$ dimensionless in $d$ dimensions.
+    - label: The imaginary part
+      steps: |
+        $\Delta<0$ only for $x$ between $\tfrac12(1\pm\beta)$, an interval of length $\beta=\sqrt{1-4m^2/s}$. There $\ln(\Delta-i\epsilon)=\ln|\Delta|-i\pi$, so $\mathrm{Im}\,\mathcal M_s=\frac{\lambda^2}{32\pi^2}\,\pi\beta$.
+
+        Optical theorem: $p\sqrt s=s\beta/2$ and $\sigma=\lambda^2/(32\pi s)$, hence $2p\sqrt s\,\sigma=\lambda^2\beta/(32\pi)$. The check tests at once the symmetry factor, the phase space and the $\tfrac12$ for identical particles.
+    - label: With a cutoff
+      steps: |
+        In Euclidean space with $|l_E|<\Lambda$:
+        $$\int\frac{d^4l_E}{(2\pi)^4}\frac1{(l_E^2+\Delta)^2}\approx\frac1{16\pi^2}\Big(\ln\frac{\Lambda^2}{\Delta}-1\Big).$$
+        The correspondence is $2/\varepsilon\leftrightarrow\ln\Lambda^2$: the constant changes, the coefficient of the logarithm does not.
+  applications: |
+    It is the prototype of every loop: Feynman parameters, shift, Wick, $d$-dimensional formula. The same integral gives the vacuum polarization and, in condensed matter, the Lindhard function.
+  source: Peskin and Schroeder, ch. 7 and 10
+  connections:
+    - field: Complex analysis
+      note: |
+        The logarithm has a cut starting at $s=4m^2$: the threshold for producing two real particles.
+
+- id: qf-rinormalizzazione
+  field: Quantum field theory
+  kind: derivazione
+  title: One-loop renormalization of phi^4 and the beta function
+  prereq: [qf-ex-bolla]
+  prompt: |
+    At order $\lambda^2$ the $2\to2$ amplitude is the sum of the tree term and three bubbles ($s,t,u$), each divergent.
+
+    1. How is the divergence removed?
+    2. Derive
+    $$\beta(\lambda)=\mu\frac{d\lambda}{d\mu}.$$
+    3. What happens at high energies? And to mass and field?
+  answer: |
+    The divergence is **constant** (independent of the momenta): it is absorbed into $\lambda$. In the $\overline{MS}$ scheme
+    $$\mathcal M=-\lambda(\mu)-\frac{\lambda^2}{32\pi^2}\sum_{q^2=s,t,u}\int_0^1dx\,\ln\frac{m^2-x(1-x)q^2-i\epsilon}{\mu^2}.$$
+    Since $\mathcal M$ does not depend on $\mu$,
+    $$\beta(\lambda)=\frac{3\lambda^2}{16\pi^2}>0,\qquad\lambda(\mu)=\frac{\lambda_0}{1-\frac{3\lambda_0}{16\pi^2}\ln(\mu/\mu_0)}.$$
+    The coupling **grows** with energy; the formula diverges at the **Landau pole**, far beyond the range of validity of perturbation theory. The mass receives the tadpole (in $\overline{MS}$ it runs too); the field is not renormalized at one loop.
+  figure_answer: The three one-loop diagrams, in the s, t and u channels.
+  solutions:
+    - label: Counterterms
+      steps: |
+        The Lagrangian contains **bare** parameters. Write $\lambda_{\text{bare}}=\mu^\varepsilon(\lambda+\delta_\lambda)$ and choose
+        $$\delta_\lambda=\frac{3\lambda^2}{16\pi^2\varepsilon},$$
+        which cancels the three poles $\frac{\lambda^2}{32\pi^2}\frac2\varepsilon$. Changing the renormalization condition (for example $\mathcal M=-\lambda_R$ at threshold) changes $\lambda$, not the relations between observables.
+    - label: Independence of mu
+      steps: |
+        $$0=\mu\frac{d\mathcal M}{d\mu}=-\beta+3\cdot\frac{\lambda^2}{32\pi^2}\cdot2+O(\lambda^3).$$
+
+        For $s,|t|,|u|\sim E^2\gg m^2$ one has $\mathcal M\approx-\lambda(E)$: choosing $\mu\approx E$ avoids large logarithms. The $\beta$ equation **resums** the terms $(\lambda\ln E)^n$.
+    - label: Why a few counterterms are enough
+      steps: |
+        In $d=4$ the superficial degree of divergence of a $\phi^4$ diagram is $4-E$: only the $2$ and $4$ point functions diverge, that is the operators already present ($(\partial\phi)^2$, $\phi^2$, $\phi^4$). A coupling with negative mass dimension would require infinitely many.
+  structures: |
+    Divergences are **local** (polynomials in the momenta): this is why they are absorbed into terms of the Lagrangian. The proof to all orders is the BPHZ theorem.
+  applications: |
+    Recipe: regularize, choose a scheme, measure the parameters at one point, predict the others. Running predicts how cross sections change with energy. For one-component $\phi^4$ in four dimensions, regularized on a lattice, it is proven that the continuum limit is **trivial** (Gaussian): removing the cutoff, $\lambda_R\to0$ (Aizenman and Duminil-Copin, 2021).
+  source: Peskin and Schroeder, ch. 10 and 12
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The same $\beta$, with the sign of the flow towards large distances, governs the Ising transition near $d=4$ (card sm-rg).
+
+- id: qf-wilson
+  field: Quantum field theory
+  kind: proposizione
+  title: Wilson's renormalization group and effective theories
+  prereq: [qf-rinormalizzazione, sm-rg]
+  prompt: |
+    The theory is defined with a cutoff $\Lambda$ (Euclidean). You integrate out the modes with $\Lambda/b<|k|<\Lambda$.
+
+    1. What happens to the couplings? Classify operators by dimension $\Delta$ in $d=4$.
+    2. Why are non-renormalizable theories predictive anyway?
+    3. Give two examples with their scale.
+  answer: |
+    One gets a new action with cutoff $\Lambda/b$, with all the operators allowed by the symmetries. A term $c\,\mathcal O/M^{\Delta-4}$ weighs at energy $E$ as
+    $$c\,\Big(\frac EM\Big)^{\Delta-4}.$$
+    **Relevant** $\Delta<4$ (they grow towards the infrared), **marginal** $\Delta=4$ (loops decide), **irrelevant** $\Delta>4$.
+
+    An **effective theory** keeps a finite number of operators for the desired precision, $(E/M)^n$: it predicts for $E\ll M$ and itself tells where it breaks down. Examples: Fermi, with $G_F/\sqrt2=g^2/(8m_W^2)$; Euler-Heisenberg for light below $m_e$.
+  solutions:
+    - label: One step of the flow for phi^4
+      steps: |
+        With $\phi=\phi_{\text{slow}}+\phi_{\text{fast}}$ and integrating out the fast ones at one loop:
+        $$\delta m^2=\frac\lambda2\int_{\text{shell}}\frac{d^4k}{(2\pi)^4}\frac1{k^2+m^2},\qquad\delta\lambda=-\frac{3\lambda^2}{2}\int_{\text{shell}}\frac{d^4k}{(2\pi)^4}\frac1{(k^2+m^2)^2}.$$
+        For $m\ll\Lambda$ one has $\delta\lambda=-\frac{3\lambda^2}{16\pi^2}\ln b$: the same $\beta$ of card qf-rinormalizzazione, read downwards.
+
+        $\delta m^2\approx\lambda\Lambda^2/32\pi^2$: a light scalar requires a fine cancellation (**naturalness**, the Higgs hierarchy problem).
+    - label: Quantitative examples
+      steps: |
+        Euler-Heisenberg (dimension $8$):
+        $$\mathcal L=\frac{2\alpha^2}{45m_e^4}\Big[(E^2-B^2)^2+7\,(\mathbf E\cdot\mathbf B)^2\Big].$$
+
+        Weinberg operator (dimension $5$, the only one in the Standard Model): it gives neutrinos $m_\nu\sim v^2/M$, and $m_\nu\approx0.05$ eV suggests $M\sim10^{15}$ GeV.
+
+        Fermi: $G_F\approx1.17\times10^{-5}\ \text{GeV}^{-2}$, and cross sections grow as $G_F^2s$: something must step in before a few hundred GeV.
+  structures: |
+    The flow is a map in the space of all actions. Its fixed points are conformal field theories, and the anomalous dimension corrects $\Delta$. Universality is the fact that few operators are relevant.
+  applications: |
+    Recipe: choose the light degrees of freedom and the symmetries, write all operators up to $\Delta_{max}$, fix the coefficients from data or by matching to the full theory. Examples: chiral perturbation theory for pions, Landau's theory of Fermi liquids, low-energy quantum gravity, phonons.
+  source: Wilson and Kogut, 1974; Peskin and Schroeder, ch. 12; Schwartz, Quantum Field Theory and the Standard Model
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Decimation and relevant operators of cards sm-ex-decimazione and sm-rg: here $y=4-\Delta$.
+
+- id: qf-ex-running
+  field: Quantum field theory
+  kind: esercizio
+  title: Running alpha and alpha_s
+  prereq: [qf-rinormalizzazione, qf-qed]
+  prompt: |
+    At one loop, for charged leptons and for QCD with $n_f$ active quarks,
+    $$\mu\frac{d\alpha}{d\mu}=\frac{2\alpha^2}{3\pi}\sum_fQ_f^2,\qquad\mu\frac{d\alpha_s}{d\mu}=-\frac{\alpha_s^2}{2\pi}\Big(11-\frac23n_f\Big).$$
+    1. With $\alpha(0)=1/137.036$, what is $1/\alpha$ at $m_Z=91.19$ GeV with leptons only ($0.511$ MeV, $105.7$ MeV, $1.777$ GeV)?
+    2. With $\alpha_s(m_Z)=0.118$, what is $\alpha_s$ at $m_b=4.18$ GeV ($n_f=5$) and at $1$ TeV (the top, $172.7$ GeV, switches on along the way)?
+  answer: |
+    Integrating the equation starting from the mass of each lepton, $1/\alpha(m_Z)\approx132.2$. The one-loop vacuum polarization also fixes the threshold constant, $\ln(m_Z^2/m^2)-5/3$ per lepton, and gives $1/\alpha(m_Z)\approx132.7$. Adding the hadrons (from data) one reaches about $129$.
+
+    $\alpha_s(m_b)\approx0.212$ and $\alpha_s(1\ \text{TeV})\approx0.089$. QED grows with energy, QCD decreases.
+  figure_answer: The inverse of alpha_s, at one loop, grows linearly in the logarithm of the energy; the slope changes at the top threshold.
+  solutions:
+    - label: Integrate the inverse
+      steps: |
+        For every coupling $1/\alpha$ is linear in $\ln\mu$:
+        $$\frac1{\alpha_s(\mu)}=\frac1{\alpha_s(\mu_0)}+\frac{11-\frac23n_f}{2\pi}\ln\frac\mu{\mu_0}.$$
+        $1/0.118=8.47$; going to $m_b$ one subtracts $1.220\times3.08=3.76$, leaving $4.71$. Above $m_t$ the coefficient goes from $23/3$ to $7$.
+
+        In QED, for $Q^2\gg m^2$:
+        $$\frac1{\alpha(Q^2)}=\frac1\alpha-\frac1{3\pi}\sum_\ell\Big(\ln\frac{Q^2}{m_\ell^2}-\frac53\Big).$$
+    - label: Checks and limits
+      steps: |
+        The measured value at $m_b$ is about $0.22$: higher loops count for a few percent. The parameter $\Lambda=m_Z\,e^{-2\pi/(b_0\alpha_s)}$, with $b_0=23/3$, equals $88$ MeV at one loop; it should not be confused with the multi-loop $\Lambda_{\overline{MS}}$, about $210$ MeV.
+
+        In QED the Landau pole (with the electron only) sits around $10^{277}$ GeV: irrelevant in practice. For light quarks perturbation theory cannot be used, and the hadronic contribution is obtained from $e^+e^-\to$ hadrons with the optical theorem.
+  applications: |
+    Every collider prediction uses $\alpha_s$ and $\alpha$ at the scale of the process. Extrapolating the three couplings towards $10^{15}$ GeV is the basis of the idea of grand unification (in the Standard Model they almost meet).
+  source: Peskin and Schroeder, ch. 7 and 17; Particle Data Group
+  connections:
+    - field: Electromagnetism
+      note: |
+        The vacuum behaves as a dielectric: virtual pairs screen the charge, and up close one sees more of it.
+
+- id: qf-gauge
+  field: Quantum field theory
+  kind: teorema
+  title: Non-abelian gauge theories, Faddeev-Popov and asymptotic freedom
+  prereq: [qf-qed, qf-funzionali, gr-casimir]
+  prompt: |
+    For a compact group with generators $T^a$, $[T^a,T^b]=if^{abc}T^c$, set $D_\mu=\partial_\mu+igA^a_\mu T^a$.
+
+    1. Write $F^a_{\mu\nu}$ and the Lagrangian. What is new with respect to QED?
+    2. Why are ghost fields needed?
+    3. State the one-loop result for $\beta(g)$ and explain the origin of the sign.
+  answer: |
+    $$F^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu-g\,f^{abc}A^b_\mu A^c_\nu,\qquad\mathcal L=-\tfrac14F^a_{\mu\nu}F^{a\,\mu\nu}+\bar\psi(i\gamma^\mu D_\mu-m)\psi .$$
+    Gluons carry charge: there are three and four boson vertices. Fixing the gauge produces a determinant that depends on $A$, written with **ghosts** $c,\bar c$ (anticommuting scalars). For $n_f$ Dirac fermions in the fundamental,
+    $$\beta(g)=-\frac{g^3}{16\pi^2}\Big(\frac{11}3C_A-\frac43T_Fn_f\Big),\qquad C_A=N,\ T_F=\tfrac12\ \text{for}\ SU(N).$$
+    For $SU(3)$ it is negative up to $n_f=16$: **asymptotic freedom**.
+  solutions:
+    - label: Faddeev-Popov
+      steps: |
+        The integral over $A$ counts every gauge orbit infinitely many times. Insert
+        $$1=\int\mathcal D\alpha\;\delta\big(G(A^\alpha)\big)\,\det\frac{\delta G(A^\alpha)}{\delta\alpha},$$
+        and by invariance the volume $\int\mathcal D\alpha$ factors out. With $G=\partial^\mu A^a_\mu-\omega^a$ and a Gaussian average over $\omega$ one gets
+        $$\mathcal L_{gf}=-\frac{(\partial\cdot A^a)^2}{2\xi}+\bar c^a\big(-\partial^\mu D^{ac}_\mu\big)c^c .$$
+        In QED the determinant does not depend on $A$ and the ghosts decouple. They cancel the contributions of unphysical polarizations in loops (unitarity, BRST symmetry). Non-perturbatively the Gribov ambiguity remains.
+    - label: The sign as color paramagnetism
+      steps: |
+        The vacuum in a color magnetic field responds with two effects for every charged field: orbital **diamagnetism** and spin **paramagnetism**. The coefficient $b_0$ in $\beta=-b_0g^3/16\pi^2$ can be written
+        $$b_0=\sum_{\text{fields}}(-1)^{2h}\Big[(2h)^2-\frac13\Big]T(R),$$
+        with $h$ the helicity and the sign for the statistics; the unit is one real vector boson (in the adjoint, $T=C_A$), one Weyl fermion or one complex scalar.
+
+        Vector: $+\tfrac{11}3C_A$, spin $1$ wins and produces **antiscreening**. Weyl: $-\tfrac23T$; Dirac: $-\tfrac43T$. Complex scalar: $-\tfrac13T$.
+  structures: |
+    $A$ is a connection on a principal bundle, $F=dA+igA\wedge A$ the curvature, transforming by conjugation. The trace of $F^2$ requires an invariant metric on the algebra (card gr-killing): this is why the group is compact.
+  applications: |
+    QCD: deep inelastic scattering (almost free partons), jets, and at low energy strong coupling, confinement and the proton mass. The electroweak theory uses $SU(2)\times U(1)$. In condensed matter, gauge theories emerge in spin liquids and the fractional Hall effect.
+  source: Peskin and Schroeder, ch. 16; Gross and Wilczek, Politzer, 1973
+  connections:
+    - field: Differential geometry
+      note: |
+        Connection, covariant derivative and curvature as in card dg-curvatura, with the gauge group in place of rotations of tangent vectors.
+
+- id: qf-goldstone
+  field: Quantum field theory
+  kind: teorema
+  title: Spontaneous symmetry breaking and Goldstone's theorem
+  prereq: [qf-noether-ward, sm-landau]
+  prompt: |
+    1. What does it mean for a symmetry to be **spontaneously broken**?
+    2. State and prove Goldstone's theorem.
+    3. Which assumptions can be violated?
+  answer: |
+    The action is invariant under $G$ but the vacuum is not: there is a field (or an operator) with $\langle\delta\phi\rangle\ne0$, and the vacua form $G/H$.
+
+    **Goldstone**: for a broken continuous global symmetry, in a relativistic theory in $d>2$, there are $\dim G-\dim H$ **massless scalar bosons**.
+
+    If the symmetry is local the boson is absorbed by the vector (card qf-ex-higgs). Without Lorentz invariance the counting changes (magnons of the ferromagnet). For $d\le2$ continuous symmetries do not break (Coleman-Mermin-Wagner). A small explicit breaking gives a small mass (pseudo-Goldstone).
+  solutions:
+    - label: From the potential
+      steps: |
+        Invariance $V(\phi+\varepsilon T^a\phi)=V(\phi)$ gives $\partial_iV\,(T^a\phi)_i=0$. Differentiating again, at the minimum $v$ where $\partial V=0$,
+        $$\frac{\partial^2V}{\partial\phi_i\partial\phi_j}(v)\,(T^av)_i=0 .$$
+        The mass matrix has a null eigenvector for every generator with $T^av\ne0$. With the effective potential of $\Gamma$ (card qf-funzionali) the argument holds at the quantum level.
+
+        Example $O(N)$ with $V=\frac{\lambda_N}4(\phi^2-v^2)^2$: one massive radial mode and $N-1$ flat ones.
+    - label: From the current
+      steps: |
+        $\partial_\mu j^\mu=0$ and $\langle\delta\phi\rangle\ne0$: the integrated Ward identity forces $\langle j^\mu(p)\,\phi\rangle$ to have a pole $\propto p^\mu/p^2$. The pole is a massless particle, with
+        $$\langle0|j^\mu(x)|\pi(p)\rangle=iF\,p^\mu e^{-ip\cdot x}.$$
+        It also holds if the order parameter is composite, like $\langle\bar qq\rangle$.
+  structures: |
+    The system must have infinite volume: in finite volume the ground state is the symmetric superposition. Goldstone fields are coordinates on $G/H$, and their low-energy action is a sigma model fixed by the geometry of the quotient.
+  applications: |
+    Pions are pseudo-Goldstone bosons of chiral symmetry: $m_\pi^2f_\pi^2=-(m_u+m_d)\langle\bar qq\rangle$ (Gell-Mann, Oakes, Renner), with $f_\pi\approx92$ MeV. Acoustic phonons in a crystal, second sound in superfluids, magnons. Goldstone bosons couple through derivatives: at low energy they interact weakly.
+  source: Peskin and Schroeder, ch. 11; Weinberg, The Quantum Theory of Fields, vol. 2
+  connections:
+    - field: Statistical mechanics
+      note: |
+        It is Landau's point of view (card sm-landau) with a multi-component order parameter.
+
+- id: qf-ex-higgs
+  field: Quantum field theory
+  kind: esercizio
+  title: The Higgs mechanism in the abelian model
+  prereq: [qf-goldstone, qf-qed]
+  prompt: |
+    A complex scalar of charge $1$, with $D_\mu=\partial_\mu+ieA_\mu$ and $e>0$:
+    $$\mathcal L=-\tfrac14F^2+|D_\mu\phi|^2+\mu^2|\phi|^2-\lambda_h|\phi|^4 .$$
+    With $\mu^2>0$ find the vacuum, the masses and count the degrees of freedom. Then in the Standard Model, with $v=246$ GeV and $m_H=125$ GeV, estimate $\lambda_h$ and $g$ (from $m_W=80.4$ GeV $=gv/2$).
+  answer: |
+    With $\phi=(v+h+i\chi)/\sqrt2$: $v^2=\mu^2/\lambda_h$, and in unitary gauge $\chi=0$
+    $$m_A=ev,\qquad m_h=\sqrt2\,\mu=\sqrt{2\lambda_h}\,v .$$
+    Degrees of freedom: before $2$ (massless vector) $+\,2$, after $3$ (massive vector) $+\,1$. Standard Model: $\lambda_h\approx0.129$, $g\approx0.654$.
+  figure_answer: The Mexican hat potential. The direction along the bottom is the Goldstone mode, the radial one the Higgs boson.
+  solutions:
+    - label: Expansion around the minimum
+      steps: |
+        $V=-\mu^2\rho+\lambda_h\rho^2$ with $\rho=|\phi|^2$, minimum at $\rho=\mu^2/2\lambda_h=v^2/2$.
+
+        The kinetic term gives
+        $$|D\phi|^2=\tfrac12(\partial h)^2+\tfrac12e^2(v+h)^2\Big(A_\mu+\frac{\partial_\mu\theta}{e}\Big)^2,$$
+        writing $\phi=(v+h)e^{i\theta}/\sqrt2$. The gauge choice removes $\theta$: what is left is $\tfrac12e^2v^2A^2$, a mass.
+
+        The potential puts in the Lagrangian the term $-\mu^2h^2$, that is $m_h^2=2\mu^2$.
+    - label: What it means
+      steps: |
+        The gauge symmetry does not "break": it is a redundancy, and the order parameter $\langle\phi\rangle$ depends on the gauge (Elitzur's theorem). The invariant statement is that the photon is massive and there are no massless bosons.
+
+        In $R_\xi$ gauge the field $\chi$ stays with mass $\sqrt\xi\,m_A$ and cancels against the unphysical part of the propagator: this shows that the theory is renormalizable. **Check**: for $e\to0$ one gets back a Goldstone and a massless vector.
+  applications: |
+    Superconductors (Ginzburg-Landau): the massive photon is the Meissner effect, with penetration depth $1/m_A$. In the Standard Model the same construction with a doublet gives mass to $W$ and $Z$ and leaves the photon massless; fermion masses come from the Yukawa couplings $m_f/v$.
+  source: Peskin and Schroeder, ch. 20; Schwartz, Quantum Field Theory and the Standard Model
+  connections:
+    - field: Condensed matter
+      note: |
+        With $\phi$ the wave function of Cooper pairs, of charge $2e$, the flux in vortices is quantized in units of $\pi/e$.
+
+- id: qf-anomalia
+  field: Quantum field theory
+  kind: teorema
+  title: The chiral anomaly
+  prereq: [qf-noether-ward, qf-dirac]
+  prompt: |
+    A massless Dirac fermion of charge $q=eQ$ in an external electromagnetic field has, classically, two conserved currents: $\bar\psi\gamma^\mu\psi$ and
+    $$j_5^\mu=\bar\psi\gamma^\mu\gamma^5\psi .$$
+    1. State what happens quantum mechanically.
+    2. Derive it with Landau levels, for parallel fields $\mathbf E$ and $\mathbf B$.
+    3. Why does it matter?
+  answer: |
+    $$\partial_\mu j_5^\mu=\frac{q^2}{2\pi^2}\,\mathbf E\cdot\mathbf B,$$
+    that is $\propto q^2\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}$. The vector current stays conserved: **one cannot conserve both** with a gauge-preserving regulator. It is exact at one loop (Adler-Bardeen).
+  solutions:
+    - label: Landau levels
+      steps: |
+        Let $\mathbf B=B\hat z$ with $qB>0$. The levels have degeneracy $qB/2\pi$ per unit area. The excited ones contain both chiralities and give no net flow.
+
+        The lowest level has spin fixed along $+z$: the right-handed component ($\gamma^5=+1$) has $\omega=+p_z$, the left-handed one $\omega=-p_z$. It is a fermion in $1+1$ dimensions.
+
+        The field $E\hat z$ shifts the momenta, $\dot p_z=qE$. The Fermi level of the right-movers rises: $qE/2\pi$ states appear per unit time and length, and as many disappear among the left-movers:
+        $$\frac{dn_R}{dt}=-\frac{dn_L}{dt}=\frac{qE}{2\pi}\cdot\frac{qB}{2\pi}.$$
+        So $\dot n_R+\dot n_L=0$ and $\dot n_R-\dot n_L=q^2EB/2\pi^2$. The particles come from the Dirac sea, which is bottomless.
+    - label: The other two routes
+      steps: |
+        **Triangle diagram** (one axial current, two vector ones): the integral is linearly divergent and the variable cannot be shifted without a boundary term.
+
+        **Fujikawa**: under $\psi\to e^{i\alpha(x)\gamma^5}\psi$ the measure $\mathcal D\bar\psi\,\mathcal D\psi$ is not invariant; the regularized Jacobian gives the term $F\tilde F$. It is the case where the Ward identity of card qf-noether-ward gets modified.
+  structures: |
+    $\int F\tilde F$ is a topological invariant (Chern class): the index theorem links the difference between right and left zero modes to the topological charge of the gauge field.
+  applications: |
+    $\pi^0\to\gamma\gamma$: the anomaly predicts $\Gamma=\alpha^2m_\pi^3/(64\pi^3f_\pi^2)\approx7.8$ eV, as measured (with three colors). Anomalies of **gauge** currents must cancel: in the Standard Model, for example, $\sum Y=\sum Y^3=0$ over one family, with quarks and leptons together. Chiral magnetic effect in Weyl semimetals.
+  source: Peskin and Schroeder, ch. 19; Nielsen and Ninomiya, 1983; Fujikawa, 1979
+  connections:
+    - field: Differential geometry
+      note: |
+        $F\wedge F=d(A\wedge F)$ is closed and locally exact: its integral sees the topology of the bundle (card dg-derham).
+
+- id: qf-forme-superiori
+  field: Quantum field theory
+  kind: definizione
+  title: Generalized higher-form symmetries
+  prereq: [qf-goldstone, dg-stokes, em-forme]
+  prompt: |
+    An ordinary symmetry has a charge $\int_{\text{space}}\star j$ which, being conserved, can be computed on any deformed slice.
+
+    1. What is a $p$-form symmetry?
+    2. Find two of them in Maxwell theory without charges. What happens when a charge $q=ne$ is added?
+    3. Why is it useful?
+  answer: |
+    It is a family of **topological** operators $U_\alpha(\Sigma)$ supported on surfaces of dimension $d-p-1$, acting on extended objects of dimension $p$ that are linked with $\Sigma$. $p=0$ is the usual symmetry; for $p\ge1$ the group is abelian.
+
+    Maxwell theory in $d=4$ has two $U(1)$ 1-form symmetries: **electric** ($d\star F=0$, charge $\int_{S^2}\mathbf E\cdot d\mathbf S$, Wilson lines are charged) and **magnetic** ($dF=0$, magnetic flux, 't Hooft lines). Dynamical matter of charge $ne$ leaves only $\mathbb Z_n$ of the electric one, because lines can break.
+  solutions:
+    - label: The charge that measures a line
+      steps: |
+        $$U_\alpha(S^2)=\exp\Big(\frac{i\alpha}{e}\oint_{S^2}\mathbf E\cdot d\mathbf S\Big),\qquad W_k(C)=\exp\Big(-ik\,e\oint_CA\Big).$$
+        By Gauss's law, if $S^2$ surrounds the line: $U_\alpha W_k=e^{ik\alpha}W_k$. Deforming $S^2$ without crossing $C$ changes nothing (Stokes, with $d\star F=0$).
+
+        With fields of charge $ne$ one has $d\star F=-\star J\ne0$, and only $\alpha$ a multiple of $2\pi/n$ stays topological.
+    - label: The phases
+      steps: |
+        The order parameter is the value of a line: **area** law, $\langle W\rangle\sim e^{-\sigma A}$, unbroken symmetry (confinement); **perimeter** law, broken symmetry.
+
+        In Maxwell theory the electric symmetry is broken, and the **photon** is its Goldstone boson: this explains in an invariant way why it is massless. In pure $SU(N)$ there is a $\mathbb Z_N$ 1-form symmetry (center of the group).
+  structures: |
+    A $p$-form symmetry couples to a background field which is a $(p+1)$-form. If the background field cannot be made local there is a 't Hooft anomaly, invariant along the renormalization flow. Non-invertible topological operators extend the notion further.
+  applications: |
+    It distinguishes phases where no local order parameter exists: confinement, topological order (toric code, fractional Hall effect). Mixed anomalies give exact constraints on the infrared of strongly coupled theories.
+  source: Gaiotto, Kapustin, Seiberg and Willett, Generalized Global Symmetries, arXiv 1412.5172
+  connections:
+    - field: Differential geometry
+      note: |
+        "Topological" means that the integral of a closed form depends only on the homology class (card dg-derham).

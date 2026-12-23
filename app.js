@@ -2,7 +2,7 @@
 import { fsrs, generatorParameters, createEmptyCard } from "https://cdn.jsdelivr.net/npm/ts-fsrs@6.0.0/+esm";
 import { load as parseYaml } from "https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/+esm";
 
-const CONTENT = ["meccanica-classica.yaml", "analisi-complessa.yaml", "geometria-differenziale.yaml", "algebra-lineare.yaml", "meccanica-quantistica.yaml", "gruppi.yaml", "probabilita.yaml", "meccanica-statistica.yaml", "equazioni-differenziali.yaml", "elettromagnetismo.yaml", "relativita-generale.yaml", "fibrati-gauge.yaml"];  // un file per campo, in content/<lingua>/
+const CONTENT = ["meccanica-classica.yaml", "analisi-complessa.yaml", "geometria-differenziale.yaml", "algebra-lineare.yaml", "meccanica-quantistica.yaml", "gruppi.yaml", "probabilita.yaml", "meccanica-statistica.yaml", "equazioni-differenziali.yaml", "elettromagnetismo.yaml", "relativita-generale.yaml", "fibrati-gauge.yaml", "qft.yaml"];  // un file per campo, in content/<lingua>/
 const STORE = "radici-state";
 
 // Lingue: le carte stanno in content/<lingua>/ con gli stessi id (l'italiano è la fonte), i testi dell'interfaccia qui.
@@ -213,7 +213,7 @@ function renderCatalog(openId) {
   window.scrollTo(0, 0);
 }
 
-const VERSION = 9;  // alzare quando cambia il contenuto (cache-busting)
+const VERSION = 10;  // alzare quando cambia il contenuto (cache-busting)
 
 function save() {
   localStorage.setItem(STORE, JSON.stringify(state));
