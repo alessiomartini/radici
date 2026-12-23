@@ -1,0 +1,917 @@
+# Statistical mechanics. Schema in README.md.
+# Conventions for the whole file: k_B = 1 (temperature in energy units), beta = 1/T, Ising spins s = ±1.
+
+- id: sm-microcanonico
+  field: Statistical mechanics
+  kind: definizione
+  title: Microcanonical ensemble, Boltzmann entropy and temperature
+  prereq: []
+  prompt: |
+    An isolated system has energy in $[E,E+\delta E]$, and that window contains $\Omega(E)$ states ($k_B=1$).
+
+    1. Which distribution is assumed, and how are entropy and temperature defined?
+    2. Two systems exchange energy: why do they have the same temperature at equilibrium?
+    3. Which way does energy flow before equilibrium, and what sign must the heat capacity have?
+  answer: |
+    All accessible states are **equally probable**, and
+    $$S(E)=\ln\Omega(E),\qquad\frac1T=\frac{\partial S}{\partial E}.$$
+
+    Two systems together realize the split $E_1,E-E_1$ in $\Omega_1(E_1)\,\Omega_2(E-E_1)$ ways. For large systems the maximum is extremely sharp, and it sits where $\partial S_1/\partial E_1=\partial S_2/\partial E_2$.
+
+    Away from the maximum, entropy grows if energy goes from **hot to cold**. The maximum is stable if $S$ is concave, that is, if the heat capacity is positive.
+  solutions:
+    - label: The computation
+      steps: |
+        $$dS_{tot}=\Big(\frac1{T_1}-\frac1{T_2}\Big)dE_1\ge0.$$
+
+        If $T_1>T_2\gt0$ we need $dE_1\lt0$. The second derivative of each entropy is
+
+        $$\frac{\partial^2S}{\partial E^2}=-\frac1{T^2C},$$
+
+        so $S$ concave is equivalent to $C\gt0$.
+    - label: Check on the ideal gas
+      steps: |
+        The phase space volume is $V^N$ times the volume of a ball of radius $\sqrt{2mE}$ in $3N$ dimensions, divided by $N!\,h^{3N}$. With Stirling one gets the **Sackur-Tetrode** formula
+
+        $$S=N\Big[\ln\frac{V}{N\lambda^3}+\frac52\Big],\qquad\lambda=\frac{h}{\sqrt{2\pi mT}},$$
+
+        where $E=\frac32NT$. Without $N!$ the entropy would not be extensive (Gibbs paradox).
+      uses:
+        - field: Analysis
+          result: Volume of a ball in high dimension and Stirling's formula.
+  applications: |
+    It is the starting point for truly isolated systems (ultracold atoms, constant-energy molecular dynamics) and for defining temperature in simulations. Recipe: count the states at fixed energy, take the logarithm, differentiate.
+  source: Kardar, Statistical Physics of Particles, ch. 4
+  connections:
+    - field: Thermodynamics
+      note: |
+        $dS=\frac1TdE+\frac PTdV-\frac\mu TdN$: the other derivatives of $\ln\Omega$ define pressure and chemical potential (card cm-legendre-termo).
+    - field: Classical mechanics
+      note: |
+        Phase space volume is conserved by the flow (card cm-liouville): that is why the uniform measure on the energy shell is stationary.
+
+- id: sm-entropia
+  field: Statistical mechanics
+  kind: derivazione
+  title: Canonical distribution and maximum entropy
+  prereq: [sm-microcanonico]
+  prompt: |
+    A system with states of energy $E_i$ has Gibbs-Shannon entropy
+
+    $$S[p]=-\sum_ip_i\ln p_i.$$
+
+    1. Maximize it at fixed mean energy $U$, and prove that it is a global maximum.
+    2. Recover the same result by putting the system in contact with a large bath.
+  answer: |
+    $$p_i=\frac{e^{-\beta E_i}}{Z},\qquad Z=\sum_ie^{-\beta E_i},\qquad S=\beta U+\ln Z.$$
+
+    $\beta$ is the Lagrange multiplier that fixes $U$, and it equals $1/T$. With uniform probabilities on $\Omega$ states $S[p]=\ln\Omega$: Boltzmann is recovered.
+  solutions:
+    - label: Lagrange and relative entropy
+      steps: |
+        Stationarity of $S-\alpha\sum p_i-\beta\sum p_iE_i$: $\;-\ln p_i-1-\alpha-\beta E_i=0$.
+
+        For the global maximum let $q$ be another distribution with the same normalization and the same mean energy. Then $-\sum q_i\ln p_i=\beta U+\ln Z=S[p]$, so
+
+        $$S[p]-S[q]=\sum_iq_i\ln\frac{q_i}{p_i}\ge0,$$
+
+        with equality only if $q=p$.
+      uses:
+        - field: Information theory
+          result: Gibbs inequality, relative entropy is never negative (from $\ln x\le x-1$).
+    - label: The bath
+      steps: |
+        System plus bath are isolated, with energy $E$: the probability of state $i$ is proportional to the number of bath states,
+
+        $$p_i\propto e^{S_R(E-E_i)}\approx e^{S_R(E)-E_i/T}.$$
+
+        The next term is $E_i^2/(2T^2C_R)$, negligible for a large bath.
+  structures: |
+    One needs a set of states with a reference measure (quantum counting, classical Liouville volume): the continuous entropy $-\int p\ln p$ alone depends on the coordinates. In quantum mechanics $\rho=e^{-\beta H}/Z$ maximizes the von Neumann entropy.
+  applications: |
+    **Maximum entropy principle** (Jaynes): if you know only some averages $\langle f_a\rangle$, the least arbitrary model is $p\propto e^{-\sum_a\lambda_af_a}$. This gives the Gaussian (fixed mean and variance), logistic regression and softmax. The "temperature" of a language model is this $T$.
+  source: Jaynes, Information Theory and Statistical Mechanics (1957); Kardar, Particles, ch. 2 and 4
+  connections:
+    - field: Probability
+      note: |
+        It is an exponential family; $\ln Z$ is the cumulant generating function of the $f_a$.
+    - field: Quantum mechanics
+      note: |
+        A thermal state is a mixture: a density matrix, not a vector (card qm-puri-misti).
+
+- id: sm-partizione
+  field: Statistical mechanics
+  kind: proposizione
+  title: Partition function as generating function, fluctuations and response
+  prereq: [sm-entropia]
+  prompt: |
+    1. Write $F$, the mean energy and its variance using only $Z(\beta)$.
+    2. Derive the relation between heat capacity and energy fluctuations.
+    3. With a field $h$ entering the energy as $-hM$, derive the analogous relation for the susceptibility.
+  answer: |
+    $$F=-T\ln Z,\qquad U=-\partial_\beta\ln Z,\qquad\mathrm{Var}\,E=\partial_\beta^2\ln Z=T^2C_V,$$
+
+    $$\langle M\rangle=T\,\partial_h\ln Z,\qquad\chi=\frac{\partial\langle M\rangle}{\partial h}=\beta\,\mathrm{Var}\,M.$$
+
+    The **response** to a small perturbation is fixed by the spontaneous **fluctuations** at equilibrium. Hence $C_V\ge0$ and $\chi\ge0$ in the canonical ensemble.
+  solutions:
+    - label: Differentiate the sum
+      steps: |
+        $\partial_\beta Z=-\sum_iE_ie^{-\beta E_i}$, so $\partial_\beta\ln Z=-\langle E\rangle$. Differentiating again, $\partial_\beta^2\ln Z=\langle E^2\rangle-\langle E\rangle^2$.
+
+        Then $C_V=\partial_TU=-\beta^2\partial_\beta U=\beta^2\,\mathrm{Var}\,E$.
+
+        For $M$ it is enough that it is a function of the state entering $E_i$ as $-hM_i$: each $\partial_h$ brings down a factor $\beta M$. In quantum mechanics these formulas hold if $M$ commutes with $H$.
+  applications: |
+    In a Monte Carlo simulation one measures $C_V$ and $\chi$ from variances at a single temperature, without numerical differentiation. Since $E$ and $M$ are extensive, relative fluctuations scale as $1/\sqrt N$; a critical point is the exception, where $\chi/N$ diverges. In biophysics the stiffness of an optical trap is obtained from $\mathrm{Var}\,x=T/k$.
+  source: Kardar, Statistical Physics of Particles, ch. 4
+  connections:
+    - field: Probability
+      note: |
+        $\ln Z(\beta-k)-\ln Z(\beta)$ is the logarithm of the generating function of the energy (card cm-legendre-gd).
+    - field: QFT
+      note: |
+        With a position-dependent field, $\ln Z[h]$ generates the connected correlation functions.
+
+- id: sm-equivalenza
+  field: Statistical mechanics
+  kind: teorema
+  title: Equivalence of ensembles
+  prereq: [sm-partizione, cm-legendre-fenchel, cm-legendre-termo]
+  prompt: |
+    For a large system with short-range interactions $\Omega(E)\asymp e^{Ns(e)}$, with $e=E/N$.
+
+    1. Derive the relation between the free energy per particle $f(T)$ and the entropy $s(e)$.
+    2. Why do the microcanonical and canonical ensembles give the same thermodynamics?
+    3. When do they not?
+  answer: |
+    $$-\beta f=\sup_e\,[\,s(e)-\beta e\,].$$
+
+    It is a Legendre-Fenchel transform. If $s$ is concave it can be inverted, $s(e)=\inf_\beta[\beta e-\beta f]$, and nothing is lost. In the canonical ensemble the energy concentrates around the maximizer with
+
+    $$\mathrm{Var}\,E=NT^2c,$$
+
+    so relative fluctuations of order $1/\sqrt N$.
+
+    If $s$ is **not concave** (long-range interactions, small systems) the canonical ensemble sees only its concave hull: the microcanonical states with $C\lt0$ do not appear at any temperature.
+  solutions:
+    - label: Saddle point
+      steps: |
+        $$Z=\int dE\,\frac{\Omega(E)}{\delta E}\,e^{-\beta E}\asymp\int de\,e^{N[s(e)-\beta e]}.$$
+
+        The maximum is at $s'(e^*)=\beta$: the canonical temperature is the microcanonical one at the most probable energy. Near the maximum, with $s''=-1/(T^2c)$, the integrand is a Gaussian in $E$ of variance $N/|s''|$.
+
+        **Check**: it agrees with $\mathrm{Var}\,E=T^2C_V$ of card sm-partizione.
+      uses:
+        - field: Analysis
+          result: Laplace's method, the integral is dominated by the maximum of the exponent.
+  structures: |
+    Going from $\Omega$ to $Z$ is a **Laplace transform**; in the limit $N\to\infty$ it becomes Legendre. The same holds between canonical and grand canonical, trading $N$ for $\mu$.
+  applications: |
+    One computes in the most convenient ensemble, usually canonical or grand canonical, even if the system has fixed $N$ and $E$. Real exceptions: self-gravitating star clusters (negative specific heat), small atomic clusters, phase coexistence in finite volumes.
+  source: Huang, Statistical Mechanics, ch. 7; Touchette (2009)
+  connections:
+    - field: Probability
+      note: |
+        Same mathematics as large deviations, with $s$ in place of $-I$ (card cm-legendre-gd).
+    - field: Quantum mechanics
+      note: |
+        The path integral in the limit $\hbar\to0$ is the same saddle point, with the action in place of the free energy.
+
+- id: sm-ex-due-livelli
+  field: Statistical mechanics
+  kind: esercizio
+  title: Two-level system and Schottky anomaly
+  prereq: [sm-partizione]
+  prompt: |
+    You have $N$ independent, distinguishable systems, each with energies $0$ and $\Delta$.
+
+    1. Compute $U(T)$ and $C(T)$ in the canonical ensemble.
+    2. Derive the same $U(T)$ microcanonically. What happens if more than half are excited?
+    3. Sketch $C(T)$ and explain the two limits.
+  answer: |
+    With $x=\Delta/T$:
+
+    $$U=\frac{N\Delta}{e^{x}+1},\qquad C=N\frac{x^2e^x}{(e^x+1)^2}.$$
+
+    $C$ has a maximum of about $0.44\,N$ at $T\approx0.42\,\Delta$: this is the **Schottky peak**. It vanishes as $x^2e^{-x}$ at low temperature (there is a gap) and as $x^2/4$ at high temperature (the levels are already saturated).
+
+    With more than half excited the microcanonical temperature is **negative**.
+  figure_answer: Energy and heat capacity per system as functions of temperature. The peak marks the energy scale of the gap.
+  solutions:
+    - label: Canonical
+      steps: |
+        $Z=(1+e^{-\beta\Delta})^N$, then $U=-\partial_\beta\ln Z$ and $C=\partial_TU$. The maximum solves $x\tanh(x/2)=2$, that is $x\approx2.40$.
+
+        **Check**: $\int_0^\infty\frac{C}{T}dT=N\ln2$, the entropy released in going from one state to all states.
+    - label: Microcanonical
+      steps: |
+        With $n$ excited, $E=n\Delta$ and $S=\ln\binom Nn$. With Stirling
+
+        $$\frac1T=\frac1\Delta\frac{\partial S}{\partial n}=\frac1\Delta\ln\frac{N-n}{n}.$$
+
+        Inverting, $n/N=1/(e^{\beta\Delta}+1)$. For $n>N/2$ one has $T\lt0$: possible because the spectrum is bounded from above, and such a system gives energy to any body at positive $T$.
+  applications: |
+    A Schottky peak in a measured specific heat reveals a doublet and gives its gap: magnetic impurities, crystal field splitting, nuclear spins. Negative temperatures are the population inversion of masers and lasers.
+  source: Kardar, Statistical Physics of Particles, ch. 4
+  connections:
+    - field: Quantum mechanics
+      note: |
+        It is a spin $1/2$ in a magnetic field, with $\Delta$ the Zeeman energy (card qm-spin).
+
+- id: sm-gas-quantistici
+  field: Statistical mechanics
+  kind: derivazione
+  title: Ideal quantum gases
+  prereq: [sm-partizione, qm-identiche]
+  prompt: |
+    Non-interacting identical particles in levels $\varepsilon_k$, at temperature $T$ and chemical potential $\mu$.
+
+    1. Compute the grand partition function and the mean number $\langle n_k\rangle$ for bosons and fermions.
+    2. When are classical statistics recovered?
+    3. What is the sign of the first quantum correction to the pressure?
+  answer: |
+    Upper sign for bosons, lower for fermions:
+
+    $$\ln\Xi=\mp\sum_k\ln\big(1\mp e^{-\beta(\varepsilon_k-\mu)}\big),\qquad\langle n_k\rangle=\frac1{e^{\beta(\varepsilon_k-\mu)}\mp1}.$$
+
+    The **classical** limit is $z=e^{\beta\mu}\ll1$, that is $n\lambda^3\ll1$ with $\lambda$ the thermal wavelength. In three dimensions, with spin degeneracy $g$,
+
+    $$\frac{P}{nT}=1\mp\frac{n\lambda^3}{2^{5/2}g}+\dots$$
+
+    Bosons push less than a classical gas, fermions more.
+  solutions:
+    - label: Grand canonical, one level at a time
+      steps: |
+        With $N$ free the sum factorizes over levels: $\Xi=\prod_k\sum_n e^{-\beta n(\varepsilon_k-\mu)}$. For bosons $n=0,1,2,\dots$ is a geometric series (one needs $\mu\lt\varepsilon_{min}$); for fermions $n=0,1$.
+
+        Then $\langle n_k\rangle=T\,\partial_\mu\ln\Xi_k$ and $\mathrm{Var}\,n_k=\langle n_k\rangle(1\pm\langle n_k\rangle)$.
+    - label: Correction to the pressure
+      steps: |
+        For bosons, with $y=n\lambda^3/g$: $\;P\lambda^3/(gT)=z+z^2/2^{5/2}$ and $y=z+z^2/2^{3/2}$. Inverting, $z=y-y^2/2^{3/2}$, and substituting
+
+        $$\frac{P\lambda^3}{gT}=y-\frac{y^2}{2^{5/2}}.$$
+
+        For fermions the $z^2$ terms change sign.
+  structures: |
+    The state space is **Fock space**, with the occupation numbers as a basis. The grand canonical ensemble is needed because the constraint $\sum n_k=N$ would couple the levels.
+  applications: |
+    Electrons in metals and white dwarfs (fermions), photons, phonons and cold atoms (bosons). Recipe: find the density of states $g(\varepsilon)$, write $N=\int g\,\langle n\rangle\,d\varepsilon$, solve for $\mu$, then the energy. For non-conserved field quanta (photons, phonons) $\mu=0$.
+  source: Kardar, Statistical Physics of Particles, ch. 7; Huang, ch. 8
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The "attraction" of bosons and "repulsion" of fermions are the exchange term of card qm-identiche.
+
+- id: sm-bec
+  field: Statistical mechanics
+  kind: derivazione
+  title: Bose-Einstein condensation
+  prereq: [sm-gas-quantistici]
+  prompt: |
+    An ideal gas of nonrelativistic spin-zero bosons of mass $m$, in three dimensions, at density $n$.
+
+    1. Why is the ground state macroscopically occupied below a temperature $T_c$? Compute $T_c$.
+    2. Find the condensate fraction.
+    3. Does it happen in two dimensions?
+  answer: |
+    The excited states can hold at most (at $\mu=0$) a density $\zeta(3/2)/\lambda^3$, which decreases with $T$. The excess goes into the ground state.
+
+    $$T_c=\frac{2\pi\hbar^2}{m}\Big(\frac{n}{\zeta(3/2)}\Big)^{2/3},\qquad\frac{N_0}{N}=1-\Big(\frac{T}{T_c}\Big)^{3/2},\qquad\zeta(3/2)\approx2.612.$$
+
+    In **two dimensions** in a box, no: the density in excited states $-\ln(1-z)/\lambda^2$ diverges as $z\to1$, so there is always room.
+  figure_answer: Condensate fraction and heat capacity per particle of the ideal gas. The heat capacity is continuous with a cusp at $T_c$.
+  solutions:
+    - label: Separate the ground state
+      steps: |
+        $$N=\frac{z}{1-z}+\frac{V}{\lambda^3}g_{3/2}(z),\qquad g_s(z)=\sum_{l\ge1}\frac{z^l}{l^s}.$$
+
+        $g_{3/2}$ grows up to $\zeta(3/2)$ at $z=1$. The integral over states does not see the ground state (the density of states goes as $\sqrt\varepsilon$), which is why it must be written separately.
+
+        Below $T_c$ one has $z\to1$ and $N_{ecc}=N(T/T_c)^{3/2}$. The condensate carries neither energy nor pressure: $P=T\zeta(5/2)/\lambda^3$, independent of the volume.
+      uses:
+        - field: Analysis
+          result: Convergence of the Riemann series $\zeta(s)$ for $s\gt1$ and divergence at $s=1$.
+  structures: |
+    Only the low-energy density of states matters: with $g(\varepsilon)\propto\varepsilon^{\alpha}$ there is condensation if $\alpha\gt0$. In a three-dimensional harmonic trap $\alpha=2$ and $N_0/N=1-(T/T_c)^3$.
+  applications: |
+    Ultracold alkali atoms (since 1995, with $T_c$ of order $100$ nK): atom interferometry and quantum simulators. Superfluid helium and superconductivity are relatives, but interactions matter a lot. Condensation requires $n\lambda^3\gtrsim1$: it is the criterion to estimate the temperature at which collective quantum effects appear.
+  source: Huang, Statistical Mechanics, ch. 12; Kardar, Particles, ch. 7
+  connections:
+    - field: Condensed matter
+      note: |
+        Below $T_c$ a complex order parameter appears, the condensate wave function: its Landau model has $U(1)$ symmetry (card sm-landau).
+
+- id: sm-ex-fermi
+  field: Statistical mechanics
+  kind: esercizio
+  title: Fermi gas at low temperature (Sommerfeld)
+  prereq: [sm-gas-quantistici]
+  prompt: |
+    Free electrons with density of states $g(\varepsilon)\propto\sqrt\varepsilon$ (spin included), at $T\ll\varepsilon_F$.
+
+    1. Derive the first terms of
+
+    $$\int_0^\infty H(\varepsilon)f(\varepsilon)\,d\varepsilon,\qquad f=\frac1{e^{(\varepsilon-\mu)/T}+1}.$$
+
+    2. Find $\mu(T)$ and the heat capacity.
+    3. How much do electrons contribute to the specific heat of copper at room temperature ($T_F\approx8\cdot10^4$ K)?
+  answer: |
+    $$\int_0^\infty Hf\,d\varepsilon=\int_0^\mu H\,d\varepsilon+\frac{\pi^2}{6}T^2H'(\mu)+O(T^4).$$
+
+    $$\mu=\varepsilon_F\Big[1-\frac{\pi^2}{12}\Big(\frac{T}{\varepsilon_F}\Big)^2\Big],\qquad C=\frac{\pi^2}{3}g(\varepsilon_F)\,T=\frac{\pi^2}{2}N\frac{T}{\varepsilon_F}.$$
+
+    At $300$ K one has $C\approx0.018\,N$, against the classical $\frac32N$: about $1$ percent, and even less compared with the $3N$ of the lattice. Only electrons within $T$ of the Fermi surface can be excited.
+  solutions:
+    - label: By parts around mu
+      steps: |
+        With $K(\varepsilon)=\int_0^\varepsilon H$, the integral is $\int K(-f')\,d\varepsilon$. $-f'$ is an even peak of width $T$ around $\mu$, with integral $1$ and
+
+        $$\int x^2\,(-f')\,dx=\frac{\pi^2}{3}T^2.$$
+
+        Expanding $K$ only even powers survive, up to terms $e^{-\mu/T}$.
+
+        Imposing $N=\int gf$ constant gives $\mu-\varepsilon_F=-\frac{\pi^2}{6}T^2\,g'/g$; for $U=\int\varepsilon gf$ the terms in $\mu-\varepsilon_F$ cancel and one is left with $U=U_0+\frac{\pi^2}{6}g(\varepsilon_F)T^2$.
+
+        **Check**: with $g\propto\sqrt\varepsilon$ one has $g(\varepsilon_F)=3N/(2\varepsilon_F)$.
+  applications: |
+    In a metal at low temperature $C=\gamma T+\alpha T^3$: in the plot of $C/T$ against $T^2$ the intercept gives the density of states at the Fermi level (effective masses, heavy fermions), the slope the Debye temperature. The degeneracy pressure, finite at $T=0$, supports white dwarfs and neutron stars.
+  source: Ashcroft and Mermin, Solid State Physics, ch. 2
+  connections:
+    - field: Condensed matter
+      note: |
+        Same expansion for transport: the Wiedemann-Franz law comes from $\int x^2(-f')$.
+
+- id: sm-ex-debye
+  field: Statistical mechanics
+  kind: esercizio
+  title: Blackbody and Debye heat capacity
+  prereq: [sm-gas-quantistici, qm-oscillatore]
+  prompt: |
+    Each mode of a field is an oscillator of frequency $\omega=ck$.
+
+    1. Compute the thermal energy density of radiation in a cavity (two polarizations).
+    2. In the Debye model a solid of $N$ atoms has $3N$ acoustic modes up to $\omega_D$, with $\Theta=\hbar\omega_D$. Find $C(T)$ in the two limits.
+  answer: |
+    Radiation:
+
+    $$u=\frac{\pi^2T^4}{15\,\hbar^3c^3}.$$
+
+    Solid:
+
+    $$C\simeq\frac{12\pi^4}{5}N\Big(\frac{T}{\Theta}\Big)^3\quad(T\ll\Theta),\qquad C\simeq3N\quad(T\gg\Theta).$$
+
+    The power of $T$ counts the excited modes: those with $\hbar ck\lesssim T$, a volume $k^3$.
+  solutions:
+    - label: Density of modes
+      steps: |
+        In a volume $V$ the modes per polarization with frequency in $d\omega$ are $V\omega^2d\omega/(2\pi^2c^3)$. Each has mean thermal energy $\hbar\omega/(e^{\beta\hbar\omega}-1)$. With two polarizations and $x=\beta\hbar\omega$,
+
+        $$u=\frac{T^4}{\pi^2\hbar^3c^3}\int_0^\infty\frac{x^3dx}{e^x-1}=\frac{T^4}{\pi^2\hbar^3c^3}\,\frac{\pi^4}{15}.$$
+    - label: Debye
+      steps: |
+        Three polarizations and a cutoff such that the number of modes is $3N$:
+
+        $$U=9NT\Big(\frac{T}{\Theta}\Big)^3\int_0^{\Theta/T}\frac{x^3dx}{e^x-1}$$
+
+        up to the zero-point energy. At low $T$ the integral extends to infinity; at high $T$ one has $x^3/(e^x-1)\approx x^2$ and $U\approx3NT$ (Dulong and Petit).
+
+        **Check**: a model with a single frequency (Einstein) gives an exponential drop at low $T$, against experiment, because it has no low-energy modes.
+  applications: |
+    The Stefan-Boltzmann law (flux $cu/4=\sigma T^4$) for stellar temperatures, radiative balance, the cosmic background. $\Theta$ is obtained from the speed of sound and predicts the specific heat of insulators at low temperature, used in cryogenics and bolometers.
+  source: Kardar, Statistical Physics of Particles, ch. 6
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Planck comes from the spectrum $\hbar\omega(n+\frac12)$ (card qm-oscillatore); classically each mode would have energy $T$ and $u$ would diverge.
+
+- id: sm-ising-trasferimento
+  field: Statistical mechanics
+  kind: derivazione
+  title: One-dimensional Ising with the transfer matrix
+  prereq: [sm-partizione, al-autovalori]
+  prompt: |
+    Periodic chain of $N$ spins with energy
+
+    $$\mathcal H=-J\sum_is_is_{i+1}-h\sum_is_i.$$
+
+    1. Write $Z$ as the trace of a power and find the free energy per spin.
+    2. Compute the magnetization. Is there a transition at $T\gt0$?
+    3. Explain the result by counting domain walls.
+  answer: |
+    With $K=\beta J$ and $H=\beta h$, $Z=\mathrm{tr}\,\mathsf T^N=\lambda_+^N+\lambda_-^N$, where
+
+    $$\lambda_\pm=e^K\cosh H\pm\sqrt{e^{2K}\sinh^2H+e^{-2K}}.$$
+
+    For $N\to\infty$ one has $f=-T\ln\lambda_+$ and
+
+    $$m=\frac{\sinh H}{\sqrt{\sinh^2H+e^{-4K}}}.$$
+
+    $m\to0$ as $h\to0$ at every $T\gt0$: **no transition**. $\lambda_+$ stays separated from $\lambda_-$ and analytic.
+  solutions:
+    - label: Transfer matrix
+      steps: |
+        $$\mathsf T_{ss'}=e^{Kss'+H(s+s')/2},\qquad\mathsf T=\begin{pmatrix}e^{K+H}&e^{-K}\\e^{-K}&e^{K-H}\end{pmatrix}.$$
+
+        The sum over spins is the matrix product. Trace $2e^K\cosh H$ and determinant $2\sinh2K$ give $\lambda_\pm$; then $m=\partial_H\ln\lambda_+$.
+      uses:
+        - field: Linear algebra
+          result: Perron-Frobenius, the largest eigenvalue of a matrix with positive entries is simple.
+    - label: Domain walls
+      steps: |
+        In an open chain a wall costs $2J$ and can sit in about $N$ places: $\Delta F=2J-T\ln N$, negative for large $N$. Walls proliferate and destroy order. In two dimensions the cost grows with the length of the wall, like the entropy: at low $T$ energy wins (Peierls argument).
+  structures: |
+    $\mathsf T$ is the "imaginary time" evolution of a single spin: $d$ classical dimensions correspond to $d-1$ quantum space dimensions. The argument needs short-range interactions and $T\gt0$.
+  applications: |
+    The same matrix solves chain models: helix-coil transition of DNA and proteins, hidden Markov models (forward algorithm), counting strings with constraints. Recipe: local state, matrix of weights between neighbors, largest eigenvalue.
+  source: Kardar, Statistical Physics of Fields, ch. 6
+  connections:
+    - field: Probability
+      note: |
+        Normalizing $\mathsf T$ with its Perron eigenvector gives a Markov chain along the lattice (card pr-markov).
+    - field: Quantum mechanics
+      note: |
+        For a fine lattice $\mathsf T\approx e^{-\tau H}$ and $\lambda_+$ gives the ground state.
+
+- id: sm-ex-correlazione
+  field: Statistical mechanics
+  kind: esercizio
+  title: Correlation function of the one-dimensional Ising model
+  prereq: [sm-ising-trasferimento]
+  prompt: |
+    Ising chain at $h=0$, with $K=J/T\gt0$, in the long-chain limit.
+
+    1. Compute $\langle s_is_{i+r}\rangle$.
+    2. Find the correlation length and its behavior as $T\to0$.
+    3. Derive the susceptibility per spin from the correlations and compare it with the transfer matrix one.
+  answer: |
+    $$\langle s_is_{i+r}\rangle=(\tanh K)^{|r|}=e^{-|r|/\xi},\qquad\xi=-\frac1{\ln\tanh K}\simeq\frac{e^{2K}}{2},$$
+
+    $$\frac{\chi}{N}=\beta\sum_{r=-\infty}^{\infty}\langle s_0s_r\rangle=\beta\,\frac{1+\tanh K}{1-\tanh K}=\beta e^{2K}.$$
+
+    The correlation diverges only as $T\to0$, and it does so **exponentially** in $J/T$, not as a power.
+  solutions:
+    - label: Bond variables
+      steps: |
+        In the open chain the $\sigma_i=s_is_{i+1}$ are independent, with energy $-J\sigma_i$: $\;\langle\sigma_i\rangle=\tanh K$.
+
+        Since $s_i^2=1$, $s_is_{i+r}=\sigma_i\sigma_{i+1}\cdots\sigma_{i+r-1}$, so the average factorizes.
+    - label: Transfer matrix
+      steps: |
+        Eigenvectors $(1,\pm1)/\sqrt2$ with eigenvalues $2\cosh K$ and $2\sinh K$. The operator $s$ swaps the two, so
+
+        $$\langle s_0s_r\rangle\to\Big(\frac{\lambda_-}{\lambda_+}\Big)^r.$$
+
+        In general $\xi^{-1}=\ln(\lambda_+/\lambda_-)$: the correlation length is the inverse of a **gap**.
+
+        **Check**: differentiating $m$ of card sm-ising-trasferimento at $h=0$ gives $\beta e^{2K}$.
+  applications: |
+    The sum of correlations giving the response is the pattern of Green-Kubo and of the structure factor measured in scattering. When estimating the error of a Monte Carlo run the same factor $(1+\rho)/(1-\rho)$ reduces the effective number of samples.
+  source: Goldenfeld, Lectures on Phase Transitions, ch. 3
+  connections:
+    - field: QFT
+      note: |
+        The decay $e^{-r/\xi}$ is that of a Euclidean propagator with mass $1/\xi$.
+
+- id: sm-campo-medio
+  field: Statistical mechanics
+  kind: derivazione
+  title: Ising mean field and critical exponents
+  prereq: [sm-partizione, sm-ising-trasferimento]
+  prompt: |
+    Ising model on a lattice where each spin has $z$ neighbors.
+
+    1. Derive the self-consistency equation for the magnetization $m$ and find $T_c$.
+    2. With $t=(T-T_c)/T_c$ derive the exponents of $m$, $\chi$, $m(h)$ at $t=0$ and $C$.
+    3. How far can it be trusted?
+  answer: |
+    $$m=\tanh\big(\beta(zJm+h)\big),\qquad T_c=zJ.$$
+
+    Near the critical point $h/T_c\approx tm+m^3/3$, hence
+
+    $$m\approx\sqrt{-3t},\quad\chi\propto|t|^{-1},\quad m\propto h^{1/3},\quad C\text{ jumps by }\tfrac32\text{ per spin}.$$
+
+    That is $\beta=\tfrac12$, $\gamma=1$, $\delta=3$, $\alpha=0$.
+
+    It is exact if everyone interacts with everyone, and for the exponents above $d=4$. In $d=1$ it predicts a transition that is not there.
+  solutions:
+    - label: Ignore fluctuations
+      steps: |
+        Write $s_is_j\approx ms_i+ms_j-m^2$: each spin feels an effective field $h+zJm$, so $m=\tanh(\beta h_{eff})$.
+
+        Expanding $T\,\mathrm{artanh}\,m=T_cm+h$ gives $h=(T-T_c)m+Tm^3/3+\dots$ The susceptibility is $\chi=1/(\partial_mh)$: $1/(T_ct)$ above, $1/(2T_c|t|)$ below.
+    - label: Variational principle
+      steps: |
+        For any trial distribution $F\le\langle\mathcal H\rangle-TS$. With independent spins of mean $m$,
+
+        $$f(m)=-\frac{zJ}{2}m^2-hm+T\Big[\tfrac{1+m}{2}\ln\tfrac{1+m}{2}+\tfrac{1-m}{2}\ln\tfrac{1-m}{2}\Big].$$
+
+        The minimum gives the equation above, and picks the stable solution when there are three.
+      uses:
+        - field: Information theory
+          result: Gibbs-Bogoliubov inequality, which is the positivity of relative entropy.
+  applications: |
+    First estimate of the phase diagram of any model: magnets, mixtures, epidemic models, neural networks (Hopfield). In statistics and machine learning it is mean-field **variational inference**, with the same inequality.
+  source: Kardar, Statistical Physics of Fields, ch. 1; Goldenfeld, ch. 3
+  connections:
+    - field: Machine learning
+      note: |
+        Maximizing the ELBO is minimizing this trial free energy.
+
+- id: sm-landau
+  field: Statistical mechanics
+  kind: proposizione
+  title: Landau theory
+  prereq: [sm-campo-medio]
+  prompt: |
+    1. How is the Landau free energy built as a function of an order parameter $m$ with symmetry $m\to-m$?
+    2. When is the transition second order and when first order?
+    3. What changes if the quartic term vanishes?
+  answer: |
+    Expand in powers of $m$ with **all terms allowed by the symmetry**, with coefficients smooth in $T$:
+
+    $$f=f_0+\frac r2m^2+\frac u4m^4+\frac v6m^6-hm,\qquad r=a(T-T_c).$$
+
+    With $u\gt0$ the transition is **continuous** at $r=0$. With $u\lt0$ (and $v\gt0$) it is **first order**: $m$ jumps when
+
+    $$r=\frac{3u^2}{16v},\qquad m^2=-\frac{3u}{4v}.$$
+
+    With $u=0$ one has a **tricritical** point, where $m\propto|r|^{1/4}$.
+  figure_answer: Left, continuous transition, the minimum splits in two. Right, first order, a distant minimum comes down until it levels with the one at zero.
+  solutions:
+    - label: Minima
+      steps: |
+        $u\gt0$, $h=0$: $\;m(r+um^2)=0$ gives $m^2=-r/u$ for $r\lt0$.
+
+        $u\lt0$: the transition is where the minimum at $m\ne0$ has the same $f$ as $m=0$. The two conditions
+
+        $$r+um^2+vm^4=0,\qquad\frac r2+\frac u4m^2+\frac v6m^4=0$$
+
+        are solved by subtraction.
+
+        **Check** with the Ising mean field: $r=T_ct$ and $u=T_c/3$ give $m^2=-3t$.
+  structures: |
+    What matters is the type of order parameter (scalar, vector, tensor) and the **symmetry group**: the terms are the invariant polynomials. Without $m\to-m$ the term $m^3$ is allowed, which as a rule makes the transition first order. The analyticity assumption is the weak point: it fails at the critical point below $d=4$.
+  applications: |
+    Superconductors (Ginzburg-Landau), liquid crystals, ferroelectrics, the Higgs mechanism. Recipe: identify order parameter and symmetries, write the lowest-order invariants, minimize.
+  source: Landau and Lifshitz, Statistical Physics, ch. 14
+  connections:
+    - field: QFT
+      note: |
+        The "Mexican hat" potential is the case with continuous symmetry: massless Goldstone modes appear.
+    - field: Group theory
+      note: |
+        The order parameter lives in a representation of the symmetry, and invariants are counted with characters (card gr-caratteri).
+
+- id: sm-ginzburg
+  field: Statistical mechanics
+  kind: derivazione
+  title: Correlation length and Ginzburg criterion
+  prereq: [sm-landau, sm-ex-correlazione]
+  prompt: |
+    Now the order parameter varies in space, with weight $e^{-\beta F[\phi]}$ and
+
+    $$F=\int d^dx\,\Big[\frac c2(\nabla\phi)^2+\frac r2\phi^2+\frac u4\phi^4-h\phi\Big].$$
+
+    1. For $r\gt0$ compute the correlation at Gaussian level and the length $\xi$.
+    2. Estimate the fluctuations in a volume $\xi^d$ and compare them with the order parameter. Below which dimension does mean field fail?
+  answer: |
+    $$G(k)=\frac{T}{ck^2+r},\qquad\xi=\sqrt{c/r}\propto|t|^{-1/2}.$$
+
+    That is $\nu=\tfrac12$, $\eta=0$. For $T\lt T_c$ one has $\xi=\sqrt{c/(2|r|)}$.
+
+    The ratio of fluctuations to order goes as
+
+    $$\frac{\delta\phi^2}{m^2}\sim\frac{T\,u}{r^2\xi^d}\propto|t|^{(d-4)/2}.$$
+
+    Mean field is consistent near $T_c$ only for $d\gt4$: this is the **upper critical dimension** (Ginzburg criterion).
+  solutions:
+    - label: Green's function
+      steps: |
+        In the quadratic theory each Fourier mode is an independent Gaussian. Equivalently, the linear response solves
+
+        $$(-c\nabla^2+r)\,\chi(x)=\delta(x),\qquad G=T\chi.$$
+
+        In $d=3$ one has $G=T\,e^{-|x|/\xi}/(4\pi c|x|)$. At the critical point $G\sim|x|^{-(d-2)}$, written in general $|x|^{-(d-2+\eta)}$.
+      uses:
+        - field: Analysis
+          result: Green's function of the Helmholtz operator.
+    - label: The estimate
+      steps: |
+        The average of $\phi$ over a volume $\xi^d$ has variance about $T\chi/\xi^d$ with $\chi\sim1/|r|$. The order is $m^2\sim|r|/u$. The ratio gives the formula.
+
+        The window where fluctuations matter is small if the microscopic length $\xi_0$ is large: in conventional superconductors mean field is almost perfect.
+  applications: |
+    It says when to trust a mean-field computation for a concrete material. $G(k)$ (Ornstein-Zernike) is the form used to fit neutron or light scattering and extract $\xi$; its divergence as $k\to0$ is critical opalescence.
+  source: Kardar, Statistical Physics of Fields, ch. 3; Goldenfeld, ch. 6
+  connections:
+    - field: QFT
+      note: |
+        It is a Euclidean scalar field with $m^2=r/c$. Dimension 4 is the one where $\phi^4$ is marginal, that is renormalizable.
+
+- id: sm-rg
+  field: Statistical mechanics
+  kind: derivazione
+  title: Renormalization group and scaling relations
+  prereq: [sm-ginzburg]
+  prompt: |
+    1. Explain the renormalization group procedure: what fixed points and relevant operators are, and why there is universality.
+    2. Two relevant fields $t,h$ have eigenvalues $b^{y_t},b^{y_h}$. Derive the scaling form of the singular free energy.
+    3. Derive the critical exponents and the relations among them.
+  answer: |
+    Average over details below the scale $b$ and rescale: the parameters change, $K'=R(K)$, and $\xi'=\xi/b$. A **fixed point** has $\xi=0$ or $\infty$. Nearby, perturbations are multiplied by $b^{y_i}$: **relevant** if $y_i\gt0$, irrelevant if $y_i\lt0$. Different systems that differ only by irrelevant operators have the same exponents.
+
+    $$f_s(t,h)=b^{-d}f_s(b^{y_t}t,\,b^{y_h}h)=|t|^{d/y_t}\,\Phi_\pm\big(h/|t|^{y_h/y_t}\big).$$
+
+    $$\nu=\frac1{y_t},\;\alpha=2-d\nu,\;\beta=\frac{d-y_h}{y_t},\;\gamma=\frac{2y_h-d}{y_t},\;\delta=\frac{y_h}{d-y_h},\;\eta=d+2-2y_h.$$
+
+    Only two exponents are independent:
+
+    $$\alpha+2\beta+\gamma=2,\quad\gamma=\beta(\delta-1),\quad\gamma=\nu(2-\eta),\quad2-\alpha=d\nu.$$
+  solutions:
+    - label: Derive the scaling form
+      steps: |
+        The transformation preserves $Z$, and the volume in new units is $b^{-d}$ times the old one: hence the factor $b^{-d}$. Choose $b=|t|^{-1/y_t}$.
+
+        Then $m\sim\partial_hf_s$, $\chi\sim\partial_h^2f_s$, $C\sim\partial_t^2f_s$, all at $h=0$; for $\delta$ choose instead $b=|h|^{-1/y_h}$.
+
+        **Check**, Ising in $d=2$: $y_t=1$, $y_h=15/8$ give $\beta=1/8$, $\gamma=7/4$, $\delta=15$, $\eta=1/4$.
+    - label: Gaussian fixed point
+      steps: |
+        With $F=\int[\frac12(\nabla\phi)^2+\dots]$, keeping the gradient term invariant under $x\to x/b$ gives $y_t=2$, $y_h=(d+2)/2$, $y_u=4-d$.
+
+        For $d\gt4$ $u$ is irrelevant and the mean-field exponents hold (but $2-\alpha=d\nu$ fails, because $f$ is singular as $u\to0$). For $d=4-\epsilon$ the flow goes to the **Wilson-Fisher** fixed point, with $\nu=\frac12+\frac\epsilon{12}+O(\epsilon^2)$ for Ising.
+  structures: |
+    A flow on a space of theories, linearized around a fixed point. Despite the name it is a **semigroup**: averaging loses information and there is no way back.
+  applications: |
+    It explains why liquid-gas and a uniaxial magnet have the same exponents in $d=3$ ($\nu\approx0.630$, $\beta\approx0.326$, $\gamma\approx1.237$). In simulations, **finite-size scaling** (collapsing data from different sizes $L$) measures $T_c$ and exponents.
+  source: Kardar, Statistical Physics of Fields, ch. 4; Kos et al. (2016) for the d=3 values
+  connections:
+    - field: QFT
+      note: |
+        Running couplings are the same flow; a continuum theory is defined near a fixed point.
+    - field: Probability
+      note: |
+        The central limit is a fixed point of summing and rescaling (card pr-clt).
+
+- id: sm-ex-decimazione
+  field: Statistical mechanics
+  kind: esercizio
+  title: Decimation of the Ising chain
+  prereq: [sm-rg, sm-ex-correlazione]
+  prompt: |
+    In the Ising chain at $h=0$, with $K=J/T$, sum over every other spin.
+
+    1. Find the new coupling $K'$.
+    2. Find the fixed points and draw the flow.
+    3. From $\xi'=\xi/2$ derive the low-temperature behavior of $\xi$, and the recursion for the free energy.
+  answer: |
+    $$K'=\tfrac12\ln\cosh2K,\qquad\text{that is}\qquad\tanh K'=\tanh^2K.$$
+
+    Fixed points: $K=0$ (stable, disorder) and $K=\infty$ (unstable, $T=0$). Every $T\gt0$ ends up in disorder: **no transition**.
+
+    At large $K$ one has $e^{-2K'}\approx2e^{-2K}$, and with $\xi(K')=\xi(K)/2$ one gets $\xi\propto e^{2K}$.
+
+    $$g(K)=\lim\frac{\ln Z}N=\tfrac12\ln\big(2\sqrt{\cosh2K}\big)+\tfrac12g(K').$$
+  figure_answer: The map of $t=\tanh K$ with the staircase descending to the disordered fixed point.
+  solutions:
+    - label: Sum over one spin
+      steps: |
+        $$\sum_{s_2=\pm1}e^{Ks_2(s_1+s_3)}=2\cosh\big(K(s_1+s_3)\big)=A\,e^{K's_1s_3}.$$
+
+        The cases $s_1=\pm s_3$ give $2\cosh2K=Ae^{K'}$ and $2=Ae^{-K'}$, so $A=2\sqrt{\cosh2K}$.
+
+        **Check**: $(\tanh K)^r$ between surviving spins, at distance $r/2$ in the new chain, is reproduced exactly; and $g=\ln(2\cosh K)$ solves the recursion.
+  applications: |
+    It is the model for all real-space renormalization: decimate, read off the new coupling, iterate. In $d=2$ the sum generates new couplings (second neighbors, four spins) and one must truncate: the Migdal-Kadanoff approximation. The same idea of removing degrees of freedom in blocks underlies tensor networks.
+  source: Kardar, Statistical Physics of Fields, ch. 6
+  connections:
+    - field: Linear algebra
+      note: |
+        Decimating is going from $\mathsf T$ to $\mathsf T^2$: the eigenvalues are squared and so is the ratio $\lambda_-/\lambda_+=\tanh K$.
+
+- id: sm-lee-yang
+  field: Statistical mechanics
+  kind: teorema
+  title: Thermodynamic limit and Lee-Yang zeros
+  prereq: [sm-ising-trasferimento, ca-olomorfa]
+  prompt: |
+    1. Why can a finite Ising system not have a phase transition?
+    2. What does the Lee-Yang theorem say, written in $z=e^{-2\beta h}$?
+    3. How can a singularity then arise? What happens in the chain?
+  answer: |
+    With finite $N$, $Z$ is a **polynomial** in $z$ with positive coefficients (up to $e^{-\beta hN}$): it does not vanish for $z\gt0$, so $\ln Z$ is analytic for every real $h$.
+
+    **Lee-Yang**: for the ferromagnetic Ising model, on any graph, all zeros lie on the circle $|z|=1$, that is at imaginary $h$.
+
+    As $N\to\infty$ the zeros become dense and can **pinch** the real axis at $z=1$: there $m$ jumps by an amount proportional to their density. In the chain for $T\gt0$ a gap remains around $z=1$, which closes only at $T=0$.
+  figure_answer: The zeros of the 24-spin chain in the $z$ plane at two temperatures. The lower the temperature, the narrower the gap at the positive real axis.
+  solutions:
+    - label: The polynomial
+      steps: |
+        Grouping configurations by the number $n$ of down spins,
+
+        $$Z=e^{\beta hN}\sum_{n=0}^{N}c_n\,z^n,\qquad c_n\gt0.$$
+
+        A limit of analytic functions can fail to be analytic only if it is not uniform: one needs $N\to\infty$.
+    - label: The zeros in d=1
+      steps: |
+        With $\beta h=i\theta$ and $\lambda_+^N+\lambda_-^N=0$, the eigenvalues are complex conjugates with phase $\pm\varphi$, with $N\varphi=\pi(n-\frac12)$. It follows that
+
+        $$\cos\theta_n=\sqrt{1-e^{-4K}}\,\cos\frac{(2n-1)\pi}{2N},\qquad n=1,\dots,N.$$
+
+        The zeros are $z=e^{-2i\theta_n}$, and $\sin\theta\ge e^{-2K}$: that is the gap.
+      uses:
+        - field: Complex analysis
+          result: A uniform limit of holomorphic functions is holomorphic.
+  structures: |
+    $\ln Z$ is the two-dimensional electrostatic potential of charges placed at the zeros. With $h=0$ and finite $N$ symmetry forces $m=0$: **spontaneous breaking** is $\lim_{h\to0^+}\lim_{N\to\infty}m\ne0$, in this order.
+  applications: |
+    It explains why in simulations and small samples the peaks are rounded and shifted (finite-size scaling). Zeros in the temperature plane (Fisher) locate $T_c$ numerically; for QCD at finite density zeros are studied to estimate where the critical point lies.
+  source: Yang and Lee, Lee and Yang (1952)
+  connections:
+    - field: Complex analysis
+      note: |
+        The radius of convergence of the expansion of $\ln Z$ is the distance to the nearest zero (card ca-cauchy).
+
+- id: sm-ex-langevin
+  field: Statistical mechanics
+  kind: esercizio
+  title: Brownian particle and Einstein relation
+  prereq: [sm-partizione, pr-ou]
+  prompt: |
+    A particle in a fluid at temperature $T$ obeys
+
+    $$m\dot v=-\gamma v+\xi(t),\qquad\langle\xi(t)\xi(t')\rangle=B\,\delta(t-t').$$
+
+    1. Fix $B$ by equipartition.
+    2. Compute $\langle v(t)v(0)\rangle$ and the mean square displacement.
+    3. Derive $D$ and estimate the numbers for a sphere of radius $0.5$ µm in water.
+  answer: |
+    $$B=2\gamma T,\qquad\langle v(t)v(0)\rangle=\frac Tm e^{-|t|/\tau},\qquad\tau=\frac m\gamma,$$
+
+    $$\langle\Delta x^2\rangle=2D\big[t-\tau(1-e^{-t/\tau})\big],\qquad D=\frac T\gamma=\int_0^\infty\langle v(t)v(0)\rangle\,dt.$$
+
+    Ballistic, $Tt^2/m$, for $t\ll\tau$; diffusive, $2Dt$, for $t\gg\tau$. The same $\gamma$ that brakes fixes the noise strength.
+
+    With $\gamma=6\pi\eta a$: $D\approx0.44$ µm²/s at room temperature, $\tau\sim5\cdot10^{-8}$ s.
+  solutions:
+    - label: Ornstein-Uhlenbeck
+      steps: |
+        $v$ is an Ornstein-Uhlenbeck process (card pr-ou) with stationary variance $B/(2\gamma m)$. Equipartition requires $T/m$, hence $B$.
+
+        Then
+
+        $$\langle\Delta x^2\rangle=\int_0^t\!\!\int_0^t\langle v(s)v(s')\rangle\,ds\,ds'=2\int_0^t(t-u)\langle v(u)v(0)\rangle\,du.$$
+
+        **Check**: for small $u$ the limit is $\langle v^2\rangle t^2$.
+  applications: |
+    Perrin measured Avogadro's number this way (that is $k_B$). Today it is used for the size of proteins and nanoparticles (dynamic light scattering, with $D=T/6\pi\eta a$) and to calibrate optical traps. At short times in a liquid hydrodynamic memory also matters, which the model ignores.
+  source: Kardar, Statistical Physics of Fields, ch. 9; Einstein (1905)
+  connections:
+    - field: Condensed matter
+      note: |
+        For charges the same relation is $D=\mu T/q$, with $\mu$ the mobility: it holds in semiconductors and electrolytes.
+
+- id: sm-fdt
+  field: Statistical mechanics
+  kind: teorema
+  title: Fluctuation-dissipation theorem
+  prereq: [sm-ex-langevin]
+  prompt: |
+    A classical system at equilibrium is perturbed with $H=H_0-h(t)A$. The linear response is
+
+    $$\langle\delta A(t)\rangle=\int_{-\infty}^t\chi(t-s)\,h(s)\,ds.$$
+
+    With $C(t)=\langle\delta A(t)\,\delta A(0)\rangle$, derive the relation between $\chi$ and $C$, in time and in frequency.
+  answer: |
+    $$\chi(t)=-\beta\,\theta(t)\,\frac{dC}{dt}.$$
+
+    With $\chi(\omega)=\int_0^\infty\chi(t)e^{i\omega t}dt$ and $S(\omega)=\int_{-\infty}^\infty C(t)e^{i\omega t}dt$,
+
+    $$S(\omega)=\frac{2T}{\omega}\,\mathrm{Im}\,\chi(\omega).$$
+
+    Spontaneous noise ($S$) and dissipation ($\mathrm{Im}\,\chi$) are the same information.
+  solutions:
+    - label: Switch off a constant field
+      steps: |
+        For $t\lt0$ the field equals $h$ and the system is at equilibrium with weight $e^{-\beta(H_0-hA)}$; at $t=0$ it is switched off. To first order in $h$,
+
+        $$\langle\delta A(t)\rangle=\beta h\,C(t)\qquad(t\gt0).$$
+
+        Linear response gives instead $h\int_t^\infty\chi(u)\,du$. Differentiate both.
+
+        Then $\mathrm{Im}\,\chi=\int_0^\infty\chi\sin\omega t\,dt$, and integrating by parts gives $\beta\omega S/2$.
+      uses:
+        - field: Analysis
+          result: Fourier transform of causal functions.
+    - label: Test on an overdamped oscillator
+      steps: |
+        $\gamma\dot x=-kx+h+\xi$ gives $\chi(\omega)=1/(k-i\gamma\omega)$. Then
+
+        $$\frac{2T}{\omega}\mathrm{Im}\,\chi=\frac{2T\gamma}{k^2+\gamma^2\omega^2},$$
+
+        which is the Ornstein-Uhlenbeck spectrum (card pr-ou).
+  structures: |
+    One needs equilibrium (the Boltzmann distribution) and a small perturbation. In quantum mechanics $S(\omega)=2\hbar\,\mathrm{Im}\,\chi/(1-e^{-\beta\hbar\omega})$. Out of equilibrium the ratio is used to define an effective temperature.
+  applications: |
+    Johnson-Nyquist noise, $S_V=4TR$ (spectrum over positive frequencies only); the thermal noise limit of mirrors in gravitational wave detectors; **Green-Kubo** for conductivity and viscosity from equilibrium simulations; microrheology from a diffusing tracer.
+  source: Kubo, Rep. Prog. Phys. 29 (1966); Sethna, ch. 10
+  connections:
+    - field: Complex analysis
+      note: |
+        Causality makes $\chi(\omega)$ analytic in the upper half plane: Kramers-Kronig relations (card ca-ieps).
+    - field: Probability
+      note: |
+        The static case $\int\chi\,dt=\beta\,C(0)$ is $\chi=\beta\,\mathrm{Var}\,M$ (card sm-partizione).
+
+- id: sm-jarzynski
+  field: Statistical mechanics
+  kind: teorema
+  title: Jarzynski equality and Crooks relation
+  prereq: [sm-entropia, cm-liouville, pr-markov]
+  prompt: |
+    A system starts at equilibrium at temperature $T$ with parameter $\lambda_0$; then $\lambda$ is driven to $\lambda_1$ with an arbitrarily fast protocol, doing a work $W$ that varies from run to run.
+
+    1. What is $\langle e^{-\beta W}\rangle$? Prove it.
+    2. What follows for $\langle W\rangle$?
+    3. What does Crooks add?
+  answer: |
+    $$\langle e^{-\beta W}\rangle=e^{-\beta\Delta F}.$$
+
+    $\Delta F=F(\lambda_1)-F(\lambda_0)$ is between **equilibrium** states, even if the system is not in one at the end. By Jensen $\langle W\rangle\ge\Delta F$: the second law, on average. Single runs can violate it.
+
+    **Crooks**: comparing the forward protocol (F) with the reversed one (R),
+
+    $$\frac{P_F(W)}{P_R(-W)}=e^{\beta(W-\Delta F)}.$$
+
+    The two distributions cross at $W=\Delta F$.
+  solutions:
+    - label: Hamiltonian dynamics
+      steps: |
+        System isolated during the protocol: $W=H(x_\tau,\lambda_1)-H(x_0,\lambda_0)$. Then
+
+        $$\langle e^{-\beta W}\rangle=\int dx_0\,\frac{e^{-\beta H(x_\tau,\lambda_1)}}{Z_0}=\frac{Z_1}{Z_0},$$
+
+        changing variable from $x_0$ to $x_\tau$, with Jacobian $1$.
+      uses:
+        - field: Classical mechanics
+          result: Liouville's theorem (card cm-liouville).
+    - label: Markov chain and Crooks
+      steps: |
+        At each step change $\lambda_{k-1}\to\lambda_k$ (work) and then the system jumps with $P_{\lambda_k}$, which satisfies detailed balance (heat). The ratio between the probability of a trajectory and that of its reverse in the reversed protocol is
+
+        $$\frac{P_F[x]}{P_R[\tilde x]}=e^{\beta(W-\Delta F)}.$$
+
+        The detailed balance factors give the heat, the initial and final ones $\Delta E$ and $\Delta F$. Summing over trajectories at fixed work gives Crooks; integrating over $W$, Jarzynski.
+  applications: |
+    Measuring $\Delta F$ from irreversible experiments: unfolding and refolding single RNA molecules with optical tweezers; free energy calculations in molecular dynamics. Practical warning: the exponential average is dominated by rare runs, and about $e^{\beta(\langle W\rangle-\Delta F)}$ of them are needed.
+  source: Jarzynski, Phys. Rev. Lett. 78 (1997); Crooks, Phys. Rev. E 60 (1999)
+  connections:
+    - field: Probability
+      note: |
+        $e^{-\beta(W-\Delta F)}$ is a Radon-Nikodym derivative between measures on trajectories, as in Girsanov (card pr-girsanov).
+    - field: Machine learning
+      note: |
+        Annealed importance sampling is Jarzynski used to estimate normalization constants.
+
+- id: sm-ex-trappola
+  field: Statistical mechanics
+  kind: esercizio
+  title: Jarzynski in a dragged harmonic trap
+  prereq: [sm-jarzynski, sm-ex-langevin]
+  prompt: |
+    An overdamped particle, initially at equilibrium, sits in a trap $U=\frac k2(x-\lambda)^2$ that moves with $\lambda=ut$ for a time $t_f$:
+
+    $$\gamma\dot x=-k(x-ut)+\xi,\qquad\langle\xi(t)\xi(t')\rangle=2\gamma T\,\delta(t-t').$$
+
+    1. Compute mean and variance of the work.
+    2. Verify Jarzynski and Crooks.
+    3. With what probability does a run give $W\lt0$?
+  answer: |
+    With $\tau=\gamma/k$:
+
+    $$\langle W\rangle=\gamma u^2\big[t_f-\tau(1-e^{-t_f/\tau})\big],\qquad\mathrm{Var}\,W=2T\langle W\rangle.$$
+
+    $W$ is Gaussian, so $\langle e^{-\beta W}\rangle=e^{-\beta\langle W\rangle+\beta^2\mathrm{Var}W/2}=1$: right, because translating the trap does not change $F$.
+
+    $$P(W\lt0)=\Phi\Big(-\sqrt{\beta\langle W\rangle/2}\Big),$$
+
+    with $\Phi$ the cumulative distribution of the standard Gaussian.
+  solutions:
+    - label: The computation
+      steps: |
+        $W=\int_0^{t_f}\partial_\lambda U\,\dot\lambda\,dt=-ku\int_0^{t_f}y\,dt$, with $y=x-ut$ obeying $\gamma\dot y=-ky-\gamma u+\xi$.
+
+        Mean $\langle y\rangle=-u\tau(1-e^{-t/\tau})$. The fluctuation is stationary, with covariance $\frac Tk e^{-|t-s|/\tau}$; integrating it twice gives the variance.
+
+        Crooks: the reverse protocol has, by symmetry, the same distribution, and for a Gaussian with variance $2T\mu$ and mean $\mu$ one has $P(W)/P(-W)=e^{\beta W}$.
+
+        **Check**: for $t_f\gg\tau$, $\langle W\rangle\approx\gamma u^2t_f$, friction times velocity times distance. At fixed distance $L=ut_f$ it tends to zero for slow dragging.
+  applications: |
+    This is the real experiment with colloidal beads in optical tweezers (Wang and others, 2002), where trajectories with negative work are observed. The condition $\mathrm{Var}\,W=2T\langle W\rangle$ is fluctuation-dissipation for slow processes: it holds in general near the Gaussian quasi-static regime.
+  source: Mazonka and Jarzynski (1999); van Zon and Cohen (2003)
+  connections:
+    - field: Probability
+      note: |
+        A linear functional of a Gaussian process is Gaussian: two moments are enough (card pr-gaussiana).
