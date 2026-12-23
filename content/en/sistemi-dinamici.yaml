@@ -1,0 +1,883 @@
+# Dynamical systems, chaos and complexity. Based on: Strogatz, Ott, Arnold, Potters-Bouchaud, Brunton-Kutz. Schema in README.md.
+# Conventions: natural log, Lyapunov exponents per unit time (or per step of a map);
+# Hermitian N x N random matrices with E|H_ij|^2 = 1/N (semicircle on [-2,2]);
+# Marchenko-Pastur with data X of size N x T (N variables, T observations), S = X X^dagger / T and q = N/T.
+
+- id: sd-linearizzazione
+  field: Dynamical systems, chaos and complexity
+  kind: teorema
+  title: Fixed points, linearization and Hartman-Grobman
+  prereq: [ed-picard, al-esponenziale]
+  prompt: |
+    An autonomous system in $\mathbb R^n$ has a fixed point at $x^*$:
+    $$\dot x=f(x),\qquad f(x^*)=0 .$$
+    1. What are the flow and the linearized system at $x^*$?
+    2. State the Hartman-Grobman theorem. What does hyperbolic fixed point mean?
+    3. Give an example where linearization fails.
+    4. In two dimensions, classify the fixed points using trace and determinant.
+  answer: |
+    The **flow** $\phi_t$ maps the initial condition to the solution at time $t$: $\phi_{t+s}=\phi_t\circ\phi_s$. Near $x^*$, with $\eta=x-x^*$,
+    $$\dot\eta=J\eta,\qquad J_{ij}=\partial_jf_i(x^*).$$
+    $x^*$ is **hyperbolic** if no eigenvalue of $J$ has zero real part. Then there is a local **homeomorphism** taking orbits of $\phi_t$ to orbits of $e^{tJ}$, preserving the direction of time.
+
+    If $\mathrm{Re}\,\lambda=0$ the nonlinear terms decide: for $\dot r=ar^3$, $\dot\theta=1$ the linearization is a **center** for every $a$, but the origin is stable if $a\lt0$ and unstable if $a\gt0$.
+
+    In $2D$, with $\tau=\mathrm{tr}\,J$ and $\Delta=\det J$: saddle if $\Delta\lt0$; if $\Delta\gt0$, attractor for $\tau\lt0$ and repeller for $\tau\gt0$, **node** if $\tau^2\gt4\Delta$ and **focus** if $\tau^2\lt4\Delta$; (linear) center if $\tau=0$.
+  solutions:
+    - label: Why hyperbolicity is enough
+      steps: |
+        The eigenvalues of a $2\times2$ matrix are
+        $$\lambda_\pm=\frac{\tau\pm\sqrt{\tau^2-4\Delta}}{2},$$
+        which gives the classification.
+
+        If all of them have negative real part there is an inner product with $\eta\cdot J\eta\le-c|\eta|^2$. Then $\tfrac{d}{dt}|\eta|^2=2\eta\cdot J\eta+O(|\eta|^3)\lt0$ near the origin: the nonlinear term is too small to change the sign.
+
+        With $\mathrm{Re}\,\lambda=0$ the linear term leaves no margin, and even a high-order correction decides.
+    - label: The counterexample in Cartesian coordinates
+      steps: |
+        $\dot x=-y+ax(x^2+y^2)$, $\dot y=x+ay(x^2+y^2)$. In polar coordinates $r\dot r=x\dot x+y\dot y=ar^4$, so $\dot r=ar^3$, with solution
+        $$r(t)=\frac{r_0}{\sqrt{1-2ar_0^2t}} .$$
+        For $a\lt0$ it goes to zero, but only as $t^{-1/2}$, not exponentially.
+  structures: |
+    The conjugacy is only continuous: it does not distinguish a node from a focus, which are topologically equivalent. A smooth one needs extra assumptions on the eigenvalues (no resonances). The stable and unstable manifold theorem adds that, at a hyperbolic point, the subspaces of $J$ with $\mathrm{Re}\,\lambda\lt0$ and $\gt0$ are tangent to smooth invariant manifolds.
+  applications: |
+    Recipe: solve $f=0$, compute $J$ at each solution (`numpy.linalg.eigvals`), look at the signs. Used for equilibria of chemical reactions, populations, circuits, and for small-signal analysis in engineering. If an eigenvalue with zero or nearly zero real part appears, linearization is not enough: you need a Lyapunov function (card sd-lyapunov-funzione) or the normal form.
+  source: Strogatz, Nonlinear Dynamics and Chaos, ch. 6
+  connections:
+    - field: Classical mechanics
+      note: |
+        In Hamiltonian systems the eigenvalues of $J$ come in pairs $\pm\lambda$: there are no attractors (card cm-liouville), and centers are robust thanks to energy conservation.
+
+- id: sd-ex-pendolo
+  field: Dynamical systems, chaos and complexity
+  kind: esercizio
+  title: The damped pendulum in phase space
+  prereq: [sd-linearizzazione]
+  prompt: |
+    A pendulum with friction, in dimensionless units and with $\gamma\ge0$:
+    $$\ddot x+\gamma\dot x+\sin x=0 .$$
+    1. Find the fixed points in the $(x,v)$ plane and classify them as $\gamma$ varies.
+    2. What happens for $\gamma=0$, and can you conclude it from linearization alone?
+    3. Sketch the phase portrait for small $\gamma$.
+  answer: |
+    Fixed points $(k\pi,0)$.
+
+    $k$ even (bottom): $\lambda^2+\gamma\lambda+1=0$. Linear center if $\gamma=0$, **stable focus** if $0\lt\gamma\lt2$, **stable node** if $\gamma\gt2$ (degenerate at $\gamma=2$).
+
+    $k$ odd (top): $\lambda^2+\gamma\lambda-1=0$, with real roots of opposite sign: **saddle** for every $\gamma$.
+
+    For $\gamma=0$ the bottom point is a true center, because the energy $E=\tfrac12v^2+1-\cos x$ is conserved. Linearization alone does not tell you.
+  figure_answer: Phase portrait with weak friction. The stable manifolds of the saddles (dashed) separate the basins of successive wells.
+  solutions:
+    - label: Jacobian
+      steps: |
+        The system is $\dot x=v$, $\dot v=-\sin x-\gamma v$, with
+        $$J=\begin{pmatrix}0&1\\-\cos x&-\gamma\end{pmatrix}.$$
+        At $x=0$: $\tau=-\gamma$, $\Delta=1$. At $x=\pi$: $\tau=-\gamma$, $\Delta=-1$.
+
+        **Check**: the divergence of the field is $-\gamma$, so areas shrink as $e^{-\gamma t}$. For $\gamma=0$ one recovers Liouville's theorem (card cm-liouville).
+    - label: Energy
+      steps: |
+        $$\dot E=v\dot v+v\sin x=-\gamma v^2\le0 .$$
+        For $\gamma=0$ orbits lie on level curves of $E$, which are closed around $(0,0)$. The separatrix is $E=2$, that is $v=\pm2\cos(x/2)$.
+
+        For $\gamma\gt0$ the energy goes down: almost every orbit ends up in one of the wells (card sd-lyapunov-funzione).
+      uses:
+        - field: Classical mechanics
+          result: Energy conservation for a Lagrangian with no explicit time dependence.
+  applications: |
+    It is the model of a Josephson junction (the superconducting phase) and, with an external torque, of a motor or a phase-locked loop. The recipe works for any $2D$ system: fixed points, Jacobian, saddles and their manifolds, and the rest of the picture follows because orbits do not cross.
+  source: Strogatz, Nonlinear Dynamics and Chaos, ch. 6; Schuller, Mechanik, ch. 20 (phase portraits from level curves)
+
+- id: sd-lyapunov-funzione
+  field: Dynamical systems, chaos and complexity
+  kind: teorema
+  title: Lyapunov functions and LaSalle's principle
+  prereq: [sd-linearizzazione]
+  prompt: |
+    Let $x^*=0$ be a fixed point of $\dot x=f(x)$ and $V$ a smooth function with $V(0)=0$ and $V\gt0$ elsewhere near $0$.
+    1. What do $\dot V\le0$ and $\dot V\lt0$ (for $x\ne0$) guarantee? Prove the first.
+    2. State LaSalle's invariance principle.
+    3. Apply it to the damped pendulum, where $\dot V\lt0$ does not hold.
+  answer: |
+    With $\dot V=\nabla V\cdot f$: if $\dot V\le0$ the origin is **stable**; if $\dot V\lt0$ away from the origin it is **asymptotically stable**. No need to solve the equation.
+
+    **LaSalle**: let $\Omega$ be a compact, positively invariant set with $\dot V\le0$. Every orbit in $\Omega$ tends to the largest invariant set contained in $\{\dot V=0\}$.
+
+    Pendulum: $V=\tfrac12v^2+1-\cos x$, $\dot V=-\gamma v^2$, which vanishes on the whole axis $v=0$. An orbit that stays there has $\dot v=-\sin x=0$: near the origin the only invariant set is $(0,0)$, which is therefore asymptotically stable.
+  solutions:
+    - label: Stability from level sets
+      steps: |
+        Given a ball of radius $\varepsilon$, let $m\gt0$ be the minimum of $V$ on its boundary. The set $\{V\lt m\}$ inside the ball contains a ball of radius $\delta$.
+
+        Starting there $V$ does not grow, so it stays below $m$ and the orbit cannot reach the boundary.
+    - label: LaSalle via limit sets
+      steps: |
+        In a compact $\Omega$ every orbit has a nonempty, invariant $\omega$-limit set. $V(x(t))$ decreases and is bounded below, so it tends to a limit $c$.
+
+        By continuity $V=c$ on the whole $\omega$-limit set. Since that set is invariant, $\dot V=0$ there.
+      uses:
+        - field: Topology
+          result: In a compact set every sequence has a convergent subsequence (card to-compattezza).
+  structures: |
+    $V$ is an "energy" that need not have any physical meaning. Without compactness (that is, if $V$ does not grow at infinity) orbits can escape even with $\dot V\lt0$. For a stable hyperbolic point such a $V$ always exists: $V=x^TPx$ with $J^TP+PJ=-1$.
+  applications: |
+    Proving stability of a controller (robotics, power grids) and estimating the **basin of attraction** with the largest level set on which $\dot V\lt0$. In optimization, the cost function is a Lyapunov function for gradient flow $\dot x=-\nabla U$, which therefore has no cycles. Finding $V$ is an art: try energy, quadratic forms, entropies.
+  source: Khalil, Nonlinear Systems
+  connections:
+    - field: Statistical mechanics
+      note: |
+        For a Markov chain with detailed balance the KL divergence from the stationary law never grows: it is the analogue of the H theorem (cards pr-markov and in-kl).
+
+- id: sd-biforcazioni
+  field: Dynamical systems, chaos and complexity
+  kind: derivazione
+  title: Normal forms of bifurcations
+  prereq: [sd-linearizzazione]
+  prompt: |
+    A parameter $\mu$ crosses a value where a fixed point loses hyperbolicity.
+    1. Write the normal forms of saddle-node, transcritical, pitchfork and Hopf, with the bifurcation diagram.
+    2. For a one-dimensional system $\dot x=f(x,\mu)$ with $f=\partial_xf=0$ at $(0,0)$, which conditions distinguish the first three?
+    3. Why are one or two variables enough even if the system has a hundred?
+  answer: |
+    Saddle-node, transcritical, supercritical pitchfork:
+    $$\dot x=\mu-x^2,\qquad\dot x=\mu x-x^2,\qquad\dot x=\mu x-x^3 .$$
+    Hopf (a pair $\pm i\omega$ crosses the imaginary axis):
+    $$\dot r=\mu r+ar^3,\qquad\dot\theta=\omega+br^2 .$$
+    With $a\lt0$ it is **supercritical** (a stable cycle of radius $\sqrt{-\mu/a}$ is born), with $a\gt0$ **subcritical** (an unstable cycle closes onto the point: jump and hysteresis).
+
+    Saddle-node: $\partial_\mu f\ne0$, $\partial_x^2f\ne0$. Transcritical: $f(0,\mu)=0$, $\partial_{x\mu}f\ne0$, $\partial_x^2f\ne0$. Pitchfork: $f$ odd in $x$, $\partial_{x\mu}f\ne0$, $\partial_x^3f\ne0$.
+
+    The hyperbolic directions relax quickly: what remains is the dynamics on the **center manifold**, whose dimension equals the number of critical eigenvalues.
+  figure_answer: Fixed points (and cycle radius) as functions of $\mu$. Solid line stable, dashed unstable. From the left saddle-node, transcritical, pitchfork, supercritical Hopf.
+  solutions:
+    - label: Taylor and rescaling
+      steps: |
+        Expand
+        $$f=a_\mu\mu+b\,\mu x+c\,x^2+d\,x^3+\dots$$
+        If $a_\mu\ne0$ and $c\ne0$ then $\mu$ and $x^2$ dominate: saddle-node, the **generic** case. If an identity forces $f(0,\mu)=0$ the term $a_\mu\mu$ disappears: transcritical. If the symmetry $x\to-x$ forces $f$ to be odd, $\mu$ and $x^2$ disappear too: pitchfork.
+
+        Rescaling $x$, $t$ and $\mu$ the coefficients become $\pm1$.
+    - label: Stability on the normal forms
+      steps: |
+        The sign of $\partial_xf$ on the branch decides. Saddle-node: $x=\pm\sqrt\mu$ exist for $\mu\gt0$, with $f'=\mp2\sqrt\mu$. Transcritical: $x=0$ and $x=\mu$ exchange stability. Pitchfork: $x=0$ becomes unstable and $\pm\sqrt\mu$ are born, with $f'=-2\mu$.
+
+        The pitchfork is fragile: with a constant term $h+\mu x-x^3$ the symmetry breaks and one is left with a smooth branch and a saddle-node.
+      uses:
+        - field: Analysis
+          result: Implicit function theorem, which gives the branches of fixed points.
+  structures: |
+    The classification depends on symmetries: with a symmetry, what is generic changes. These are the codimension-1 cases, the ones you meet by turning **one** parameter.
+  applications: |
+    Critical load of a beam (pitchfork), laser threshold (transcritical in the intensity), collapse of an ecosystem or a power grid (saddle-node, with critical slowing down before the jump: variance and autocorrelation of the data grow), chemical oscillations and wing flutter (Hopf). Numerically one follows the branches by continuation.
+  source: Strogatz, Nonlinear Dynamics and Chaos, chs. 3 and 8
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The pitchfork is Landau minimization: $\dot m=-\partial_mF$ with $F=-\tfrac12\mu m^2+\tfrac14m^4$, and $h$ is the external field (card sm-landau).
+
+- id: sd-ex-hopf
+  field: Dynamical systems, chaos and complexity
+  kind: esercizio
+  title: Amplitude and stability of the Hopf cycle
+  prereq: [sd-biforcazioni]
+  prompt: |
+    Consider the oscillator
+    $$\ddot x-(\mu-x^2)\,\dot x+x=0 .$$
+    1. Show that at $\mu=0$ the eigenvalues of the origin cross the imaginary axis.
+    2. For small $\mu\gt0$ find the amplitude of the limit cycle and its stability.
+    3. What changes if $\mu-x^2$ is replaced by $\mu+x^2$?
+  answer: |
+    $\lambda^2-\mu\lambda+1=0$, so $\lambda=\mu/2\pm i\sqrt{1-\mu^2/4}$: the origin goes from stable to unstable.
+
+    Averaging over one period:
+    $$\dot r=\frac{\mu}{2}r-\frac{r^3}{8}.$$
+    Cycle of amplitude $r^*=2\sqrt\mu$, **stable** (supercritical); radius perturbations decay as $e^{-\mu t}$.
+
+    With $\mu+x^2$: $\dot r=\tfrac\mu2r+\tfrac{r^3}8$, **unstable** cycle of amplitude $2\sqrt{-\mu}$ for $\mu\lt0$ (subcritical).
+  solutions:
+    - label: Averaging over the period
+      steps: |
+        With $x=r\cos\theta$, $\dot x=-r\sin\theta$ the energy $r^2/2=(x^2+\dot x^2)/2$ changes as
+        $$r\dot r=(\mu-x^2)\,\dot x^2 .$$
+        On the unperturbed cycle $\langle\sin^2\theta\rangle=\tfrac12$ and $\langle\cos^2\theta\sin^2\theta\rangle=\tfrac18$, so $\langle r\dot r\rangle=\tfrac\mu2r^2-\tfrac{r^4}8$.
+
+        The derivative of the right-hand side of $\dot r$ at $r^*$ is $\mu/2-3r^{*2}/8=-\mu$.
+
+        **Check**: with $x=\sqrt\mu\,y$ one gets the van der Pol oscillator with parameter $\mu$, whose cycle has amplitude $2$. Numerical integration with $\mu=0.01$ gives amplitude $0.200$.
+      uses:
+        - field: Classical mechanics
+          result: Method of averaging on an unperturbed periodic motion.
+    - label: Floquet
+      steps: |
+        The divergence of the field is $\mu-x^2$. The nontrivial multiplier of the cycle is (card sd-cicli-limite)
+        $$\rho=\exp\oint(\mu-x^2)\,dt\approx e^{2\pi(\mu-r^{*2}/2)}=e^{-2\pi\mu}\lt1 .$$
+  applications: |
+    Every self-starting oscillator has this form near threshold: lasers, negative-resistance circuits, biological rhythms. In an experiment or a simulation, an amplitude growing as $\sqrt{\mu-\mu_c}$ signals a supercritical Hopf; a jump to a finite amplitude with hysteresis, a subcritical one.
+  source: Strogatz, Nonlinear Dynamics and Chaos, chs. 7 and 8
+
+- id: sd-cicli-limite
+  field: Dynamical systems, chaos and complexity
+  kind: teorema
+  title: Limit cycles, Poincaré-Bendixson and Floquet
+  prereq: [sd-biforcazioni]
+  prompt: |
+    1. State the Poincaré-Bendixson theorem. Why does an autonomous flow need at least three dimensions to be chaotic?
+    2. Give a criterion that rules out closed orbits in the plane.
+    3. How is the stability of a periodic orbit decided? Define the Poincaré map and the Floquet multipliers.
+  answer: |
+    **Poincaré-Bendixson**: in the plane (or on the sphere), if an orbit stays in a compact set, a limit set of it that contains no fixed points is a **closed orbit**. In $2D$ only fixed points, cycles and chains of connections between fixed points remain: no chaos. The reason is that orbits do not cross and a closed curve divides the plane.
+
+    **Bendixson-Dulac**: if $\nabla\cdot(Bf)$ has constant sign (and is not identically zero) in a simply connected region, there are no closed orbits there.
+
+    **Poincaré map**: cut the orbit with a section $\Sigma$ of dimension $n-1$ and look at the next return, $P:\Sigma\to\Sigma$. The periodic orbit is a fixed point of $P$; the eigenvalues of $DP$ are the **multipliers**, and it is stable if they all have modulus $\lt1$.
+  solutions:
+    - label: Variational equation and monodromy
+      steps: |
+        On the cycle $\gamma$ of period $T$ perturbations obey $\dot\eta=J(t)\,\eta$ with $J$ periodic. The **monodromy** matrix $M$ takes $\eta(0)$ to $\eta(T)$, and by Floquet the fundamental solution is $\Phi(t)=Q(t)\,e^{tB}$ with $Q$ of period $T$.
+
+        $\dot\gamma$ solves the equation and is periodic: one multiplier always equals $1$ (shifting along the orbit). The others are those of $DP$.
+      uses:
+        - field: Differential equations
+          result: Linear systems and fundamental matrix (card ed-lineari).
+    - label: Determinant in the plane
+      steps: |
+        $$\det M=\exp\oint_\gamma\nabla\cdot f\,dt .$$
+        In $2D$ one multiplier is $1$, so the other is precisely $\det M$.
+
+        Example: $\dot r=r(1-r^2)$, $\dot\theta=1$. On the cycle $r=1$ the divergence is $-2$ and $T=2\pi$, so $\rho=e^{-4\pi}$.
+
+        **Check**: linearizing, $\dot{\delta r}=-2\,\delta r$, which over one turn gives the same factor.
+      uses:
+        - field: Analysis
+          result: Jacobi's formula $\frac{d}{dt}\det\Phi=(\mathrm{tr}\,J)\det\Phi$.
+    - label: Dulac
+      steps: |
+        If there were a closed orbit $\gamma$ enclosing $R$,
+        $$\int_R\nabla\cdot(Bf)\,dA=\oint_\gamma Bf\cdot n\,ds=0,$$
+        because $f$ is tangent to $\gamma$. This contradicts the constant sign.
+      uses:
+        - field: Analysis
+          result: Divergence theorem (card dg-stokes).
+  structures: |
+    What matters is the topology of the plane (Jordan's theorem) and the fact that time is continuous. On the torus the theorem fails: a linear flow with irrational frequency ratio fills the surface. Nonlinear maps can be chaotic already in one dimension, and a periodically forced $2D$ system really has three variables.
+  applications: |
+    To prove that a cycle exists (biological clocks, predator-prey model, glycolysis): build an annulus that the flow crosses only inward and that contains no fixed points. Numerically the orbit is found by solving $P(x)=x$ with Newton. When a multiplier leaves the unit circle there is a new bifurcation: through $+1$ saddle-node of cycles, through $-1$ period doubling, through a complex pair birth of a torus.
+  source: Strogatz, Nonlinear Dynamics and Chaos, chs. 7 and 8
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Floquet's theorem in a spatially periodic potential is Bloch's theorem (card qm-bloch); in a time-periodic Hamiltonian it gives quasi-energies.
+
+- id: sd-feigenbaum
+  field: Dynamical systems, chaos and complexity
+  kind: derivazione
+  title: Logistic map, period doubling and universality
+  prereq: [sd-cicli-limite]
+  prompt: |
+    Study the logistic map
+    $$x_{n+1}=r\,x_n(1-x_n),\qquad x\in[0,1],\ 0\le r\le4 .$$
+    1. Find the fixed points, their stability and the value of $r$ at which the period-2 cycle is born.
+    2. What are the Feigenbaum constants?
+    3. Why are they universal? Set up the renormalization group and estimate $\delta$.
+  answer: |
+    $x=0$ is stable for $r\lt1$; $x^*=1-1/r$ has $f'=2-r$, stable for $1\lt r\lt3$. At $r=3$ one has $f'=-1$: **period doubling**. The 2-cycle is stable up to $r=1+\sqrt6$.
+
+    The doublings accumulate at $r_\infty\approx3.5699$ with
+    $$\delta=\lim\frac{r_n-r_{n-1}}{r_{n+1}-r_n}\approx4.669,\qquad\alpha\approx-2.503$$
+    ($\alpha$ is the scale factor in $x$). They are the same for every smooth unimodal map with a **quadratic maximum**.
+
+    The reason: the operator "compose twice and rescale",
+    $$(Tg)(x)=\alpha\,g\big(g(x/\alpha)\big),\qquad g(0)=1,\ \alpha=\frac1{g(1)},$$
+    has a fixed point $g^*$, and $\delta$ is the only eigenvalue of $DT$ at $g^*$ with modulus $\gt1$.
+  figure_answer: Above, the bifurcation diagram; below, the Lyapunov exponent, positive where there is chaos, with the periodic windows.
+  solutions:
+    - label: Truncated fixed point
+      steps: |
+        Try $g(x)=1-bx^2$. Then $\alpha=1/(1-b)$ and, to order $x^2$,
+        $$\alpha\,g(g(x/\alpha))=1+\frac{2b^2}{\alpha}x^2 .$$
+        The fixed point requires $2b(b-1)=1$, that is $b=(1+\sqrt3)/2$ and $\alpha=-1-\sqrt3\approx-2.73$, against the exact value $-2.50$.
+    - label: Renormalizing the 2-cycle
+      steps: |
+        Write the map near the first doubling as $x'=-(1+\mu)x+x^2$, with $\mu=r-3$. Applied twice, around a point of the 2-cycle and rescaled, it has again the same form (truncated at second order) with
+        $$\tilde\mu=\mu^2+4\mu-2 .$$
+        The second doubling is at $\tilde\mu=0$: $\mu=\sqrt6-2$, that is $r=1+\sqrt6$, exact.
+
+        The accumulation is the fixed point $\mu^*=(-3+\sqrt{17})/2$: $r_\infty\approx3.56$. The derivative of the recursion gives
+        $$\delta\approx2\mu^*+4=1+\sqrt{17}\approx5.12 .$$
+        Crude but structurally right: an unstable fixed point, and $\delta$ is its instability.
+      uses:
+        - field: Statistical mechanics
+          result: Renormalization flow, fixed points and relevant directions (card sm-rg).
+  structures: |
+    The space on which $T$ acts is a space of functions. There is only one unstable (relevant) direction, so one parameter is enough to cross the threshold, and all families in the same class have the same constants. The class is set by the order of the maximum: with $|x|^z$, $z\ne2$, they change.
+  applications: |
+    The same cascade, with the same $\delta$, is observed in convection, nonlinear circuits and chemical reactions: it is enough that the dynamics be strongly dissipative and hence almost one-dimensional. In practice: from the first measured doublings one extrapolates the onset of chaos, $r_\infty\approx r_n+(r_n-r_{n-1})/(\delta-1)$.
+  source: Strogatz, Nonlinear Dynamics and Chaos, ch. 10
+  connections:
+    - field: Statistical mechanics
+      note: |
+        $\delta$ plays the role of $b^{y_t}$ and critical exponents become scaling exponents: it is the same mechanism of universality (cards sm-rg and sm-ex-decimazione).
+
+- id: sd-esponenti-lyapunov
+  field: Dynamical systems, chaos and complexity
+  kind: definizione
+  title: Lyapunov exponents and predictability horizon
+  prereq: [sd-linearizzazione]
+  prompt: |
+    1. Define the largest Lyapunov exponent of a flow and of a one-dimensional map.
+    2. What are the other exponents, and what is their sum equal to?
+    3. If the initial error is $\delta_0$ and you tolerate an error $\Delta$, for how long can you predict?
+  answer: |
+    With $\delta(t)$ the distance between two nearby orbits,
+    $$\lambda=\lim_{t\to\infty}\lim_{\delta_0\to0}\frac1t\ln\frac{|\delta(t)|}{|\delta_0|},\qquad\lambda=\lim_{n\to\infty}\frac1n\sum_{k=0}^{n-1}\ln|f'(x_k)| .$$
+    The $n$ exponents $\lambda_1\ge\dots\ge\lambda_n$ are the growth rates of the semi-axes of a small transported sphere. The sum is the growth rate of volume:
+    $$\sum_i\lambda_i=\langle\nabla\cdot f\rangle .$$
+    **Predictability horizon**:
+    $$t_*\approx\frac1{\lambda_1}\ln\frac\Delta{\delta_0}.$$
+    Improving the measurement a thousandfold only adds $\ln1000/\lambda_1$.
+  solutions:
+    - label: From the SVD
+      steps: |
+        The linearized map $M(t)$ takes the sphere to an ellipsoid with semi-axes $\sigma_i(t)$, the singular values (card al-svd). One defines
+        $$\lambda_i=\lim\frac1t\ln\sigma_i(t).$$
+        Oseledets' multiplicative ergodic theorem guarantees that the limit exists for almost every point with respect to an invariant measure, and if the measure is ergodic it does not depend on the point.
+      uses:
+        - field: Linear algebra
+          result: Singular value decomposition.
+    - label: How to compute them
+      steps: |
+        One does not compare two far-apart orbits: the difference saturates at the size of the attractor. Integrate together $x$ and the matrix $M$ with $\dot M=J(x(t))M$, and every few steps do a QR decomposition, restarting from $Q$:
+        $$\lambda_i=\frac1t\sum\ln|R_{ii}| .$$
+        Without QR all columns align with the most unstable direction and in floating point the rest is lost.
+
+        **Check**: an autonomous flow on an attractor that is not a fixed point has one zero exponent, the one along the orbit.
+  applications: |
+    $\lambda_1\gt0$ on a bounded attractor is the practical diagnosis of chaos. It limits weather forecasts (the order of magnitude is a couple of weeks) and explains why in the solar system the trajectories of the inner planets cannot be predicted beyond a few tens of millions of years. In recurrent networks the sign of the exponents tells whether gradients explode or vanish.
+  source: Ott, Chaos in Dynamical Systems
+  connections:
+    - field: Information theory
+      note: |
+        The sum of the positive exponents bounds the rate at which the system produces information (Ruelle's inequality; Pesin's equality for physical measures).
+
+- id: sd-lorenz
+  field: Dynamical systems, chaos and complexity
+  kind: derivazione
+  title: The Lorenz system and the strange attractor
+  prereq: [sd-esponenti-lyapunov, sd-biforcazioni]
+  prompt: |
+    Consider, with $\sigma=10$, $b=8/3$ and $r\gt0$,
+    $$\dot x=\sigma(y-x),\quad\dot y=rx-y-xz,\quad\dot z=xy-bz .$$
+    1. Show that volumes contract and that orbits remain in an ellipsoid.
+    2. Find the fixed points and the Hopf threshold $r_H$.
+    3. For $r=28$ what is the attractor, and what is its dimension?
+  answer: |
+    $\nabla\cdot f=-(\sigma+1+b)=-41/3$: every volume goes to zero as $e^{-13.67\,t}$.
+
+    The origin is stable for $r\lt1$; at $r=1$ a pitchfork creates
+    $$C_\pm=\big(\pm\sqrt{b(r-1)},\ \pm\sqrt{b(r-1)},\ r-1\big),$$
+    stable up to
+    $$r_H=\frac{\sigma(\sigma+b+3)}{\sigma-b-1}\approx24.74,$$
+    where a **subcritical** Hopf occurs.
+
+    At $r=28$ there is nothing stable and simple: orbits go to a **strange attractor**, with sensitive dependence on initial conditions, zero volume and fractal dimension about $2.06$.
+  figure_answer: Projection $(x,z)$ of the attractor at $r=28$. The marked points are $C_+$ and $C_-$.
+  solutions:
+    - label: Trapping region
+      steps: |
+        With $V=rx^2+\sigma y^2+\sigma(z-2r)^2$ one finds
+        $$\dot V=-2\sigma\big(rx^2+y^2+b(z-r)^2-br^2\big).$$
+        $\dot V\lt0$ outside a bounded ellipsoid: every large enough level set of $V$ is a trap.
+    - label: Hopf from the characteristic polynomial
+      steps: |
+        At $C_\pm$
+        $$\lambda^3+(\sigma+b+1)\lambda^2+b(r+\sigma)\lambda+2b\sigma(r-1)=0 .$$
+        A cubic $\lambda^3+a_2\lambda^2+a_1\lambda+a_0$ has roots $\pm i\omega$ when $a_2a_1=a_0$: this gives $r_H$.
+      uses:
+        - field: Algebra
+          result: Routh-Hurwitz criterion.
+    - label: Dimension from the exponents
+      steps: |
+        Numerically $\lambda\approx(0.91,\,0,\,-14.57)$. The **Kaplan-Yorke dimension** (a conjecture, very accurate in known cases) is
+        $$D=j+\frac{\lambda_1+\dots+\lambda_j}{|\lambda_{j+1}|}\approx2+\frac{0.91}{14.57}=2.06,$$
+        with $j$ the largest index for which the sum is nonnegative.
+
+        **Check**: the sum of the three exponents is $-13.67$, like the divergence.
+  structures: |
+    Volume contraction and stretching coexist: one direction is stretched, another is squeezed much more, and the result is folded back. The symmetry $(x,y,z)\to(-x,-y,z)$ exchanges the two lobes. That the strange attractor really exists for the classical parameters was proved by Tucker (2002) with a computer-assisted proof.
+  applications: |
+    It arose as a three-mode truncation of convection. It is the standard test bed for data assimilation, filters, integrators and methods that learn dynamics from data. Recipe for the dimension from a measured series: delay reconstruction (Takens' theorem), then correlation integral $C(\varepsilon)\sim\varepsilon^{D_2}$.
+  source: Strogatz, Nonlinear Dynamics and Chaos, chs. 9 and 12
+  connections:
+    - field: Geometry
+      note: |
+        Locally the attractor is a Cantor set of sheets: the non-integer dimension measures how the number of balls needed to cover it grows, $N(\varepsilon)\sim\varepsilon^{-D}$.
+
+- id: sd-hamiltoniano
+  field: Dynamical systems, chaos and complexity
+  kind: teorema
+  title: Integrability, KAM and the standard map
+  prereq: [cm-liouville, cm-poisson]
+  prompt: |
+    1. When is a Hamiltonian system with $n$ degrees of freedom integrable? What are action-angle variables?
+    2. Add a perturbation $\varepsilon H_1$: what does the KAM theorem say, and what role do resonances play?
+    3. Illustrate with the standard map
+    $$p'=p+K\sin x,\qquad x'=x+p'\pmod{2\pi}.$$
+  answer: |
+    **Integrable** (Liouville-Arnold): $n$ independent integrals in involution. If the level set is compact and connected it is an $n$-dimensional torus, with coordinates $(I,\theta)$ such that
+    $$\dot I=0,\qquad\dot\theta=\omega(I)=\frac{\partial H}{\partial I}.$$
+    **KAM**: for $H_0(I)+\varepsilon H_1(I,\theta)$ smooth enough, nondegenerate ($\det\partial^2H_0/\partial I\partial I\ne0$) and $\varepsilon$ small, the tori with **Diophantine** frequencies, $|k\cdot\omega|\ge\gamma|k|^{-\tau}$ for every $k\in\mathbb Z^n\setminus\{0\}$, survive deformed. The measure of the space they do not cover goes to zero with $\varepsilon$. The **resonant** tori ($k\cdot\omega=0$) break into islands and thin chaotic layers.
+
+    In the standard map $K$ is the perturbation: the last torus going all the way around the cylinder disappears at $K_c\approx0.9716$. Beyond it, $p$ can grow without bound (the islands stay confined).
+  figure_answer: The standard map on the torus $(x,p)$ for increasing $K$. Invariant curves, islands and chaotic sea.
+  solutions:
+    - label: Small denominators
+      steps: |
+        One looks for a canonical transformation with generating function $S=I\cdot\theta+\varepsilon S_1$ that removes the dependence on $\theta$. In Fourier series, at first order,
+        $$S_{1,k}=\frac{i\,H_{1,k}}{k\cdot\omega},\qquad k\ne0 .$$
+        If $k\cdot\omega=0$ there is no solution; if it is small the series may diverge. The Diophantine condition controls the denominators, and KAM iterates with a Newton method that converges fast enough to beat them.
+      uses:
+        - field: Number theory
+          result: For $\tau\gt n-1$ almost every frequency vector is Diophantine.
+    - label: Standard map and resonance overlap
+      steps: |
+        The map preserves area: its Jacobian has determinant $1$. The point $(\pi,0)$ has $\mathrm{tr}=2-K$, stable (elliptic) for $0\lt K\lt4$; $(0,0)$ has $\mathrm{tr}=2+K$, hyperbolic.
+
+        For small $K$ the resonance $p=0$ is a pendulum, $H=p^2/2+K\cos x$, of half-width $2\sqrt K$; the resonances are $2\pi$ apart. They touch when
+        $$4\sqrt K=2\pi,\qquad K=\frac{\pi^2}{4}\approx2.47 .$$
+        This is the **Chirikov** criterion: an overestimate of $K_c$, because it neglects secondary resonances and chaotic layers.
+
+        For large $K$ the phases look random and $\langle(\Delta p)^2\rangle\approx nK^2/2$ after $n$ steps, with corrections oscillating in $K$.
+      uses:
+        - field: Probability
+          result: Sum of nearly independent increments, random walk.
+  structures: |
+    The symplectic structure is needed. For $n=2$ the tori (dimension 2) divide the energy surface (dimension 3) and confine chaos; for $n\ge3$ they do not divide it, and orbits can migrate along the web of resonances (**Arnold diffusion**). In area-preserving maps, an invariant curve made entirely of periodic points breaks leaving an even number of orbits, alternately elliptic and hyperbolic (Poincaré-Birkhoff).
+  applications: |
+    Beam stability in accelerators, confinement of field lines in tokamaks (magnetic islands are resonances), Kirkwood gaps in the asteroid belt. Numerically the standard map is a symplectic integrator of the pendulum: this is why leapfrog conserves energy well over long times.
+  source: Arnold, Mathematical Methods of Classical Mechanics; Ott, Chaos in Dynamical Systems
+  connections:
+    - field: Statistical mechanics
+      note: |
+        KAM shows that a nearly integrable system is not ergodic: this is the context of the Fermi-Pasta-Ulam-Tsingou experiment.
+
+- id: sd-ergodicita
+  field: Dynamical systems, chaos and complexity
+  kind: teorema
+  title: Invariant measures, ergodicity, mixing and Perron-Frobenius
+  prereq: [cm-liouville]
+  prompt: |
+    Let $T:X\to X$ be measurable and $\mu$ a probability measure.
+    1. When is $\mu$ invariant? Prove the Poincaré recurrence theorem.
+    2. Define ergodicity and mixing, and give an example separating them.
+    3. How does a density of points evolve? Write the Perron-Frobenius operator for a one-dimensional map.
+  answer: |
+    **Invariant**: $\mu(T^{-1}A)=\mu(A)$. **Recurrence**: almost every point of $A$ returns to $A$ infinitely often.
+
+    **Ergodic**: every set with $T^{-1}A=A$ has measure $0$ or $1$. Then (Birkhoff) time averages are ensemble averages for almost every point:
+    $$\lim_{N\to\infty}\frac1N\sum_{n\lt N}g(T^nx)=\int g\,d\mu .$$
+    **Mixing**: $\mu(T^{-n}A\cap B)\to\mu(A)\,\mu(B)$. It implies ergodicity, not conversely: the rotation $x\mapsto x+\alpha\pmod1$ with $\alpha$ irrational is ergodic but not mixing.
+
+    **Perron-Frobenius**: if $x$ has density $\rho$, $T(x)$ has density
+    $$(\mathcal P\rho)(y)=\sum_{x:\,T(x)=y}\frac{\rho(x)}{|T'(x)|}.$$
+    Invariant densities solve $\mathcal P\rho=\rho$.
+  solutions:
+    - label: Recurrence
+      steps: |
+        Let $B$ be the set of points of $A$ that never return. The sets $B,T^{-1}B,T^{-2}B,\dots$ are disjoint: if $x\in T^{-m}B\cap T^{-n}B$ with $m\lt n$, the point $T^mx$ of $B$ would return to $A$ after $n-m$ steps.
+
+        They all have measure $\mu(B)$ and the sum cannot exceed $1$: hence $\mu(B)=0$. Applying this to $T^k$ for every $k$ gives infinitely many returns.
+    - label: The rotation, with Fourier
+      steps: |
+        If $g\circ T=g$ with $g=\sum g_ke^{2\pi ikx}$, then $g_k(e^{2\pi ik\alpha}-1)=0$, so $g_k=0$ for $k\ne0$: invariant functions are constants, that is, ergodic.
+
+        Not mixing: an interval rotates rigidly and its overlap with $B$ keeps oscillating. In the map $2x\pmod1$ instead the Fourier modes escape to high frequencies and correlations vanish: mixing.
+      uses:
+        - field: Analysis
+          result: Fourier series (card ed-serie-fourier).
+    - label: Duality
+      steps: |
+        For every observable $g$
+        $$\int(\mathcal P\rho)\,g\,dy=\int\rho(x)\,g(T(x))\,dx,$$
+        which with a change of variable on each monotone branch gives the formula. $\mathcal P$ is linear even if $T$ is not; for a flow its analogue is the Liouville equation $\partial_t\rho=-\nabla\cdot(\rho f)$.
+  structures: |
+    Recurrence only uses that the measure is finite and invariant: in a Hamiltonian system with compact energy surface it always holds, and it does not say how long one waits (astronomical times for many degrees of freedom). Ergodicity is relative to the chosen measure: a chaotic map has infinitely many invariant measures (every periodic orbit carries one). The "physical" one is the one seen starting from a set of positive volume.
+  applications: |
+    Replacing a time average with an ensemble average (statistical mechanics, MCMC, estimates from a single time series). To compute $\rho$: discretize into cells and take the eigenvector of eigenvalue $1$ of the transition matrix (Ulam's method). The next eigenvalues give decorrelation times and almost invariant sets (molecular conformations, ocean currents).
+  source: Ott, Chaos in Dynamical Systems; Arnold, Mathematical Methods of Classical Mechanics
+  connections:
+    - field: Probability
+      note: |
+        The discretization of $\mathcal P$ is a Markov chain, and Birkhoff is the law of large numbers for stationary ergodic sequences (cards pr-markov and pr-lln).
+
+- id: sd-ex-logistica
+  field: Dynamical systems, chaos and complexity
+  kind: esercizio
+  title: The logistic map at r = 4, solved
+  prereq: [sd-ergodicita, sd-esponenti-lyapunov]
+  prompt: |
+    Let
+    $$x_{n+1}=4x_n(1-x_n).$$
+    1. With $x=\sin^2(\pi\theta/2)$ reduce the map to the tent map.
+    2. Find the invariant density.
+    3. Compute the Lyapunov exponent.
+  answer: |
+    $\theta$ follows the **tent map** $\theta'=1-|1-2\theta|$, which preserves the uniform density. Carried over to $x$:
+    $$\rho(x)=\frac1{\pi\sqrt{x(1-x)}},$$
+    and the exponent is $\lambda=\ln2$: one bit of information lost at each step.
+  solutions:
+    - label: Conjugacy
+      steps: |
+        $4x(1-x)=4\sin^2\cos^2=\sin^2(\pi\theta)$. So $\theta'=2\theta$ if $\theta\le\tfrac12$ and $\theta'=2-2\theta$ otherwise.
+
+        The tent has two branches of slope $2$, so $\mathcal P1=\tfrac12+\tfrac12=1$. From $\rho\,dx=d\theta$ with $\theta=\tfrac2\pi\arcsin\sqrt x$ the density follows.
+
+        $|$tent$'|=2$ everywhere, and the exponent does not change under a smooth change of variable: $\lambda=\ln2$. Here the change is singular only at the endpoints $0$ and $1$, which do not matter for almost every orbit; the second method confirms it.
+    - label: Integral over the density
+      steps: |
+        By ergodicity
+        $$\lambda=\int_0^1\rho(x)\ln|4-8x|\,dx=\int_0^1\ln|4\cos\pi\theta|\,d\theta=\ln4-\ln2=\ln2 .$$
+        **Check**: it agrees with the computation by conjugacy.
+      uses:
+        - field: Analysis
+          result: $\int_0^1\ln|\cos\pi\theta|\,d\theta=-\ln2$.
+  applications: |
+    It is one of the few solvable chaotic cases: use it to test a code for exponents. Numerical warning: the tent map iterated in binary floating point collapses to $0$ within a few dozen steps, because each step consumes one bit of the mantissa. Individual computed orbits are not the true ones, but statistical averages usually are.
+  source: Strogatz, Nonlinear Dynamics and Chaos, ch. 10; Ott, Chaos in Dynamical Systems
+
+- id: sd-koopman
+  field: Dynamical systems, chaos and complexity
+  kind: derivazione
+  title: Koopman operator and Dynamic Mode Decomposition
+  prereq: [sd-ergodicita, al-svd]
+  prompt: |
+    1. Define the Koopman operator of a map $x_{n+1}=T(x_n)$. How is it related to Perron-Frobenius?
+    2. What do you gain and what do you pay?
+    3. Given the data matrices $X=[x_0,\dots,x_{m-1}]$ and $X'=[x_1,\dots,x_m]$, derive the DMD algorithm.
+  answer: |
+    It acts on **observables**: $(\mathcal Kg)(x)=g(T(x))$. It is the adjoint of Perron-Frobenius, $\int(\mathcal P\rho)\,g=\int\rho\,\mathcal Kg$.
+
+    It is **linear** even if $T$ is nonlinear, but it acts in infinite dimension. An eigenfunction $\mathcal K\varphi=\lambda\varphi$ is a coordinate that evolves simply: $\varphi(x_n)=\lambda^n\varphi(x_0)$.
+
+    **DMD**: look for the matrix $A$ minimizing $\|X'-AX\|_F$, that is $A=X'X^+$. With the truncated SVD $X\approx U\Sigma V^\dagger$ of rank $r$:
+    $$\tilde A=U^\dagger X'V\Sigma^{-1},\qquad\tilde Aw=\lambda w,\qquad\phi=X'V\Sigma^{-1}w .$$
+    Each mode $\phi$ evolves with $\lambda$; in continuous time $\omega=\ln\lambda/\Delta t$.
+  solutions:
+    - label: Projection onto the principal modes
+      steps: |
+        $A$ is $n\times n$, with $n$ huge (pixels, grid points). Project onto the first $r$ columns of $U$:
+        $$\tilde A=U^\dagger AU=U^\dagger X'V\Sigma^{-1},$$
+        an $r\times r$ matrix with the same nonzero eigenvalues.
+      uses:
+        - field: Linear algebra
+          result: Pseudoinverse and least squares (card al-minimi-quadrati).
+    - label: A case where Koopman is finite
+      steps: |
+        For $x_1'=ax_1$, $x_2'=cx_2+(a^2-c)x_1^2$ the observables $x_1$, $x_2$, $x_1^2$ close up: the dynamics is linear in $3D$. Moreover
+        $$\varphi=x_2-x_1^2,\qquad\varphi'=c\,\varphi .$$
+        This is the exception. With mixing the spectrum (apart from the constant) is continuous and no finite number of observables is enough.
+  structures: |
+    If $\mu$ is invariant, $\mathcal K$ is an isometry of $L^2(\mu)$ (unitary if $T$ is invertible): this is the Koopman-von Neumann framework, with the spectrum as a diagnostic (ergodic if and only if the eigenvalue $1$ is simple). DMD is exact only if the measured observables span an invariant space; otherwise it is a projection, to be extended with nonlinear functions (EDMD) or with delays.
+  applications: |
+    Extracting frequencies, growth rates and spatial structures from fluid flows, video, neural or power-grid signals; reduced models for forecasting and control. In code it is five lines with `numpy.linalg.svd`. Noise in the data biases the rates toward damping: use the total least squares version or a carefully chosen truncation.
+  source: Brunton and Kutz, Data-Driven Science and Engineering
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Evolving observables instead of the density is the relation between the Heisenberg and Schrödinger pictures (card qm-evoluzione).
+
+- id: sd-ex-dmd
+  field: Dynamical systems, chaos and complexity
+  kind: esercizio
+  title: DMD on six numbers
+  prereq: [sd-koopman]
+  prompt: |
+    A sensor samples every $\Delta t=0.1$ s and reads
+    $$4,\ 0,\ -1,\ 0,\ \tfrac14,\ 0 .$$
+    1. Do DMD on the scalar $y_n$ alone. What do you find and why does it fail?
+    2. Use the vectors with one delay, $h_n=(y_n,y_{n+1})$. Find eigenvalues, frequency and damping.
+    3. Reconstruct $y_n$.
+  answer: |
+    Scalar: $a=\sum y_ny_{n+1}/\sum y_n^2=0$, because every product vanishes. A single real number cannot describe an oscillation.
+
+    With the delay:
+    $$A=\begin{pmatrix}0&1\\-\tfrac14&0\end{pmatrix},\qquad\lambda=\pm\frac i2 .$$
+    $\omega=\ln\lambda/\Delta t$: damping $\ln\tfrac12/\Delta t\approx-6.93\ \mathrm{s^{-1}}$, frequency $(\pi/2)/(2\pi\,\Delta t)=2.5$ Hz.
+    $$y_n=4\Big(\frac12\Big)^n\cos\frac{n\pi}{2}.$$
+  solutions:
+    - label: Least squares by hand
+      steps: |
+        $$X=\begin{pmatrix}4&0&-1&0\\0&-1&0&\tfrac14\end{pmatrix},\qquad X'=\begin{pmatrix}0&-1&0&\tfrac14\\-1&0&\tfrac14&0\end{pmatrix}.$$
+        The first row of $A$ is obvious: the first component of $h_{n+1}$ is the second of $h_n$. For the second row, $y_{n+2}=c_0y_n+c_1y_{n+1}$ is satisfied exactly by $c_0=-\tfrac14$, $c_1=0$.
+
+        Amplitudes: $y_n=b_1\lambda_1^n+b_2\lambda_2^n$ with $y_0=4$, $y_1=0$ gives $b_1=b_2=2$.
+
+        **Check**: $y_4=4/16=\tfrac14$.
+  applications: |
+    Delays (Hankel matrix) recover unmeasured variables: one oscillation needs two dimensions, $k$ frequencies need $2k$. The same computation is Prony's method and underlies subspace system identification. Remember aliasing: DMD determines the frequency only modulo $1/\Delta t$.
+  source: Brunton and Kutz, Data-Driven Science and Engineering
+
+- id: sd-wigner
+  field: Dynamical systems, chaos and complexity
+  kind: teorema
+  title: Wigner's semicircle law
+  prereq: [al-autovalori, pr-clt]
+  prompt: |
+    Let $H$ be an $N\times N$ Hermitian matrix with independent entries (up to the symmetry), with zero mean and
+    $$E|H_{ij}|^2=\frac1N .$$
+    1. What is the limiting density of eigenvalues?
+    2. Prove it with the resolvent, or with moments.
+  answer: |
+    For $N\to\infty$ (with controlled higher moments)
+    $$\rho(\lambda)=\frac{1}{2\pi}\sqrt{4-\lambda^2},\qquad|\lambda|\le2 .$$
+    Odd moments vanish and even ones are the **Catalan numbers**:
+    $$\frac1N\,E\,\mathrm{tr}\,H^{2k}\to C_k=\frac{1}{k+1}\binom{2k}{k}.$$
+    The law is universal: it does not depend on the distribution of the entries.
+  solutions:
+    - label: Resolvent
+      steps: |
+        Let $g(z)=\lim\frac1N\mathrm{tr}(z-H)^{-1}$. The Schur complement gives
+        $$\big[(z-H)^{-1}\big]_{11}=\frac{1}{z-H_{11}-\sum_{j,k\ne1}H_{1j}G_{jk}H_{k1}},$$
+        with $G$ the resolvent without the first row and column, independent of $H_{1j}$. The sum concentrates on $\frac1N\mathrm{tr}\,G\approx g$, hence
+        $$g=\frac{1}{z-g},\qquad g(z)=\frac{z-\sqrt{z^2-4}}{2},$$
+        with the branch for which $g\approx1/z$. Then $\rho(\lambda)=-\frac1\pi\lim_{\varepsilon\to0^+}\mathrm{Im}\,g(\lambda+i\varepsilon)$.
+      uses:
+        - field: Complex analysis
+          result: Sokhotski-Plemelj formula (card ca-ieps).
+        - field: Probability
+          result: Concentration of a sum of many independent terms (law of large numbers).
+    - label: Moments and walks
+      steps: |
+        $\mathrm{tr}\,H^{2k}$ is a sum over closed walks of $2k$ steps on $N$ vertices. With zero mean each edge must be traversed at least twice; at leading order in $N$ the walks that draw a tree survive, traversing each edge back and forth.
+
+        They are counted by balanced parentheses, $C_k$, and satisfy $C_{k+1}=\sum_{j=0}^kC_jC_{k-j}$, which is $g=1/(z-g)$ expanded in $1/z$.
+
+        **Check**: $C_1=1$ is $\frac1N\sum_{ij}E|H_{ij}|^2=1$.
+      uses:
+        - field: Combinatorics
+          result: Catalan numbers and non-crossing pairings (the Wick expansion of planar graphs, card pr-wick).
+  structures: |
+    What matters is independence and the scale $1/N$, not Gaussianity. With very heavy-tailed entries (infinite variance) the semicircle fails. The theorem concerns the global density; local spacings are another story (card sd-ripulsione). In free probability the semicircle plays the role of the Gaussian in the central limit theorem.
+  applications: |
+    It is the null model: eigenvalues outside $[-2,2]$ (after rescaling) signal structure, for example communities in a network. With symmetric couplings the edge $2$ decides linear stability. For **non**-symmetric random matrices with independent entries (weights of a recurrent network, May's ecosystem) the **circular law** holds instead: eigenvalues in the disk of radius $1$. In physics, spectra of heavy nuclei and disordered systems.
+  source: Potters and Bouchaud, A First Course in Random Matrix Theory
+  connections:
+    - field: QFT
+      note: |
+        The expansion of $\mathrm{tr}\,H^{2k}$ is a 't Hooft expansion: contributions are ordered by the genus of the surface, and at large $N$ the planar ones remain.
+
+- id: sd-ripulsione
+  field: Dynamical systems, chaos and complexity
+  kind: derivazione
+  title: Level repulsion, Wigner surmise and quantum chaos
+  prereq: [sd-wigner]
+  prompt: |
+    1. Compute the distribution of the spacing $s$ between the two eigenvalues of a $2\times2$ real symmetric Gaussian matrix, normalized to mean $1$.
+    2. Why do levels repel? What changes for complex Hermitian matrices?
+    3. What does this have to do with quantum chaos?
+  answer: |
+    **Wigner surmise** (GOE):
+    $$P(s)=\frac{\pi s}{2}\,e^{-\pi s^2/4}.$$
+    For GUE
+    $$P(s)=\frac{32}{\pi^2}\,s^2\,e^{-4s^2/\pi}.$$
+    In general $P(s)\sim s^\beta$ with $\beta=1,2$: making two eigenvalues coincide requires setting $\beta+1$ independent parameters to zero, not one.
+
+    **Bohigas-Giannoni-Schmit** conjecture: quantum systems whose classical limit is chaotic have random-matrix spacings; integrable ones generically have $P(s)=e^{-s}$, as for independent levels (Berry-Tabor).
+  figure_answer: Spacings for independent levels (Poisson), GOE and GUE. Only the last two vanish at zero.
+  solutions:
+    - label: The 2 by 2 case
+      steps: |
+        For $H=\begin{pmatrix}a&c\\c&d\end{pmatrix}$ with $\mathrm{Var}\,a=\mathrm{Var}\,d=2v$ and $\mathrm{Var}\,c=v$:
+        $$s=\sqrt{(a-d)^2+(2c)^2}.$$
+        $a-d$ and $2c$ are independent Gaussians of equal variance $4v$: $s$ is the distance from the origin in a plane (Rayleigh), $P\propto s\,e^{-s^2/8v}$. Fix $v$ with $\langle s\rangle=1$.
+
+        In the complex case $c$ has a real and an imaginary part: three components, and the volume element in $3D$ gives $s^2$.
+      uses:
+        - field: Probability
+          result: Isotropic Gaussian vectors.
+    - label: The Coulomb gas
+      steps: |
+        Changing variables from $H$ to eigenvalues and eigenvectors, the Jacobian is the Vandermonde determinant:
+        $$p(\lambda_1,\dots,\lambda_N)\propto\prod_{i\lt j}|\lambda_i-\lambda_j|^\beta\,e^{-\beta N\sum_i\lambda_i^2/4}.$$
+        It is a Boltzmann gas with logarithmic repulsion in a quadratic potential, whose equilibrium at large $N$ is the semicircle.
+      uses:
+        - field: Statistical mechanics
+          result: Boltzmann weight for a gas of two-dimensional charges confined to a line.
+  structures: |
+    The class is fixed by the antiunitary symmetries: GOE with time reversal ($T^2=1$), GUE without, GSE with $T^2=-1$ ($\beta=4$). The $2\times2$ formulas are not exact for large $N$, but they are off by a few percent.
+  applications: |
+    Recipe on a spectrum: separate the symmetry sectors (otherwise they superpose and look Poissonian), do the **unfolding** by dividing by the local density, then the histogram of spacings, or else the ratio of consecutive spacings, which needs no unfolding. It distinguishes many-body ergodic and localized phases. The spacings of the zeros of the Riemann zeta function follow GUE (Montgomery's conjecture, checked numerically).
+  source: Potters and Bouchaud, A First Course in Random Matrix Theory; Ott, Chaos in Dynamical Systems
+  connections:
+    - field: Quantum mechanics
+      note: |
+        At second order in perturbation theory two nearby levels repel: this is the avoided crossing (card qm-perturbazioni).
+
+- id: sd-marchenko-pastur
+  field: Dynamical systems, chaos and complexity
+  kind: teorema
+  title: Marchenko-Pastur law
+  prereq: [sd-wigner, al-ex-pca]
+  prompt: |
+    $X$ is $N\times T$ ($N$ variables, $T$ observations) with independent entries, with zero mean and variance $\sigma^2$. Consider the sample covariance
+    $$S=\frac1TXX^\dagger,\qquad q=\frac NT .$$
+    1. What spectrum does $S$ have for $N,T\to\infty$ at fixed $q$, if the true covariance is $\sigma^2 1$?
+    2. What does this teach about PCA?
+  answer: |
+    Density on $[\lambda_-,\lambda_+]$, with
+    $$\lambda_\pm=\sigma^2(1\pm\sqrt q)^2,$$
+    $$\rho(\lambda)=\frac{\sqrt{(\lambda_+-\lambda)(\lambda-\lambda_-)}}{2\pi q\sigma^2\lambda}.$$
+    For $q\gt1$ one adds an atom at $0$ of weight $1-1/q$.
+
+    Even if all directions have the same true variance, the sample eigenvalues **spread out**. A special direction of true variance $\ell\sigma^2$ leaves the edge only if $\ell\gt1+\sqrt q$, and then it appears at $\sigma^2\ell\,\big(1+\frac{q}{\ell-1}\big)$ (**BBP** transition).
+  figure_answer: Histogram of the eigenvalues of a pure-noise covariance with $q=1/4$ and the Marchenko-Pastur density.
+  solutions:
+    - label: Self-consistent equation
+      steps: |
+        With $\sigma^2=1$ and $g(z)=\lim\frac1N\mathrm{tr}(z-S)^{-1}$, the same Schur complement argument used for Wigner, applied to rows and columns of $X$, gives
+        $$g=\frac{1}{z-\dfrac{1}{1-qg}},\qquad qz\,g^2-(z+q-1)\,g+1=0 .$$
+        The root with $g\approx1/z$ has discriminant $(z-\lambda_+)(z-\lambda_-)$; the density is $-\mathrm{Im}\,g/\pi$.
+      uses:
+        - field: Complex analysis
+          result: Choice of the branch of the square root and imaginary part on the cut.
+    - label: Check on the moments
+      steps: |
+        Expanding in $1/z$ one has $\frac1N\mathrm{tr}\,S\to1$ and $\frac1N\mathrm{tr}\,S^2\to1+q$.
+
+        The width is therefore of order $\sqrt q$: to get eigenvalues right to ten percent one needs $q$ of a few thousandths, $T\gt N$ is not enough.
+
+        **Check**: for $q\to0$ everything collapses onto $\sigma^2$, the law of large numbers.
+  structures: |
+    It is the "large $N$, large $T$" limit, different from classical statistics ($N$ fixed). The trace is estimated well, individual eigenvalues are not. With a generic true covariance $C$ the spectrum of $S$ is the free multiplicative convolution of $C$ with Marchenko-Pastur.
+  applications: |
+    Deciding how many principal components are real: keep the eigenvalues above $\lambda_+$ (estimating $\sigma^2$ on the rest). It applies to genomics, spectroscopy, finance, neural electrodes. It explains why inverting a covariance with $q$ close to $1$ is disastrous: the smallest eigenvalues are close to $(1-\sqrt q)^2$.
+  source: Potters and Bouchaud, A First Course in Random Matrix Theory
+  connections:
+    - field: Linear algebra
+      note: |
+        The eigenvalues of $S$ are the squares of the singular values of $X/\sqrt T$ (card al-svd): the same law gives the truncation threshold of a noisy SVD.
+
+- id: sd-ex-covarianza
+  field: Dynamical systems, chaos and complexity
+  kind: esercizio
+  title: Cleaning a correlation matrix
+  prereq: [sd-marchenko-pastur]
+  prompt: |
+    You have $N=100$ standardized series of length $T=400$. The correlation matrix has one eigenvalue $\lambda_1=25$, a second one $\lambda_2=2$, and the other $98$ all below $1.6$.
+    1. With $\sigma^2=1$, what are the Marchenko-Pastur edges? Is $\lambda_2$ signal?
+    2. Re-estimate $\sigma^2$ after removing $\lambda_1$ and answer again.
+    3. Build the cleaned matrix (clipping).
+    4. Why is it worth it, if you then have to invert it?
+  answer: |
+    $q=N/T=1/4$. With $\sigma^2=1$ the edges are $0.25$ and $2.25$: $\lambda_2$ looks like noise.
+
+    The large mode absorbs variance: $\sigma^2=(100-25)/99=0.758$, edge $\lambda_+=1.70$. Now $\lambda_2=2$ is **signal**. Removing it too $\sigma^2=73/98=0.745$, $\lambda_+=1.68$, and nothing else comes out.
+
+    **Clipping**: keep eigenvectors and eigenvalues $25$ and $2$, replace the other $98$ with their mean $0.745$. The trace remains $100$.
+  solutions:
+    - label: The numbers
+      steps: |
+        $(1\pm\tfrac12)^2$ gives $0.25$ and $2.25$, to be multiplied by $\sigma^2$.
+
+        **Check**: $25+2+98\cdot\tfrac{73}{98}=100=\mathrm{tr}\,1$. After the replacement the diagonal is not exactly $1$: rescale $C_{ij}\to C_{ij}/\sqrt{C_{ii}C_{jj}}$.
+
+        The observed value $2$ corresponds to a smaller true variance: inverting $2=\ell\,\big(1+\frac{q\sigma^2}{\ell-\sigma^2}\big)$ gives $\ell\approx1.66$.
+    - label: Why the inverse suffers
+      steps: |
+        For minimum-variance weights $w\propto S^{-1}\mathbf 1$, with $q\lt1$ and Gaussian data, relative to the true optimal risk $R$
+        $$R_{\text{in}}\approx(1-q)\,R,\qquad R_{\text{out}}\approx\frac{R}{1-q}.$$
+        Here $0.75$ and $1.33$ (variances). The optimizer bets on the directions with small eigenvalue, which are small by chance.
+      uses:
+        - field: Probability
+          result: Inverse of a Wishart matrix, $E[S^{-1}]\approx C^{-1}/(1-q)$.
+  applications: |
+    Used in portfolios, beamforming, ensemble Kalman filters and whenever $S^{-1}$ is needed with few observations. Alternatives: linear **shrinkage** $(1-a)S+a\,1$ (Ledoit-Wolf) and the rotationally invariant estimator of Ledoit-Péché, optimal if nothing is known about the eigenvectors. Always check out of sample: with non-stationary or heavy-tailed series the theoretical edge is only indicative.
+  source: Potters and Bouchaud, A First Course in Random Matrix Theory
+
+- id: sd-leggi-potenza
+  field: Dynamical systems, chaos and complexity
+  kind: proposizione
+  title: Power laws and self-organized criticality
+  prereq: [pr-code-pesanti]
+  prompt: |
+    1. What is self-organized criticality? Explain the sandpile model.
+    2. Derive the exponent of the avalanche distribution in a critical branching process.
+    3. You have data that look like a straight line on a log-log scale. How do you check whether it is a power law?
+  answer: |
+    A system that is driven slowly and dissipates in bursts can bring **itself** close to a critical point, without tuning parameters. In the Bak-Tang-Wiesenfeld model grains are added; a site with too many grains passes them to its neighbors: avalanches have no typical scale.
+
+    Branching with on average $m=1$ (Poisson) offspring: the total size of the avalanche has
+    $$P(s)=\frac{s^{s-1}e^{-s}}{s!}\approx\frac{s^{-3/2}}{\sqrt{2\pi}}.$$
+    For data, with $p(x)\propto x^{-\alpha}$ for $x\ge x_{\min}$, **maximum likelihood**:
+    $$\hat\alpha=1+n\Big[\sum_{i=1}^n\ln\frac{x_i}{x_{\min}}\Big]^{-1},$$
+    then $x_{\min}$ chosen with Kolmogorov-Smirnov, a bootstrap $p$-value and a likelihood comparison with alternatives (lognormal, exponential, power law with exponential cutoff). A line judged by eye is not a test.
+  solutions:
+    - label: Generating function
+      steps: |
+        The generating function $G(z)=\sum P(s)z^s$ satisfies, since each child starts an independent subtree,
+        $$G(z)=z\,e^{m(G(z)-1)} .$$
+        For $m=1$, near $z=1$: setting $G=1-u$ and expanding, $u\approx\sqrt{2(1-z)}$. A square-root singularity means coefficients $\sim s^{-3/2}$.
+
+        For $m\lt1$ an exponential cutoff remains, with a scale diverging as $(1-m)^{-2}$.
+      uses:
+        - field: Complex analysis
+          result: The asymptotic behavior of the coefficients is given by the nearest singularity (Lagrange inversion formula for the exact form).
+    - label: The maximum likelihood estimate
+      steps: |
+        The normalized density is $p=\frac{\alpha-1}{x_{\min}}(x/x_{\min})^{-\alpha}$. The log-likelihood is
+        $$n\ln(\alpha-1)-\alpha\sum\ln\frac{x_i}{x_{\min}}+\text{const},$$
+        and differentiating gives $\hat\alpha$, with error $(\hat\alpha-1)/\sqrt n$.
+
+        A linear fit of the histogram on a log-log scale has correlated, non-Gaussian errors, and gives biased exponents.
+  applications: |
+    Neuronal avalanches, earthquakes (Gutenberg-Richter), solar flares, forest fires. Recipe: follow Clauset, Shalizi and Newman (2009); Python package `powerlaw`. Many claimed power laws do not pass the test, and a power law alone does not prove criticality: mixtures of exponentials and multiplicative processes produce them too.
+  source: Clauset, Shalizi and Newman, SIAM Review 51 (2009)
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Near a critical point scale invariance gives power laws with universal exponents (card sm-rg); $3/2$ is the mean-field value for avalanches.
+
+- id: sd-ex-rete
+  field: Dynamical systems, chaos and complexity
+  kind: esercizio
+  title: The giant component of a random network
+  prereq: [sd-leggi-potenza]
+  prompt: |
+    In an Erdős-Rényi graph with $N$ nodes each pair is linked with probability $c/N$, $N\to\infty$.
+    1. Write the equation for the fraction $S$ of nodes in the giant component.
+    2. Find the threshold and how $S$ grows just above it.
+    3. What is $S$ for $c=2$?
+    4. What changes if the degrees have a generic distribution $p_k$?
+  answer: |
+    $$S=1-e^{-cS}.$$
+    A nonzero solution exists only for $c\gt1$, with $S\approx2(c-1)$ near threshold (exponent $\beta=1$, mean field). For $c=2$, $S\approx0.797$.
+
+    With generic degrees the giant component exists if (**Molloy-Reed**)
+    $$\langle k^2\rangle-2\langle k\rangle\gt0 .$$
+  solutions:
+    - label: Self-consistency
+      steps: |
+        A node is **not** in the giant component if none of its neighbors is. The degree is Poisson with mean $c$, and at large $N$ the graph is locally a tree:
+        $$1-S=\sum_k\frac{e^{-c}c^k}{k!}(1-S)^k=e^{-cS}.$$
+        Expanding, $S\approx cS-c^2S^2/2$, hence $S\approx2(c-1)/c^2$.
+
+        **Check**: with $c=1.01$ the numerical solution is $0.0197$, close to $0.02$.
+
+        Below threshold the component of a node is a branching process, of mean size $1/(1-c)$, which diverges at $c=1$.
+      uses:
+        - field: Probability
+          result: Poisson limit of the binomial and branching processes.
+    - label: Generic degrees
+      steps: |
+        Following an edge one reaches a node with probability proportional to its degree $k$, which opens $k-1$ new branches. The branch grows if the mean number is greater than $1$:
+        $$\frac{\langle k(k-1)\rangle}{\langle k\rangle}\gt1 .$$
+        If each edge is kept with probability $p$, the **percolation** threshold is $p_c=\langle k\rangle/\langle k(k-1)\rangle$.
+
+        **Check**: for Poisson $\langle k(k-1)\rangle=c^2$ and $p_c=1/c$.
+  applications: |
+    Epidemic threshold (with transmissibility $p$, it is $R_0=1$), network robustness: if $p_k\sim k^{-\alpha}$ with $\alpha\le3$, $\langle k^2\rangle$ diverges and $p_c\to0$, so the network survives random failures but is fragile if the hubs are removed. In practice: compute the two degree moments, or simulate by removing edges (`networkx`). Real networks have loops and correlations that shift the threshold.
+  source: Newman, Networks
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Percolation is the $Q\to1$ limit of the $Q$-state Potts model; $S=1-e^{-cS}$ is its mean field (card sm-campo-medio).

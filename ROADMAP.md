@@ -24,7 +24,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Dopo le domande di teoria/definizioni, brevi esercizi (`kind: esercizio`) per fissare i concetti (nota dal sito, 2026-11-28)
 - [x] Nei temi matematici, dire esplicitamente (campo `structures`) quali strutture servono e come si usano (insieme, topologia, metrica, forma simplettica, fibrato vettoriale, connessione, G-struttura su fibrato principale...) (nota dal sito, 2026-11-26, su `ca-olomorfa`)
 - [ ] Sessione: mai la stessa carta due volte nella stessa sessione; almeno all'inizio preferire la varietà, fino ad averle viste tutte (oggi «Di nuovo» la ripropone a fine sessione) (nota dal sito, 2026-11-29)
-- [ ] `ca-cr`: controllare la soluzione 2, il passaggio a u_{z z̄} = 0 non sembra giustificato (nota dal sito, 2026-12-01)
+- [x] `ca-cr`: controllare la soluzione 2, il passaggio a u_{z z̄} = 0 non sembra giustificato (nota dal sito, 2026-12-01)
 - [x] Applicazioni pratiche (`applications`) su tutte le carte di teoria: a cosa serve lo strumento e come si usa
 - [ ] Aggiungere `structures` anche alle 19 carte del primo pilota
 - [x] Pulsante "Salta domanda" (tasto S): niente voto, la carta torna domani
@@ -46,9 +46,9 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Topologia e topologia algebrica (16 carte)
 - [x] Materia condensata (16 carte)
 - [x] Informazione, classica e quantistica (19 carte)
-- [ ] Machine learning
-- [ ] Sistemi dinamici, caos, RMT, complessità
-- [ ] Finanza quantitativa ed econofisica
+- [x] Machine learning (18 carte)
+- [x] Sistemi dinamici, caos, RMT, complessità (20 carte)
+- [x] Finanza quantitativa ed econofisica (18 carte)
 - [ ] Giochi, economia, moneta
 - [ ] Logica e insiemi
 - [ ] CFT e stringhe
@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-23: machine learning (18 carte, 5 figure), sistemi dinamici e caos (20, 7), finanza quantitativa (18, 5); soluzione 2 di `ca-cr` completata
 - 2026-12-23: topologia (16 carte, 6 figure), materia condensata (16, 7), teoria dell'informazione (19, 6)
 - 2026-12-23: teoria quantistica dei campi (23 carte, 5 figure)
 - 2026-12-23: relatività generale (21 carte, 6 figure); fibrati e teorie di gauge (17 carte, 4 figure)
