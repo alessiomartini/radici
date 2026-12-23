@@ -1,0 +1,890 @@
+# Probability and stochastic processes. Schema in README.md.
+# Conventions for the whole file: B_t is standard Brownian motion (Var B_t = t); stochastic equations are Itô,
+# dX = a dt + b dB, unless Stratonovich is stated.
+
+- id: pr-spazio
+  field: Probability and stochastic processes
+  kind: definizione
+  title: Probability space, random variable, law
+  prereq: []
+  prompt: |
+    Kolmogorov's starting point is a triple
+
+    $$(\Omega,\mathcal F,P).$$
+
+    1. What are the three objects and which properties do they have?
+    2. Why not always take all subsets of $\Omega$?
+    3. Define a random variable and its law.
+  answer: |
+    $\Omega$ is the set of outcomes. $\mathcal F$ is a **σ-algebra**: it contains $\Omega$ and is closed under complements and countable unions. $P:\mathcal F\to[0,1]$ is a **measure** with $P(\Omega)=1$, additive over countable families of disjoint sets.
+
+    On $\mathbb R$ there is no measure defined on **all** subsets that is translation invariant and gives every interval its length (Vitali's counterexample). One gives up the pathological sets.
+
+    A **random variable** is a measurable function $X:\Omega\to\mathbb R$, that is $X^{-1}(A)\in\mathcal F$ for every Borel set $A$. Its **law** is the push-forward of $P$:
+
+    $$P_X(A)=(X_*P)(A)=P\big(X^{-1}(A)\big).$$
+  structures: |
+    The σ-algebra says **which questions** can be asked, the measure **how much** the answers weigh. A smaller σ-algebra $\mathcal G\subset\mathcal F$ represents partial information: conditional expectation and the filtrations of processes are built on it.
+
+    Countable (not just finite) additivity is the assumption that allows one to take limits.
+  applications: |
+    Almost always one works with the law only: to simulate or average $X$ there is no need to know what $\Omega$ is. Recipe for the density of $Y=g(X)$ with $g$ monotone and differentiable with $g'\ne0$: $p_Y(y)=p_X(x)/|g'(x)|$ with $x=g^{-1}(y)$. This is the push-forward written with densities, the basis of normalizing flows and inversion sampling ($X=F^{-1}(U)$ with $U$ uniform has distribution function $F$).
+  source: Schuller, Quantum Theory, ch. 25
+  connections:
+    - field: Quantum mechanics
+      note: The law of the outcomes of an observable is its spectral measure in the state $\psi$, $P(A)=\langle\psi|E(A)\psi\rangle$; for a function of the observable it is the push-forward. What changes is that non-commuting observables have no common space $\Omega$.
+    - field: Differential geometry
+      note: Densities are pulled and pushed with the Jacobian determinant, like top-degree forms (card dg-push-pull).
+
+- id: pr-attesa
+  field: Probability and stochastic processes
+  kind: proposizione
+  title: Expectation and dominated convergence
+  prereq: [pr-spazio]
+  prompt: |
+    The expectation is a Lebesgue integral,
+
+    $$E[X]=\int_\Omega X\,dP.$$
+
+    1. How is it built, in three steps?
+    2. When can one write $\lim E[X_n]=E[\lim X_n]$? State the dominated convergence theorem and give a counterexample without a dominating variable.
+  answer: |
+    **Three steps.** Simple functions: $E\big[\sum_ic_i\mathbf 1_{A_i}\big]=\sum_ic_iP(A_i)$. Functions $X\ge0$: the supremum over simple functions below $X$. General case: $E[X]=E[X^+]-E[X^-]$, if $E|X|$ is finite.
+
+    In practice one computes with the law: $E[g(X)]=\int g(x)\,dP_X(x)$, which becomes a sum or $\int g(x)p(x)\,dx$.
+
+    **Dominated convergence**: if $X_n\to X$ almost everywhere and $|X_n|\le Y$ with $E[Y]$ finite, then $E|X_n-X|\to0$, hence $E[X_n]\to E[X]$.
+
+    Without domination: $U$ uniform on $(0,1)$ and $X_n=n\,\mathbf 1_{\{U\lt 1/n\}}$. Then $X_n\to0$ almost surely, but $E[X_n]=1$ for every $n$: the mass escapes into an event that gets ever rarer and ever larger.
+  structures: |
+    Only a measure space is needed, no structure on $\Omega$. The **monotone** version ($0\le X_n\uparrow X$) needs no dominating variable, and the integral may be infinite. Fatou's lemma always gives $E[\liminf X_n]\le\liminf E[X_n]$ for $X_n\ge0$.
+  applications: |
+    It is needed whenever you swap derivative and mean: $\partial_\theta E[f(\theta,X)]=E[\partial_\theta f]$ is legitimate if $|\partial_\theta f|\le Y$ integrable, uniformly near $\theta$. This is the case of sensitivities (Greeks) computed by Monte Carlo and of the reparametrization trick. With a step payoff the pointwise derivative is zero almost everywhere and the swap gives the wrong result.
+  source: Schuller, Quantum Theory, ch. 26
+  connections:
+    - field: Complex analysis
+      note: It is the same theorem that justifies differentiating under the integral sign, for instance for Fourier transforms.
+
+- id: pr-indipendenza
+  field: Probability and stochastic processes
+  kind: definizione
+  title: Independence and zero correlation
+  prereq: [pr-attesa]
+  prompt: |
+    Two random variables have zero covariance,
+
+    $$\mathrm{Cov}(X,Y)=E[XY]-E[X]\,E[Y]=0.$$
+
+    1. Define independence.
+    2. Which of the two properties implies the other? Give a counterexample for the wrong direction.
+    3. What is $\mathrm{Var}(X+Y)$?
+  answer: |
+    $X$ and $Y$ are **independent** if $P(X\in A,Y\in B)=P(X\in A)\,P(Y\in B)$ for all $A,B$: the joint law is the product of the laws. Equivalently $E[f(X)g(Y)]=E[f(X)]\,E[g(Y)]$ for all bounded $f,g$.
+
+    Independence implies zero covariance (for variables with finite variance), **not the converse**. With $X$ uniform on $(-1,1)$ and $Y=X^2$ one has $E[XY]=E[X^3]=0$, but $Y$ is determined by $X$.
+
+    $$\mathrm{Var}(X+Y)=\mathrm{Var}X+\mathrm{Var}Y+2\,\mathrm{Cov}(X,Y).$$
+  solutions:
+    - label: Two Gaussians are not enough
+      steps: |
+        $X\sim\mathcal N(0,1)$, $S=\pm1$ with probability $\frac12$ independent of $X$, $Y=SX$. Then $Y\sim\mathcal N(0,1)$ and $E[XY]=E[S]\,E[X^2]=0$, but $|Y|=|X|$: total dependence.
+
+        The equivalence between uncorrelated and independent holds if $(X,Y)$ is **jointly** Gaussian, not if only the two marginals are.
+  applications: |
+    Correlation only sees linear dependence. The daily returns of a stock are nearly uncorrelated, but their absolute values are correlated for weeks (volatility clustering): they are not independent. Recipe: also check the correlation of $|X|$ or $X^2$, or the mutual information.
+  source: Williams, Probability with Martingales
+  connections:
+    - field: Statistics
+      note: Mutual information is the Kullback-Leibler divergence between the joint law and the product of the marginals, and it vanishes if and only if there is independence.
+
+- id: pr-ex-bayes
+  field: Probability and stochastic processes
+  kind: esercizio
+  title: Bayes and the medical test
+  prereq: [pr-indipendenza]
+  prompt: |
+    A disease has prevalence 1%. A test detects it in 90% of the sick and gives a false positive in 9% of the healthy.
+
+    1. Write Bayes' theorem and compute the probability of being sick after a positive test.
+    2. And after two positive tests, independent of each other given the health status?
+  answer: |
+    $$P(M\mid +)=\frac{P(+\mid M)\,P(M)}{P(+)},\qquad P(+)=P(+\mid M)\,P(M)+P(+\mid S)\,P(S).$$
+
+    Here $M$ means sick and $S$ healthy. With one positive: $P(M\mid+)\approx0.092$, about 9%. With two: $\approx0.50$.
+  solutions:
+    - label: Counting people
+      steps: |
+        Out of 10000 people, 100 are sick and 90 test positive. Of the 9900 healthy ones, 891 test positive. The sick among the positives are $\frac{90}{981}\approx0.092$.
+    - label: With odds
+      steps: |
+        $$\frac{P(M\mid+)}{P(S\mid+)}=\frac{P(M)}{P(S)}\cdot\frac{P(+\mid M)}{P(+\mid S)}.$$
+
+        Prior odds $\frac1{99}$, likelihood ratio $\frac{0.90}{0.09}=10$. One positive gives $\frac{10}{99}$, two give $\frac{100}{99}$, that is probability $\frac{100}{199}\approx0.50$.
+
+        **Check**: a test with likelihood ratio 1 leaves the odds unchanged.
+  applications: |
+    Each new independent piece of evidence multiplies the odds by its likelihood ratio: on a logarithmic scale one adds up scores. This is the naive Bayes classifier, and it is why an alarm on a rare event (fraud, failure, anomaly) is almost always false if the false positive rate is not much smaller than the prevalence. The independence assumption has to be defended: repeating the same test on the same sample often repeats the same error.
+  source: Elementary calculation; invented example numbers
+
+- id: pr-condizionata
+  field: Probability and stochastic processes
+  kind: proposizione
+  title: Conditional expectation as a projection
+  prereq: [pr-indipendenza]
+  prompt: |
+    Let $X$ have $E[X^2]$ finite and let $\mathcal G$ be a sub-σ-algebra (the available information).
+
+    1. Define $E[X\mid\mathcal G]$ as a projection: in which space, onto which subspace?
+    2. Prove that it is the best mean-square predictor.
+    3. Deduce the variance decomposition.
+  answer: |
+    In $L^2(\Omega,\mathcal F,P)$, with inner product $E[XY]$, $E[X\mid\mathcal G]$ is the **orthogonal projection** of $X$ onto the subspace of $\mathcal G$-measurable variables. It is characterized by
+
+    $$E\big[(X-E[X\mid\mathcal G])\,Z\big]=0\quad\text{for every }Z\in L^2\ \mathcal G\text{-measurable}.$$
+
+    With $\mathcal G=\sigma(Y)$ one writes $E[X\mid Y]$ and it is a function $g(Y)$. Decomposition:
+
+    $$\mathrm{Var}X=E\big[\mathrm{Var}(X\mid\mathcal G)\big]+\mathrm{Var}\big(E[X\mid\mathcal G]\big).$$
+  solutions:
+    - label: Pythagoras
+      steps: |
+        Let $\hat X=E[X\mid\mathcal G]$ and $Z$ another $\mathcal G$-measurable predictor. The residual $X-\hat X$ is orthogonal to $\hat X-Z$, hence
+
+        $$E[(X-Z)^2]=E[(X-\hat X)^2]+E[(\hat X-Z)^2],$$
+
+        minimal for $Z=\hat X$. With $Z=E[X]$ (a constant) the identity is the variance decomposition.
+    - label: The case of a set of blocks
+      steps: |
+        If $\mathcal G$ is generated by a partition $B_1,B_2,\dots$ with $P(B_i)\gt0$, being $\mathcal G$-measurable means being constant on each block. The projection is the block average: $E[X\mid\mathcal G]=E[X\mathbf 1_{B_i}]/P(B_i)$ on $B_i$.
+  figure_answer: The projection of X onto the variables that depend only on the available information; the residual is orthogonal.
+  structures: |
+    The projection requires $L^2$, which is a Hilbert space. For $X$ merely integrable one extends by density (or with Radon-Nikodym), keeping $E[\mathbf 1_AE[X\mid\mathcal G]]=E[\mathbf 1_AX]$ for every $A\in\mathcal G$.
+
+    **Tower property**: for $\mathcal H\subset\mathcal G$, $E\big[E[X\mid\mathcal G]\mid\mathcal H\big]=E[X\mid\mathcal H]$, that is projecting twice onto nested subspaces.
+  applications: |
+    Regression with squared error estimates $E[Y\mid x]$, whatever the model, neural networks included: the residual noise $\mathrm{Var}(Y\mid x)$ cannot be removed. In Monte Carlo, replacing $X$ with $E[X\mid Y]$, when you can compute it, does not change the mean and does not increase the variance (Rao-Blackwell). In American option pricing the Longstaff-Schwartz method approximates the continuation value, a conditional expectation, with a regression.
+  source: Williams, Probability with Martingales
+  connections:
+    - field: Quantum mechanics
+      note: It is the same orthogonal projection onto a closed subspace that appears in the measurement postulate.
+    - field: Statistics
+      note: Linear least squares is the projection onto the smaller subspace of affine functions of $Y$; in the Gaussian case the two coincide.
+
+- id: pr-lln
+  field: Probability and stochastic processes
+  kind: teorema
+  title: Law of large numbers
+  prereq: [pr-indipendenza]
+  prompt: |
+    Let $X_i$ be independent and identically distributed, with finite mean $\mu$ and variance $\sigma^2$, and
+
+    $$\bar X_n=\frac1n\sum_{i=1}^nX_i.$$
+
+    Prove that $\bar X_n$ converges to $\mu$ in probability, starting from Markov's inequality. What does the strong law add?
+  answer: |
+    $$P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2}\to0.$$
+
+    The **strong law** (Kolmogorov) says that $\bar X_n\to\mu$ almost surely, that is along almost every single sequence of trials, and only requires $E|X|$ finite.
+  solutions:
+    - label: Markov, then Chebyshev
+      steps: |
+        **Markov**: if $Y\ge0$, from $Y\ge a\,\mathbf 1_{\{Y\ge a\}}$ it follows that $P(Y\ge a)\le E[Y]/a$.
+
+        Apply it to $Y=(\bar X_n-\mu)^2$ with $a=\varepsilon^2$ (**Chebyshev**). By independence the covariances vanish, so $E[Y]=\mathrm{Var}\bar X_n=\sigma^2/n$.
+    - label: Characteristic function
+      steps: |
+        $E|X|$ finite is enough. $\varphi(t)=E[e^{itX}]=1+i\mu t+o(t)$, hence
+
+        $$E\big[e^{it\bar X_n}\big]=\varphi(t/n)^n=\Big(1+\frac{i\mu t}{n}+o(1/n)\Big)^n\to e^{i\mu t},$$
+
+        the characteristic function of the constant $\mu$. Convergence in law to a constant implies convergence in probability.
+      uses:
+        - field: Analysis
+          result: Lévy's continuity theorem, pointwise convergence of characteristic functions to a characteristic function is equivalent to convergence in law.
+  structures: |
+    In the first proof independence is used only to kill the covariances: uncorrelated is enough. Without a finite mean the result fails (Cauchy, card pr-code-pesanti).
+  applications: |
+    It is why Monte Carlo, frequency estimation and the risk of an insurance portfolio with many independent policies work. If the variables are correlated with $\mathrm{Corr}=\rho\gt0$ pairwise, $\mathrm{Var}\bar X_n=\sigma^2\big(\rho+\frac{1-\rho}{n}\big)$ does not go to zero: diversification does not remove the common risk.
+  source: Williams, Probability with Martingales
+  connections:
+    - field: Statistical mechanics
+      note: Extensive quantities per particle have relative fluctuations of order $1/\sqrt N$, which is why thermodynamics is deterministic.
+
+- id: pr-ex-hoeffding
+  field: Probability and stochastic processes
+  kind: esercizio
+  title: How many users does an A/B test need?
+  prereq: [pr-lln]
+  prompt: |
+    For independent variables in $[0,1]$ with average $\bar X_n$, Hoeffding's inequality holds
+
+    $$P\big(\bar X_n-E[\bar X_n]\ge t\big)\le e^{-2nt^2}.$$
+
+    An A/B test has $n$ users per arm, outcome 0 or 1, and $D=\bar B_n-\bar A_n$. One declares B better if $D\ge\delta/2$.
+
+    1. Derive the analogous bound for $D$.
+    2. How many users per arm are needed so that both errors (false positive with no effect, miss with true effect $\delta$) are at most 0.05, with $\delta=0.02$?
+  answer: |
+    $$P\big(D-E[D]\ge t\big)\le e^{-nt^2},$$
+
+    and the same for the other tail. With threshold $\delta/2$ both errors are at most $e^{-n\delta^2/4}$, hence
+
+    $$n\ge\frac{4\ln(1/0.05)}{\delta^2}\approx29958.$$
+
+    It is a **guaranteed** but cautious bound: with conversion rates around 0.1 the Gaussian approximation asks for about 5300 users per arm.
+  solutions:
+    - label: Chernoff
+      steps: |
+        For every $\lambda\gt0$, Markov applied to $e^{\lambda(S-E[S])}$ gives $P(S-E[S]\ge t)\le e^{-\lambda t}E\big[e^{\lambda(S-E[S])}\big]$.
+
+        **Hoeffding's lemma**: if $Y$ lies in an interval of width $c$, $E[e^{\lambda(Y-E[Y])}]\le e^{\lambda^2c^2/8}$.
+
+        $D$ is a sum of $2n$ independent terms, each of width $1/n$, so the sum of the $c^2$ is $2/n$ and $P(D-E[D]\ge t)\le e^{-\lambda t+\lambda^2/(4n)}$. The minimum is at $\lambda=2nt$ and gives $e^{-nt^2}$.
+    - label: Gaussian comparison
+      steps: |
+        $\mathrm{Var}\,D=\frac{p_A(1-p_A)+p_B(1-p_B)}{n}$. With $p_A=0.10$, $p_B=0.12$ and the quantile $z=1.645$ (tail 0.05), the midpoint threshold requires $\delta/2\ge z\sqrt{\mathrm{Var}\,D}$ in both cases; using the variance of the alternative for both, $n\approx\frac{4z^2\cdot0.1956}{\delta^2}\approx5300$.
+
+        Hoeffding is larger because it does not know the variance is small: it uses the worst case.
+  applications: |
+    Recipe: fix **beforehand** the smallest effect you care about and the two errors, compute $n$, then collect the data. The cost goes as $1/\delta^2$: detecting an effect ten times smaller requires a hundred times more users. Looking at the results every day and stopping as soon as they are favorable invalidates these bounds, computed at fixed $n$.
+  source: Hoeffding, Probability inequalities for sums of bounded random variables (1963)
+  connections:
+    - field: Statistics
+      note: It is the same exponent as in large deviations (cards cm-legendre-gd and cm-ex-monete), replaced by a bound valid for any bounded variable.
+    - field: Machine learning
+      note: With a union over the $|H|$ models, Hoeffding gives the classic generalization bound $\sqrt{\ln(2|H|/\eta)/(2n)}$ with probability at least $1-\eta$.
+
+- id: pr-clt
+  field: Probability and stochastic processes
+  kind: teorema
+  title: Central limit theorem
+  prereq: [pr-lln]
+  prompt: |
+    Let $X_i$ be independent and identically distributed, with mean $\mu$ and finite nonzero variance $\sigma^2$, and
+
+    $$Z_n=\frac{\sum_{i=1}^n(X_i-\mu)}{\sigma\sqrt n}.$$
+
+    Prove with characteristic functions that $Z_n$ converges in law to a standard Gaussian. What does the theorem **not** say?
+  answer: |
+    $$P(Z_n\le z)\to\int_{-\infty}^z\frac{e^{-x^2/2}}{\sqrt{2\pi}}\,dx\qquad\text{for every }z.$$
+
+    It concerns fluctuations of order $\sigma\sqrt n$. It says **nothing** reliable about the far tails (deviations of order $n$: large deviations are needed there) and it does not say how fast the convergence is.
+  solutions:
+    - label: Characteristic functions
+      steps: |
+        Let $Y=(X-\mu)/\sigma$ and $\varphi(t)=E[e^{itY}]$. With $E[Y]=0$ and $E[Y^2]=1$,
+
+        $$\varphi(t)=1-\frac{t^2}2+o(t^2).$$
+
+        By independence $E[e^{itZ_n}]=\varphi(t/\sqrt n)^n\to e^{-t^2/2}$, which is the characteristic function of $\mathcal N(0,1)$. Conclude with Lévy's theorem.
+      uses:
+        - field: Analysis
+          result: Lévy's continuity theorem. Dominated convergence justifies the expansion of $\varphi$.
+    - label: Renormalization group
+      steps: |
+        The map "add two independent copies and divide by $\sqrt2$" acts as $\varphi(t)\mapsto\varphi(t/\sqrt2)^2$. On the cumulants: $\kappa_m\mapsto 2^{1-m/2}\kappa_m$.
+
+        With zero mean, $\kappa_2$ is invariant (marginal) and all $\kappa_m$ with $m\ge3$ shrink (irrelevant): the fixed point is the Gaussian. This is **universality**.
+  structures: |
+    Finite variance is essential (card pr-code-pesanti). Identical distribution can be weakened (Lindeberg condition: no single term dominates the variance). With a finite third moment, Berry-Esseen gives an error on the distribution function of order $1/\sqrt n$.
+  applications: |
+    Error bars: $\bar X_n\pm1.96\,s/\sqrt n$ is an approximate 95% interval, with $s$ the sample standard deviation. Distrust it for very small proportions, heavy tails or correlated data. In finance the rule "volatility grows like the square root of time" is this theorem applied to nearly independent returns.
+  source: Williams, Probability with Martingales
+  connections:
+    - field: Statistical mechanics
+      note: Expanding the large deviation rate function around its minimum gives back the Gaussian (card cm-legendre-gd).
+    - field: QFT
+      note: Flow towards a Gaussian fixed point, with marginal and irrelevant operators, in Wilson's language.
+
+- id: pr-ex-montecarlo
+  field: Probability and stochastic processes
+  kind: esercizio
+  title: Monte Carlo, error bar and importance sampling
+  prereq: [pr-clt]
+  prompt: |
+    You want to estimate with $N=10^4$ samples the probability
+
+    $$p=P(Z\gt4)\approx3.17\cdot10^{-5},\qquad Z\sim\mathcal N(0,1).$$
+
+    1. What is the relative error of the naive estimator?
+    2. Sample instead from $\mathcal N(4,1)$: write the weight, the estimator and the new error.
+  answer: |
+    **Naive**: fraction of samples beyond 4. The standard error is $\sqrt{p(1-p)/N}$, relative $\approx1.8$: usually (about three times out of four) no event is observed at all.
+
+    **Importance sampling** with $X_i\sim\mathcal N(4,1)$:
+
+    $$\hat p=\frac1N\sum_{i=1}^N\mathbf 1_{\{X_i\gt4\}}\,e^{8-4X_i}.$$
+
+    The relative error drops to about 0.021: for the same error one would need about seven thousand times more naive samples.
+  solutions:
+    - label: Weight and variance
+      steps: |
+        $E_P[f]=E_Q[f\,w]$ with $w=dP/dQ$. Here $w(x)=\exp\big(-\tfrac{x^2}2+\tfrac{(x-4)^2}2\big)=e^{8-4x}$.
+
+        Second moment: completing the square,
+
+        $$E_Q\big[\mathbf 1_{\{X\gt4\}}w^2\big]=e^{16}\,P(Z\gt8),$$
+
+        hence $\mathrm{Var}=e^{16}P(Z\gt8)-p^2\approx4.5\cdot10^{-9}$ and error $\sqrt{\mathrm{Var}/N}\approx6.7\cdot10^{-7}$.
+
+        **Check**: with $Q=P$ one has $w=1$ and recovers the naive estimator.
+  applications: |
+    Always: report **estimate ± standard error**, with the error estimated from the samples, $s/\sqrt N$. The error goes as $1/\sqrt N$ in any dimension. For rare events (multiple defaults, tails of a VaR, failures) move the sampling distribution to where the event happens. If $Q$ has thinner tails than $f\,P$, the weights can have infinite variance and the estimated error is misleading.
+  source: Standard simulation (Glasserman, Monte Carlo Methods in Financial Engineering)
+  connections:
+    - field: Statistical mechanics
+      note: The optimal shift is the exponential tilting $e^{kx}$ of large deviations (card cm-legendre-gd).
+
+- id: pr-code-pesanti
+  field: Probability and stochastic processes
+  kind: proposizione
+  title: Cauchy, stable laws and heavy tails
+  prereq: [pr-clt]
+  prompt: |
+    The Cauchy distribution has density
+
+    $$p(x)=\frac1{\pi(1+x^2)}.$$
+
+    1. What is the law of the average of $n$ independent Cauchy variables? Why does this contradict neither the law of large numbers nor the central limit theorem?
+    2. What takes the place of the Gaussian if $P(|X|\gt x)\sim Cx^{-\alpha}$?
+  answer: |
+    The average of $n$ Cauchy variables is **again the same Cauchy**: averaging does not reduce the spread. There is no contradiction because $E|X|$ is infinite.
+
+    For symmetric tails with $0\lt\alpha\lt2$ the variance is infinite and $\sum_iX_i/n^{1/\alpha}$ converges to an **α-stable** law, with characteristic function $e^{-c|t|^\alpha}$. $\alpha=2$ is the Gaussian, $\alpha=1$ Cauchy. For $\alpha\gt2$ the central limit theorem holds, but moments of order larger than $\alpha$ diverge.
+  solutions:
+    - label: Characteristic function
+      steps: |
+        For Cauchy $\varphi(t)=E[e^{itX}]=e^{-|t|}$, hence $\varphi_{\bar X_n}(t)=\varphi(t/n)^n=e^{-|t|}$.
+
+        A symmetric stable law is a fixed point of renormalization: $\varphi(t/n^{1/\alpha})^n=\varphi(t)$, satisfied by $e^{-c|t|^\alpha}$. For $\alpha\gt2$ it is not the characteristic function of any law: it would have zero variance.
+      uses:
+        - field: Complex analysis
+          result: $\int e^{itx}\frac{dx}{\pi(1+x^2)}=e^{-|t|}$ is computed with residues.
+    - label: The maximum dominates the sum
+      steps: |
+        With $P(X\gt x)=x^{-\alpha}$ the maximum of $n$ samples sits where $nP(X\gt x)\approx1$, that is $x\approx n^{1/\alpha}$. For $\alpha\lt1$ it is of the same order as the sum: **a single term** counts as much as all the others.
+  figure_answer: Running averages of Gaussian samples (they settle) and of Cauchy samples (they keep jumping).
+  applications: |
+    Operational and insurance losses, city sizes, financial returns (tail with $\alpha$ around 3: finite variance, infinite kurtosis). Diagnostics: log-log plot of $P(|X|\gt x)$, or Hill's estimator on the $k$ largest values, $\hat\alpha^{-1}=\frac1k\sum_{i=1}^k\ln\frac{x_{(i)}}{x_{(k+1)}}$, checking that it is stable as $k$ varies. With heavy tails the sample mean converges slowly: prefer the median and quantiles.
+  source: Embrechts, Klüppelberg and Mikosch, Modelling Extremal Events; Gopikrishnan et al., Inverse cubic law for the distribution of stock price variations (1998)
+  connections:
+    - field: Statistical mechanics
+      note: The anomalous diffusion of Lévy flights has typical displacement $t^{1/\alpha}$ instead of $\sqrt t$.
+
+- id: pr-gaussiana
+  field: Probability and stochastic processes
+  kind: derivazione
+  title: Multivariate Gaussian and conditioning
+  prereq: [pr-condizionata]
+  prompt: |
+    Let $X=(X_1,X_2)$ be jointly Gaussian, in blocks,
+
+    $$X\sim\mathcal N(\mu,\Sigma),\qquad\Sigma=\begin{pmatrix}\Sigma_{11}&\Sigma_{12}\\\Sigma_{21}&\Sigma_{22}\end{pmatrix},$$
+
+    with $\Sigma_{22}$ invertible. Derive the law of $X_1$ given $X_2=x_2$.
+  answer: |
+    It is Gaussian, with
+
+    $$E[X_1\mid x_2]=\mu_1+\Sigma_{12}\Sigma_{22}^{-1}(x_2-\mu_2),$$
+
+    $$\mathrm{Cov}(X_1\mid x_2)=\Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}.$$
+
+    The mean is **affine** in $x_2$; the covariance does not depend on the observed value and is the Schur complement.
+  solutions:
+    - label: Decorrelate the residual
+      steps: |
+        Set $R=X_1-\mu_1-K(X_2-\mu_2)$ and choose $K$ such that $\mathrm{Cov}(R,X_2)=\Sigma_{12}-K\Sigma_{22}=0$, that is $K=\Sigma_{12}\Sigma_{22}^{-1}$.
+
+        $(R,X_2)$ is a linear transformation of a Gaussian vector, hence jointly Gaussian: uncorrelated means **independent**. Then $X_1=\mu_1+K(X_2-\mu_2)+R$ with $R$ independent of the data, with covariance $\Sigma_{11}-K\Sigma_{21}$.
+    - label: Completing the square
+      steps: |
+        The density is $\propto e^{-\frac12(x-\mu)^T\Lambda(x-\mu)}$ with $\Lambda=\Sigma^{-1}$ (if $\Sigma$ is invertible). At fixed $x_2$, the terms in $x_1$ form a Gaussian with precision $\Lambda_{11}$ and mean $\mu_1-\Lambda_{11}^{-1}\Lambda_{12}(x_2-\mu_2)$. Block inversion gives $\Lambda_{11}^{-1}$ equal to the Schur complement.
+      uses:
+        - field: Linear algebra
+          result: Inverse of a block matrix and Schur complement.
+  structures: |
+    A Gaussian is defined by the characteristic function $e^{it^T\mu-\frac12t^T\Sigma t}$, valid also if $\Sigma$ is degenerate. Conditioning on a block and marginalizing stay Gaussian: marginalizing reads off the blocks of $\Sigma$, conditioning the blocks of the precision $\Lambda$.
+  applications: |
+    It is the **Kalman filter** (predicted state plus a correction proportional to the innovation) and Gaussian process regression. Bivariate zero-mean case: $E[Y\mid X=x]=\rho\frac{\sigma_Y}{\sigma_X}x$, regression to the mean. In hedging, $\Sigma_{12}\Sigma_{22}^{-1}$ is the minimum variance hedge ratio.
+  source: Bishop, Pattern Recognition and Machine Learning, ch. 2
+  connections:
+    - field: QFT
+      note: Integrating out a block of fields in a quadratic action produces the Schur complement, the first example of an effective action.
+    - field: Statistics
+      note: $\Lambda_{ij}=0$ is equivalent to the independence of $X_i$ and $X_j$ given all the other variables (Gaussian graphical models).
+
+- id: pr-wick
+  field: Probability and stochastic processes
+  kind: teorema
+  title: Isserlis-Wick theorem
+  prereq: [pr-gaussiana]
+  prompt: |
+    Let $X\sim\mathcal N(0,C)$ in $\mathbb R^d$. State and prove the formula for
+
+    $$E[X_{i_1}X_{i_2}\cdots X_{i_m}].$$
+  answer: |
+    If $m$ is odd it vanishes. If $m$ is even, it is the **sum over all pairings** of the indices of the product of covariances:
+
+    $$E[X_{i_1}\cdots X_{i_m}]=\sum_{\text{pairings}}\ \prod_{(a,b)}C_{i_ai_b}.$$
+
+    The number of pairings of $m$ objects is $(m-1)!!$: for example $E[X_1X_2X_3X_4]=C_{12}C_{34}+C_{13}C_{24}+C_{14}C_{23}$.
+  solutions:
+    - label: Generating function
+      steps: |
+        $$Z(J)=E\big[e^{J\cdot X}\big]=e^{\frac12J^TCJ},\qquad E[X_{i_1}\cdots X_{i_m}]=\partial_{J_{i_1}}\cdots\partial_{J_{i_m}}Z\Big|_0.$$
+
+        Expanding the exponential, what survives at $J=0$ is only the term of degree $m=2n$, $\frac1{n!\,2^n}(J^TCJ)^n$. The derivatives distribute the indices over the $2n$ slots in $(2n)!$ ways, and each pairing appears $n!\,2^n$ times.
+    - label: Integration by parts (Schwinger-Dyson)
+      steps: |
+        For a Gaussian density $C\nabla p=-x\,p$, hence
+
+        $$E[X_i\,f(X)]=\sum_jC_{ij}\,E[\partial_jf(X)].$$
+
+        With $f$ the product of the other factors one pairs $X_i$ with each of them, and iterates on $m-2$ variables. It is a recursion that can be coded in a few lines.
+  structures: |
+    Zero-mean joint Gaussianity is needed. It is equivalent to saying that all **cumulants** of order higher than 2 vanish. It also holds for degenerate $C$ (second route: by continuity).
+  applications: |
+    Computing moments without integrals: Gaussian noise (the variance of a quadratic estimator requires a fourth moment), perturbative expansions around a Gaussian, cumulants of random matrices. Testing non-Gaussianity: a nonzero connected fourth moment.
+  source: Isserlis, Biometrika (1918); Wick, Physical Review (1950)
+  connections:
+    - field: QFT
+      note: $C$ is the propagator, the pairings are the free Feynman diagrams. The Euclidean Wick theorem is exactly this.
+    - field: Random Matrix Theory
+      note: Counting the pairings in $E[\mathrm{tr}\,M^{2n}]$, for large matrices only the planar ones survive, counted by the Catalan numbers.
+
+- id: pr-ex-wick4
+  field: Probability and stochastic processes
+  kind: esercizio
+  title: Fourth moments and the first diagram with Wick
+  prereq: [pr-wick]
+  prompt: |
+    $(X,Y)$ is zero-mean Gaussian, with variances $\sigma_X^2,\sigma_Y^2$ and covariance $c$.
+
+    1. Compute $E[X^4]$, $E[X^2Y^2]$ and $\mathrm{Cov}(X^2,Y^2)$.
+    2. In one variable, for the density $\propto e^{-x^2/2-gx^4/24}$ with small $g$, find $\langle x^2\rangle$ to first order in $g$.
+  answer: |
+    $$E[X^4]=3\sigma_X^4,\qquad E[X^2Y^2]=\sigma_X^2\sigma_Y^2+2c^2,\qquad\mathrm{Cov}(X^2,Y^2)=2c^2.$$
+
+    $$\langle x^2\rangle=1-\frac g2+O(g^2).$$
+  solutions:
+    - label: Counting pairings
+      steps: |
+        $X,X,Y,Y$ can be paired in 3 ways: one $(XX)(YY)$ and two $(XY)(XY)$. With $Y=X$ one gets $3\sigma_X^4$.
+
+        For the perturbation, with $E_0$ the standard Gaussian mean,
+
+        $$\langle x^2\rangle=\frac{E_0\big[x^2(1-\frac g{24}x^4)\big]}{E_0\big[1-\frac g{24}x^4\big]}=\frac{1-\frac{15}{24}g}{1-\frac3{24}g}+O(g^2)=1-\frac g2+O(g^2).$$
+
+        The denominator cancels the **disconnected** pairings: of the 15 of $x^6$, 12 remain, and $12/24=1/2$.
+
+        **Check**: $g\gt0$ narrows the distribution, so the variance must decrease.
+  applications: |
+    $\mathrm{Var}(X^2)=2\sigma^4$: the sample variance of Gaussian data with known mean has relative error $\sqrt{2/n}$. With 100 data points the variance is known to 14%, the volatility to 7%.
+  source: Calculation with Wick's theorem
+  connections:
+    - field: QFT
+      note: It is the one-loop correction (tadpole) to the two-point function of $\phi^4$ theory in zero dimensions.
+
+- id: pr-markov
+  field: Probability and stochastic processes
+  kind: definizione
+  title: Markov chains, stationarity, detailed balance
+  prereq: [pr-indipendenza]
+  prompt: |
+    A Markov chain on a finite set of states has transition matrix
+
+    $$P_{ij}=P(X_{n+1}=j\mid X_n=i).$$
+
+    1. What does the Markov property mean? How does the distribution evolve?
+    2. Define stationary distribution and detailed balance, and say which implies the other.
+    3. When does the chain converge to $\pi$ from any initial state?
+  answer: |
+    The future depends on the past only through the present state. The distribution (row vector) evolves as $p_{n+1}=p_nP$.
+
+    **Stationary**: $\pi P=\pi$. **Detailed balance**: $\pi_iP_{ij}=\pi_jP_{ji}$ for every pair. The second implies the first, summing over $i$; not the converse.
+
+    If the chain is **irreducible** (every state reaches every other) $\pi$ is unique; if it is also **aperiodic**, $p_n\to\pi$.
+  solutions:
+    - label: A counterexample with a cycle
+      steps: |
+        Three states, from each one goes clockwise with probability $\frac23$ and counterclockwise with $\frac13$. The matrix is doubly stochastic, so $\pi$ is uniform. But $\pi_1P_{12}=\frac29\ne\frac19=\pi_2P_{21}$: there is a net **current**, a non-equilibrium steady state.
+  structures: |
+    Detailed balance says that $P$ is self-adjoint for the inner product $\sum_i\pi_if_ig_i$: real eigenvalues, and the convergence speed is set by the second largest in modulus. Without it, the eigenvalues can be complex (oscillations).
+  applications: |
+    PageRank, queues, migration between rating classes (the $k$-year matrix is $P^k$, if the Markov assumption holds), and all of MCMC, where one builds $P$ starting from $\pi$ (card pr-ex-metropolis).
+  source: Norris, Markov Chains
+  connections:
+    - field: Statistical mechanics
+      note: Detailed balance is the microscopic reversibility of equilibrium; its violation measures entropy production.
+    - field: Linear algebra
+      note: Perron-Frobenius, the eigenvalue 1 of an irreducible stochastic matrix is simple and its left eigenvector is positive.
+
+- id: pr-ex-metropolis
+  field: Probability and stochastic processes
+  kind: esercizio
+  title: The Metropolis algorithm
+  prereq: [pr-markov]
+  prompt: |
+    From $i$ one proposes $j$ with symmetric probability $q_{ij}=q_{ji}$ and accepts with probability
+
+    $$a_{ij}=\min\Big(1,\frac{\pi_j}{\pi_i}\Big),$$
+
+    otherwise one stays in $i$.
+
+    1. Prove detailed balance.
+    2. Write the matrix for three states with $\pi\propto(1,\frac12,\frac14)$, proposing one of the other two with probability $\frac12$, and check $\pi P=\pi$.
+  answer: |
+    For $i\ne j$, $\pi_iP_{ij}=q_{ij}\min(\pi_i,\pi_j)$, symmetric in $i,j$.
+
+    $$P=\begin{pmatrix}5/8&1/4&1/8\\1/2&1/4&1/4\\1/2&1/2&0\end{pmatrix},\qquad\pi=\Big(\frac47,\frac27,\frac17\Big).$$
+  solutions:
+    - label: Construction and check
+      steps: |
+        From 1: to 2 one has $\frac12\cdot\frac12=\frac14$, to 3 $\frac12\cdot\frac14=\frac18$, the rest $\frac58$. Moves towards a more probable state are always accepted. The diagonal also collects the **rejections**.
+
+        Flows: $\pi_1P_{12}=\pi_2P_{21}=\frac17$, $\pi_1P_{13}=\pi_3P_{31}=\frac1{14}$, $\pi_2P_{23}=\pi_3P_{32}=\frac1{14}$.
+
+        The chain is irreducible and, thanks to the nonzero diagonal, aperiodic: it converges to $\pi$. The eigenvalues of $P$ are $1$, $\frac18$ and $-\frac14$, so the distance from $\pi$ decays like $4^{-n}$.
+  applications: |
+    Only the **ratio** $\pi_j/\pi_i$ is needed: the normalization constant (partition function, Bayesian evidence) is never computed. Recipe: Gaussian proposal $x'=x+s\xi$, accept with $\min(1,\pi(x')/\pi(x))$, tune $s$ so as neither to reject almost everything nor to move in tiny steps, discard the beginning, compute the error taking autocorrelation into account. If the proposal is not symmetric one uses Metropolis-Hastings, with the factor $q_{ji}/q_{ij}$.
+  source: Metropolis et al. (1953); Hastings (1970)
+  connections:
+    - field: Statistical mechanics
+      note: With $\pi\propto e^{-\beta E}$ one always accepts if the energy goes down and with probability $e^{-\beta\Delta E}$ if it goes up. It is the standard way to simulate the Ising model.
+
+- id: pr-martingale
+  field: Probability and stochastic processes
+  kind: teorema
+  title: Martingales and optional stopping
+  prereq: [pr-condizionata]
+  prompt: |
+    Let $\mathcal F_n$ be the information at time $n$ and $M_n$ an integrable adapted process.
+
+    1. Define martingale and stopping time.
+    2. Under which assumptions does the formula below hold?
+    3. Give a counterexample when they are missing.
+
+    $$E[M_T]=E[M_0]\ ?$$
+  answer: |
+    **Martingale**: $E[M_{n+1}\mid\mathcal F_n]=M_n$, a fair game. **Stopping time**: $\{T\le n\}\in\mathcal F_n$, the decision to stop does not look into the future.
+
+    $E[M_T]=E[M_0]$ if one of these holds: $T$ is bounded; $E[T]$ is finite and the increments are bounded; $T$ is almost surely finite and $M_{\min(n,T)}$ is bounded.
+
+    Counterexample: symmetric random walk from 0, $T$ the first time it equals 1. $T$ is almost surely finite and $M_T=1$, but $M_0=0$. Here $E[T]$ is infinite and the intermediate losses are not bounded.
+  solutions:
+    - label: First the stopped process
+      steps: |
+        $M_{\min(n,T)}=M_0+\sum_{k=1}^n\mathbf 1_{\{T\ge k\}}(M_k-M_{k-1})$. The event $\{T\ge k\}$ is known at time $k-1$, so each term has zero mean and $E[M_{\min(n,T)}]=E[M_0]$.
+
+        It remains to swap limit and mean as $n\to\infty$, and the three assumptions are three ways of having a dominating variable: $\max_{k\le T_{max}}|M_k|$, $|M_0|+cT$, a constant.
+      uses:
+        - field: Analysis
+          result: Dominated convergence theorem (card pr-attesa).
+  structures: |
+    A **filtration** $\mathcal F_0\subset\mathcal F_1\subset\dots$ is needed. The first formula of the proof is a discrete stochastic integral: no predictable strategy turns a fair game into a favorable one (the continuous-time version is the Itô integral).
+  applications: |
+    Computational trick: find a martingale tied to the problem, stop it at the time you care about and read off probabilities or mean times (card pr-ex-rovina). In finance, absence of arbitrage is equivalent (under suitable assumptions) to a measure under which discounted prices are martingales.
+  source: Williams, Probability with Martingales
+  connections:
+    - field: Finance
+      note: The price of a derivative is $E^Q$ of the discounted payoff because the discounted price is a martingale under $Q$ (card pr-girsanov).
+
+- id: pr-ex-rovina
+  field: Probability and stochastic processes
+  kind: esercizio
+  title: Gambler's ruin
+  prereq: [pr-martingale]
+  prompt: |
+    You start with $k$ euros, at each round you win or lose 1 euro (you win with probability $p$, $q=1-p$) and you stop at $0$ or at $N$.
+
+    1. For $p=\frac12$ find the probability of reaching $N$ and the mean duration.
+    2. For $p\ne\frac12$ find the probability of reaching $N$, and compute it for $p=0.49$, $k=10$, $N=20$ and for $k=100$, $N=200$.
+  answer: |
+    Fair case:
+
+    $$P_N=\frac kN,\qquad E[T]=k(N-k).$$
+
+    Biased case, with $r=q/p$:
+
+    $$P_N=\frac{1-r^k}{1-r^N}.$$
+
+    With $p=0.49$: about $0.40$ for $N=20$, about $0.018$ for $N=200$.
+  solutions:
+    - label: Three martingales
+      steps: |
+        $S_n$ is the capital. $E[T]$ is finite: in every block of $N$ rounds one exits with probability at least $p^N$. And $S_n$ stays in $[0,N]$: optional stopping applies.
+
+        **Fair.** $S_n$ martingale: $N\,P_N=k$. $S_n^2-n$ is one too: $N^2P_N-E[T]=k^2$, hence $E[T]=k(N-k)$.
+
+        **Biased.** $r^{S_n}$ is a martingale, because $p\,r+q/r=q+p=1$. Then $r^NP_N+(1-P_N)=r^k$.
+
+        **Check**: for $r\to1$ one recovers $k/N$. From $S_n-n(p-q)$ one also gets $E[T]=\frac{k-NP_N}{q-p}$.
+  applications: |
+    With a small disadvantage it pays to stake everything at once: a few large bets beat many small ones. The same calculation, in continuous time, gives the probability that a price or a P&L hits the take profit before the stop loss: without drift it is the distance from the stop divided by the total width, whatever the volatility.
+  source: Williams, Probability with Martingales
+  connections:
+    - field: Electromagnetism
+      note: "$P_N(k)$ is a discrete harmonic function with fixed boundary values: a Dirichlet problem, as for the potential."
+
+- id: pr-browniano
+  field: Probability and stochastic processes
+  kind: proposizione
+  title: Brownian motion
+  prereq: [pr-clt]
+  prompt: |
+    Standard Brownian motion $B_t$ is the limit of a rescaled random walk.
+
+    1. Give the four properties that define it.
+    2. What is $B_{ct}$ in law?
+    3. Compute the **quadratic variation** and deduce that the paths are neither $C^1$ nor of bounded variation.
+
+    $$[B]_t=\lim\sum_i\big(B_{t_{i+1}}-B_{t_i}\big)^2.$$
+  answer: |
+    $B_0=0$; independent increments; $B_t-B_s\sim\mathcal N(0,t-s)$; continuous paths.
+
+    **Scaling**: $B_{ct}$ has the same law (as a process) as $\sqrt c\,B_t$.
+
+    **Quadratic variation**: $[B]_t=t$, deterministic, in $L^2$ as the mesh of the partition goes to zero. Since $[B]_t\ne0$, the paths are not $C^1$ and have infinite total variation.
+
+    At fixed $t$ the difference quotient $(B_{t+h}-B_t)/h$ is $\mathcal N(0,1/h)$: the probability that it stays bounded by $K$ goes to zero for every $K$, so almost surely the path is not differentiable at that point. That it is differentiable at **no** point is a stronger theorem (Paley-Wiener-Zygmund), only quoted here.
+  solutions:
+    - label: Mean and variance of the sum
+      steps: |
+        With $\Delta B_i\sim\mathcal N(0,\Delta t_i)$ independent:
+
+        $$E\Big[\sum_i\Delta B_i^2\Big]=t,\qquad\mathrm{Var}\Big(\sum_i\Delta B_i^2\Big)=\sum_i2\,\Delta t_i^2\le2t\max_i\Delta t_i\to0.$$
+
+        A $C^1$ function would have zero quadratic variation. Moreover $\sum\Delta B_i^2\le\max|\Delta B_i|\sum|\Delta B_i|$ with $\max|\Delta B_i|\to0$: the total variation is infinite too.
+  figure_answer: Brownian paths and the one standard deviation curves, ±√t.
+  structures: |
+    Gaussian with $E[B_sB_t]=\min(s,t)$. Almost sure convergence of the quadratic variation requires particular partitions (for instance dyadic). The mnemonic rule $dB^2=dt$ is this result.
+  applications: |
+    Simulation: $B_{t+\Delta t}=B_t+\sqrt{\Delta t}\,Z$ with $Z$ standard Gaussian. The spread grows like $\sqrt t$: for the diffusion of a particle $\langle x^2\rangle=2Dt$. Quadratic variation is what realized volatility estimates: the sum of squared intraday returns (at very high frequencies microstructure noise inflates it).
+  source: Øksendal, Stochastic Differential Equations
+  connections:
+    - field: Quantum mechanics
+      note: The Wiener measure is the Euclidean path integral of the free particle, $e^{-\frac12\int\dot x^2dt}$, although it is supported on non-differentiable paths.
+
+- id: pr-integrale-ito
+  field: Probability and stochastic processes
+  kind: definizione
+  title: Itô integral
+  prereq: [pr-browniano, pr-martingale]
+  prompt: |
+    We want to give a meaning to
+
+    $$I_t=\int_0^tH_s\,dB_s$$
+
+    with $H$ adapted and $E\int_0^tH_s^2ds$ finite.
+
+    1. Why is the ordinary integral not enough, and how is it defined? Which properties does it have?
+    2. Compute $\int_0^tB_s\,dB_s$ in the Itô convention and in the Stratonovich one.
+  answer: |
+    $B$ has infinite variation, so the sum depends on where $H$ is evaluated. **Itô** evaluates it at the **start** of each interval, $\sum_iH_{t_i}(B_{t_{i+1}}-B_{t_i})$, and takes the limit in $L^2$. Result: a zero-mean martingale, with the **isometry**
+
+    $$E\big[I_t^2\big]=E\int_0^tH_s^2\,ds.$$
+
+    Itô and Stratonovich (average value of $H$ at the endpoints) give
+
+    $$\int_0^tB_s\,dB_s=\frac{B_t^2-t}{2},\qquad\int_0^tB_s\circ dB_s=\frac{B_t^2}{2}.$$
+  solutions:
+    - label: The two sums
+      steps: |
+        Algebraic identity, with $a=B_{t_i}$ and $b=B_{t_{i+1}}$: $a(b-a)=\frac12(b^2-a^2)-\frac12(b-a)^2$. Summing,
+
+        $$\sum_iB_{t_i}\Delta B_i=\frac{B_t^2}2-\frac12\sum_i\Delta B_i^2\to\frac{B_t^2-t}2.$$
+
+        With the average value, $\frac{a+b}2(b-a)=\frac12(b^2-a^2)$: the sum is already $B_t^2/2$.
+
+        **Check**: the Itô integral has zero mean, and $E[B_t^2-t]=0$.
+    - label: Isometry
+      steps: |
+        For piecewise constant $H$, in the square of the sum the cross terms have zero mean ($\Delta B_j$ is independent of everything that precedes it), and $E[H_{t_i}^2\Delta B_i^2]=E[H_{t_i}^2]\,\Delta t_i$. The isometry extends the definition by continuity to all admissible $H$.
+  structures: |
+    Hilbert space, filtration, adapted $H$ (it does not look into the future). With only $\int H^2ds$ finite almost surely the integral still exists, but in general it is only a local martingale.
+  applications: |
+    $H_s$ is the portfolio position chosen **before** knowing the move, $\int H\,dB$ the gain: this is why finance uses Itô. In physics a real noise with a small but nonzero correlation time leads, in the limit, to Stratonovich (Wong-Zakai).
+  source: Øksendal, Stochastic Differential Equations, ch. 3
+  connections:
+    - field: Quantum mechanics
+      note: The choice of the point at which to evaluate the integrand is the analogue of the ordering ambiguity in the path integral.
+
+- id: pr-ito
+  field: Probability and stochastic processes
+  kind: derivazione
+  title: Itô's lemma
+  prereq: [pr-integrale-ito]
+  prompt: |
+    Let $X_t$ be an Itô process and $f(t,x)$ of class $C^{1,2}$:
+
+    $$dX=a\,dt+b\,dB.$$
+
+    Derive $df(t,X_t)$. Where does the term that ordinary calculus lacks come from?
+  answer: |
+    $$df=\Big(\partial_tf+a\,\partial_xf+\tfrac12b^2\,\partial_x^2f\Big)dt+b\,\partial_xf\,dB.$$
+
+    The term $\tfrac12b^2\partial_x^2f$ comes from second order Taylor: $dB$ is of order $\sqrt{dt}$, and the quadratic variation gives $dB^2=dt$.
+  solutions:
+    - label: Second order Taylor
+      steps: |
+        $$\Delta f=\partial_tf\,\Delta t+\partial_xf\,\Delta X+\tfrac12\partial_x^2f\,\Delta X^2+\dots$$
+
+        $\Delta X^2=b^2\Delta B^2+2ab\,\Delta t\,\Delta B+a^2\Delta t^2$. Summing over the intervals, the last two terms go to zero and $\sum g_i\,\Delta B_i^2\to\int g\,dt$. Rule: $dB^2=dt$, $dB\,dt=0$, $dt^2=0$.
+      uses:
+        - field: Probability and stochastic processes
+          result: Quadratic variation $[B]_t=t$ (card pr-browniano).
+    - label: In Stratonovich the calculus is the usual one
+      steps: |
+        The same dynamics written in Stratonovich form is $dX=\big(a-\tfrac12b\,\partial_xb\big)dt+b\circ dB$, and $df=\partial_tf\,dt+\partial_xf\circ dX$ holds. Converting the $\circ$ product back to Itô, $\tfrac12b^2\partial_x^2f\,dt$ reappears.
+  applications: |
+    Recipe for changing variable in an SDE: differentiate twice, substitute $dX$, set $dB^2=dt$. Quick **check**: $d(B^2)=2B\,dB+dt$. With several correlated noises, $dB_i\,dB_j=\rho_{ij}dt$. The Black-Scholes equation and the product rule $d(XY)=X\,dY+Y\,dX+dX\,dY$ come from here.
+  source: Øksendal, Stochastic Differential Equations, ch. 4
+  connections:
+    - field: Differential geometry
+      note: Itô's rule is not covariant under changes of coordinates, Stratonovich's is; this is why SDEs on a manifold are usually written in Stratonovich form.
+
+- id: pr-ex-gbm
+  field: Probability and stochastic processes
+  kind: esercizio
+  title: Geometric Brownian motion
+  prereq: [pr-ito]
+  prompt: |
+    Solve, applying Itô's lemma to $\ln S$,
+
+    $$dS=\mu S\,dt+\sigma S\,dB.$$
+
+    Compute the mean and median of $S_t$, and evaluate them with $S_0=1$, $\mu=0.05$, $\sigma=0.4$ (per year), $t=10$ years.
+  answer: |
+    $$S_t=S_0\exp\Big(\big(\mu-\tfrac12\sigma^2\big)t+\sigma B_t\Big).$$
+
+    $$E[S_t]=S_0e^{\mu t},\qquad\text{median}=S_0e^{(\mu-\sigma^2/2)t}.$$
+
+    With the given numbers: mean $\approx1.65$, median $\approx0.74$. The probability of having less than the initial capital is about $0.59$.
+  solutions:
+    - label: Itô on the logarithm
+      steps: |
+        $d\ln S=\frac{dS}S-\frac12\frac{dS^2}{S^2}=\big(\mu-\tfrac12\sigma^2\big)dt+\sigma\,dB$, and one integrates.
+
+        Mean: for $Z$ standard Gaussian $E[e^{sZ}]=e^{s^2/2}$, which cancels the $-\tfrac12\sigma^2t$. Median: the exponential is monotone, so it is the exponential of the median of the exponent. Then $P(S_t\lt S_0)=P\big(Z\lt-\frac{(\mu-\sigma^2/2)\sqrt t}{\sigma}\big)=P(Z\lt0.237)$.
+
+        **Check**: with $\sigma=0$ mean and median coincide with $S_0e^{\mu t}$.
+  figure_answer: Simulated paths on a logarithmic scale; the mean (solid) rises while the median (dashed) falls.
+  applications: |
+    Black-Scholes model of the underlying. The mean is kept high by a few very good scenarios: the single typical path grows at rate $\mu-\sigma^2/2$ (volatility drag). Maximizing that rate over the invested fraction is the Kelly criterion.
+  source: Øksendal, Stochastic Differential Equations, ch. 5
+  connections:
+    - field: Finance
+      note: Changing measure, $\mu$ becomes the risk-free rate $r$ (card pr-girsanov).
+
+- id: pr-fokker-planck
+  field: Probability and stochastic processes
+  kind: derivazione
+  title: From Langevin to Fokker-Planck
+  prereq: [pr-ito]
+  prompt: |
+    A coordinate follows the Langevin equation, understood in the Itô sense,
+
+    $$dX=a(X)\,dt+b(X)\,dB.$$
+
+    1. Derive the equation for the density $p(x,t)$.
+    2. For an overdamped particle in a potential $U$, $a=-U'/\gamma$ and $b^2=2D$: find the stationary state and the Einstein relation.
+  answer: |
+    $$\partial_tp=-\partial_x\big(a\,p\big)+\tfrac12\partial_x^2\big(b^2p\big)=-\partial_xJ,\qquad J=a\,p-\tfrac12\partial_x(b^2p).$$
+
+    Stationary with zero current: $p\propto e^{-U/(\gamma D)}$. It must be Boltzmann, hence $D=k_BT/\gamma$.
+  solutions:
+    - label: Test functions
+      steps: |
+        For smooth compactly supported $f$, Itô and the mean (the $dB$ term disappears) give
+
+        $$\frac d{dt}E[f(X_t)]=E\big[a\,f'+\tfrac12b^2f''\big].$$
+
+        Write both means as integrals against $p$ and integrate by parts, with no boundary terms. Since it holds for every $f$, the equation follows.
+      uses:
+        - field: Analysis
+          result: Integration by parts and the fundamental lemma of the calculus of variations.
+    - label: Kramers-Moyal expansion
+      steps: |
+        $p(x,t+\tau)=\int W_\tau(\Delta\mid x-\Delta)\,p(x-\Delta,t)\,d\Delta$ (Chapman-Kolmogorov). Expanding in $\Delta$ the jump moments appear: $E[\Delta]=a\tau$, $E[\Delta^2]=b^2\tau$, the higher ones are $o(\tau)$.
+  structures: |
+    $L=a\partial_x+\frac12b^2\partial_x^2$ (the generator) acts on functions, Fokker-Planck is its adjoint $L^\dagger$ and acts on densities. If the equation is Stratonovich, first pass to Itô by adding $\tfrac12b\,\partial_xb$ to the drift.
+  applications: |
+    Instead of simulating many paths one solves a PDE (in low dimension). The backward equation $\partial_tu+Lu=0$, with $u(t,x)=E[g(X_T)\mid X_t=x]$, is Feynman-Kac: the way to price derivatives with finite differences. Generative diffusion models run one of these dynamics backwards in time.
+  source: Gardiner, Stochastic Methods
+  connections:
+    - field: Quantum mechanics
+      note: With $p=e^{-U/(2\gamma D)}\psi$ one gets $\partial_t\psi=-H\psi$ with $H$ Hermitian, a Schrödinger equation in imaginary time.
+    - field: Statistical mechanics
+      note: $D=k_BT/\gamma$ is the first example of fluctuation-dissipation.
+
+- id: pr-ou
+  field: Probability and stochastic processes
+  kind: derivazione
+  title: Ornstein-Uhlenbeck process
+  prereq: [pr-fokker-planck]
+  prompt: |
+    Solve, with $\theta\gt0$ and $X_0=x_0$,
+
+    $$dX=-\theta(X-m)\,dt+\sigma\,dB.$$
+
+    Find the mean, variance, stationary law, autocovariance and spectrum.
+  answer: |
+    $$X_t=m+(x_0-m)e^{-\theta t}+\sigma\int_0^te^{-\theta(t-s)}dB_s.$$
+
+    It is Gaussian, with mean $m+(x_0-m)e^{-\theta t}$ and variance $\frac{\sigma^2}{2\theta}\big(1-e^{-2\theta t}\big)$. Stationary: $\mathcal N\big(m,\frac{\sigma^2}{2\theta}\big)$, with
+
+    $$C(\tau)=\frac{\sigma^2}{2\theta}e^{-\theta|\tau|},\qquad S(\omega)=\int C(\tau)e^{-i\omega\tau}d\tau=\frac{\sigma^2}{\theta^2+\omega^2}.$$
+  solutions:
+    - label: Integrating factor and isometry
+      steps: |
+        $d\big(e^{\theta t}(X-m)\big)=\sigma e^{\theta t}dB$ (no Itô term, the function is linear in $X$). The variance is the isometry: $\sigma^2\int_0^te^{-2\theta(t-s)}ds$.
+
+        The spectrum is the transform of the exponential: a **Lorentzian** of width $\theta$.
+    - label: From Fokker-Planck
+      steps: |
+        Stationary with zero current: $-\theta(x-m)\,p=\frac{\sigma^2}2p'$, hence $p\propto e^{-\theta(x-m)^2/\sigma^2}$, a Gaussian with variance $\frac{\sigma^2}{2\theta}$.
+  figure_answer: Paths from the same starting point, with the mean and a one standard deviation band settling down.
+  applications: |
+    Mean reversion: spread between two cointegrated stocks, interest rates (Vasicek), velocity of a Brownian particle, colored noise. Sampled with step $\Delta$ it is exactly an AR(1): $X_{n+1}=m+\phi(X_n-m)+\varepsilon_n$ with $\phi=e^{-\theta\Delta}$ and $\mathrm{Var}\,\varepsilon=\frac{\sigma^2}{2\theta}(1-\phi^2)$. It is estimated with a regression, and the half-life is $\ln2/\theta$.
+  source: Gardiner, Stochastic Methods
+  connections:
+    - field: Complex analysis
+      note: The Lorentzian has poles at $\omega=\pm i\theta$, and with residues one gets back to $e^{-\theta|\tau|}$ (card ca-lorentziana).
+    - field: QFT
+      note: For $\sigma=1$ the spectrum of the stationary autocovariance is the propagator of the Euclidean harmonic oscillator, $\frac{1}{\omega^2+\theta^2}$.
+
+- id: pr-girsanov
+  field: Probability and stochastic processes
+  kind: formula
+  title: Change of measure and Girsanov's theorem
+  prereq: [pr-ito]
+  prompt: |
+    $B$ is a Brownian motion under $P$, on $[0,T]$, and $\lambda_t$ is adapted.
+
+    1. Write the density $dQ/dP$ that turns into a Brownian motion the process
+
+    $$B^Q_t=B_t+\int_0^t\lambda_s\,ds.$$
+
+    2. What changes in an SDE, and what cannot change?
+  answer: |
+    $$\frac{dQ}{dP}=\exp\Big(-\int_0^T\lambda_s\,dB_s-\frac12\int_0^T\lambda_s^2\,ds\Big).$$
+
+    Sufficient condition (**Novikov**): $E_P\big[\exp\big(\tfrac12\int_0^T\lambda^2ds\big)\big]$ finite.
+
+    $dX=a\,dt+b\,dB$ becomes $dX=(a-b\lambda)\,dt+b\,dB^Q$. The **drift** changes, not the diffusion coefficient: the quadratic variation is read off the single path, and it is the same.
+  solutions:
+    - label: A single Gaussian
+      steps: |
+        $X\sim\mathcal N(0,1)$ under $P$. Multiplying the density by $e^{-\lambda x-\lambda^2/2}$:
+
+        $$e^{-x^2/2}\,e^{-\lambda x-\lambda^2/2}=e^{-(x+\lambda)^2/2}.$$
+
+        Under $Q$, $X+\lambda$ is standard Gaussian. Girsanov is this, repeated on each increment $\Delta B_i/\sqrt{\Delta t}$ and multiplied.
+  applications: |
+    **Pricing**: with $\lambda=(\mu-r)/\sigma$, the market price of risk, the underlying $dS=\mu S\,dt+\sigma S\,dB$ has drift $r$ under $Q$, and the price of a payoff is $e^{-rT}E^Q[\text{payoff}]$. **Simulation**: add a drift that pushes the paths towards the rare event and correct with the weight $dP/dQ$ (card pr-ex-montecarlo). **Statistics**: the same formula is the likelihood used to estimate a drift.
+  source: Øksendal, Stochastic Differential Equations, ch. 8
+  connections:
+    - field: Quantum mechanics
+      note: The Girsanov weight is the ratio of two Euclidean path integrals with different actions, the analogue of the Onsager-Machlup action.
+    - field: Finance
+      note: $P$ describes frequencies, $Q$ prices. They are equivalent (same impossible events) but not equal.

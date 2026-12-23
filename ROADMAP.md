@@ -35,7 +35,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Geometria differenziale (19 carte, dai corsi di Schuller)
 - [x] Algebra lineare e analisi funzionale (20 carte)
 - [x] Meccanica quantistica (24 carte)
-- [ ] Probabilità e processi stocastici
+- [x] Probabilità e processi stocastici (24 carte)
 - [ ] Meccanica statistica
 - [x] Gruppi, algebre di Lie, rappresentazioni (19 carte)
 - [ ] Elettromagnetismo e relatività ristretta
@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-23: probabilità e processi stocastici (24 carte, 5 figure)
 - 2026-12-23: gruppi, algebre di Lie, rappresentazioni (19 carte, 4 figure)
 - 2026-12-23: meccanica quantistica (24 carte, 6 figure); domande delle prime 64 carte reimpaginate, con 14 figure
 - 2026-12-23: algebra lineare e analisi funzionale (20 carte, 5 figure); codice fra apici inversi e punteggiatura attaccata alle formule
