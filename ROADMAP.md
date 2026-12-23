@@ -34,7 +34,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Mappa di tutti gli ambiti con ordine, numero di carte e capitoli di Schuller: `docs/mappa-ambiti.md`
 - [x] Geometria differenziale (19 carte, dai corsi di Schuller)
 - [x] Algebra lineare e analisi funzionale (20 carte)
-- [ ] Meccanica quantistica
+- [x] Meccanica quantistica (24 carte)
 - [ ] Probabilità e processi stocastici
 - [ ] Meccanica statistica
 - [ ] Gruppi, algebre di Lie, rappresentazioni
@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-23: meccanica quantistica (24 carte, 6 figure); domande delle prime 64 carte reimpaginate, con 14 figure
 - 2026-12-23: algebra lineare e analisi funzionale (20 carte, 5 figure); codice fra apici inversi e punteggiatura attaccata alle formule
 - 2026-12-22: formato approvato da Alessio; pulsante "Salta domanda", nuova impaginazione, figure, guida `docs/scrivere-carte.md`; sito solo per PC
 - 2026-12-22: le 11 domande sulle carte sono diventate 26 carte nuove (16 approfondimenti, 10 esercizi); applicazioni sulle carte, campi `structures`/`applications`/`source`, tipo `esercizio`, mappa degli ambiti, geometria differenziale (19 carte da Schuller)

@@ -1,0 +1,761 @@
+# Quantum mechanics. Based on F. P. Schuller's course (Quantum Theory), plus Sakurai and Griffiths. Schema in README.md.
+
+- id: qm-doppia-fenditura
+  field: Quantum mechanics
+  kind: proposizione
+  title: Double slit and adding amplitudes
+  prereq: []
+  prompt: |
+    Electrons sent one at a time cross two slits and each leaves a dot on a screen. With only slit $i$ open the probability density on the screen is $P_i(x)$.
+
+    1. Why does one not get $P_1+P_2$ with both open? Write the correct rule.
+    2. What happens if a detector records which slit the electron went through? And if the record is only partial?
+  answer: |
+    One adds complex **amplitudes**, not probabilities: $P_i=|a_i|^2$ and
+    $$P=|a_1+a_2|^2=P_1+P_2+2\,\mathrm{Re}(a_1^*a_2).$$
+    The third term is the interference. The rule holds for **indistinguishable** alternatives (no trace, anywhere, of which one happened). If the alternatives are distinguishable, even only in principle, one adds probabilities.
+    If the environment ends up in the states $|E_1\rangle$ or $|E_2\rangle$, the interference term becomes $2\,\mathrm{Re}\big(a_1^*a_2\langle E_1|E_2\rangle\big)$: the fringe visibility is reduced by a factor $|\langle E_1|E_2\rangle|$.
+  solutions:
+    - label: The joint state of electron and environment
+      steps: |
+        After the slits the state is $|\Psi\rangle=|a_1\rangle\otimes|E_1\rangle+|a_2\rangle\otimes|E_2\rangle$, with $\langle E_i|E_i\rangle=1$.
+        If on the screen one looks only at the electron, $P(x)=\|\langle x|\Psi\rangle\|^2$, and expanding the square:
+        $$P(x)=|a_1(x)|^2+|a_2(x)|^2+2\,\mathrm{Re}\big(a_1^*(x)\,a_2(x)\,\langle E_1|E_2\rangle\big).$$
+        Orthogonal states (complete information) kill the fringes; equal states (no information) leave them intact.
+      uses:
+        - field: Linear algebra
+          result: Norm of a vector in a tensor product.
+  figure_answer: With one slit at a time the probabilities add (dashed); with both open the amplitudes add (solid).
+  applications: |
+    The practical computation is always the same: list the indistinguishable alternatives, give each an amplitude with phase $e^{iS/\hbar}$, add, then take the modulus squared. Far from two slits a distance $d$ apart the path difference is $d\sin\theta$, so the maxima are at $d\sin\theta=n\lambda$ with $\lambda=h/p$.
+    The same rule governs atom interferometers, quantum gravimeters and quantum algorithms, which make the amplitudes of the wrong answers cancel.
+  source: Schuller, Quantum Theory, ch. 1
+  connections:
+    - field: Optics
+      note: This is Young's experiment. In the classical case one adds fields and the intensity is the modulus squared; here the same algebra holds for a single electron at a time.
+    - field: Probability
+      note: The law of total probability $P(x)=\sum_iP(x|i)P(i)$ does not hold for alternatives that interfere.
+
+- id: qm-schrodinger
+  field: Quantum mechanics
+  kind: derivazione
+  title: From the path integral to the Schrödinger equation
+  prereq: [qm-doppia-fenditura, cm-azione]
+  prompt: |
+    Over a short time $\epsilon$ the amplitude propagates as:
+    $$\psi(x,t+\epsilon)=\int dy\,\frac{1}{A(\epsilon)}\exp\Big\{\frac{i\epsilon}{\hbar}\Big[\frac m2\Big(\frac{x-y}{\epsilon}\Big)^2-V\Big(\frac{x+y}2\Big)\Big]\Big\}\,\psi(y,t).$$
+    Derive from this $A(\epsilon)$ and the Schrödinger equation. Why are the terms up to second order in $x-y$ needed?
+  answer: |
+    $$i\hbar\,\partial_t\psi=-\frac{\hbar^2}{2m}\,\partial_x^2\psi+V(x)\,\psi,\qquad A(\epsilon)=\sqrt{\frac{2\pi i\hbar\epsilon}{m}}.$$
+    With $\eta=y-x$, the phase $m\eta^2/2\hbar\epsilon$ oscillates rapidly unless $\eta^2\lesssim\hbar\epsilon/m$: only $\eta\sim\sqrt\epsilon$ counts, so $\eta^2$ is of the same order as $\epsilon$.
+  solutions:
+    - label: Expansion and Gaussian integrals
+      steps: |
+        To first order in $\epsilon$: $e^{-i\epsilon V/\hbar}\approx1-\frac{i\epsilon}{\hbar}V(x)$ and $\psi(x+\eta)\approx\psi+\eta\,\partial_x\psi+\frac12\eta^2\partial_x^2\psi$.
+        With $\alpha=-\frac{im}{2\hbar\epsilon}$ the integrals are
+        $$\int e^{-\alpha\eta^2}d\eta=\sqrt{\frac{2\pi i\hbar\epsilon}{m}},\qquad\frac{\int\eta^2e^{-\alpha\eta^2}d\eta}{\int e^{-\alpha\eta^2}d\eta}=\frac{1}{2\alpha}=\frac{i\hbar\epsilon}{m},$$
+        and the term in $\eta$ vanishes by parity.
+        Order $\epsilon^0$ requires $\psi=\frac{1}{A}\sqrt{2\pi i\hbar\epsilon/m}\,\psi$, which fixes $A$. Order $\epsilon^1$ gives
+        $$\partial_t\psi=-\frac{i}{\hbar}V\psi+\frac{i\hbar}{2m}\partial_x^2\psi.$$
+      uses:
+        - field: Complex analysis
+          result: The Gaussian integral also holds for imaginary $\alpha$, by rotating the contour (or with $\epsilon\to\epsilon-i0$).
+    - label: Check with the free particle
+      steps: |
+        For $V=0$ the exact kernel over any time $t$ is
+        $$K(x,y;t)=\sqrt{\frac{m}{2\pi i\hbar t}}\exp\Big\{\frac{im(x-y)^2}{2\hbar t}\Big\}.$$
+        The exponent is $\frac i\hbar$ times the classical action between $y$ and $x$. Differentiating one checks that $i\hbar\,\partial_tK=-\frac{\hbar^2}{2m}\partial_x^2K$, and for $t\to0$ one has $K\to\delta(x-y)$.
+  applications: |
+    The free kernel immediately gives the spreading of a wave packet: a Gaussian of initial width $\sigma_0$ after a time $t$ has $\sigma(t)=\sigma_0\sqrt{1+(\hbar t/2m\sigma_0^2)^2}$.
+    The short-step form is the one used in computations: path-integral Monte Carlo (after $t\to-i\tau$) and the split-operator method to integrate Schrödinger numerically, alternating the kinetic step in Fourier space and the potential step.
+  source: Schuller, Quantum Theory, ch. 2 and 3
+  connections:
+    - field: Stochastic processes
+      note: With $t=-i\tau$ one gets $\partial_\tau\psi=D\,\partial_x^2\psi-V\psi/\hbar$ with $D=\hbar/2m$, the heat equation; the kernel becomes the density of Brownian motion and the Feynman-Kac formula is the path integral.
+    - field: Classical mechanics
+      note: For $\hbar\to0$ the stationary-phase path dominates, $\delta S=0$. With $\psi=Ae^{iS/\hbar}$ the lowest order is the Hamilton-Jacobi equation (card cm-hj).
+
+- id: qm-assiomi
+  field: Quantum mechanics
+  kind: definizione
+  title: The axioms of quantum mechanics
+  prereq: [qm-doppia-fenditura]
+  prompt: |
+    State the axioms using **density operators**:
+
+    1. What are states and observables?
+    2. With what probability does a measurement of $A$ give a result in the set $E$?
+    3. How does the state evolve between measurements, and what happens during a measurement?
+  answer: |
+    To every system one associates a complex Hilbert space $\mathcal H$. **States**: positive, trace-class operators $\rho$ with $\mathrm{tr}\,\rho=1$. **Observables**: self-adjoint operators $A$. If $P_A$ is the spectral measure of $A$, the **Born rule** is
+    $$\mathrm{prob}(a\in E)=\mathrm{tr}\big(\rho\,P_A(E)\big).$$
+    **Between measurements** the evolution is unitary; **in a measurement** with outcome in $E$ the state is projected:
+    $$\rho(t)=U(t)\,\rho(0)\,U(t)^\dagger,\;\;U=e^{-iHt/\hbar},\qquad\rho\to\frac{P_A(E)\,\rho\,P_A(E)}{\mathrm{tr}(\rho\,P_A(E))}.$$
+  structures: |
+    **Complex vector space**: superposition. **Inner product**: probabilities. **Completeness**: limits stay in $\mathcal H$, and the spectral theorem needs it. **Self-adjoint** and not merely symmetric: it gives a real spectrum, a spectral measure and (Stone's theorem) a unitary evolution. The domain is part of the operator.
+    In finite dimension everything reduces to Hermitian matrices and projectors on eigenspaces.
+    Normalized vectors are **not** the states: $\psi$ and $e^{i\alpha}\psi$ give the same $\rho$, and many states are not of that form.
+  applications: |
+    Recipe in finite dimension: diagonalize $A=\sum_aa\,P_a$; the probability of $a$ is $\mathrm{tr}(\rho P_a)$, the mean value $\mathrm{tr}(\rho A)$. For the evolution diagonalize $H$ and multiply each component by $e^{-iE_nt/\hbar}$.
+    This is all that is needed to simulate a quantum circuit or a spin measurement.
+  source: Schuller, Quantum Theory, ch. 21 (also ch. 9-11)
+  connections:
+    - field: Probability
+      note: $\rho$ plays the role of a probability distribution and $\mathrm{tr}(\rho A)$ of an expectation value; the difference is that observables do not commute, so in general there is no joint distribution.
+    - field: Classical mechanics
+      note: The Poisson bracket is replaced by $[\cdot,\cdot]/i\hbar$ (card cm-poisson).
+
+- id: qm-puri-misti
+  field: Quantum mechanics
+  kind: proposizione
+  title: Pure and mixed states
+  prereq: [qm-assiomi]
+  prompt: |
+    A state is **pure** if $\rho=|\psi\rangle\langle\psi|$.
+
+    1. Prove that $\rho$ is pure if and only if $\mathrm{tr}\,\rho^2=1$.
+    2. What is the difference between the superposition $(|0\rangle+|1\rangle)/\sqrt2$ and the 50-50 mixture of $|0\rangle$ and $|1\rangle$? Which measurement distinguishes them?
+  answer: |
+    Writing $\rho=\sum_np_n|n\rangle\langle n|$ with $p_n\ge0$ and $\sum_np_n=1$,
+    $$\mathrm{tr}\,\rho^2=\sum_np_n^2\le\sum_np_n=1,$$
+    with equality only if one $p_n$ equals 1 and the others 0.
+    Superposition and mixture both give 50-50 in the basis $|0\rangle,|1\rangle$. In the basis $|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2$ the former always gives $+$, the mixture still 50-50.
+  solutions:
+    - label: The matrices
+      steps: |
+        $$\rho_{\text{sup}}=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad\rho_{mix}=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}.$$
+        The off-diagonal elements, the **coherences**, are what produces interference. $\mathrm{tr}\,\rho_{\text{sup}}^2=1$, $\mathrm{tr}\,\rho_{mix}^2=1/2$.
+    - label: The Bloch sphere
+      steps: |
+        Every state of a two-level system is $\rho=\frac12(1+\mathbf r\cdot\boldsymbol\sigma)$ with $|\mathbf r|\le1$ (positivity). From $\mathrm{tr}\,\sigma_i\sigma_j=2\delta_{ij}$:
+        $$\mathrm{tr}\,\rho^2=\frac{1+|\mathbf r|^2}{2}.$$
+        Pure on the surface, mixed inside, the maximally mixed one at the center.
+  applications: |
+    $\mathrm{tr}\,\rho^2$ (purity) is used to measure how much a real qubit has decohered. Experimentally one reconstructs $\mathbf r$ by measuring the three mean values $\langle\sigma_i\rangle$ (tomography).
+    Beware: the same $\rho$ is obtained from different mixtures, so "with what probability is the system really in which state" has no answer.
+  source: Schuller, Quantum Theory, ch. 9 and 37
+  connections:
+    - field: Statistical mechanics
+      note: The thermal state is $\rho=e^{-\beta H}/Z$, and the von Neumann entropy $-k\,\mathrm{tr}(\rho\ln\rho)$ vanishes only on pure states.
+    - field: Optics
+      note: The Bloch sphere is the Poincaré sphere of polarization; the radius is the degree of polarization.
+
+- id: qm-indeterminazione
+  field: Quantum mechanics
+  kind: teorema
+  title: General uncertainty relation
+  prereq: [qm-assiomi]
+  prompt: |
+    With $\Delta A^2=\langle A^2\rangle-\langle A\rangle^2$, prove that for two observables and a state $\psi$ in the right domains
+    $$\Delta A\,\Delta B\ge\frac12\,\big|\langle[A,B]\rangle\big|.$$
+    What does it say and what does it not say? When does equality hold?
+  answer: |
+    This is Robertson's relation. It is about the **spread of the results** over many copies prepared in the same state: it does not say that a single measurement is imprecise, nor does it speak of the disturbance caused by measuring.
+    For $x,p$, with $[x,p]=i\hbar$: $\Delta x\,\Delta p\ge\hbar/2$. Equality holds if $(A-\langle A\rangle)\psi=-i\lambda(B-\langle B\rangle)\psi$ with $\lambda$ real (or if $(B-\langle B\rangle)\psi=0$); for $x,p$ these are the Gaussian wave packets.
+  solutions:
+    - label: A norm cannot be negative
+      steps: |
+        Let $\tilde A=A-\langle A\rangle$, and likewise $\tilde B$; $[\tilde A,\tilde B]=[A,B]$. For every real $\lambda$
+        $$0\le\|(\tilde A+i\lambda\tilde B)\psi\|^2=\Delta A^2+\lambda^2\Delta B^2+\lambda\,\langle i[A,B]\rangle.$$
+        One does not use $(a+b)(a-b)=a^2-b^2$, because $A$ and $B$ do not commute. A quadratic polynomial in $\lambda$ that is never negative has discriminant $\le0$:
+        $$\langle i[A,B]\rangle^2\le4\,\Delta A^2\,\Delta B^2.$$
+    - label: Cauchy-Schwarz, which gives more
+      steps: |
+        $\Delta A^2\Delta B^2=\|\tilde A\psi\|^2\|\tilde B\psi\|^2\ge|\langle\tilde A\psi,\tilde B\psi\rangle|^2$. The number $\langle\tilde A\tilde B\rangle$ has real part $\frac12\langle\{\tilde A,\tilde B\}\rangle$ and imaginary part $\frac1{2i}\langle[A,B]\rangle$, so
+        $$\Delta A^2\,\Delta B^2\ge\Big(\tfrac12\langle\{\tilde A,\tilde B\}\rangle\Big)^2+\Big|\tfrac12\langle[A,B]\rangle\Big|^2.$$
+        The first term is the covariance (Schrödinger, 1930).
+      uses:
+        - field: Linear algebra
+          result: Cauchy-Schwarz inequality.
+  structures: |
+    One needs the inner product and self-adjointness (to move the operator from one side to the other). If $[A,B]=0$ the bound is zero and there is no constraint. Mind the domains: for the angle $\varphi$ and $L_z=-i\hbar\partial_\varphi$ the formula applied blindly fails on the eigenstates of $L_z$, because $\varphi\psi$ is not periodic.
+  applications: |
+    Order-of-magnitude estimates: for hydrogen set $p\sim\hbar/r$ and minimize $E(r)=\hbar^2/2mr^2-e^2/4\pi\varepsilon_0r$; the minimum is at the Bohr radius and equals $-13.6$ eV (the exact result is a coincidence of the choice, the order of magnitude is not).
+    It also sets the standard quantum limit of interferometers and mechanical oscillators.
+  source: Schuller, Quantum Theory, ch. 19
+  connections:
+    - field: Fourier analysis
+      note: $\Delta x\,\Delta k\ge1/2$ holds for any signal; it is the same inequality for time and frequency. The physics lies in $p=\hbar k$.
+    - field: Statistics
+      note: It is a relative of the Cramér-Rao bound; the sensitivity of a state to a parameter generated by $G$ is limited by $\Delta G$.
+
+- id: qm-evoluzione
+  field: Quantum mechanics
+  kind: derivazione
+  title: Heisenberg picture and Ehrenfest theorem
+  prereq: [qm-assiomi, cm-poisson]
+  prompt: |
+    Starting from $i\hbar\,\partial_t\psi=H\psi$:
+
+    1. Go to the Heisenberg picture and derive the equation of motion of an operator.
+    2. Derive $\frac{d}{dt}\langle x\rangle$ and $\frac{d}{dt}\langle p\rangle$ for $H=p^2/2m+V(x)$. Does the center of the packet follow the classical trajectory?
+  answer: |
+    With $U=e^{-iHt/\hbar}$ (if $H$ does not depend on time) one defines $A_H=U^\dagger AU$, and
+    $$\frac{dA_H}{dt}=\frac{i}{\hbar}[H,A_H]+U^\dagger(\partial_tA)\,U.$$
+    Ehrenfest: $\frac{d}{dt}\langle x\rangle=\langle p\rangle/m$ and $\frac{d}{dt}\langle p\rangle=-\langle V'(x)\rangle$.
+    It is not Newton's law for $\langle x\rangle$, because $\langle V'(x)\rangle\ne V'(\langle x\rangle)$. They coincide if $V$ is at most quadratic, or approximately if the packet is narrow compared with the scale on which $V'$ varies.
+  solutions:
+    - label: Differentiate the mean value
+      steps: |
+        $\langle A\rangle_t=\langle\psi_0|U^\dagger AU|\psi_0\rangle$: the same number is read as an evolving state (Schrödinger) or an evolving operator (Heisenberg). With $\dot U=-\frac{i}{\hbar}HU$ and $\dot U^\dagger=\frac{i}{\hbar}U^\dagger H$ one obtains the equation of motion.
+        Then $[x,p^2]=2i\hbar p$ and $[p,V(x)]=-i\hbar V'(x)$, whence the two Ehrenfest equations.
+    - label: The quantum correction
+      steps: |
+        Expanding $V'$ around $\bar x=\langle x\rangle$:
+        $$\langle V'(x)\rangle=V'(\bar x)+\tfrac12V'''(\bar x)\,\Delta x^2+\dots$$
+        The width of the packet enters the motion of the center, through the third derivative.
+  structures: |
+    $\{f,g\}\to[f,g]/i\hbar$ turns $\dot f=\{f,H\}$ (card cm-poisson-flusso) into the Heisenberg equation. If $H$ depends on time and does not commute with itself at different times, $U$ is a time-ordered exponential.
+  applications: |
+    The Heisenberg picture is often the quickest way: for the oscillator $\dot x=p/m$, $\dot p=-m\omega^2x$ is solved as in classical mechanics, and one has all mean values without touching the wave function. It is used this way in quantum optics and field theory.
+  source: Schuller, Quantum Theory, ch. 11; Sakurai, ch. 2
+  connections:
+    - field: Classical mechanics
+      note: The evolution of observables is the Hamiltonian flow (card cm-poisson-flusso), with the commutator in place of the bracket.
+
+- id: qm-ex-rabi
+  field: Quantum mechanics
+  kind: esercizio
+  title: Two-level system and Rabi oscillations
+  prereq: [qm-puri-misti]
+  prompt: |
+    A two-level system has
+    $$H=\frac\hbar2\begin{pmatrix}\Delta&\Omega\\\Omega&-\Delta\end{pmatrix}$$
+    and at time $0$ it is in the state $(1,0)$. Find the probability of finding it in $(0,1)$ at time $t$. What happens for $\Delta=0$ and for $\Delta\gg\Omega$?
+  answer: |
+    $$P(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\,\sin^2\Big(\frac{\sqrt{\Omega^2+\Delta^2}\,t}{2}\Big).$$
+    On resonance the transfer is complete for $\Omega t=\pi$ (a $\pi$ pulse). Far from resonance the amplitude is small, $\approx\Omega^2/\Delta^2$, and the frequency is $\approx|\Delta|$.
+    Checks: $P(0)=0$, $0\le P\le1$, and $P\approx\Omega^2t^2/4$ for short times, as in perturbation theory.
+  solutions:
+    - label: Exponential of Pauli matrices
+      steps: |
+        $H=\frac\hbar2W\,\mathbf n\cdot\boldsymbol\sigma$ with $W=\sqrt{\Omega^2+\Delta^2}$ and $\mathbf n=(\Omega,0,\Delta)/W$. Since $(\mathbf n\cdot\boldsymbol\sigma)^2=1$,
+        $$U(t)=\cos\frac{Wt}2-i\sin\frac{Wt}2\;\mathbf n\cdot\boldsymbol\sigma.$$
+        The element $U_{21}=-i\,n_x\sin(Wt/2)$, and $P=|U_{21}|^2$.
+    - label: Precession on the Bloch sphere
+      steps: |
+        $\mathbf r=\langle\boldsymbol\sigma\rangle$ obeys $\dot{\mathbf r}=W\,\mathbf n\times\mathbf r$: it rotates around $\mathbf n$. One starts at the north pole; the south pole is reached only if the axis is on the equator, that is $\Delta=0$.
+  figure_answer: Transition probability as a function of $\Omega t$, for $\Delta=0$, $\Delta=\Omega$ and $\Delta=2\Omega$.
+  applications: |
+    A spin in an oscillating magnetic field, or an atom lit by a laser, reduce to this $H$ by going to the rotating frame and dropping the fast terms (rotating wave approximation): $\Delta$ is the difference between the field frequency and the transition frequency (up to the sign, which does not change $P$).
+    This is how magnetic resonance, atomic clocks and qubit logic gates work: the duration of the pulse selects the rotation.
+  source: Sakurai, ch. 5; Griffiths, ch. 9
+  connections:
+    - field: Classical mechanics
+      note: Two weakly coupled oscillators exchange energy in the same way (beats).
+
+- id: qm-simmetrie
+  field: Quantum mechanics
+  kind: teorema
+  title: Symmetries, Wigner's theorem and conservation
+  prereq: [qm-evoluzione]
+  prompt: |
+    1. What is a symmetry transformation in quantum mechanics, and which theorem says what operators implement it?
+    2. Prove that a continuous family of symmetries of $H$ gives a conserved quantity.
+    3. Why can time reversal not be unitary?
+  answer: |
+    It is a bijective map between pure states that preserves the probabilities $|\langle\varphi|\psi\rangle|^2$. **Wigner**: it is implemented by an operator $U$ that is **unitary or antiunitary**, unique up to a phase.
+    For $U(s)=e^{-isG/\hbar}$ with $G$ self-adjoint, $U(s)^\dagger HU(s)=H$ for every $s$ implies $[G,H]=0$, so the distribution of the results of $G$ does not change in time.
+    Time reversal leaves $x$ and flips the sign of $p$: then $[x,p]=i\hbar$ is preserved only if also $i\to-i$.
+  solutions:
+    - label: Derivative in the parameter
+      steps: |
+        Differentiating $U(s)^\dagger HU(s)=H$ at $s=0$ gives $\frac{i}{\hbar}[G,H]=0$. By Heisenberg $\dot G_H=\frac{i}{\hbar}[H,G_H]=0$. The generator is automatically self-adjoint (Stone's theorem), so it is an observable: no separate theorem is needed to construct it.
+    - label: Why it can only be unitary, if continuous
+      steps: |
+        $U(s)=U(s/2)^2$, and the square of an antiunitary is unitary. So transformations continuously connected to the identity are unitary; antiunitary ones are discrete.
+        For time reversal $T$ one has $T^2=\pm1$. With $T^2=-1$ (odd number of spins $1/2$) and $[T,H]=0$, $\psi$ and $T\psi$ are orthogonal: every level is at least doubled (**Kramers**).
+  structures: |
+    A group acting on states, not on vectors: composition holds up to phases (**projective** representation), and this is what allows half-integer spin.
+  applications: |
+    Before diagonalizing $H$ look for what commutes with $H$: parity, translations, rotations. The matrix splits into blocks with fixed quantum numbers. They also give **selection rules**: between states of the same parity the dipole element $\langle f|x|i\rangle$ is zero.
+  source: Schuller, Quantum Theory, ch. 14; Sakurai, ch. 4
+  connections:
+    - field: Classical mechanics
+      note: It is Noether's theorem in Hamiltonian form, $\{G,H\}=0$ (cards cm-noether and cm-poisson-lie).
+
+- id: qm-momento-angolare
+  field: Quantum mechanics
+  kind: derivazione
+  title: Spectrum of angular momentum
+  prereq: [qm-simmetrie]
+  prompt: |
+    Let $J_1,J_2,J_3$ be self-adjoint, on a finite-dimensional space, with
+    $$[J_i,J_j]=i\hbar\,\epsilon_{ijk}J_k.$$
+    Derive from the commutators alone the possible eigenvalues of $J^2$ and $J_3$.
+  answer: |
+    $$J^2=\hbar^2j(j+1),\qquad J_3=\hbar m,\quad m=-j,-j+1,\dots,j,\qquad j\in\{0,\tfrac12,1,\tfrac32,\dots\}.$$
+    The operators $J_\pm=J_1\pm iJ_2$ go up and down one rung:
+    $$J_\pm|j,m\rangle=\hbar\sqrt{j(j+1)-m(m\pm1)}\;|j,m\pm1\rangle.$$
+  solutions:
+    - label: Ladder operators
+      steps: |
+        $[J^2,J_i]=0$, so one diagonalizes together $J^2=\hbar^2\lambda$ and $J_3=\hbar m$. From $[J_3,J_\pm]=\pm\hbar J_\pm$ it follows that $J_\pm$ changes $m$ by $\pm1$ and leaves $\lambda$ alone. Moreover
+        $$J_\mp J_\pm=J^2-J_3^2\mp\hbar J_3,\qquad\|J_\pm\psi\|^2=\hbar^2\,[\lambda-m(m\pm1)]\ge0.$$
+        The ladder must therefore stop: there is an $m_{max}=j$ with $J_+\psi=0$, that is $\lambda=j(j+1)$, and an $m_{min}$ with $\lambda=m_{min}(m_{min}-1)$, that is $m_{min}=-j$. The difference $2j$ is the number of rungs, an integer.
+      uses:
+        - field: Linear algebra
+          result: Commuting self-adjoint operators have a common eigenbasis.
+  figure_answer: For $j=2$ the vector has length $\hbar\sqrt6$ and only five possible projections on the axis; it is never completely aligned.
+  structures: |
+    Only the Lie algebra $\mathfrak{su}(2)$ and self-adjointness are used. $J^2$ is the Casimir operator: it commutes with everything, so it is constant in every irreducible representation (dimension $2j+1$).
+    For **orbital** momentum $L=x\times p$ the function $e^{im\varphi}$ must be single-valued: only integer $j$. Half-integers are allowed by the algebra and realized by spin.
+  applications: |
+    Every problem with rotational symmetry is classified by $j,m$: atomic levels, rotational spectra of molecules ($E=\hbar^2j(j+1)/2I$, equally spaced lines that give the moment of inertia), Zeeman splitting into $2j+1$ levels.
+  source: Schuller, Quantum Theory, ch. 14 and 33
+  connections:
+    - field: Group theory
+      note: It is the classification of the irreducible representations of $SU(2)$ by the method of weights, which for larger Lie algebras becomes that of roots.
+
+- id: qm-spin
+  field: Quantum mechanics
+  kind: proposizione
+  title: Spin $1/2$ and the double cover
+  prereq: [qm-momento-angolare]
+  prompt: |
+    For $j=1/2$ one has $\mathbf S=\frac\hbar2\boldsymbol\sigma$.
+
+    1. Write the operator of rotation by an angle $\theta$ around $\mathbf n$ and compute it.
+    2. What happens for $\theta=2\pi$? How are $SU(2)$ and $SO(3)$ related? Can the sign be observed?
+  answer: |
+    $$U(\mathbf n,\theta)=e^{-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2}=\cos\frac\theta2-i\sin\frac\theta2\;\mathbf n\cdot\boldsymbol\sigma.$$
+    For $\theta=2\pi$ it equals $-1$; one returns to $+1$ only after $4\pi$. $U$ and $-U$ give the same rotation: $SO(3)\cong SU(2)/\{\pm1\}$.
+    A global sign is invisible, but a **relative** sign is not: in an interferometer one rotates the spin in one arm only, and the intensity has period $4\pi$ (verified with neutrons in 1975).
+  solutions:
+    - label: Powers of Pauli matrices
+      steps: |
+        $(\mathbf n\cdot\boldsymbol\sigma)^2=1$, so in the exponential series the even powers give the cosine and the odd ones the sine.
+        The action on operators is an ordinary rotation: $U^\dagger\sigma_iU=R_{ij}(\mathbf n,\theta)\,\sigma_j$. Since $U$ appears twice, the sign cancels.
+    - label: The topology
+      steps: |
+        An element of $SU(2)$ is $a_0-i\,\mathbf a\cdot\boldsymbol\sigma$ with $a_0^2+|\mathbf a|^2=1$: it is the sphere $S^3$, simply connected. $SO(3)$ is $S^3$ with antipodal points identified, and has a closed path (a turn of $2\pi$) that is not contractible, which traversed twice becomes so.
+      uses:
+        - field: Topology
+          result: $\pi_1(SO(3))=\mathbb Z_2$ and $SU(2)$ is the universal cover.
+  structures: |
+    States are defined up to a phase, so a projective representation of $SO(3)$ is enough, that is a true representation of $SU(2)$. The state with spin "up" along $\mathbf n(\theta,\varphi)$ is $(\cos\frac\theta2,\;e^{i\varphi}\sin\frac\theta2)$.
+  applications: |
+    One-qubit gates: every unitary is, up to a phase, a rotation on the Bloch sphere, and the formula above is how to write it. The same formula composes 3D rotations without gimbal lock (unit quaternions, in graphics and attitude control).
+  source: Schuller, Quantum Theory, ch. 33; Sakurai, ch. 3
+  connections:
+    - field: Differential geometry
+      note: $SU(2)\to SO(3)$ is the prototype of a spin structure, needed to define spinors on a curved spacetime.
+
+- id: qm-composti
+  field: Quantum mechanics
+  kind: definizione
+  title: Composite systems, entanglement and partial trace
+  prereq: [qm-puri-misti]
+  prompt: |
+    1. What is the Hilbert space of two systems taken together, and why is it not the direct sum?
+    2. When is a pure state **entangled**?
+    3. Which $\rho_A$ describes all measurements made on $A$ alone?
+  answer: |
+    It is the **tensor product** $\mathcal H_A\otimes\mathcal H_B$: dimensions multiply, because for every basis state of $A$ one needs all those of $B$ and the joint amplitudes superpose.
+    A pure state is entangled if it cannot be written as $\psi\otimes\varphi$.
+    The **partial trace** is the only choice with $\mathrm{tr}(\rho_AA)=\mathrm{tr}(\rho\,(A\otimes1))$ for every $A$:
+    $$\rho_A=\mathrm{tr}_B\,\rho=\sum_\beta\langle\beta|\rho|\beta\rangle,$$
+    with $|\beta\rangle$ a basis of $\mathcal H_B$. For pure $\rho$, the state is entangled if and only if $\rho_A$ is mixed.
+  solutions:
+    - label: Schmidt decomposition
+      steps: |
+        Write $\Psi=\sum_{ij}c_{ij}\,|i\rangle|j\rangle$. The singular value decomposition of $c$ gives
+        $$\Psi=\sum_k\sqrt{p_k}\,|a_k\rangle|b_k\rangle,$$
+        with $|a_k\rangle$ and $|b_k\rangle$ orthonormal. Then $\rho_A=\sum_kp_k|a_k\rangle\langle a_k|$ and $\rho_B$ has the same eigenvalues. A single term: product state.
+      uses:
+        - field: Linear algebra
+          result: Singular value decomposition.
+  structures: |
+    The tensor product linearizes bilinear maps. The direct sum $\mathcal H_A\oplus\mathcal H_B$ describes instead an alternative (one particle **or** the other). The generic vector of $\mathcal H_A\otimes\mathcal H_B$ is entangled: product states form a set of measure zero.
+  applications: |
+    Recipe: put $c_{ij}$ in a matrix $C$, then $\rho_A=CC^\dagger$, and the SVD of $C$ measures the entanglement. The same truncated SVD is the compression used in tensor networks (DMRG) to simulate spin chains.
+  source: Schuller, Quantum Theory, ch. 15 and 34
+  connections:
+    - field: Probability
+      note: The partial trace is the analogue of marginalization; the novelty is that the joint state can be known with certainty and the marginals not.
+
+- id: qm-ex-bell
+  field: Quantum mechanics
+  kind: esercizio
+  title: Reduced state of a Bell pair
+  prereq: [qm-composti]
+  prompt: |
+    For the two-qubit state
+    $$|\Psi\rangle=\cos\theta\,|00\rangle+\sin\theta\,|11\rangle$$
+    compute $\rho_A$, the purity and the entanglement entropy. Evaluate at $\theta=\pi/4$. Can a measurement by Bob send a signal to Alice?
+  answer: |
+    $$\rho_A=\begin{pmatrix}\cos^2\theta&0\\0&\sin^2\theta\end{pmatrix},\qquad\mathrm{tr}\,\rho_A^2=\cos^4\theta+\sin^4\theta,$$
+    and $S=-\cos^2\theta\ln\cos^2\theta-\sin^2\theta\ln\sin^2\theta$. At $\theta=\pi/4$: $\rho_A=1/2$, purity $1/2$, $S=\ln2$, the maximum. Check: at $\theta=0$ the state is a product and $S=0$.
+    **No signal**: averaging over Bob's outcomes, $\rho_A$ does not change.
+  solutions:
+    - label: Partial trace and average over outcomes
+      steps: |
+        $\rho_A=\langle0_B|\Psi\rangle\langle\Psi|0_B\rangle+\langle1_B|\Psi\rangle\langle\Psi|1_B\rangle$, with $\langle0_B|\Psi\rangle=\cos\theta\,|0\rangle$ and $\langle1_B|\Psi\rangle=\sin\theta\,|1\rangle$.
+        If Bob measures with projectors $P_b$ and Alice does not know the outcome,
+        $$\rho_A'=\sum_b\mathrm{tr}_B\big[(1\otimes P_b)\,\rho\,(1\otimes P_b)\big]=\mathrm{tr}_B\Big[\rho\,\big(1\otimes\sum_bP_b\big)\Big]=\rho_A.$$
+  applications: |
+    The correlations are nevertheless stronger than classical ones: with $\theta=\pi/4$ the Bell-CHSH combination reaches $2\sqrt2$, against the maximum $2$ of any local hidden variable model. It is the resource of teleportation and quantum key distribution.
+  source: Sakurai, ch. 3; Schuller, Quantum Theory, ch. 34
+  connections:
+    - field: Statistical mechanics
+      note: A subsystem of a large system in a typical pure state looks thermal; statistical entropy can be read as entanglement with the environment.
+
+- id: qm-composizione
+  field: Quantum mechanics
+  kind: derivazione
+  title: Addition of angular momenta
+  prereq: [qm-composti, qm-momento-angolare]
+  prompt: |
+    For $\mathbf J=\mathbf J_1\otimes1+1\otimes\mathbf J_2$, with spins $j_1$ and $j_2$:
+
+    1. Which values of $J$ appear? Check the dimensions.
+    2. Explain how the Clebsch-Gordan coefficients are built, starting from the state with maximal $M$.
+  answer: |
+    $$j_1\otimes j_2=\bigoplus_{J=|j_1-j_2|}^{j_1+j_2}J,\qquad\sum_J(2J+1)=(2j_1+1)(2j_2+1).$$
+    $M=m_1+m_2$. The state $|J{=}j_1{+}j_2,M{=}J\rangle=|j_1,j_1\rangle|j_2,j_2\rangle$ is unique; one applies $J_-=J_{1-}+J_{2-}$ repeatedly. The next multiplet starts from the orthogonal state with the same $M$, and one repeats.
+  solutions:
+    - label: Count the states for each M
+      steps: |
+        The number of pairs $(m_1,m_2)$ with $m_1+m_2=M$ is $1$ for $M=j_1+j_2$, $2$ for the value below, and grows up to $2\min(j_1,j_2)+1$. Each new state requires a new multiplet with $J=M$: hence $J$ decreases one at a time down to $|j_1-j_2|$.
+    - label: Two spins one half
+      steps: |
+        $J_-|{\uparrow\uparrow}\rangle=\hbar(|{\downarrow\uparrow}\rangle+|{\uparrow\downarrow}\rangle)$, whence the **triplet**
+        $$|{\uparrow\uparrow}\rangle,\qquad\frac{|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle}{\sqrt2},\qquad|{\downarrow\downarrow}\rangle.$$
+        What remains is the orthogonal state with $M=0$, the **singlet** $(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)/\sqrt2$, with $J=0$.
+  structures: |
+    It is the decomposition of a tensor product of representations into irreducibles. $J^2$ does not commute with $J_{1z}$, so there are two bases: $|m_1,m_2\rangle$ (product states) and $|J,M\rangle$ (usually entangled).
+  applications: |
+    Spin-orbit: from $\mathbf L\cdot\mathbf S=(J^2-L^2-S^2)/2$ one reads off without diagonalizing the value $\hbar^2l/2$ for $j=l+\frac12$ and $-\hbar^2(l+1)/2$ for $j=l-\frac12$. The same trick works for hyperfine structure and for isospin in nuclear physics.
+  source: Schuller, Quantum Theory, ch. 16 and 35
+  connections:
+    - field: QFT
+      note: The same game with $SU(3)$ instead of $SU(2)$ classifies hadrons, for example $3\otimes\bar3=8\oplus1$ for mesons.
+
+- id: qm-ex-scambio
+  field: Quantum mechanics
+  kind: esercizio
+  title: Singlet, triplet and exchange energy
+  prereq: [qm-composizione]
+  prompt: |
+    Two spins $1/2$ are coupled by
+    $$H=\frac{J_{ex}}{\hbar^2}\,\mathbf S_1\cdot\mathbf S_2.$$
+    Find levels and degeneracies. When does the state $|{\uparrow\downarrow}\rangle$ at time $0$ become $|{\downarrow\uparrow}\rangle$? Where can such a strong coupling between electrons come from, if the magnetic interaction is weak?
+  answer: |
+    $E_T=J_{ex}/4$ (three times), $E_S=-3J_{ex}/4$ (once), splitting $J_{ex}$. Check: $3E_T+E_S=0$, as it must be because $\mathrm{tr}(\mathbf S_1\cdot\mathbf S_2)=0$.
+    The spins are completely swapped at time $t=\pi\hbar/|J_{ex}|$.
+    The origin is **electrostatic**: antisymmetry ties the spin symmetry to the spatial one, and the two spatial configurations have different Coulomb energies.
+  solutions:
+    - label: Casimir
+      steps: |
+        $\mathbf S_1\cdot\mathbf S_2=\frac12(S^2-S_1^2-S_2^2)=\frac{\hbar^2}2\big[S(S+1)-\tfrac32\big]$: $1/4$ for $S=1$, $-3/4$ for $S=0$ (in units of $\hbar^2$).
+        $|{\uparrow\downarrow}\rangle=(|T_0\rangle+|S\rangle)/\sqrt2$; after $t$ the relative phase is $e^{-iJ_{ex}t/\hbar}$, and when it equals $-1$ the state is $|{\downarrow\uparrow}\rangle$.
+    - label: Two electrons in two orbitals
+      steps: |
+        With orthogonal orbitals $a,b$, the spatial part $(ab\pm ba)/\sqrt2$ goes with singlet ($+$) or triplet ($-$), and the repulsion energy is $K\pm X$, with
+        $$X=\int a^*(1)\,b^*(2)\,\frac{e^2}{4\pi\varepsilon_0r_{12}}\,b(1)\,a(2).$$
+        $X>0$: the triplet lies lower by $2X$ (**Hund's rule**). In terms of spin, $H_{eff}=\text{const}-2X\,\mathbf S_1\cdot\mathbf S_2/\hbar^2$, that is $J_{ex}=-2X$.
+  applications: |
+    It is the Heisenberg model of magnetism: $J_{ex}<0$ ferromagnet, $J_{ex}>0$ antiferromagnet (typical when electrons can hop between sites, as in a chemical bond). In quantum dot qubits switching on $J_{ex}$ for a fixed time implements the $\sqrt{\mathrm{SWAP}}$ gate.
+  source: Griffiths, ch. 5; Sakurai, ch. 7
+  connections:
+    - field: Statistical mechanics
+      note: On a lattice it gives the Heisenberg, XY and Ising models, the test beds of phase transitions.
+
+- id: qm-oscillatore
+  field: Quantum mechanics
+  kind: derivazione
+  title: Harmonic oscillator with ladder operators
+  prereq: [qm-indeterminazione]
+  prompt: |
+    For $H=\frac{p^2}{2m}+\frac12m\omega^2x^2$ derive the spectrum without solving second-order differential equations, then find the ground state.
+  answer: |
+    With $a=\sqrt{\frac{m\omega}{2\hbar}}\big(x+\frac{ip}{m\omega}\big)$ one has $[a,a^\dagger]=1$ and $H=\hbar\omega(a^\dagger a+\tfrac12)$, hence
+    $$E_n=\hbar\omega\Big(n+\tfrac12\Big),\qquad n=0,1,2,\dots$$
+    $a|n\rangle=\sqrt n\,|n-1\rangle$, $a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle$. The ground state is a Gaussian, $\psi_0\propto e^{-m\omega x^2/2\hbar}$.
+  solutions:
+    - label: The ladder
+      steps: |
+        $N=a^\dagger a$ satisfies $[N,a]=-a$, so $a$ lowers the eigenvalue by 1. But $\langle\psi|N|\psi\rangle=\|a\psi\|^2\ge0$: the descent must end in $a\psi_0=0$, so the eigenvalues of $N$ are non-negative integers. The norms $\|a\psi_n\|^2=n$ and $\|a^\dagger\psi_n\|^2=n+1$ give the coefficients.
+        $a\psi_0=0$ is first order:
+        $$\Big(x+\frac{\hbar}{m\omega}\frac{d}{dx}\Big)\psi_0=0.$$
+        The solution is unique, so no level is degenerate; the other states are $(a^\dagger)^n\psi_0/\sqrt{n!}$, a Gaussian times Hermite polynomials.
+    - label: From uncertainty
+      steps: |
+        $\langle H\rangle\ge\Delta p^2/2m+\frac12m\omega^2\Delta x^2\ge\omega\,\Delta p\,\Delta x\ge\hbar\omega/2$ (arithmetic and geometric mean, then Robertson). Equality is attained with a Gaussian: it is the ground state.
+  applications: |
+    Every minimum of a potential is locally an oscillator: molecular vibrations (infrared lines), phonons, modes of the electromagnetic field. The recipe for a quadratic problem: find the normal modes (card cm-piccole-osc), then introduce $a_k$ for each.
+  source: Schuller, Quantum Theory, ch. 36
+  connections:
+    - field: QFT
+      note: A free field is one oscillator for each $k$; $n$ becomes the number of particles and $a^\dagger$ creates them.
+    - field: Statistical mechanics
+      note: Summing $e^{-\beta E_n}$ gives Planck's mean energy, hence the black body and Einstein's specific heat.
+
+- id: qm-ex-coerenti
+  field: Quantum mechanics
+  kind: esercizio
+  title: Coherent states
+  prereq: [qm-oscillatore, qm-evoluzione]
+  prompt: |
+    A coherent state is defined by $a|\alpha\rangle=\alpha|\alpha\rangle$, with $\alpha\in\mathbb C$.
+
+    1. Expand it on the basis $|n\rangle$ and find the distribution of $n$.
+    2. Compute $\langle x\rangle$, $\langle p\rangle$, $\Delta x$, $\Delta p$.
+    3. How does it evolve in time?
+  answer: |
+    $$|\alpha\rangle=e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}|n\rangle.$$
+    $n$ has a **Poisson** distribution with mean $|\alpha|^2$. $\langle x\rangle=\sqrt{2\hbar/m\omega}\,\mathrm{Re}\,\alpha$, $\langle p\rangle=\sqrt{2m\hbar\omega}\,\mathrm{Im}\,\alpha$, $\Delta x^2=\hbar/2m\omega$, $\Delta p^2=m\hbar\omega/2$: minimal uncertainty.
+    It stays coherent with $\alpha(t)=\alpha e^{-i\omega t}$ (up to a global phase): the center follows the classical orbit and the width does not change.
+  solutions:
+    - label: Recursion and ladder operators
+      steps: |
+        With $|\alpha\rangle=\sum c_n|n\rangle$, the equation gives $c_{n+1}\sqrt{n+1}=\alpha c_n$; normalization fixes $c_0=e^{-|\alpha|^2/2}$.
+        For the mean values write $x=\sqrt{\hbar/2m\omega}\,(a+a^\dagger)$ and use $\langle a\rangle=\alpha$, $\langle a^\dagger\rangle=\alpha^*$. In $\langle x^2\rangle$ one finds $aa^\dagger=a^\dagger a+1$: that 1 is $\Delta x^2$.
+        In time every $|n\rangle$ picks up $e^{-i\omega(n+1/2)t}$, which is absorbed into $\alpha e^{-i\omega t}$.
+  applications: |
+    Laser light is well described by coherent states: the photon count fluctuates as $\sqrt{\bar n}$ (**shot noise**), the limit that gravitational wave interferometers beat with "squeezed" light, where one $\Delta$ drops below the coherent value and the other rises.
+  source: Sakurai, ch. 2; Schuller, Quantum Theory, ch. 19
+  connections:
+    - field: Classical mechanics
+      note: It is the state closest to a point of phase space, and it rotates rigidly like the classical oscillator.
+
+- id: qm-idrogeno
+  field: Quantum mechanics
+  kind: derivazione
+  title: Hydrogen atom
+  prereq: [qm-momento-angolare, cm-binet]
+  prompt: |
+    For an electron in the potential $-k/r$, with $k=e^2/4\pi\varepsilon_0$ and reduced mass $\mu$:
+
+    1. Reduce the problem to a radial equation.
+    2. Derive the spectrum of the bound states.
+    3. How degenerate is level $n$, and why is it more than rotations require?
+  answer: |
+    With $\psi=\frac{u(r)}{r}Y_l^m$:
+    $$-\frac{\hbar^2}{2\mu}u''+\Big[\frac{\hbar^2l(l+1)}{2\mu r^2}-\frac kr\Big]u=Eu,\qquad u(0)=0.$$
+    $$E_n=-\frac{\mu k^2}{2\hbar^2n^2}\approx-\frac{13.6\ \text{eV}}{n^2},\qquad n=1,2,\dots,\quad l<n.$$
+    Degeneracy $\sum_{l=0}^{n-1}(2l+1)=n^2$ (without spin). The independence of $l$ comes from the hidden $SO(4)$ symmetry, the Runge-Lenz vector.
+  solutions:
+    - label: The series must terminate
+      steps: |
+        For $E<0$ set $\kappa=\sqrt{-2\mu E}/\hbar$, $\rho=\kappa r$, $\rho_0=2\mu k/\hbar^2\kappa$. The behavior at $0$ and at $\infty$ suggests $u=\rho^{l+1}e^{-\rho}\sum_jc_j\rho^j$, and one finds
+        $$c_{j+1}=\frac{2(j+l+1)-\rho_0}{(j+1)(j+2l+2)}\,c_j.$$
+        If the series does not terminate, $c_{j+1}/c_j\approx2/j$, that is $u\sim e^{+\rho}$, not normalizable. So $\rho_0=2n$ with $n=j_{max}+l+1$.
+    - label: Algebra only (Pauli, 1926)
+      steps: |
+        $\mathbf A=\frac1{2\mu}(\mathbf p\times\mathbf L-\mathbf L\times\mathbf p)-k\,\hat{\mathbf r}$ commutes with $H$. On a level $E<0$ set $\mathbf M=\sqrt{-\mu/2E}\,\mathbf A$: then $\mathbf J_\pm=(\mathbf L\pm\mathbf M)/2$ are two independent angular momenta, with $J_+^2=J_-^2=\hbar^2j(j+1)$ because $\mathbf L\cdot\mathbf M=0$. The identity for $A^2$ becomes
+        $$\hbar^2(2j+1)^2=-\frac{\mu k^2}{2E},$$
+        that is the spectrum with $n=2j+1$, and degeneracy $(2j+1)^2=n^2$.
+      uses:
+        - field: Classical mechanics
+          result: The Runge-Lenz vector, the constant that makes Kepler orbits close (card cm-binet).
+  figure_answer: The first levels, separated by $l$; to each $n$ correspond different values of $l$ at the same energy.
+  applications: |
+    Spectral lines: $\hbar\omega=13.6\,\text{eV}\,(1/n_f^2-1/n_i^2)$. Rescaling $\mu$, $k$ and the dielectric constant one gets hydrogen-like ions, positronium, excitons in semiconductors and dopants (bound by a few meV).
+  source: Schuller, Quantum Theory, ch. 17 and 18
+  connections:
+    - field: Classical mechanics
+      note: Same potential as Kepler; there the extra symmetry makes the ellipses close, here it makes levels with different $l$ coincide.
+
+- id: qm-bloch
+  field: Quantum mechanics
+  kind: teorema
+  title: Bloch theorem and energy bands
+  prereq: [qm-simmetrie]
+  prompt: |
+    In a one-dimensional crystal $V(x+a)=V(x)$.
+
+    1. Prove that the eigenstates can be chosen of the form $\psi_k(x)=e^{ikx}u_k(x)$ with $u_k$ periodic.
+    2. Why is the spectrum made of bands separated by gaps?
+  answer: |
+    The translation $T_a\psi(x)=\psi(x+a)$ is unitary and commutes with $H$: they are diagonalized together. The eigenvalue of a bounded solution is a phase $e^{ika}$, with $k\in(-\pi/a,\pi/a]$.
+    Calling $M(E)$ the $2\times2$ matrix that carries the solutions over one period, $\det M=1$ and bounded solutions exist if and only if
+    $$\cos ka=\tfrac12\,\mathrm{tr}\,M(E)\equiv\Gamma(E),\qquad|\Gamma(E)|\le1.$$
+    Where $|\Gamma|\le1$ one has the **bands**, where $|\Gamma|>1$ the **gaps**.
+  solutions:
+    - label: Transfer matrix (Floquet)
+      steps: |
+        For every $E$ the solutions form a space of dimension 2, which $T_a$ maps into itself: this is the matrix $M(E)$. The Wronskian is constant, so $\det M=1$ and the eigenvalues are $\lambda$ and $1/\lambda$, with $\lambda+1/\lambda=\mathrm{tr}\,M$.
+        If $|\mathrm{tr}\,M|>2$, $\lambda$ is real with $|\lambda|\ne1$: the solutions blow up on one side and do not belong to the spectrum. Otherwise $\lambda=e^{ika}$ and $u_k=e^{-ikx}\psi$ is periodic. $\Gamma$ is continuous in $E$, so the allowed energies form intervals.
+      uses:
+        - field: Analysis
+          result: Floquet theory of linear differential equations with periodic coefficients.
+    - label: Delta comb (Kronig-Penney)
+      steps: |
+        For $V=\alpha\sum_n\delta(x-na)$ and $E=\hbar^2q^2/2m$, matching the solutions at every delta:
+        $$\cos ka=\cos qa+\frac{m\alpha}{\hbar^2q}\sin qa.$$
+        For $\alpha=0$ one has $k=q$, no gaps. For $\alpha\ne0$ the gaps open around $ka=n\pi$, where the Bragg reflection condition holds.
+  structures: |
+    The spectrum is purely continuous: Bloch states are not in $L^2$, they are generalized eigenfunctions. $\hbar k$ is not the momentum: it is a **quasi-momentum**, defined modulo $2\pi\hbar/a$.
+  applications: |
+    Metals, insulators, semiconductors: what matters is whether the last occupied band is full. To compute numerically, integrate the two solutions over one period for each $E$, compute $\mathrm{tr}\,M$ and keep the energies with $|\mathrm{tr}\,M|\le2$. The same method gives the forbidden bands of dielectric mirrors and photonic crystals.
+  source: Schuller, Quantum Theory, ch. 20 and 40
+  connections:
+    - field: Optics
+      note: A multilayer mirror is a periodic potential for light; the gap is the band of maximal reflection.
+    - field: Classical mechanics
+      note: The equation is Hill's equation, and the gaps correspond to the instability zones of parametric resonance (the swing).
+
+- id: qm-ex-tight-binding
+  field: Quantum mechanics
+  kind: esercizio
+  title: Tight-binding band and effective mass
+  prereq: [qm-bloch]
+  prompt: |
+    On a chain of sites $|n\rangle$ with spacing $a$,
+    $$H=\sum_n\Big[\varepsilon_0\,|n\rangle\langle n|-t\,\big(|n\rangle\langle n+1|+|n+1\rangle\langle n|\big)\Big].$$
+    Find the band $E(k)$, the group velocity and the effective mass. Estimate $m^*/m_e$ for $t=1$ eV and $a=0.3$ nm.
+  answer: |
+    $$E(k)=\varepsilon_0-2t\cos ka,\quad v=\frac1\hbar\frac{dE}{dk}=\frac{2ta}{\hbar}\sin ka,\quad m^*=\frac{\hbar^2}{E''(k)}=\frac{\hbar^2}{2ta^2\cos ka}.$$
+    Bandwidth $4t$. At the bottom $m^*=\hbar^2/2ta^2$, about $0.42\,m_e$; at the top it is negative (one speaks of **holes** with positive mass).
+    Check: at the bottom $E\approx\varepsilon_0-2t+\hbar^2k^2/2m^*$, a free particle.
+  solutions:
+    - label: Discrete plane wave
+      steps: |
+        By Bloch's theorem try $|k\rangle=\sum_ne^{ikna}|n\rangle$. The coefficient of $|n\rangle$ in $H|k\rangle$ is $\varepsilon_0e^{ikna}-t\,(e^{ik(n+1)a}+e^{ik(n-1)a})=(\varepsilon_0-2t\cos ka)\,e^{ikna}$.
+        Numbers: $\hbar^2/m_e\approx0.0762$ eV nm$^2$, so $m^*/m_e=0.0762/(2\cdot1\cdot0.09)\approx0.42$.
+  figure_answer: The band in the first Brillouin zone (solid) and the effective mass parabola at the bottom (dashed).
+  applications: |
+    The more the sites are coupled (larger $t$), the wider the band and the lighter the particle. The same tridiagonal matrix describes graphene (two sites per cell), qubit chains, coupled waveguides, and is the Laplacian discretized by finite differences.
+  source: Griffiths, ch. 5; Ashcroft and Mermin, ch. 10 and 12
+  connections:
+    - field: Linear algebra
+      note: On a ring it is a circulant matrix, diagonalized by the discrete Fourier transform.
+
+- id: qm-perturbazioni
+  field: Quantum mechanics
+  kind: derivazione
+  title: Time-independent perturbation theory
+  prereq: [qm-assiomi]
+  prompt: |
+    $H=H_0+\lambda V$, and for $H_0$ you know $E_n^0$ and $|n\rangle$, with discrete spectrum.
+
+    1. Derive the energy corrections to first and second order, and the state to first order, for a non-degenerate level.
+    2. What goes wrong if the level is degenerate, and how is it fixed?
+  answer: |
+    $$E_n=E_n^0+\lambda\,V_{nn}+\lambda^2\sum_{m\ne n}\frac{|V_{mn}|^2}{E_n^0-E_m^0}+O(\lambda^3),$$
+    $$|\psi_n\rangle=|n\rangle+\lambda\sum_{m\ne n}\frac{V_{mn}}{E_n^0-E_m^0}|m\rangle+O(\lambda^2),\qquad V_{mn}=\langle m|V|n\rangle.$$
+    If the level is degenerate the denominators vanish: first one **diagonalizes $V$ in the degenerate subspace**, and the eigenvalues are the first-order corrections.
+  solutions:
+    - label: Order by order
+      steps: |
+        Write $\psi=|n\rangle+\lambda\psi_1+\dots$ with $\langle n|\psi_1\rangle=0$, and $E=E_n^0+\lambda E_1+\lambda^2E_2$. At order $\lambda$:
+        $$(H_0-E_n^0)\,\psi_1=(E_1-V)\,|n\rangle.$$
+        Projecting on $\langle n|$ the left side vanishes: $E_1=V_{nn}$. Projecting on $\langle m|$ one gets the coefficient of $\psi_1$. At order $\lambda^2$, projecting on $\langle n|$: $E_2=\langle n|V|\psi_1\rangle$.
+  structures: |
+    The second order of the ground state is always negative or zero. The series is often only **asymptotic**, and holds when $|\lambda V_{mn}|\ll|E_n^0-E_m^0|$. With two nearby levels one has **level repulsion**.
+  applications: |
+    Recipe: check the symmetries to see which $V_{mn}$ vanish, then sum. Stark effect (quadratic in the hydrogen ground state, linear for the degenerate $n=2$), Zeeman, fine structure, van der Waals forces (second order of dipole-dipole, $\propto-1/r^6$).
+  source: Sakurai, ch. 5; Griffiths, ch. 6
+  connections:
+    - field: QFT
+      note: The time-dependent version, in the interaction picture, generates Feynman diagrams.
+    - field: Linear algebra
+      note: It is how one estimates the change of eigenvalues and eigenvectors of a perturbed symmetric matrix, also used in the stability analysis of PCA.
+
+- id: qm-ex-quartico
+  field: Quantum mechanics
+  kind: esercizio
+  title: Anharmonic oscillator $x^4$
+  prereq: [qm-oscillatore, qm-perturbazioni]
+  prompt: |
+    Add $\lambda x^4$ to the harmonic oscillator. Compute the first-order correction for level $n$. For which $n$ can you trust it?
+  answer: |
+    $$E_n^{(1)}=\lambda\,\langle n|x^4|n\rangle=3\lambda\Big(\frac{\hbar}{2m\omega}\Big)^2(2n^2+2n+1).$$
+    It grows as $n^2$ while the spacing remains $\hbar\omega$: for large $n$ the perturbation is no longer small, however small $\lambda$ is.
+    Check: $n=0$ is the fourth moment of a Gaussian, $\langle x^4\rangle=3\,\Delta x^4$.
+  solutions:
+    - label: Norm of x squared
+      steps: |
+        $x=\sqrt{\hbar/2m\omega}\,(a+a^\dagger)$ and $\langle n|x^4|n\rangle=\|x^2|n\rangle\|^2$. Moreover
+        $$(a+a^\dagger)^2|n\rangle=\sqrt{n(n-1)}\,|n-2\rangle+(2n+1)\,|n\rangle+\sqrt{(n+1)(n+2)}\,|n+2\rangle.$$
+        The sum of the squares is $n(n-1)+(2n+1)^2+(n+1)(n+2)=6n^2+6n+3$.
+  applications: |
+    The levels are no longer equally spaced: in molecules hot bands appear at shifted frequencies, and in a superconducting circuit (transmon) precisely this anharmonicity allows one to use only the first two levels as a qubit.
+    For the ground state, with $\hbar=m=\omega=1$, $E_0=\frac12+\frac34\lambda-\frac{21}8\lambda^2+\dots$, a divergent series: for $\lambda<0$ the potential has no global minimum.
+  source: Sakurai, ch. 5
+  connections:
+    - field: QFT
+      note: It is $\phi^4$ theory in zero space dimensions; the terms of the series are diagrams with four-leg vertices.
+
+- id: qm-wkb
+  field: Quantum mechanics
+  kind: derivazione
+  title: WKB approximation and tunneling
+  prereq: [qm-schrodinger, cm-hj]
+  prompt: |
+    Set $\psi=e^{iS/\hbar}$ in the stationary equation and expand in $\hbar$. Find $\psi$ to first order, the condition of validity and the probability of crossing a barrier.
+  answer: |
+    With $p(x)=\sqrt{2m(E-V)}$:
+    $$\psi\approx\frac{C}{\sqrt{p(x)}}\exp\Big(\pm\frac{i}{\hbar}\int^xp\,dx'\Big).$$
+    It holds if $\hbar|p'|/p^2\ll1$, that is the wavelength changes little over one wavelength; it fails at the turning points $E=V$. Under the barrier the exponent is real and
+    $$T\approx\exp\Big(-\frac2\hbar\int_{x_1}^{x_2}\sqrt{2m(V(x)-E)}\,dx\Big).$$
+  solutions:
+    - label: Expansion in powers of hbar
+      steps: |
+        The equation becomes exactly $(S')^2-i\hbar S''=p^2$. With $S=S_0+\hbar S_1+\dots$:
+        $$(S_0')^2=p^2,\qquad2S_0'S_1'=iS_0'',$$
+        hence $S_0=\pm\int p$ and $S_1=\frac i2\ln p$, whence the factor $1/\sqrt p$. It can also be read as: $|\psi|^2\propto1/p$, the particle is found where it moves slowly.
+      uses:
+        - field: Classical mechanics
+          result: $S_0$ solves the stationary Hamilton-Jacobi equation (card cm-hj).
+  applications: |
+    Alpha decay (Gamow): lifetimes vary over many orders of magnitude because the energy sits in an exponent. Also fusion in stars, field emission, the scanning tunneling microscope.
+    For bound states, with two turning points where $V$ is smooth, the matching gives $\oint p\,dx=2\pi\hbar\,(n+\frac12)$, exact for the oscillator.
+  source: Griffiths, ch. 8
+  connections:
+    - field: Optics
+      note: It is the passage from wave optics to rays (eikonal); tunneling is frustrated total reflection.
+    - field: Complex analysis
+      note: It is the saddle point method; the matching at turning points is done by going around them in the complex plane.
+
+- id: qm-ex-barriera
+  field: Quantum mechanics
+  kind: esercizio
+  title: Tunneling through a rectangular barrier
+  prereq: [qm-wkb]
+  prompt: |
+    An electron of energy $E=1$ eV meets a barrier of height $V_0=2$ eV and width $L=1$ nm. Estimate the transmission probability, first with the exponential and then with the exact formula. What happens if $L$ doubles? And with a proton?
+  answer: |
+    $\kappa=\sqrt{2m(V_0-E)}/\hbar\approx5.12$ nm$^{-1}$, so $e^{-2\kappa L}\approx3.6\times10^{-5}$. The exact formula is
+    $$T=\Big[1+\frac{V_0^2\sinh^2\kappa L}{4E(V_0-E)}\Big]^{-1}\approx1.4\times10^{-4},$$
+    that is about $4$ times the exponential. With $L=2$ nm $T\approx5\times10^{-9}$. For a proton $\kappa$ is $\sqrt{m_p/m_e}\approx43$ times larger and $T\approx10^{-190}$: in practice zero.
+  solutions:
+    - label: Matching and limits
+      steps: |
+        One writes $e^{\pm ik x}$ outside and $e^{\pm\kappa x}$ inside, and imposes continuity of $\psi$ and $\psi'$ at the two edges (four equations). With $V_0=2E$ the prefactor equals 1 and $T=1/\cosh^2\kappa L\approx4e^{-2\kappa L}$.
+        Checks: $L\to0$ gives $T\to1$. WKB gets the exponent right but not the prefactor, because the vertical edges violate the validity condition.
+        Useful number: $\sqrt{2m_e\cdot1\,\text{eV}}/\hbar\approx5.12$ nm$^{-1}$, and $\kappa$ scales as $\sqrt{m(V_0-E)}$.
+  figure_answer: The real part and the modulus of $\psi$; inside the barrier (gray) the amplitude decays, on the right a small wave remains.
+  applications: |
+    Scanning tunneling microscope: with a barrier of a few eV, $2\kappa\approx20$ nm$^{-1}$, so moving the tip by $0.1$ nm changes the current by about a factor $e^2$. Hence the atomic resolution. The same exponent sets the gate leakage in transistors.
+  source: Griffiths, ch. 2 and 8
+
+- id: qm-identiche
+  field: Quantum mechanics
+  kind: proposizione
+  title: Identical particles
+  prereq: [qm-composti]
+  prompt: |
+    1. Why must the states of two identical particles be symmetric or antisymmetric?
+    2. Derive the Pauli principle.
+    3. Compare $\langle(x_1-x_2)^2\rangle$ for distinguishable particles, bosons and fermions, with orthonormal single-particle states $a,b$.
+  answer: |
+    The exchange $P$ must not change any observable, and $P^2=1$: in three dimensions nature uses $P\psi=+\psi$ (**bosons**, integer spin) or $P\psi=-\psi$ (**fermions**, half-integer spin). The link with spin is a theorem of field theory.
+    Fermions: $(a\otimes a-a\otimes a)=0$, two cannot be in the same state.
+    $$\langle(x_1-x_2)^2\rangle_\pm=\langle(x_1-x_2)^2\rangle_{dist}\mp2\,|\langle a|x|b\rangle|^2.$$
+    Bosons (sign $+$) sit closer, fermions farther apart: a "force" without any interaction, which disappears if $a$ and $b$ do not overlap.
+  solutions:
+    - label: The exchange term
+      steps: |
+        $\psi_\pm=(a\otimes b\pm b\otimes a)/\sqrt2$, while for distinguishable particles $a\otimes b$. Expanding $x_1^2+x_2^2-2x_1x_2$:
+        $$\langle x_1x_2\rangle_\pm=\langle x\rangle_a\langle x\rangle_b\pm|\langle a|x|b\rangle|^2,$$
+        and the terms $x_1^2$, $x_2^2$ receive no cross contributions because $\langle a|b\rangle=0$.
+  structures: |
+    The space of $N$ particles is the symmetric or antisymmetric tensor power of $\mathcal H$; for fermions a basis is given by Slater determinants. Summing over all $N$ one gets **Fock space**. In two dimensions intermediate phases are possible (**anyons**), because it matters how the particles wind around each other.
+  applications: |
+    Periodic table (filling of orbitals), degeneracy pressure that supports white dwarfs, Bose-Einstein condensation, lasers. In the total wave function of two electrons, space and spin must have opposite symmetry (card qm-ex-scambio).
+  source: Schuller, Quantum Theory, ch. 15 and 34; Griffiths, ch. 5
+  connections:
+    - field: Statistical mechanics
+      note: Hence the Bose-Einstein and Fermi-Dirac statistics, $1/(e^{\beta(\varepsilon-\mu)}\mp1)$.
