@@ -1,0 +1,816 @@
+# CFT and strings. Schema in README.md.
+# Conventions: hbar = c = 1. CFT and world-sheet in Euclidean signature, z = x^1 + i x^2.
+# T_{mu nu} = (2/sqrt g) dS/dg^{mu nu}; in 2D T(z) = -2 pi T_{zz}, so T(z)T(w) = (c/2)/(z-w)^4 + ...
+# Free boson: S = (1/4 pi alpha') int d^2x (dX)^2, X(z)X(w) ~ -(alpha'/2) ln(z-w), T = -(1/alpha') :dX dX:.
+# String target space and AdS: signature (-,+,...,+), opposite to that of the rg- and qf- cards.
+
+- id: cf-gruppo
+  field: CFT and strings
+  kind: definizione
+  title: Conformal group, primaries and cross-ratios
+  prereq: [ca-witt]
+  prompt: |
+    A conformal transformation of $\mathbb R^d$ rescales the metric point by point:
+    $$g'_{\mu\nu}(x')=\Omega(x)^{-2}\,g_{\mu\nu}(x).$$
+
+    1. Find the infinitesimal transformations $x^\mu\to x^\mu+\epsilon^\mu$ for $d\ge3$ and count them.
+    2. What changes in $d=2$? Distinguish local and global conformal maps.
+    3. Define a primary operator of dimension $\Delta$. How many invariants can be built from four points?
+  answer: |
+    One needs the **conformal Killing** equation
+    $$\partial_\mu\epsilon_\nu+\partial_\nu\epsilon_\mu=\frac2d\,(\partial\cdot\epsilon)\,\delta_{\mu\nu}.$$
+
+    For $d\ge3$ the solutions are translations $a^\mu$, rotations $\omega^\mu{}_\nu x^\nu$, dilations $\lambda x^\mu$ and special conformal maps $b^\mu x^2-2x^\mu\,b\cdot x$. These are $(d+1)(d+2)/2$ parameters: the group is $SO(d+1,1)$.
+
+    In $d=2$ the equation becomes Cauchy-Riemann: any holomorphic $\epsilon(z)$ works (**local**, infinitely many generators). Only $\epsilon=a+bz+cz^2$ is regular on the whole sphere (**global**, $SL(2,\mathbb C)/\mathbb Z_2$, six real parameters).
+
+    A scalar **primary** transforms as
+    $$\mathcal O'(x')=\Big|\det\frac{\partial x'}{\partial x}\Big|^{-\Delta/d}\mathcal O(x).$$
+    In 2D $\phi'(w,\bar w)=(dw/dz)^{-h}(d\bar w/d\bar z)^{-\bar h}\phi(z,\bar z)$, with $\Delta=h+\bar h$ and spin $h-\bar h$.
+
+    Four points have two **cross-ratios**
+    $$u=\frac{x_{12}^2x_{34}^2}{x_{13}^2x_{24}^2},\qquad v=\frac{x_{14}^2x_{23}^2}{x_{13}^2x_{24}^2}.$$
+  solutions:
+    - label: Why for d larger than 2 they stop at second order
+      steps: |
+        The divergence of the conformal Killing equation gives $\partial^2\epsilon_\nu=-(1-\tfrac2d)\,\partial_\nu(\partial\cdot\epsilon)$. Differentiating again and symmetrizing one finds, with $f=\partial\cdot\epsilon$,
+        $$(d-2)\,\partial_\mu\partial_\nu f+\delta_{\mu\nu}\,\partial^2f=0.$$
+
+        The trace gives $(d-1)\,\partial^2f=0$, so for $d\ge3$ one has $\partial_\mu\partial_\nu f=0$: $f$ is linear and $\epsilon$ at most quadratic.
+
+        For $d=2$ the coefficient $d-2$ vanishes and only $\partial^2f=0$ remains.
+    - label: Cross-ratios by hand
+      steps: |
+        With a conformal map send $x_4$ to infinity, $x_1$ to the origin, $x_3$ to a unit vector and $x_2$ into a plane containing them.
+
+        What is left are the two coordinates of $x_2$, that is, one complex number $z$. With this choice $u=z\bar z$ and $v=(1-z)(1-\bar z)$.
+  applications: |
+    At critical points scale symmetry almost always extends to conformal symmetry: in $d=3$ this is what makes the Ising exponents computable (card cf-bootstrap). Recipe: before a computation, count the cross-ratios. With one, two or three points there are none and the form is fixed.
+  source: Di Francesco, Mathieu and Sénéchal, Conformal Field Theory, ch. 4 and 5
+  connections:
+    - field: Groups, Lie algebras, representations
+      note: |
+        $SO(d+1,1)$ is the Lorentz group in $d+2$ dimensions: it acts on the rays of the light cone. For $d=2$ this is card gr-lorentz.
+    - field: Complex analysis
+      note: |
+        The global maps are the Möbius maps; the local algebra is the Witt algebra (card ca-witt).
+
+- id: cf-ex-correlatori
+  field: CFT and strings
+  kind: esercizio
+  title: Fixing the two- and three-point functions
+  prereq: [cf-gruppo]
+  prompt: |
+    Let $\mathcal O_i$ be scalar primaries of dimension $\Delta_i$ and the vacuum conformally invariant. Using only global symmetry, determine
+    $$\langle\mathcal O_1(x_1)\,\mathcal O_2(x_2)\rangle,\qquad\langle\mathcal O_1(x_1)\,\mathcal O_2(x_2)\,\mathcal O_3(x_3)\rangle.$$
+  answer: |
+    $$\langle\mathcal O_1\mathcal O_2\rangle=\frac{C\,\delta_{\Delta_1\Delta_2}}{|x_{12}|^{2\Delta_1}},$$
+
+    $$\langle\mathcal O_1\mathcal O_2\mathcal O_3\rangle=\frac{C_{123}}{|x_{12}|^{\Delta_1+\Delta_2-\Delta_3}\,|x_{23}|^{\Delta_2+\Delta_3-\Delta_1}\,|x_{13}|^{\Delta_1+\Delta_3-\Delta_2}}.$$
+
+    With two-point functions normalized to $C=1$, the numbers $C_{123}$ are **data of the theory**, not fixed by symmetry.
+  solutions:
+    - label: One symmetry at a time
+      steps: |
+        **Translations and rotations**: it depends only on the distances $|x_{ij}|$.
+
+        **Dilations** $x\to\lambda x$: the two-point function is homogeneous, $G=C/|x_{12}|^{\Delta_1+\Delta_2}$.
+
+        **Inversion** $x\to x/x^2$: $|x_{ij}|\to|x_{ij}|/(|x_i||x_j|)$ and $\mathcal O_i$ picks up $|x_i|^{2\Delta_i}$. Covariance requires
+        $$G(x_1,x_2)=|x_1|^{-2\Delta_1}|x_2|^{-2\Delta_2}\,G\Big(\frac{x_1}{x_1^2},\frac{x_2}{x_2^2}\Big).$$
+        On the left there is $|x_{12}|^{-\Delta_1-\Delta_2}$, on the right a factor $|x_1|^{\Delta_2-\Delta_1}|x_2|^{\Delta_1-\Delta_2}$ appears: one needs $\Delta_1=\Delta_2$.
+
+        Three points: with the ansatz $|x_{12}|^{-a}|x_{23}|^{-b}|x_{13}|^{-c}$ the weights at each point must match:
+        $$a+c=2\Delta_1,\quad a+b=2\Delta_2,\quad b+c=2\Delta_3 .$$
+        A linear system with a unique solution.
+    - label: Moving the points
+      steps: |
+        The conformal group takes any three points to $0$, a unit vector and $\infty$: no variable is left, so the three-point function is one number times its forced form.
+
+        **Check**: for $\mathcal O_3=1$, $\Delta_3=0$, the three-point formula reduces to the two-point one.
+  applications: |
+    Experimental recipe: in a critical system the correlation decays as $r^{-2\Delta}$. For Ising in $d=2$, $\Delta_\sigma=1/8$ and $\langle\sigma\sigma\rangle\sim r^{-1/4}$ (card cf-ex-ising). In simulations the three-point geometry is used to extract $C_{123}$.
+  source: Di Francesco, Mathieu and Sénéchal, ch. 4; Simmons-Duffin, TASI Lectures on the Conformal Bootstrap
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The exponent $\eta$ is defined by $2\Delta_\sigma=d-2+\eta$ (cards sm-ginzburg and sm-rg).
+
+- id: cf-tensore
+  field: CFT and strings
+  kind: proposizione
+  title: Stress tensor, Ward identities and trace
+  prereq: [cf-gruppo, qf-noether-ward]
+  prompt: |
+    Define the stress tensor of a Euclidean theory by
+    $$T_{\mu\nu}=\frac{2}{\sqrt g}\,\frac{\delta S}{\delta g^{\mu\nu}}.$$
+
+    1. Why does $T^\mu{}_\mu=0$ imply conformal invariance?
+    2. In $d=2$, what do conservation and tracelessness become in complex coordinates?
+    3. Write the Ward identity for a primary of weights $h,\bar h$.
+    4. Does the trace stay zero on a curved surface?
+  answer: |
+    Under $x\to x+\epsilon$ the variation of the action contains only $T^{\mu\nu}\partial_{(\mu}\epsilon_{\nu)}$. If $\epsilon$ is conformal Killing it is proportional to $(\partial\cdot\epsilon)\,T^\mu{}_\mu$, so a **vanishing trace** gives invariance.
+
+    In 2D $T_{z\bar z}=0$ and conservation gives $\bar\partial T_{zz}=0$: there is a **holomorphic** $T(z)=-2\pi T_{zz}$, and a $\bar T(\bar z)$.
+
+    The Ward identity is the expansion
+    $$T(z)\,\phi(w,\bar w)\sim\frac{h\,\phi(w,\bar w)}{(z-w)^2}+\frac{\partial\phi(w,\bar w)}{z-w}.$$
+
+    Quantum mechanically on curved space there is the **trace anomaly**
+    $$\langle T^\mu{}_\mu\rangle=\frac{c}{24\pi}\,R$$
+    (in these conventions, $R\gt0$ on the sphere).
+  solutions:
+    - label: From the current to the pole
+      steps: |
+        The conformal current is $j_\mu=T_{\mu\nu}\epsilon^\nu$: conserved because $T$ is symmetric, conserved and traceless. In complex coordinates the charge is
+        $$Q_\epsilon=\oint\frac{dz}{2\pi i}\,\epsilon(z)\,T(z)+\text{c.c.}$$
+
+        The Ward identity says that the charge on a small circle around $w$ generates the variation of the operator:
+        $$\delta_\epsilon\phi(w)=-\oint_w\frac{dz}{2\pi i}\,\epsilon(z)\,T(z)\phi(w)=-(h\,\partial\epsilon+\epsilon\,\partial)\phi(w)$$
+        (for the holomorphic part). By the residue theorem (card ca-residui), this is equivalent to the two poles above.
+
+        A primary has **at most double** poles with $T$.
+      uses:
+        - field: Complex analysis
+          result: |
+            Residue theorem: the poles of the OPE give the variation of the operator (card ca-residui).
+    - label: Checking the anomaly with the sphere
+      steps: |
+        Under $g\to e^{2\sigma}g$ one has $\delta\ln Z=\int d^2x\sqrt g\,\sigma\,\langle T^\mu{}_\mu\rangle$. On a sphere of radius $r$ one has $\int\sqrt g\,R=8\pi$, so
+        $$\frac{d\ln Z}{d\ln r}=\frac c3 .$$
+
+        The partition function depends on the radius: the scale cannot be removed.
+  structures: |
+    Tracelessness plus conservation are enough for conformal invariance. The converse is not automatic: **scale does not imply conformal** in general. In 2D it does if the theory is unitary and the scaling spectrum is discrete (Zamolodchikov, Polchinski); in generic $d$ the question is more delicate.
+  applications: |
+    The trace anomaly is the physical reason for the critical dimension of the string (card cf-dimensione-critica) and for the linear specific heat of critical quantum chains (card cf-cilindro). In $d=4$ its coefficient $a$ decreases along renormalization group flows ($a$-theorem).
+  source: Di Francesco, Mathieu and Sénéchal, ch. 4 and 5; Polchinski, String Theory, vol. 1
+  connections:
+    - field: General relativity
+      note: |
+        It is the same definition as in card rg-energia-impulso, in Euclidean signature.
+    - field: Quantum field theory
+      note: |
+        Away from a fixed point the trace is proportional to the beta functions: $T^\mu{}_\mu=\sum_i\beta_i\mathcal O_i$, up to sign conventions.
+
+- id: cf-ope
+  field: CFT and strings
+  kind: proposizione
+  title: Radial quantization, state-operator map and OPE
+  prereq: [cf-ex-correlatori]
+  prompt: |
+    1. What does time evolution become if one quantizes on spheres centered at the origin?
+    2. State the correspondence between states and operators.
+    3. Write the OPE of two scalar primaries and say where it converges.
+    4. Why must a scalar in a unitary theory have $\Delta\ge(d-2)/2$?
+  answer: |
+    With $\tau=\ln r$ the flat metric is $r^2(d\tau^2+d\Omega^2)$: the theory lives on the **cylinder** $\mathbb R\times S^{d-1}$ and the dilation generator plays the role of the Hamiltonian.
+
+    Every operator gives a state $|\mathcal O\rangle=\mathcal O(0)|0\rangle$ and, thanks to conformal invariance, every eigenstate of dilations comes from a local operator. The energy on the cylinder of radius $1$ is $\Delta$ (plus a possible Casimir term).
+
+    The **OPE** is
+    $$\mathcal O_1(x)\,\mathcal O_2(0)=\sum_kC_{12k}\,|x|^{\Delta_k-\Delta_1-\Delta_2}\,\big(\mathcal O_k(0)+\text{descendants}\big).$$
+    This is the scalar contribution: an operator of spin $l$ enters with its indices contracted with $x^{\mu_1}\cdots x^{\mu_l}/|x|^l$.
+    Inside correlation functions it converges as long as $|x|$ is smaller than the distance to the nearest other operator.
+
+    The unitarity bound follows from $\|P^2|\Delta\rangle\|^2\ge0$.
+  figure_answer: Circles centered at the origin become sections of the cylinder, and the radius becomes Euclidean time. The origin goes to the infinite past, where the state is prepared.
+  solutions:
+    - label: Norms of descendants
+      steps: |
+        In radial quantization $P_\mu^\dagger=K_\mu$. For a scalar primary $K_\mu|\Delta\rangle=0$, and the conformal algebra (normalized as $[K_\mu,P_\nu]=2\delta_{\mu\nu}D-2M_{\mu\nu}$) gives
+        $$\langle\Delta|K_\mu P_\nu|\Delta\rangle=2\Delta\,\delta_{\mu\nu},$$
+        so $\Delta\ge0$. At the second level
+        $$\|P^2|\Delta\rangle\|^2=8d\,\Delta\Big(\Delta-\frac{d-2}2\Big).$$
+
+        Hence $\Delta=0$ (the identity) or $\Delta\ge(d-2)/2$. Equality means $\partial^2\mathcal O=0$: a free field. For spin $l\ge1$ the bound is $\Delta\ge d-2+l$, saturated by conserved currents.
+    - label: The OPE is an expansion in Hilbert space
+      steps: |
+        If the other operators lie outside a sphere containing $x$ and $0$, the state $\mathcal O_1(x)\mathcal O_2(0)|0\rangle$ on the sphere can be expanded in a basis of eigenstates of dilations, that is, primaries and descendants.
+
+        It is the expansion of a Hilbert space vector in a basis, so it converges (it is not merely asymptotic). The coefficients of the descendants are fixed by symmetry; the $\Delta_k$ and $C_{12k}$ remain free.
+  structures: |
+    The state-operator map requires the Weyl map from the plane to the cylinder: it does not exist in a massive QFT. Unitarity in Euclidean signature is **reflection positivity**; many interesting statistical models (polymers, percolation) do not have it.
+  applications: |
+    The data $\{\Delta_k,C_{ijk}\}$ define the whole theory: every correlation reduces to sums over these numbers. In simulations, diagonalizing a critical system on a sphere or a circle gives the $\Delta_k$ directly from the energy levels.
+  source: Simmons-Duffin, TASI Lectures on the Conformal Bootstrap; Di Francesco, Mathieu and Sénéchal, ch. 6
+  connections:
+    - field: Quantum mechanics
+      note: |
+        In $d=1$ on the cylinder one is left with a quantum system with Hamiltonian $D$: states from operators inserted in the past, as in a path integral (card qm-schrodinger).
+    - field: Quantum field theory
+      note: |
+        Wilson's OPE in QFT is the asymptotic short-distance version, with coefficients that run with the scale.
+
+- id: cf-virasoro
+  field: CFT and strings
+  kind: derivazione
+  title: "The TT OPE, central charge and Virasoro algebra"
+  prereq: [cf-tensore, cf-ope, ca-witt]
+  prompt: |
+    In a two-dimensional CFT $T$ has weight $(2,0)$ and
+    $$T(z)\,T(w)\sim\frac{c/2}{(z-w)^4}+\frac{2\,T(w)}{(z-w)^2}+\frac{\partial T(w)}{z-w}.$$
+
+    1. Why is this the most general form? Is $T$ primary?
+    2. Set $L_n=\oint\frac{dz}{2\pi i}\,z^{n+1}T(z)$ and derive the algebra.
+    3. What do $c\gt0$ and $L_n^\dagger=L_{-n}$ say?
+  answer: |
+    The fourth-order pole is a number (the product has dimension $4$), the double pole is fixed by the weight $2$ of $T$, the simple one follows from the symmetry $z\leftrightarrow w$; there is no cubic pole. For $c\ne0$ $T$ is **not primary**: it is quasi-primary.
+
+    $$[L_m,L_n]=(m-n)\,L_{m+n}+\frac c{12}\,(m^3-m)\,\delta_{m+n,0}.$$
+
+    The central term vanishes for $m=-1,0,1$: the global transformations remain an exact symmetry. In a unitary theory with invariant vacuum
+    $$\|L_{-2}|0\rangle\|^2=\frac c2\ge0 .$$
+    $c$ counts degrees of freedom: $c=1$ for a free boson, $c=1/2$ for a Majorana fermion.
+  solutions:
+    - label: Two contours
+      steps: |
+        In radial ordering the commutator is the difference between two contours in $z$, that is, a small circle around $w$:
+        $$[L_m,L_n]=\oint_0\frac{dw}{2\pi i}\,w^{n+1}\oint_w\frac{dz}{2\pi i}\,z^{m+1}\,T(z)T(w).$$
+
+        The residues: from the fourth-order pole $\frac c2\cdot\frac{1}{3!}\partial^3w^{m+1}=\frac c{12}(m^3-m)\,w^{m-2}$; from the double one $2(m+1)w^mT$; from the simple one $w^{m+1}\partial T$.
+
+        Integrating in $w$, with integration by parts in the last term, $2(m+1)-(m+n+2)=m-n$, and the central term survives only if $m+n=0$.
+      uses:
+        - field: Complex analysis
+          result: |
+            Residue formula for a higher-order pole (card ca-residui).
+    - label: With oscillators
+      steps: |
+        For a free boson $L_m=\tfrac12\sum_n{:}a_{m-n}a_n{:}$ with $[a_m,a_n]=m\,\delta_{m+n,0}$. On the vacuum, for $m\gt0$,
+        $$\langle0|L_mL_{-m}|0\rangle=\frac12\sum_{n=1}^{m-1}n(m-n)=\frac{m^3-m}{12},$$
+        that is $c=1$. The central term comes from double contractions, that is, from normal ordering.
+  structures: |
+    Virasoro is the only non-trivial central extension of the Witt algebra, up to redefining $L_0$ (which shifts the term linear in $m$). There are two copies, $L_n$ and $\bar L_n$, with charges $c$ and $\bar c$.
+  applications: |
+    $c$ can be measured: from the Casimir energy, from the low-temperature specific heat of a critical chain, from the entanglement entropy $S=\frac c3\ln\ell$ of an interval. It is the first number to extract to recognize the universality class of a 1D model.
+  source: Di Francesco, Mathieu and Sénéchal, ch. 5 and 6; Belavin, Polyakov and Zamolodchikov, 1984
+  connections:
+    - field: Classical mechanics
+      note: |
+        Central extension of an algebra of charges: the brackets of the charges reproduce those of the generators only up to a constant (card cm-poisson-lie).
+
+- id: cf-ex-vertice
+  field: CFT and strings
+  kind: esercizio
+  title: Free boson and vertex operators
+  prereq: [cf-virasoro, qf-wick, pr-wick]
+  prompt: |
+    For the free boson
+    $$S=\frac1{4\pi\alpha'}\int d^2x\,(\partial_aX)^2,\qquad T=-\frac1{\alpha'}{:}\partial X\partial X{:}$$
+
+    1. Derive the propagator of $X$.
+    2. Using Wick, compute the OPE of $T$ with $\partial X$ and with $V_k={:}e^{ikX}{:}$, and find the weights.
+    3. Check that $c=1$.
+    4. Compute the two-point function of $V_k$ and $V_{-k}$.
+  answer: |
+    $$X(z,\bar z)X(w,\bar w)\sim-\frac{\alpha'}2\ln|z-w|^2 .$$
+
+    $\partial X$ is primary of weights $(1,0)$. $V_k$ is primary with
+    $$h=\bar h=\frac{\alpha'k^2}{4}.$$
+
+    $T(z)T(w)$ has the fourth-order pole $\frac{1/2}{(z-w)^4}$, so $c=1$, and
+    $$\langle V_k(z,\bar z)\,V_{-k}(w,\bar w)\rangle=\frac1{|z-w|^{\alpha'k^2}} .$$
+    The dimension $\Delta=\alpha'k^2/2$ is **continuous** and purely quantum: classically $e^{ikX}$ has dimension zero.
+  solutions:
+    - label: Contractions
+      steps: |
+        The propagator solves $-\nabla^2G=2\pi\alpha'\,\delta^2$, and in 2D $\nabla^2\ln r=2\pi\delta^2$, so $G=-\alpha'\ln r$.
+
+        From the propagator $\partial X(z)\,X(w)\sim-\frac{\alpha'}{2(z-w)}$. For $\partial X$, contracting one of the two $\partial X$ in $T$ (two ways):
+        $$T(z)\,\partial X(w)\sim\frac{\partial X(z)}{(z-w)^2}\sim\frac{\partial X(w)}{(z-w)^2}+\frac{\partial^2X(w)}{z-w}.$$
+
+        For $V_k$: $\partial X(z)V_k(w)\sim-\frac{i\alpha'k}{2(z-w)}V_k$. The double contraction gives
+        $$-\frac1{\alpha'}\Big(-\frac{i\alpha'k}{2(z-w)}\Big)^2V_k=\frac{\alpha'k^2}{4}\frac{V_k}{(z-w)^2},$$
+        the two single ones give $\dfrac{ik\,{:}\partial X\,V_k{:}}{z-w}=\dfrac{\partial V_k}{z-w}$.
+
+        $TT$: two ways of contracting everything, $\frac2{\alpha'^2}\big(\frac{\alpha'}{2(z-w)^2}\big)^2=\frac{1/2}{(z-w)^4}$.
+      uses:
+        - field: Quantum field theory
+          result: |
+            Wick's theorem (card qf-wick).
+    - label: Two points from a Gaussian integral
+      steps: |
+        For Gaussian variables $\langle e^{A}e^{B}\rangle$ with normal ordering equals $e^{\langle AB\rangle}$. With $A=ikX(z)$, $B=-ikX(w)$:
+        $$e^{k^2\langle X(z)X(w)\rangle}=|z-w|^{-\alpha'k^2}.$$
+
+        **Check**: the exponent is $-4h$, as required by card cf-ex-correlatori. With $n$ vertices the zero mode of $X$ imposes $\sum_ik_i=0$.
+  applications: |
+    Bosonization: in 1D interacting fermions (Luttinger liquids) become a free boson, with exponents that vary continuously. The XY model and the Kosterlitz-Thouless transition use the same vertices. In string theory $V_k$ emits a tachyon of momentum $k$.
+  source: Polchinski, String Theory, vol. 1, ch. 2; Tong, String Theory, ch. 4
+  connections:
+    - field: Probability and stochastic processes
+      note: |
+        It is the Isserlis-Wick theorem (card pr-wick) applied to a log-correlated Gaussian field, the same as in Gaussian multiplicative chaos.
+    - field: Quantum field theory
+      note: |
+        The dimension $\alpha'k^2/2$ is an anomalous dimension computed exactly.
+
+- id: cf-unitarieta
+  field: CFT and strings
+  kind: teorema
+  title: Highest weight representations, null vectors and minimal models
+  prereq: [cf-virasoro, gr-sl2]
+  prompt: |
+    1. Build the Virasoro representation from a primary of weight $h$. What is the level $N$?
+    2. Which conditions on $c$ and $h$ does unitarity impose?
+    3. What is a null vector and why is it useful?
+    4. List the unitary minimal models.
+  answer: |
+    $|h\rangle$ with $L_0|h\rangle=h|h\rangle$ and $L_{n\gt0}|h\rangle=0$. The **Verma module** is generated by $L_{-n_1}\cdots L_{-n_k}|h\rangle$; the level is $N=\sum n_i$ and has $p(N)$ states, with $L_0=h+N$.
+
+    Unitarity: $c\ge0$, $h\ge0$. For $c\ge1$ every $h\ge0$ is allowed. For $c\lt1$ only the discrete series, with $m\ge2$:
+    $$c=1-\frac6{m(m+1)},\qquad h_{r,s}=\frac{\big((m+1)r-ms\big)^2-1}{4m(m+1)},$$
+    with $1\le r\le m-1$ and $1\le s\le m$.
+
+    A **null vector** is a descendant that is itself primary: it has zero norm, is quotiented out, and imposes **differential equations** on correlation functions.
+
+    $m=2$ is the trivial theory, $m=3$ Ising ($c=1/2$), $m=4$ tricritical Ising, $m=5$ contains the three-state Potts model.
+  figure_answer: The weights allowed by unitarity for $c$ smaller than 1 are isolated points, accumulating towards $c=1$. At $c=1/2$ there are the three Ising weights.
+  solutions:
+    - label: The first Gram matrices
+      steps: |
+        Level 1: $\|L_{-1}|h\rangle\|^2=2h$, so $h\ge0$. For large $n$ $\|L_{-n}|h\rangle\|^2=2nh+\frac c{12}(n^3-n)$, so $c\ge0$.
+
+        Level 2, in the basis $L_{-2}|h\rangle$, $L_{-1}^2|h\rangle$:
+        $$M_2=\begin{pmatrix}4h+c/2&6h\\6h&4h(2h+1)\end{pmatrix},$$
+        $$\det M_2=2h\,\big(16h^2-10h+2hc+c\big).$$
+
+        Where the determinant is negative there is a state of negative norm. The **Kac** determinant formula generalizes the zeros to every level: they are the weights $h_{r,s}$, with a null vector at level $rs$.
+    - label: What is proved
+      steps: |
+        These are two distinct results. **Necessity**: for $c\lt1$ only the discrete series can be unitary (Friedan, Qiu and Shenker, using the Kac determinant). **Existence**: those representations really are unitary (coset construction of Goddard, Kent and Olive).
+
+        In a minimal model there are finitely many primary operators and the fusion rules close among them.
+  structures: |
+    Same logic as for $\mathfrak{sl}(2)$ (card gr-sl2): highest weight, lowering operators, norms, null vectors that truncate. Here the algebra is infinite and the representation stays infinite even after the quotient.
+  applications: |
+    Classification of 2D transitions: once $c\lt1$ is measured in a unitary system, the possible exponents form a finite list. In non-unitary models (Lee-Yang singularity, $c=-22/5$) the list is different.
+  source: Di Francesco, Mathieu and Sénéchal, ch. 7 and 8; Friedan, Qiu and Shenker, 1984
+  connections:
+    - field: Statistical mechanics
+      note: |
+        The Lee-Yang zeros (card sm-lee-yang) accumulate at a critical edge described by a non-unitary minimal model.
+    - field: Linear algebra and functional analysis
+      note: |
+        It is the positivity criterion for a Gram matrix, level by level.
+
+- id: cf-ex-ising
+  field: CFT and strings
+  kind: esercizio
+  title: The level-2 null vector and the Ising exponents
+  prereq: [cf-unitarieta, sm-rg, sm-campo-medio]
+  prompt: |
+    1. Find when
+    $$|\chi\rangle=\big(L_{-2}-a\,L_{-1}^2\big)|h\rangle$$
+    is a null vector: determine $a$ and the relation between $h$ and $c$.
+    2. For $c=1/2$ which $h$ are obtained? Assign them to spin $\sigma$ and energy $\varepsilon$.
+    3. Derive all the Ising critical exponents in $d=2$ and compare them with mean field.
+  answer: |
+    $$a=\frac{3}{2(2h+1)},\qquad h=\frac{5-c\pm\sqrt{(c-1)(c-25)}}{16}.$$
+
+    For $c=1/2$: $h=1/16$ and $h=1/2$. $\sigma$ (odd under $\mathbb Z_2$, of lower dimension, hence the more relevant one) has $h=\bar h=1/16$; $\varepsilon$ (even, conjugate to $t$) has $h=\bar h=1/2$.
+
+    $$\nu=1,\;\eta=\tfrac14,\;\beta=\tfrac18,\;\gamma=\tfrac74,\;\delta=15,\;\alpha=0\ (\text{logarithm}).$$
+
+    Mean field: $\nu=\frac12$, $\eta=0$, $\beta=\frac12$, $\gamma=1$, $\delta=3$.
+  solutions:
+    - label: Impose that it is primary
+      steps: |
+        It is enough to make $L_1$ and $L_2$ vanish (they generate all $L_{n\gt0}$). From the algebra
+        $$L_1|\chi\rangle=\big(3-2a(2h+1)\big)L_{-1}|h\rangle,$$
+        $$L_2|\chi\rangle=\Big(4h+\frac c2-6ah\Big)|h\rangle.$$
+
+        The first fixes $a$; substituting in the second
+        $$16h^2+2h(c-5)+c=0,$$
+        which is the factor in $\det M_2$ (card cf-unitarieta).
+
+        For $c=1/2$: $16h^2-9h+\frac12=0$, roots $\frac1{16}$ and $\frac12$. The third representation, $h=0$, is the identity.
+    - label: From dimensions to exponents
+      steps: |
+        $\Delta_\sigma=2\cdot\frac1{16}=\frac18$, $\Delta_\varepsilon=1$. At a fixed point $y=d-\Delta$, so $y_h=\frac{15}8$, $y_t=1$.
+
+        With the formulas of card sm-rg:
+        $$\nu=\frac1{y_t}=1,\quad\beta=\frac{2-y_h}{y_t}=\frac18,\quad\gamma=\frac{2y_h-2}{y_t}=\frac74,\quad\delta=\frac{y_h}{2-y_h}=15,$$
+        $$\eta=4-2y_h=\frac14,\qquad\alpha=2-2\nu=0 .$$
+
+        **Check**: $\alpha+2\beta+\gamma=0+\frac14+\frac74=2$. They agree with Onsager's solution (logarithmic specific heat) and Yang's magnetization.
+      uses:
+        - field: Statistical mechanics
+          result: |
+            Renormalization group scaling relations (card sm-rg).
+  applications: |
+    2D Ising describes adsorbed monolayers and layered magnets with an easy axis. The transverse-field quantum chain at its critical point has the same CFT. The null vector of $\sigma$ gives a differential equation that solves the four-point function (card cf-bootstrap).
+  source: Di Francesco, Mathieu and Sénéchal, ch. 8 and 12
+  connections:
+    - field: Statistical mechanics
+      note: |
+        In $d=1$ there is no transition (card sm-ex-correlazione); in $d=2$ there is one, and CFT gives the exponents that mean field gets wrong (card sm-ginzburg).
+
+- id: cf-cilindro
+  field: CFT and strings
+  kind: derivazione
+  title: Anomaly on the cylinder, Casimir energy and Cardy formula
+  prereq: [cf-virasoro, sm-ex-debye]
+  prompt: |
+    Under a holomorphic $z\to w$ one has
+    $$T'(w)=\Big(\frac{dz}{dw}\Big)^2T(z)+\frac c{12}\,\{z,w\},\qquad\{z,w\}=\frac{z'''}{z'}-\frac32\Big(\frac{z''}{z'}\Big)^2.$$
+
+    1. Use $z=e^w$ to find the vacuum energy of a CFT on a circle of length $L$.
+    2. What is modular invariance on the torus?
+    3. Derive the entropy of high-energy states.
+  answer: |
+    $$H=\frac{2\pi}L\Big(L_0+\bar L_0-\frac{c+\bar c}{24}\Big),\qquad E_0=-\frac{\pi c}{6L}\quad(c=\bar c).$$
+
+    The torus of modulus $\tau$ can be described with two choices of the "spatial" cycle, so
+    $$Z(\tau)=\mathrm{Tr}\,q^{L_0-c/24}\,\bar q^{\bar L_0-\bar c/24},\qquad q=e^{2\pi i\tau},$$
+    satisfies $Z(\tau+1)=Z(\tau)$ and $Z(-1/\tau)=Z(\tau)$.
+
+    This gives the **Cardy formula**, for $L_0,\bar L_0\gg c$:
+    $$S=2\pi\sqrt{\frac c6\Big(L_0-\frac c{24}\Big)}+2\pi\sqrt{\frac{\bar c}6\Big(\bar L_0-\frac{\bar c}{24}\Big)}.$$
+    It holds if the theory is modular invariant and the vacuum $L_0=0$ is unique and separated by a gap; otherwise $c$ is replaced by $c-24h_{\min}$.
+  solutions:
+    - label: The Schwarzian derivative
+      steps: |
+        For $z=e^w$: $z''/z'=1$ and $\{z,w\}=-\frac12$. So
+        $$T_{\text{cyl}}(w)=z^2\,T(z)-\frac c{24}.$$
+
+        In the vacuum of the plane $\langle T(z)\rangle=0$, and on the cylinder $-c/24$ remains for each sector. Rescaling the circumference from $2\pi$ to $L$ gives $H$.
+
+        **Check** with a periodic boson: $\frac{2\pi}L\sum_{n\ge1}n$, zeta-regularized to $-\frac1{12}$, gives $-\frac\pi{6L}$.
+    - label: High temperature equals low temperature
+      steps: |
+        On a circle $L$ at temperature $T=1/\beta$, exchanging the two cycles gives
+        $$\ln Z(\beta,L)=\ln Z(L,\beta)\approx-L\,E_0(\beta)=\frac{\pi c}{6}\,\frac L\beta\qquad(L\gg\beta),$$
+        because the tube of length $L$ is dominated by the vacuum on the circle $\beta$.
+
+        So $F=-\frac{\pi c}6LT^2$ and $S=\frac{\pi c}3LT$; the energy is $E=\frac{\pi c}6LT^2$. Eliminating $T$: $S=\sqrt{2\pi cLE/3}$, which is Cardy with $E=\frac{2\pi}L(L_0+\bar L_0)$ and $L_0=\bar L_0$.
+      uses:
+        - field: Statistical mechanics
+          result: |
+            Free energy of a long system dominated by the ground state, as with the transfer matrix (card sm-ising-trasferimento).
+  structures: |
+    The Schwarzian vanishes exactly on Möbius maps, consistently with the zero central term for $L_{0,\pm1}$. Modular invariance links operators of low and high weight: it constrains the spectrum globally, which the local algebra does not do.
+  applications: |
+    Specific heat $C=\frac{\pi c}3LT$ of spin chains and Luttinger liquids (with the velocity: $\frac{\pi c}{3v}LT$). $c$ is extracted numerically from $E_0(L)$. In gravity the Cardy formula reproduces the entropy of the BTZ black hole.
+  source: Di Francesco, Mathieu and Sénéchal, ch. 5 and 10; Cardy, 1986
+  connections:
+    - field: Statistical mechanics
+      note: |
+        It is the Debye counting in one dimension (card sm-ex-debye): $c$ plays the role of the number of acoustic modes.
+    - field: General relativity
+      note: |
+        Entropy from counting states versus horizon area: the comparison with Hawking's computation (card rg-ex-hawking).
+
+- id: cf-bootstrap
+  field: CFT and strings
+  kind: proposizione
+  title: The conformal bootstrap
+  prereq: [cf-ope, cf-ex-ising]
+  prompt: |
+    For a real scalar $\phi$ of dimension $\Delta_\phi$ one writes
+    $$\langle\phi\phi\phi\phi\rangle=\frac{g(u,v)}{|x_{12}|^{2\Delta_\phi}|x_{34}|^{2\Delta_\phi}}.$$
+
+    1. What does the OPE give for $g$?
+    2. Derive the crossing equation.
+    3. How are constraints extracted from it, and what has been obtained for Ising in $d=3$?
+  answer: |
+    Applying the OPE to $12$ and to $34$ one gets the sum over **conformal blocks**
+    $$g(u,v)=1+\sum_{\mathcal O}C_{\phi\phi\mathcal O}^2\,g_{\Delta,l}(u,v).$$
+
+    The blocks are known functions. Exchanging points 1 and 3 (associativity of the OPE):
+    $$v^{\Delta_\phi}\,g(u,v)=u^{\Delta_\phi}\,g(v,u).$$
+
+    With unitarity $C^2\ge0$: if there is a linear functional that is positive on all the terms of an assumed spectrum, that spectrum is **excluded**. For 3D Ising one finds
+    $$\Delta_\sigma\approx0.51815,\qquad\Delta_\varepsilon\approx1.4126,$$
+    obtained from the **mixed** correlators of $\sigma$ and $\varepsilon$ (not from the single function written here), under the assumption that there are only two relevant scalars.
+  solutions:
+    - label: The logic of exclusion
+      steps: |
+        Rewrite crossing as
+        $$\sum_{\mathcal O}C^2_{\phi\phi\mathcal O}\,F_{\Delta,l}(u,v)=u^{\Delta_\phi}-v^{\Delta_\phi},\qquad F_{\Delta,l}=v^{\Delta_\phi}g_{\Delta,l}(u,v)-u^{\Delta_\phi}g_{\Delta,l}(v,u).$$
+
+        Look for a functional $\alpha$ (usually derivatives at $z=\bar z=1/2$) with $\alpha(F_{\Delta,l})\ge0$ for all operators allowed by the assumption and $\alpha(v^{\Delta_\phi}-u^{\Delta_\phi})\gt0$. Applied to the equation it gives a non-negative number equal to a negative one: contradiction. This is semidefinite programming.
+    - label: Check by hand on 2D Ising
+      steps: |
+        With $u=z\bar z$, $v=(1-z)(1-\bar z)$ the exact solution is
+        $$g=\frac{\big|1+\sqrt{1-z}\big|+\big|1-\sqrt{1-z}\big|}{2\,|1-z|^{1/4}}.$$
+
+        With $\Delta_\sigma=1/8$, $v^{1/8}g(u,v)=\frac12\big(|1+\sqrt{1-z}|+|1-\sqrt{1-z}|\big)$. Its square is $\frac14\big(2+2|1-z|+2|z|\big)$, symmetric under $z\to1-z$: crossing is verified.
+  structures: |
+    Ingredients: conformal symmetry, convergent OPE, associativity, unitarity. No Lagrangian. Without unitarity positivity is lost and the exclusion method does not apply.
+  applications: |
+    Critical exponents of Ising and $O(N)$ in $d=3$ with precision beyond Monte Carlo and the $\epsilon$ expansion; for $O(2)$ it confirms Monte Carlo, and hence the disagreement with the space-borne measurement of the specific heat of superfluid helium. The modular bootstrap applies the same idea to $Z(\tau)$.
+  source: Simmons-Duffin, TASI Lectures; Rattazzi, Rychkov, Tonni and Vichi, 2008; Chester et al., 2020; Kos, Poland, Simmons-Duffin and Vichi, 2016
+  connections:
+    - field: Quantum field theory
+      note: |
+        Like the S-matrix bootstrap: unitarity and crossing in place of the Lagrangian (card qf-lsz).
+    - field: Machine learning
+      note: |
+        It is a convex optimization problem: a dual certificate proves that no theory can have those data.
+
+- id: cf-corda
+  field: CFT and strings
+  kind: derivazione
+  title: Nambu-Goto and Polyakov actions and Virasoro constraints
+  prereq: [cf-tensore, cm-el, rg-spaziotempo]
+  prompt: |
+    A string sweeps out a surface $X^\mu(\tau,\sigma)$ with induced metric
+    $$\gamma_{ab}=\partial_aX^\mu\,\partial_bX_\mu$$
+    in a spacetime of signature $(-,+,\dots,+)$.
+
+    1. Write the Nambu-Goto and Polyakov actions and show that they are classically equivalent.
+    2. Which symmetries does Polyakov have?
+    3. In conformal gauge, what remains as equations of motion and constraints?
+  answer: |
+    $$S_{NG}=-\frac1{2\pi\alpha'}\int d^2\sigma\sqrt{-\det\gamma},$$
+    $$S_P=-\frac1{4\pi\alpha'}\int d^2\sigma\sqrt{-h}\,h^{ab}\gamma_{ab}.$$
+    The tension is $1/2\pi\alpha'$.
+
+    Polyakov has spacetime Poincaré, reparametrizations and **Weyl** $h_{ab}\to e^{2\omega}h_{ab}$ on the world-sheet. With these one brings $h_{ab}$ to $\eta_{ab}$ (locally) and
+    $$(\partial_\tau^2-\partial_\sigma^2)X^\mu=0,$$
+    $$\dot X\cdot X'=0,\qquad\dot X^2+X'^2=0 .$$
+    The constraints are $T_{ab}=0$: the **Virasoro constraints**, classically $L_n=0$. They leave $D-2$ physical oscillations, the transverse ones.
+  solutions:
+    - label: Eliminate the auxiliary metric
+      steps: |
+        The variation with respect to $h^{ab}$ gives
+        $$\gamma_{ab}-\frac12h_{ab}\,h^{cd}\gamma_{cd}=0 .$$
+
+        Taking the determinant: $\sqrt{-\gamma}=\frac12\sqrt{-h}\,h^{cd}\gamma_{cd}$. Substituted into $S_P$ it gives $S_{NG}$. One sees that $h_{ab}$ is proportional to $\gamma_{ab}$, with a free factor: this is Weyl invariance, which exists only in **two** dimensions.
+    - label: Modes and boundary conditions
+      steps: |
+        Closed string, $\sigma\sim\sigma+2\pi$: $X=X_L(\tau+\sigma)+X_R(\tau-\sigma)$, with two sets of oscillators $\tilde\alpha_n$ and $\alpha_n$ and $[\alpha^\mu_m,\alpha^\nu_n]=m\,\eta^{\mu\nu}\delta_{m+n,0}$.
+
+        Open string, $\sigma\in[0,\pi]$: the variation leaves the boundary term $\int d\tau\,X'\cdot\delta X$. It vanishes with **Neumann** $X'=0$ or **Dirichlet** $\delta X=0$. With Neumann
+        $$X^\mu=x^\mu+2\alpha'p^\mu\tau+i\sqrt{2\alpha'}\sum_{n\ne0}\frac{\alpha^\mu_n}n\,e^{-in\tau}\cos n\sigma .$$
+
+        **Check**: with Neumann the constraints at the boundary give $\dot X^2=0$, that is, free endpoints move at the speed of light.
+  structures: |
+    Nambu-Goto is the area of a submanifold: it needs no metric on the world-sheet but has a square root. Polyakov is quadratic in $X$, hence quantizable as a CFT of $D$ free bosons, at the price of an auxiliary field $h_{ab}$.
+  applications: |
+    The same model describes the flux tube between quarks at large distance (string tension in QCD), vortex lines and fluctuating interfaces. The universal correction $-\pi(D-2)/24r$ to the potential (Lüscher term) is seen in lattice simulations.
+  source: Tong, String Theory, ch. 1; Polchinski, String Theory, vol. 1, ch. 1
+  connections:
+    - field: Classical mechanics
+      note: |
+        As for the relativistic particle (card cm-ex-relativistica): a square root or an auxiliary field, and a constraint in place of the Hamiltonian.
+    - field: Electromagnetism and special relativity
+      note: |
+        The constraints play the role of Gauss's law: conditions on initial data preserved by the evolution.
+
+- id: cf-dimensione-critica
+  field: CFT and strings
+  kind: derivazione
+  title: Quantizing the string and the critical dimension
+  prereq: [cf-corda, cf-cilindro, cf-ex-vertice]
+  prompt: |
+    Quantize the bosonic string, in signature $(-,+,\dots,+)$ (opposite to that of the qf- and rg- cards), with $M^2=-k^2$.
+
+    1. In light-cone gauge, why does normal ordering leave a constant $a$ and why does the first level force $a=1$?
+    2. Derive $D=26$ with the regularized sum. What is heuristic about it?
+    3. Give the ghost argument.
+    4. What is old covariant quantization?
+  answer: |
+    For the open string $\alpha'M^2=N-a$. Level 1, $\alpha^i_{-1}|k\rangle$, has $D-2$ states: a vector with only transverse polarizations is consistent with Lorentz only if **massless**, so $a=1$.
+
+    On the other hand $a$ is the zero-point energy,
+    $$a=-\frac{D-2}2\sum_{n=1}^\infty n\;\to\;\frac{D-2}{24},$$
+    hence $D=26$. The replacement $\sum n\to-\frac1{12}$ is a **regularization**: on its own it is not a proof. The proof in light-cone gauge is that the Lorentz algebra closes, $[M^{i-},M^{j-}]=0$, only for $D=26$ and $a=1$.
+
+    In conformal gauge the ghosts $b,c$ have $c_{gh}=-26$. The Weyl anomaly cancels if
+    $$c_{tot}=D-26=0 .$$
+
+    Old covariant: physical states with $(L_0-1)|\psi\rangle=0$ and $L_{n\gt0}|\psi\rangle=0$, modulo **null** states.
+  solutions:
+    - label: What the zeta function regularizes
+      steps: |
+        With a smooth cutoff
+        $$\sum_{n\ge1}n\,e^{-\epsilon n}=\frac1{\epsilon^2}-\frac1{12}+O(\epsilon^2).$$
+
+        The term $1/\epsilon^2$ is proportional to the length of the string: a local counterterm (a world-sheet cosmological constant) cancels it. The finite part remains, that of the Casimir energy (card cf-cilindro).
+    - label: The ghosts
+      steps: |
+        Fixing the gauge $h_{ab}=\delta_{ab}$ produces a Faddeev-Popov determinant, written with $b$ of weight $\lambda=2$ and $c$ of weight $1-\lambda=-1$. For an anticommuting $bc$ system
+        $$c_{bc}=1-3(2\lambda-1)^2,$$
+        which for $\lambda=2$ equals $-26$.
+
+        The trace $\langle T^a{}_a\rangle$ is proportional to $c_{tot}R$ (card cf-tensore): if it does not vanish, the conformal factor of the metric becomes a dynamical field and Weyl invariance is lost.
+      uses:
+        - field: Quantum field theory
+          result: |
+            Faddeev-Popov gauge fixing (card qf-gauge).
+    - label: First level, covariantly
+      steps: |
+        $e\cdot\alpha_{-1}|k\rangle$: the condition $L_0=1$ gives $k^2=0$, the condition $L_1$ gives $k\cdot e=0$. The direction $e\propto k$ has zero norm and is quotiented out: $D-2$ states of positive norm remain, as in Maxwell (Gupta-Bleuler). The absence of negative-norm states at all levels, with $a=1$ and $D=26$, is the **no-ghost** theorem.
+  structures: |
+    $D=26$ holds for the bosonic string in flat space. In general one needs a matter CFT with $c=26$: part of the space can be replaced by an internal CFT (compactification), or one uses a linear dilaton. The superstring has $D=10$.
+  applications: |
+    Recipe: a background is allowed if the sigma model on the world-sheet is conformal. Vanishing beta functions give Einstein's equations for the metric, with corrections in $\alpha'$: classical gravity comes out as a consistency condition.
+  source: Tong, String Theory, ch. 2 and 5; Polchinski, String Theory, vol. 1, ch. 1-4
+  connections:
+    - field: Quantum field theory
+      note: |
+        It is the cancellation of a gauge anomaly (card qf-anomalia), and the ghosts are the Faddeev-Popov ones (card qf-gauge).
+
+- id: cf-ex-spettro
+  field: CFT and strings
+  kind: esercizio
+  title: Spectrum of the open and closed string
+  prereq: [cf-dimensione-critica, gr-tensore]
+  prompt: |
+    In $D=26$, with signature $(-,+,\dots,+)$ (opposite to that of the qf- and rg- cards) and $M^2=-k^2$, one has
+    $$M^2_{\text{open}}=\frac{N-1}{\alpha'},\qquad M^2_{\text{closed}}=\frac{4(N-1)}{\alpha'}\quad(N=\tilde N).$$
+
+    1. Derive the two formulas from the conformal weights.
+    2. Count the states at the first three open levels and the first two closed ones, and organize them into representations.
+    3. What are the tachyon and the spin-2 state?
+  answer: |
+    Open: $N=0$ tachyon (1 state, $M^2=-1/\alpha'$); $N=1$ massless vector (24); $N=2$ $324$ states, a traceless symmetric tensor of $SO(25)$.
+
+    Closed: $N=0$ tachyon, $M^2=-4/\alpha'$; $N=1$ massless, $24\times24=576$:
+    $$576=299+276+1,$$
+    that is **graviton** $G_{\mu\nu}$, Kalb-Ramond field $B_{\mu\nu}$ and **dilaton** $\Phi$.
+
+    The tachyon signals that the chosen vacuum is unstable. A massless spin-2 field with gauge invariance interacts, at low energies, like general relativity.
+  solutions:
+    - label: Mass shell
+      steps: |
+        Open: the boundary operator $e^{ik\cdot X}$ has weight $\alpha'k^2$; with oscillators $L_0=\alpha'k^2+N$. The condition $L_0=1$ with $M^2=-k^2$ gives $\alpha'M^2=N-1$.
+
+        Closed: $h=\alpha'k^2/4$ (card cf-ex-vertice) and $L_0=\bar L_0=1$: $\alpha'M^2=4(N-1)$, and $N=\tilde N$ (**level matching**, invariance under translations in $\sigma$).
+    - label: Counting transverse oscillators
+      steps: |
+        The generating function is
+        $$\prod_{n\ge1}(1-q^n)^{-24}=1+24q+324q^2+3200q^3+\dots$$
+
+        $N=2$: $\alpha^i_{-2}$ (24) plus $\alpha^i_{-1}\alpha^j_{-1}$ (300), total $324=\frac{25\cdot26}2-1$: massive states have little group $SO(25)$, and the states of $SO(24)$ recombine.
+
+        Closed $N=1$: traceless symmetric $299$, antisymmetric $276$, trace $1$.
+
+        **Check**: the leading open trajectory has spin $J=\alpha'M^2+1$ (states $(\alpha^1_{-1}+i\alpha^2_{-1})^J$).
+    - label: How many states high up
+      steps: |
+        There are 24 bosons, $c=24$: by Cardy (card cf-cilindro) the degeneracy grows as $e^{4\pi\sqrt N}=e^{4\pi\sqrt{\alpha'}M}$. The growth is exponential in $M$, so the partition function of a gas of strings diverges above the **Hagedorn** temperature
+        $$T_H=\frac1{4\pi\sqrt{\alpha'}}.$$
+  applications: |
+    The string was born as a hadron model for Regge trajectories, $J$ linear in $M^2$. The graviton in the closed spectrum made it a candidate for quantum gravity. The open tachyon describes the decay of an unstable D-brane.
+  source: Tong, String Theory, ch. 2 and 3; Polchinski, String Theory, vol. 1
+  connections:
+    - field: Groups, Lie algebras, representations
+      note: |
+        Wigner's little group: $SO(24)$ massless, $SO(25)$ massive. The decomposition is that of card gr-tensore.
+    - field: General relativity
+      note: |
+        The symmetric mode is the linearized gravitational wave (card rg-onde).
+
+- id: cf-t-dualita
+  field: CFT and strings
+  kind: proposizione
+  title: T-duality and D-branes
+  prereq: [cf-ex-spettro]
+  prompt: |
+    The coordinate $X^{25}$ is a circle of radius $R$.
+
+    1. Write the spectrum of the closed string: which new numbers appear?
+    2. Show T-duality. What happens at $R=\sqrt{\alpha'}$?
+    3. What does an open string become under T-duality?
+  answer: |
+    Momentum $n\in\mathbb Z$ and **winding** $w\in\mathbb Z$, with $p_{L,R}=\frac nR\pm\frac{wR}{\alpha'}$:
+    $$M^2=\frac{n^2}{R^2}+\frac{w^2R^2}{\alpha'^2}+\frac2{\alpha'}\big(N+\tilde N-2\big),\qquad N-\tilde N+nw=0 .$$
+    Here $N$ is the level that goes with $p_L$.
+
+    The spectrum is invariant under
+    $$R\to\frac{\alpha'}R,\qquad n\leftrightarrow w,$$
+    that is $p_L\to p_L$, $p_R\to-p_R$. At the self-dual point new massless states appear and the symmetry $U(1)\times U(1)$ grows to $SU(2)\times SU(2)$.
+
+    For the open string the duality exchanges **Neumann** and **Dirichlet**: the endpoints are stuck on hyperplanes, the **D$p$-branes**, with $p+1$ world-volume dimensions.
+  figure_answer: Squared masses of a few states as functions of the radius on a logarithmic scale. The figure is symmetric about the self-dual point, where several states become massless.
+  solutions:
+    - label: From the weights
+      steps: |
+        $X^{25}\sim X^{25}+2\pi wR$ along the string, and single-valuedness of $e^{ipx}$ quantizes $p=n/R$. With $h=\alpha'p_L^2/4+N$, $\bar h=\alpha'p_R^2/4+\tilde N$ and $h=\bar h=1$ (also counting the momentum in the other directions), sum and difference give the two formulas.
+
+        The transformation is $X_R\to-X_R$: an isomorphism between the CFTs at radii $R$ and $\alpha'/R$ (an automorphism only at the self-dual radius), so the two theories agree in all correlation functions, not only in the spectrum.
+
+        **Check**: at $R=\sqrt{\alpha'}$ one has $\alpha'M^2=n^2+w^2+2(N+\tilde N-2)$; for $n=w=\pm1$ with $N=0$, $\tilde N=1$ it vanishes.
+    - label: Branes are dynamical
+      steps: |
+        The massless modes of an open string ending on a D$p$-brane are a photon $A_a$, with $a=0,\dots,p$, and $25-p$ scalars: the fluctuating **positions** of the brane. So the brane is a physical object, with tension proportional to $1/g_s$ (non-perturbative).
+
+        On $N$ coincident branes the endpoints carry two labels and the gauge group is $U(N)$. Separating them, the bosons stretching between different branes become massive: a geometric Higgs mechanism.
+  applications: |
+    The shortest distance closed strings can probe is of order $\sqrt{\alpha'}$. D-branes are the bridge between gauge theories and gravity: counting their states reproduces the entropy of certain black holes (Strominger and Vafa) and leads to AdS/CFT.
+  source: Tong, String Theory, ch. 8 and 3; Polchinski, String Theory, vol. 1, ch. 8; Polchinski, 1995
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Like Kramers-Wannier duality in Ising: two different descriptions, the same partition function, with a self-dual point.
+    - field: Differential equations and Fourier analysis
+      note: |
+        The sum over $n$ and $w$ is transformed with Poisson summation (card ed-poisson).
+
+- id: cf-ads
+  field: CFT and strings
+  kind: proposizione
+  title: The AdS/CFT correspondence
+  prereq: [cf-t-dualita, cf-bootstrap, in-von-neumann]
+  prompt: |
+    1. State Maldacena's conjecture in the standard case and the relation between parameters.
+    2. In which regime is classical gravity a reliable approximation?
+    3. Write the dictionary: partition function, fields and operators, masses and dimensions.
+    4. State the Ryu-Takayanagi formula and check it in AdS$_3$.
+  answer: |
+    **Conjecture**: $\mathcal N=4$ super Yang-Mills $SU(N)$ in $4$ dimensions is equivalent to type IIB string theory on AdS$_5\times S^5$, with
+    $$\lambda=g_{YM}^2N=\frac{L^4}{\alpha'^2},\qquad g_{YM}^2=4\pi g_s .$$
+
+    Classical gravity: $N\gg1$ (string loops suppressed) and $\lambda\gg1$ (curvature small compared with $\alpha'$). This is **strong** coupling in the gauge theory.
+
+    Dictionary (GKPW): with $\phi\to z^{d-\Delta}\phi_0$ at the boundary,
+    $$Z_{\text{bulk}}[\phi_0]=\Big\langle e^{\int d^dx\,\phi_0\,\mathcal O}\Big\rangle_{\text{CFT}},\qquad m^2L^2=\Delta(\Delta-d).$$
+    The graviton corresponds to $T_{\mu\nu}$, a gauge field in the bulk to a conserved current.
+
+    **Ryu-Takayanagi** (static cases, Einstein gravity, entropy in nats):
+    $$S_A=\frac{\text{Area}(\gamma_A)}{4G_N},$$
+    with $\gamma_A$ the minimal surface homologous to $A$. In AdS$_3$, for an interval of length $\ell$, $S_A=\frac c3\ln\frac\ell\epsilon$.
+  figure_answer: In the Poincaré plane of AdS the geodesic anchored at the ends of the interval is a semicircle, cut off at a distance $\epsilon$ from the boundary.
+  solutions:
+    - label: The geodesic
+      steps: |
+        Constant-time slice of AdS$_3$: $ds^2=\frac{L^2}{z^2}(dz^2+dx^2)$. The geodesic is $x=R\cos\theta$, $z=R\sin\theta$ with $R=\ell/2$, and $ds=L\,d\theta/\sin\theta$. Integrating between $\sin\theta=\epsilon/R$ at the two ends:
+        $$\text{length}\simeq2L\ln\frac\ell\epsilon .$$
+
+        With the Brown-Henneaux relation $c=3L/2G_N$ one gets $\frac c3\ln\frac\ell\epsilon$, the same result as the CFT (Holzhey, Larsen and Wilczek; Calabrese and Cardy).
+    - label: Where it comes from, and what is proved
+      steps: |
+        Maldacena's argument: $N$ D3-branes can be described with open strings (gauge) or with the geometry they curve (closed). The low-energy limit in the two descriptions gives the two sides.
+
+        **It is not a theorem.** It is supported by many independent checks (spectrum of protected dimensions, anomalies, integrability in the planar limit). Ryu-Takayanagi has been derived from the gravitational path integral (Lewkowycz and Maldacena), assuming the dictionary.
+  structures: |
+    The isometry group of AdS$_{d+1}$ is $SO(d,2)$, the conformal group of the boundary: this is the first check. The radial coordinate $z$ acts as a length scale of the boundary theory (IR deep inside, UV near the boundary).
+  applications: |
+    Computations at strong coupling: viscosity over entropy density $\eta/s=1/4\pi$ in the Einstein gravity limit, compared with the quark-gluon plasma; models of condensed matter without quasiparticles. These are qualitative models: the dual theory is not QCD.
+  source: Maldacena, 1997; Gubser, Klebanov and Polyakov, 1998; Witten, 1998; Ryu and Takayanagi, 2006
+  connections:
+    - field: Information theory
+      note: |
+        Entanglement entropy (card in-von-neumann) becomes an area: the same form as the Bekenstein-Hawking entropy.
+    - field: General relativity
+      note: |
+        The linearized Einstein equations follow from the "first law" of entanglement in the CFT.
+
+- id: cf-ex-ads
+  field: CFT and strings
+  kind: esercizio
+  title: Mass and dimension in AdS
+  prereq: [cf-ads]
+  prompt: |
+    A scalar of mass $m$ lives in Euclidean AdS$_{d+1}$,
+    $$ds^2=\frac{L^2}{z^2}\big(dz^2+d\mathbf x^2\big).$$
+
+    1. Write the equation $(\Box-m^2)\phi=0$ and find the two behaviors as $z\to0$.
+    2. Which is the source and which the response? Which masses are allowed?
+    3. Find the regular solution in Fourier space and the form of the two-point function.
+  answer: |
+    $$z^{d+1}\partial_z\big(z^{1-d}\partial_z\phi\big)+z^2\partial_{\mathbf x}^2\phi-m^2L^2\phi=0,$$
+    $$\phi\simeq A(\mathbf x)\,z^{d-\Delta}+B(\mathbf x)\,z^{\Delta},\qquad\Delta=\frac d2+\sqrt{\frac{d^2}4+m^2L^2}.$$
+
+    $A$ is the **source** $\phi_0$, $B$ is proportional to $\langle\mathcal O\rangle$, with $\mathcal O$ of dimension $\Delta$. One needs $m^2L^2\ge-d^2/4$ (the **Breitenlohner-Freedman** bound): a negative squared mass is allowed.
+
+    With $\nu=\Delta-d/2$ the solution is $\phi_{\mathbf k}\propto z^{d/2}K_\nu(kz)$ and
+    $$\langle\mathcal O_{\mathbf k}\mathcal O_{-\mathbf k}\rangle\propto k^{2\nu},\qquad\langle\mathcal O(\mathbf x)\mathcal O(0)\rangle\propto\frac1{|\mathbf x|^{2\Delta}}.$$
+  solutions:
+    - label: Near the boundary
+      steps: |
+        For $z\to0$ the term $z^2\partial_{\mathbf x}^2\phi$ is subleading. With $\phi=z^\alpha$:
+        $$\alpha(\alpha-d)=m^2L^2,$$
+        with roots $\Delta$ and $d-\Delta$.
+
+        Under $z\to\lambda z$, $\mathbf x\to\lambda\mathbf x$ (an isometry) $\phi$ is invariant: $A$ has dimension $d-\Delta$, so $\int\phi_0\mathcal O$ is dimensionless if $\mathcal O$ has dimension $\Delta$.
+
+        For $-d^2/4\lt m^2L^2\lt-d^2/4+1$ both roots are normalizable and one may choose $\Delta=d-\Delta_+$: two different boundary theories.
+    - label: The Bessel function
+      steps: |
+        In Fourier space $\phi=z^{d/2}f(kz)$ leads to the modified Bessel equation of order $\nu$. The solution decaying as $z\to\infty$ is $K_\nu$, with
+        $$z^{d/2}K_\nu(kz)\propto z^{d/2-\nu}\Big(1+\dots+b\,(kz)^{2\nu}+\dots\Big),$$
+        so for non-integer $\nu$ $B/A\propto k^{2\nu}$. The Fourier transform of $k^{2\nu}$ is $|\mathbf x|^{-d-2\nu}=|\mathbf x|^{-2\Delta}$.
+
+        The **normalization** requires cutting off at $z=\epsilon$, adding counterterms and only then sending $\epsilon\to0$: doing it in the wrong order gives a wrong factor.
+
+        **Check**: $m=0$ gives $\Delta=d$, a marginal operator; the power $|\mathbf x|^{-2\Delta}$ is that of card cf-ex-correlatori.
+      uses:
+        - field: Differential equations and Fourier analysis
+          result: |
+            Modified Bessel functions and their expansion at the origin (card ed-frobenius).
+  applications: |
+    Recipe: to get the dimension of an operator at strong coupling the mass of the dual field is enough. The same equations, with a horizon in the bulk, give finite-temperature response functions and transport coefficients.
+  source: Witten, 1998; Gubser, Klebanov and Polyakov, 1998
+  connections:
+    - field: Differential equations and Fourier analysis
+      note: |
+        Indicial exponents of a regular singular point, as in the Frobenius method (card ed-frobenius).
+    - field: Statistical mechanics
+      note: |
+        $\Delta\gt d$ is an irrelevant operator, $\Delta\lt d$ relevant (card sm-rg): the sign of $m^2$ in the bulk decides it.
