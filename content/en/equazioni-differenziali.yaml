@@ -1,0 +1,757 @@
+# Differential equations and Fourier analysis. Based on Schuller, Quantum Theory, ch. 38, and standard books. Schema in README.md.
+# Fourier convention: fhat(k) = int f(x) e^{-ikx} dx, inverse with dk/(2 pi); in time, as in complex analysis, f(t) = int (dw/2pi) e^{-iwt} ftilde(w).
+
+- id: ed-picard
+  field: Differential equations and Fourier analysis
+  kind: teorema
+  title: Existence and uniqueness (Picard-Lindelöf)
+  prereq: []
+  prompt: |
+    Consider the initial value problem, with $x(t)\in\mathbb R^n$:
+    $$\dot x=f(t,x),\qquad x(t_0)=x_0 .$$
+
+    1. Which assumptions on $f$ guarantee a unique local solution? Prove it.
+    2. Give an example where uniqueness fails.
+    3. Give an example where the solution does not exist for all times.
+  answer: |
+    It is enough that $f$ is continuous and **Lipschitz in** $x$ near $(t_0,x_0)$:
+    $$|f(t,x)-f(t,y)|\le L\,|x-y| .$$
+    Then the solution exists and is unique for $|t-t_0|\le h$, with $h>0$ small enough.
+
+    **Non-uniqueness**: $\dot x=3x^{2/3}$, $x(0)=0$, has the solutions $x=0$ and $x=t^3$.
+
+    **Blow-up**: $\dot x=x^2$, $x(0)=1$, has $x=1/(1-t)$, which diverges at $t=1$.
+  solutions:
+    - label: Picard iteration
+      steps: |
+        The problem is equivalent to the integral equation
+        $$x(t)=x_0+\int_{t_0}^tf(s,x(s))\,ds .$$
+        The right-hand side defines a map $\Phi$ on continuous functions that stay in a ball of radius $b$ around $x_0$. If there $|f|\le M$ and $h\le b/M$, $\Phi$ maps the ball into itself.
+
+        Moreover $\max|\Phi x-\Phi y|\le Lh\,\max|x-y|$. With $Lh<1$ it is a **contraction** on a complete space: it has exactly one fixed point, the limit of $x_{k+1}=\Phi x_k$.
+      uses:
+        - field: Functional analysis
+          result: Banach contraction theorem in a complete space.
+    - label: Uniqueness with Gronwall
+      steps: |
+        Two solutions with the same data: $d(t)=|x(t)-y(t)|$ satisfies $d(t)\le L\int_{t_0}^td(s)\,ds$ for $t>t_0$.
+
+        With $D(t)=\int_{t_0}^td$, one has $\dot D\le LD$, that is $(De^{-Lt})^\cdot\le0$. Since $D(t_0)=0$ and $D\ge0$, we get $D=0$.
+
+        The same estimate with different data gives $|x-y|\le|x_0-y_0|\,e^{L|t-t_0|}$: the solution depends continuously on the data.
+  structures: |
+    Continuity of $f$ gives only existence (Peano). The Lipschitz condition gives uniqueness: at $x=0$ the function $3x^{2/3}$ has infinite slope. Completeness is needed, so the same argument works in a Banach space, but for unbounded operators (partial differential equations) the Lipschitz assumption fails. Global existence is a different matter: it holds if $|f|\le A+B|x|$. A maximal solution that does not reach all times leaves every compact set.
+  applications: |
+    Before integrating numerically: if the solution blows up, no step size saves it past the critical time; if $f$ is not Lipschitz, the solver may stay on the trivial solution. Uniqueness says that two orbits of an autonomous system never cross: this is why chaos needs at least three dimensions.
+  source: Arnold, Ordinary Differential Equations
+  connections:
+    - field: Classical mechanics
+      note: |
+        Newtonian determinism is this theorem. Norton's dome, with a non-Lipschitz force, is a point mass at rest that can start moving at any time.
+    - field: Differential geometry
+      note: |
+        A smooth vector field has unique local integral curves: its flow (card dg-commutatore).
+
+- id: ed-lineari
+  field: Differential equations and Fourier analysis
+  kind: proposizione
+  title: Linear equations, Wronskian and variation of constants
+  prereq: [al-esponenziale]
+  prompt: |
+    Consider, with $p,q,g$ continuous on an interval,
+    $$y''+p(x)\,y'+q(x)\,y=g(x).$$
+
+    1. What is the structure of the set of solutions?
+    2. Define the Wronskian of two solutions of the homogeneous equation and derive the equation it satisfies.
+    3. Derive a particular solution by variation of constants.
+  answer: |
+    The solutions of the homogeneous equation form a vector space of **dimension 2**; those of the full equation are a particular one plus those of the homogeneous one.
+    $$W=y_1y_2'-y_1'y_2,\qquad W'=-pW,\qquad W(x)=W(x_0)\,e^{-\int_{x_0}^xp}.$$
+    So $W$ is either always zero or never zero; $W\ne0$ if and only if $y_1,y_2$ are independent. A particular solution is
+    $$y_p(x)=\int_{x_0}^x\frac{y_1(s)\,y_2(x)-y_1(x)\,y_2(s)}{W(s)}\,g(s)\,ds .$$
+  solutions:
+    - label: The constants become functions
+      steps: |
+        The dimension is 2 because by existence and uniqueness the map solution $\mapsto(y(x_0),y'(x_0))$ is an isomorphism.
+
+        Look for $y=c_1y_1+c_2y_2$ with the condition, free to choose, $c_1'y_1+c_2'y_2=0$. Substituting leaves $c_1'y_1'+c_2'y_2'=g$. Solving the $2\times2$ system:
+        $$c_1'=-\frac{y_2\,g}W,\qquad c_2'=\frac{y_1\,g}W .$$
+        **Check**: for $y''+y=g$ one gets $y_p=\int_0^x\sin(x-s)\,g(s)\,ds$.
+    - label: System form
+      steps: |
+        For $\dot x=A(t)x+b(t)$, with $\Phi$ the matrix whose columns are independent solutions:
+        $$x(t)=\Phi(t)\Phi(t_0)^{-1}x_0+\int_{t_0}^t\Phi(t)\Phi(s)^{-1}b(s)\,ds .$$
+        Moreover $(\det\Phi)'=\mathrm{tr}A\,\det\Phi$, which for the companion form ($\mathrm{tr}A=-p$) is $W'=-pW$. With constant $A$, $\Phi=e^{tA}$.
+  structures: |
+    Linearity is needed for superposition. $W\equiv0$ implies dependence only for solutions of the **same** equation: $x^2$ and $x|x|$ have identically zero Wronskian but are independent on $\mathbb R$. Where the coefficient of $y''$ vanishes, the dimension count and uniqueness can fail (card ed-frobenius).
+  applications: |
+    If you know one solution $y_1$, the other follows from $(y_2/y_1)'=W/y_1^2$: reduction of order. The integral formula is the response of a system to any forcing, and is the standard way to turn a differential equation into an integral one for perturbation theory (Born series, Dyson series).
+  source: Arnold, Ordinary Differential Equations
+  connections:
+    - field: Quantum mechanics
+      note: |
+        For the stationary Schrödinger equation in one dimension $p=0$, so $W$ is constant: two bound states with the same energy are proportional, no degeneracy.
+    - field: Classical mechanics
+      note: |
+        $\mathrm{tr}A=0$ means volumes are preserved in phase space (card cm-liouville).
+
+- id: ed-frobenius
+  field: Differential equations and Fourier analysis
+  kind: teorema
+  title: Power series and the Frobenius method
+  prereq: [ed-lineari]
+  prompt: |
+    You look for series solutions, near $x_0=0$, of
+    $$y''+P(x)\,y'+Q(x)\,y=0 .$$
+
+    1. When is a power series enough, and how large is the radius of convergence?
+    2. What is a **regular singular** point? Derive the indicial equation.
+    3. Why does the method work, and what happens if the two roots differ by an integer?
+  answer: |
+    **Ordinary point** ($P,Q$ analytic): two solutions $\sum a_kx^k$, with radius at least the distance to the nearest singularity in the complex plane.
+
+    **Regular singular**: $p(x)=xP$ and $q(x)=x^2Q$ are analytic. Look for $y=x^r\sum_{k\ge0}a_kx^k$ with $a_0\ne0$; the lowest order gives, with $p_0=p(0)$ and $q_0=q(0)$,
+    $$r(r-1)+p_0\,r+q_0=0 .$$
+    The root $r_1$ (larger real part) always gives a solution. If $r_1-r_2$ is not an integer, so does $r_2$. If it is an integer, the second solution **may** contain a logarithm:
+    $$y_2=C\,y_1\ln x+x^{r_2}\sum_{k\ge0}b_kx^k .$$
+    For coinciding roots the logarithm is always there.
+  solutions:
+    - label: Why it works
+      steps: |
+        Multiply by $x^2$: $x^2y''+x\,p(x)\,y'+q(x)\,y=0$. Near zero the dominant part is the **Euler** equation, $x^2y''+p_0xy'+q_0y=0$, solved exactly by $x^r$. The rest are corrections with extra powers of $x$.
+
+        With $F(r)=r(r-1)+p_0r+q_0$, order $x^{r+k}$ gives
+        $$F(r+k)\,a_k=-\sum_{j<k}\big[(r+j)\,p_{k-j}+q_{k-j}\big]a_j .$$
+        Each $a_k$ follows from the previous ones as long as $F(r+k)\ne0$. For $r=r_1$ this is guaranteed. For $r=r_2$ it breaks at $k=r_1-r_2$, if that is an integer: if the right-hand side vanishes $a_k$ stays free, otherwise the logarithm is needed.
+
+        Convergence is proved by bounding the coefficients with those of a geometric series, using the fact that $F(r+k)$ grows like $k^2$.
+    - label: The complex plane
+      steps: |
+        Going around $0$ the solutions do not come back to themselves but to a combination of them: there is a $2\times2$ **monodromy** matrix.
+
+        Its eigenvectors behave like $x^r$, with eigenvalue $e^{2\pi ir}$. If the matrix is a Jordan block the logarithm appears: it is the same mechanism as the powers of $t$ in $e^{tJ}$.
+      uses:
+        - field: Linear algebra
+          result: Jordan form of a matrix (card al-esponenziale).
+  structures: |
+    Analyticity of the coefficients is needed. If the singularity is worse (**irregular**) the method fails: $x^4y''+2x^3y'-y=0$ is solved by $e^{\pm1/x}$, which is not of the form $x^r\sum a_kx^k$. There one needs asymptotic expansions (WKB), often divergent.
+  applications: |
+    This is where special functions come from: Bessel (cylindrical symmetry), Legendre (sphere), Hermite (oscillator), Laguerre (hydrogen). **Quantization** is often the requirement that the series terminates: for $(1-x^2)y''-2xy'+\lambda y=0$ the solution stays bounded at $x=\pm1$ only if $\lambda=l(l+1)$, with $l$ an integer, and it becomes the Legendre polynomial.
+  source: Bender and Orszag, Advanced Mathematical Methods, ch. 3
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The levels of hydrogen and of the oscillator come from the series having to become a polynomial (cards qm-idrogeno, qm-oscillatore).
+    - field: Complex analysis
+      note: |
+        The radius of convergence is set by complex singularities, even if $x$ is real: $(1+x^2)y''+y=0$ has in general radius $1$.
+
+- id: ed-ex-bessel
+  field: Differential equations and Fourier analysis
+  kind: esercizio
+  title: Bessel by Frobenius
+  prereq: [ed-frobenius]
+  prompt: |
+    Bessel's equation:
+    $$x^2y''+xy'+(x^2-\nu^2)\,y=0 .$$
+
+    1. Write the indicial equation and the recursion.
+    2. For $\nu=0$ find the regular solution. What does the other one do at $x=0$?
+    3. For $\nu=\tfrac12$ sum the two series. Does a logarithm appear?
+  answer: |
+    $r=\pm\nu$, $a_1=0$ for $r=\nu\ge0$, and
+    $$a_k\big[(r+k)^2-\nu^2\big]=-a_{k-2}.$$
+    For $\nu=0$:
+    $$J_0(x)=\sum_{m\ge0}\frac{(-1)^m}{(m!)^2}\Big(\frac x2\Big)^{2m}.$$
+    The second one diverges like $\ln x$. For $\nu=\tfrac12$ one gets $\sin x/\sqrt x$ and $\cos x/\sqrt x$: the roots differ by $1$ but there is **no logarithm**.
+  solutions:
+    - label: Recursion
+      steps: |
+        With $y=\sum a_kx^{k+r}$: order $x^r$ gives $(r^2-\nu^2)a_0=0$, order $x^{r+k}$ the recursion.
+
+        $\nu=0$: $a_{2m}=-a_{2m-2}/(4m^2)$, hence $J_0$.
+
+        $\nu=\tfrac12$, $r=-\tfrac12$: the recursion is $a_kk(k-1)=-a_{k-2}$. At $k=1$ it reads $0\cdot a_1=0$, so $a_1$ is **free**. With $a_0$ one has $x^{-1/2}\cos x$, with $a_1$ one has $x^{-1/2}\sin x$.
+
+        **Check**: with $u=\sqrt x\,y$ the equation with $\nu=\tfrac12$ becomes $u''+u=0$.
+  applications: |
+    Membranes, circular waveguides, optical fibers, diffraction by a hole. If the domain contains the origin one keeps only the regular solution $J_\nu$: regularity acts as a boundary condition. For large $x$, $J_\nu\approx\sqrt{2/(\pi x)}\cos(x-\nu\pi/2-\pi/4)$, a cylindrical wave.
+  source: Bender and Orszag, ch. 3
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The radial part of the free particle in three dimensions gives Bessel with $\nu=l+\tfrac12$: elementary functions, as above.
+
+- id: ed-sturm-liouville
+  field: Differential equations and Fourier analysis
+  kind: teorema
+  title: Sturm-Liouville problem and orthogonality
+  prereq: [ed-lineari, al-hilbert]
+  prompt: |
+    On $[a,b]$, with $p,w>0$ and separated boundary conditions,
+    $$-(p\,y')'+q\,y=\lambda\,w\,y .$$
+
+    1. What can be said about eigenvalues and eigenfunctions?
+    2. Prove that different eigenvalues give orthogonal eigenfunctions.
+    3. How is $y''+b(x)\,y'+c(x)\,y=-\lambda y$ brought to this form?
+  answer: |
+    Eigenvalues are real and simple, $\lambda_1<\lambda_2<\dots\to\infty$. The eigenfunctions are an **orthogonal basis** of $L^2$ with weight $w$:
+    $$\int_a^by_my_n\,w\,dx=0\quad(m\ne n),$$
+    and the $n$-th one has $n-1$ interior zeros. Multiply by $\mu=e^{\int b}$:
+    $$-(\mu y')'-c\,\mu\,y=\lambda\,\mu\,y,$$
+    so $p=w=\mu$ and $q=-c\mu$.
+  solutions:
+    - label: Lagrange identity
+      steps: |
+        With $Ly=-(py')'+qy$ one has
+        $$u\,Lv-v\,Lu=-\big[p\,(uv'-u'v)\big]' .$$
+        Integrating, the boundary term vanishes if $u$ and $v$ satisfy the same separated conditions $\alpha y+\beta y'=0$ at each end: $L$ is symmetric.
+
+        Then $(\lambda_m-\lambda_n)\int y_my_nw=0$. Simplicity follows from the fact that the condition at $a$ fixes the solution up to a factor.
+    - label: Why it is a basis
+      steps: |
+        If $0$ is not an eigenvalue, $L^{-1}$ is the integral with the Green function (card ed-green), a **compact** self-adjoint operator.
+
+        The spectral theorem for compact operators gives an orthonormal basis of eigenvectors, with eigenvalues $1/\lambda_n\to0$. Otherwise one shifts $\lambda$.
+      uses:
+        - field: Functional analysis
+          result: Spectral theorem for compact self-adjoint operators.
+  structures: |
+    The weight $w$ is the right inner product. With **periodic** conditions an eigenvalue can be double ($\sin nx$ and $\cos nx$). If $p$ vanishes at an end or the interval is infinite the problem is **singular**: Bessel and Legendre are saved by requiring regularity, but in general a continuous spectrum appears.
+  applications: |
+    It is the engine of separation of variables: each geometry gives its own system of functions and its weight. The Rayleigh quotient $\lambda_1=\min\int(py'^2+qy^2)/\int wy^2$ (with $y=0$ at the ends) gives quick estimates of the fundamental frequency with a trial function.
+  source: Strauss, Partial Differential Equations, chs. 5 and 11
+  connections:
+    - field: Linear algebra
+      note: |
+        It is the generalized problem $Ky=\lambda My$ of small oscillations, in infinite dimension (card al-tensori).
+    - field: Quantum mechanics
+      note: |
+        Schrödinger in one dimension on an interval: the number of nodes orders the levels.
+
+- id: ed-serie-fourier
+  field: Differential equations and Fourier analysis
+  kind: teorema
+  title: Fourier series, convergence and Gibbs
+  prereq: [al-hilbert]
+  prompt: |
+    For $f$ of period $2\pi$:
+    $$f(x)\sim\sum_{n\in\mathbb Z}c_n\,e^{inx}.$$
+
+    1. Write $c_n$ and Parseval's identity.
+    2. In which senses does the series converge, and under which assumptions?
+    3. What happens near a jump?
+  answer: |
+    $$c_n=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)\,e^{-inx}\,dx,\qquad\frac1{2\pi}\int_{-\pi}^{\pi}|f|^2\,dx=\sum_n|c_n|^2 .$$
+    - $f\in L^2$: converges in mean square.
+    - $f$ piecewise smooth: at every point it converges to the **average of the limits** from right and left.
+    - $f$ continuous and piecewise smooth: converges uniformly.
+
+    Continuity alone does not guarantee convergence at every point. At a jump the **Gibbs phenomenon** remains: a peak that exceeds the limit by about 9% of the jump, ever narrower but never lower.
+  figure_answer: Partial sums of the square wave. The peak near the jump gets narrower but does not get lower.
+  solutions:
+    - label: Dirichlet kernel
+      steps: |
+        The partial sum is a convolution:
+        $$S_Nf(x)=\frac1{2\pi}\int_{-\pi}^{\pi}D_N(t)\,f(x-t)\,dt,\qquad D_N(t)=\frac{\sin((N+\frac12)t)}{\sin(t/2)} .$$
+        $D_N$ has average $1$ but is not positive, and $\int|D_N|$ grows like $\ln N$: hence the difficulties. The average of the first partial sums has a positive kernel (Fejér) and converges uniformly for every continuous $f$.
+    - label: The Gibbs peak
+      steps: |
+        Square wave $f=\mathrm{sgn}\,x$ on $(-\pi,\pi)$: $S(x)=\frac4\pi\sum_{n\text{ odd}\le N}\frac{\sin nx}n$.
+
+        The first maximum is at $x\approx\pi/N$. The sum becomes a Riemann integral:
+        $$S\to\frac2\pi\int_0^\pi\frac{\sin u}u\,du\approx1.179 .$$
+        The excess is $0.179$ on a jump equal to $2$, about 9%.
+  structures: |
+    Convergence in $L^2$ is pure Hilbert space geometry: $e^{inx}$ is an orthogonal basis. Pointwise convergence requires regularity. The regularity of $f$ shows in the decay: a jump gives $c_n\sim1/n$, a corner $1/n^2$, $f\in C^k$ gives $c_n=o(1/n^k)$.
+  applications: |
+    Spectra of periodic signals and spectral methods: for analytic periodic functions the error drops exponentially with the number of modes. Metallic sound or halos at edges in compressed images are Gibbs: one reduces them by gradually damping the high coefficients, at the price of a wider transition.
+  source: Stein and Shakarchi, Fourier Analysis, chs. 2 and 3
+  connections:
+    - field: Linear algebra
+      note: |
+        Truncating the series is orthogonal projection, that is the best least-squares approximation (card al-minimi-quadrati).
+    - field: Quantum mechanics
+      note: |
+        The $e^{inx}$ are the momentum eigenstates on a ring (card al-ex-impulso).
+
+- id: ed-trasformata
+  field: Differential equations and Fourier analysis
+  kind: teorema
+  title: Fourier transform, inversion, Plancherel and convolution
+  prereq: [ed-serie-fourier]
+  prompt: |
+    With the convention
+    $$\hat f(k)=\int_{-\infty}^{\infty}f(x)\,e^{-ikx}\,dx :$$
+
+    1. Write the inverse and Plancherel's identity.
+    2. How do derivative, multiplication by $x$, translation and convolution transform?
+    3. Compute the transform of $e^{-x^2/2\sigma^2}$.
+  answer: |
+    $$f(x)=\int\frac{dk}{2\pi}\,\hat f(k)\,e^{ikx},\qquad\int|f|^2\,dx=\int|\hat f|^2\,\frac{dk}{2\pi}.$$
+    $f'\mapsto ik\hat f$, $\;xf\mapsto i\,\hat f'$, $\;f(x-a)\mapsto e^{-ika}\hat f$, $\;f*g\mapsto\hat f\,\hat g$.
+    $$\int e^{-x^2/2\sigma^2}e^{-ikx}\,dx=\sigma\sqrt{2\pi}\;e^{-\sigma^2k^2/2}.$$
+    Narrow in $x$ means wide in $k$.
+
+    Conventions: here the whole $2\pi$ sits in $dk$. Schuller uses the symmetric form, with $(2\pi)^{-1/2}$ in both. For time one uses the opposite exponent, $\tilde f(\omega)=\int f(t)\,e^{i\omega t}dt$.
+  solutions:
+    - label: Gaussian from a differential equation
+      steps: |
+        $g=e^{-x^2/2\sigma^2}$ satisfies $g'=-xg/\sigma^2$. Transforming: $ik\hat g=-i\hat g'/\sigma^2$, that is $\hat g'=-\sigma^2k\hat g$.
+
+        Hence $\hat g=\hat g(0)\,e^{-\sigma^2k^2/2}$, with $\hat g(0)=\sigma\sqrt{2\pi}$.
+    - label: Inversion with a regulator
+      steps: |
+        In the integral $\int\frac{dk}{2\pi}\hat f(k)e^{ikx}$ insert $e^{-\varepsilon k^2/2}$ and swap the integrals:
+        $$\int f(y)\,\frac{e^{-(x-y)^2/2\varepsilon}}{\sqrt{2\pi\varepsilon}}\,dy .$$
+        It is an average of $f$ over an ever narrower Gaussian: as $\varepsilon\to0$ it tends to $f(x)$.
+
+        Plancherel follows by inserting the inverse of $f$ into $\int\bar ff\,dx$.
+    - label: From infinite period
+      steps: |
+        With period $L$ the frequencies are $k_n=2\pi n/L$ and $c_n=\hat f(k_n)/L$ if $f$ fits inside one period. Then $f=\sum_n\hat f(k_n)e^{ik_nx}/L$, with $1/L=\Delta k/2\pi$: as $L\to\infty$ the sum becomes the integral.
+  structures: |
+    On Schwartz space (smooth functions decaying faster than any power) the transform is a bijection. On $L^1$ the integral converges but $\hat f$ need not be integrable. On $L^2$ it is defined by density, and is unitary up to the factor $2\pi$. The integral as written may not converge.
+  applications: |
+    It makes constant-coefficient equations algebraic: transform, solve, transform back. Filters and blurring are convolutions, hence products in frequency. The sum of independent variables convolves the densities: characteristic functions multiply (card pr-clt). Widths: $\Delta x\,\Delta k\ge\tfrac12$, with equality for the Gaussian.
+  source: Schuller, Quantum Theory, ch. 38; Stein and Shakarchi, Fourier Analysis
+  connections:
+    - field: Quantum mechanics
+      note: |
+        With $\hbar=1$ and $p=k$, $\Delta x\,\Delta p\ge\tfrac12$ is the uncertainty relation (card qm-indeterminazione).
+    - field: Probability
+      note: |
+        The spectrum of a correlation: for Ornstein-Uhlenbeck it is Lorentzian (card pr-ou).
+
+- id: ed-distribuzioni
+  field: Differential equations and Fourier analysis
+  kind: definizione
+  title: Distributions, the delta and its derivative
+  prereq: [ed-trasformata]
+  prompt: |
+    The delta is not a function: one needs a language in which it can be differentiated and transformed. Fourier convention: $\hat f(k)=\int f(x)\,e^{-ikx}\,dx$.
+
+    1. What is a distribution, and how is its derivative defined?
+    2. What are $\theta'$, $\delta'(\varphi)$ and $x\,\delta'$?
+    3. How is the Fourier transform of a distribution defined? Compute it for $\delta$, $1$ and $e^{ik_0x}$.
+  answer: |
+    It is a **linear and continuous** functional on test functions (smooth, with compact support). The derivative is moved onto the test function:
+    $$T'(\varphi)=-T(\varphi').$$
+    Then $\theta'=\delta$, $\;\delta'(\varphi)=-\varphi'(0)$, $\;x\,\delta'=-\delta$.
+
+    Fourier: $\hat T(\varphi)=T(\hat\varphi)$, for **tempered** distributions.
+    $$\hat\delta=1,\qquad\hat1=2\pi\,\delta,\qquad\widehat{e^{ik_0x}}=2\pi\,\delta(k-k_0).$$
+  solutions:
+    - label: Computations
+      steps: |
+        $\theta'(\varphi)=-\int_0^\infty\varphi'\,dx=\varphi(0)$.
+
+        $(x\delta')(\varphi)=\delta'(x\varphi)=-(x\varphi)'(0)=-\varphi(0)$.
+
+        $\hat\delta(\varphi)=\hat\varphi(0)=\int\varphi$, that is $\hat\delta=1$. $\;\hat1(\varphi)=\int\hat\varphi\,dk=2\pi\varphi(0)$ by inversion.
+    - label: As limits
+      steps: |
+        Ever narrower Gaussians $g_\varepsilon\to\delta$: each one is a function, and $g_\varepsilon'$ is a positive peak followed by a negative one, that is a **dipole**.
+
+        The limit always holds inside the integral against $\varphi$, not pointwise. In the same way $\int\frac{dk}{2\pi}e^{ikx}=\delta(x)$ is read with $e^{-\varepsilon k^2}$ inside.
+  structures: |
+    One needs the dual of a space of very good functions: the more regular the test functions, the more objects live in the dual. One can always differentiate and multiply by smooth functions, but the **product** of two distributions does not exist in general ($\delta^2$). One has $f\delta'=f(0)\,\delta'-f'(0)\,\delta$, not just $f(0)\,\delta'$.
+  applications: |
+    Point sources: charge $q\,\delta$, a dipole of moment $d$ has density $-d\,\delta'$. Weak solutions of equations with jumps (shocks). Useful rule: $\delta(g(x))=\sum_i\delta(x-x_i)/|g'(x_i)|$ over the simple zeros of $g$. And $\frac1{x+i0}=\mathrm P\frac1x-i\pi\delta(x)$, which separates resonance and shift.
+  source: Strichartz, A Guide to Distribution Theory and Fourier Transforms
+  connections:
+    - field: Functional analysis
+      note: |
+        Generalized eigenvectors such as $e^{ikx}$ live in this dual: the rigged Hilbert space (card al-spettro).
+    - field: QFT
+      note: |
+        Fields are operator-valued distributions; ultraviolet divergences come from multiplying them at the same point.
+    - field: Complex analysis
+      note: |
+        The formula with $i0$ is the $i\epsilon$ prescription (card ca-ieps).
+
+- id: ed-green
+  field: Differential equations and Fourier analysis
+  kind: derivazione
+  title: Green function with boundary conditions
+  prereq: [ed-lineari, ed-distribuzioni]
+  prompt: |
+    With two homogeneous boundary conditions at $a$ and $b$, you want to solve
+    $$Lu=-(p\,u')'+q\,u=f .$$
+
+    1. Which equation defines $G(x,y)$ and why is $u=\int G f$?
+    2. Build $G$ from two solutions of the homogeneous equation.
+    3. When does it not exist?
+  answer: |
+    $G$ is the kernel of $L^{-1}$:
+    $$L_x\,G(x,y)=\delta(x-y),\qquad u(x)=\int_a^bG(x,y)\,f(y)\,dy .$$
+    Let $u_1$ be a solution with the condition at $a$ and $u_2$ one with the condition at $b$:
+    $$G(x,y)=\frac{u_1(x_<)\,u_2(x_>)}{C},\qquad C=-p\,(u_1u_2'-u_1'u_2),$$
+    with $x_<=\min(x,y)$ and $x_>=\max(x,y)$, and $C$ constant. It does not exist if $\lambda=0$ is an **eigenvalue**: then $u_1\propto u_2$ and $C=0$.
+  solutions:
+    - label: Continuity and jump
+      steps: |
+        For $x\ne y$ one has $L_xG=0$, so $G$ is a multiple of $u_1$ on the left and of $u_2$ on the right.
+
+        $G$ is continuous at $x=y$ (a jump would give $\delta'$). Integrating the equation around $y$:
+        $$\big[\partial_xG\big]_{y^-}^{y^+}=-\frac1{p(y)} .$$
+        The two conditions fix the coefficients and give the formula. $pW$ is constant by Abel's identity.
+    - label: Spectral expansion
+      steps: |
+        With $L\varphi_n=\lambda_n\varphi_n$, $\varphi_n$ orthonormal and weight $w=1$: $\delta(x-y)=\sum_n\varphi_n(x)\varphi_n(y)$. Hence
+        $$G(x,y)=\sum_n\frac{\varphi_n(x)\,\varphi_n(y)}{\lambda_n}.$$
+        If some $\lambda_n=0$ one can solve only when $f$ is orthogonal to $\varphi_n$, and the solution is not unique (**Fredholm alternative**).
+      uses:
+        - field: Functional analysis
+          result: Diagonalization of a self-adjoint operator and inverse on eigenvectors.
+  structures: |
+    The operator is the differential expression **plus** the domain: changing the boundary conditions changes $G$. A symmetric $L$ gives $G(x,y)=G(y,x)$ (reciprocity). Inhomogeneous boundary conditions are added as a boundary term or by subtracting a function that satisfies them. For problems in time the condition is causal, $G=0$ for $t<t'$ (card ca-ex-green).
+  applications: |
+    One computes $G$ once and solves for every source: loaded beam, potential of charges, temperature with sources. It turns $(L+V)u=f$ into $u=Gf-GVu$, which is iterated: it is the perturbative series, with $G$ as propagator.
+  source: Stakgold and Holst, Green's Functions and Boundary Value Problems
+  connections:
+    - field: QFT
+      note: |
+        The propagator is the Green function of the kinetic operator; the $1/\lambda_n$ are the $1/(k^2-m^2)$.
+    - field: Linear algebra
+      note: |
+        It is the inverse matrix with continuous indices: $G=\sum v_nv_n^\dagger/\lambda_n$.
+
+- id: ed-ex-green-intervallo
+  field: Differential equations and Fourier analysis
+  kind: esercizio
+  title: Green function of the second derivative on an interval
+  prereq: [ed-green]
+  prompt: |
+    With $u(0)=u(1)=0$:
+    $$-u''=f .$$
+
+    1. Find $G(x,y)$ and draw it.
+    2. Solve for $f=1$.
+    3. What changes with $u'(0)=u'(1)=0$?
+  answer: |
+    $$G(x,y)=x_<\,(1-x_>).$$
+    For $f=1$: $u=x(1-x)/2$. With Neumann conditions $G$ does not exist: constants are a zero mode, one needs $\int_0^1f=0$ and $u$ is defined up to a constant.
+  figure_answer: The Green function for three positions of the source. The kink sits on the source.
+  solutions:
+    - label: Matching
+      steps: |
+        $u_1=x$, $u_2=1-x$, $p=1$, so $C=-(u_1u_2'-u_1'u_2)=1$.
+
+        For $f=1$:
+        $$u=(1-x)\int_0^xy\,dy+x\int_x^1(1-y)\,dy=\frac{x(1-x)}2 .$$
+        **Check**: the jump of $\partial_xG$ is $(-y)-(1-y)=-1$ and $-u''=1$.
+    - label: Sine series
+      steps: |
+        $\varphi_n=\sqrt2\sin n\pi x$, $\lambda_n=n^2\pi^2$:
+        $$G=\sum_{n\ge1}\frac{2\sin n\pi x\,\sin n\pi y}{n^2\pi^2}.$$
+        **Check**: the trace $\int_0^1x(1-x)\,dx=1/6$ must equal $\sum1/(n\pi)^2$, and indeed it gives $\sum1/n^2=\pi^2/6$.
+      uses:
+        - field: Functional analysis
+          result: Trace of an operator as the sum of its eigenvalues.
+  applications: |
+    It is the stretched string (with unit tension) under a load: a weight at one point bends it into a triangle. In code, the tridiagonal finite-difference matrix has exactly $h\,G(x_i,x_j)$ as its inverse.
+  connections:
+    - field: Probability
+      note: |
+        $G(x,y)$ is the covariance of the Brownian bridge, $\min(s,t)-st$ (card pr-browniano): its sine expansion is the Karhunen-Loève series.
+
+- id: ed-tre-pde
+  field: Differential equations and Fourier analysis
+  kind: proposizione
+  title: Heat, waves, Laplace and well-posed problems
+  prereq: [ed-trasformata]
+  prompt: |
+    Three model equations: heat, waves, Laplace.
+    $$u_t=D\,u_{xx},\qquad u_{tt}=c^2u_{xx},\qquad u_{xx}+u_{yy}=0$$
+
+    1. Classify them and say which data make the problem well posed.
+    2. What does **well posed** mean?
+    3. Why can one not solve the heat equation backwards, or Laplace prescribing $u$ and $u_y$ on a line?
+  answer: |
+    **Well posed** (Hadamard): the solution exists, is unique and depends continuously on the data.
+
+    For $Au_{xx}+2Bu_{xy}+Cu_{yy}+\dots=0$ the sign of $B^2-AC$ is what counts.
+    - **Heat**, parabolic ($=0$): $u(x,0)$ and boundary conditions, only for $t>0$. Smooths immediately.
+    - **Waves**, hyperbolic ($>0$): initial $u$ and $u_t$, plus the boundary. Finite speed, reversible.
+    - **Laplace**, elliptic ($<0$): **one** condition on the whole boundary (Dirichlet or Neumann).
+
+    Backward heat and Cauchy for Laplace amplify high frequencies without bound.
+  solutions:
+    - label: One mode at a time
+      steps: |
+        Put $u=e^{ikx}$ for the initial profile.
+
+        Heat: $e^{-Dk^2t}$. For $t<0$ it grows like $e^{Dk^2|t|}$: a tiny high-frequency error explodes.
+
+        Waves: $e^{\pm ickt}$, modulus $1$ in both directions of time.
+
+        Laplace with $y$ in place of $t$: $e^{\pm ky}$. Hadamard's example, with $u(x,0)=0$ and $u_y(x,0)=\sin(nx)/n$, has solution
+        $$u=\frac{\sin nx\,\sinh ny}{n^2}.$$
+        The data goes to zero, the solution diverges for every $y>0$.
+    - label: Uniqueness
+      steps: |
+        Heat and waves: the energy $\int u^2$, respectively $\int(u_t^2+c^2u_x^2)$, of a difference of solutions with zero data cannot grow.
+
+        Laplace: **maximum principle**, $u$ attains its maximum and minimum on the boundary.
+
+        Neumann for Laplace: one needs $\oint\partial_nu=0$, and $u$ is unique up to a constant.
+  structures: |
+    The classification looks only at the highest-order part and, if the coefficients vary, can change from point to point. On the whole line uniqueness for the heat equation needs a bound on the growth at infinity (Tychonoff's counterexample).
+  applications: |
+    Before simulating: choose the data the type allows. Deblurring an image, reconstructing past temperatures, continuing a field from a single surface are ill-posed problems: they need regularization (card al-minimi-quadrati). Explicit schemes for heat: stable only with $\Delta t\le\Delta x^2/2D$.
+  source: Evans, Partial Differential Equations; Strauss, ch. 1
+  connections:
+    - field: Probability
+      note: |
+        The heat equation is the Fokker-Planck equation of Brownian motion, with $D=\sigma^2/2$ (card pr-fokker-planck).
+    - field: Quantum mechanics
+      note: |
+        Free Schrödinger is heat in imaginary time: reversible, and it disperses instead of damping.
+    - field: Complex analysis
+      note: |
+        Solutions of Laplace in two dimensions are locally real parts of holomorphic functions (card ca-cr).
+
+- id: ed-ex-sbarra
+  field: Differential equations and Fourier analysis
+  kind: esercizio
+  title: Separation of variables, cooling a bar
+  prereq: [ed-tre-pde, ed-sturm-liouville]
+  prompt: |
+    A copper bar of length $L=0.5$ m (diffusivity $\alpha=1.1\cdot10^{-4}$ m²/s), insulated on the sides, is at $100$ °C. From $t=0$ both ends are held at $0$ °C:
+    $$u_t=\alpha\,u_{xx},\qquad u(0,t)=u(L,t)=0 .$$
+
+    1. Solve by separating variables.
+    2. After how long is the center at $10$ °C?
+    3. Why is that separation possible, and what changes if one end is at $100$ °C?
+  answer: |
+    $$u=\sum_{n\text{ odd}}\frac{400}{n\pi}\,\sin\frac{n\pi x}L\;e^{-n^2t/\tau},\qquad\tau=\frac{L^2}{\pi^2\alpha}\approx230\text{ s} .$$
+    After a few tenths of $\tau$ only the first mode is left, and
+    $$t=\tau\ln\frac{400}{10\pi}\approx586\text{ s},$$
+    about ten minutes.
+  figure_answer: Temperature profiles over time. The corners disappear at once and the first sine wave remains.
+  solutions:
+    - label: Separation
+      steps: |
+        With $u=X(x)T(t)$:
+        $$\frac{T'}{\alpha T}=\frac{X''}X=-\lambda .$$
+        One side depends only on $t$, the other only on $x$, so they are constants. The problem for $X$ is Sturm-Liouville: $X_n=\sin(n\pi x/L)$, $\lambda_n=(n\pi/L)^2$.
+
+        By linearity one superposes, and the coefficients are the Fourier coefficients of the data: $b_n=\frac2L\int_0^L100\,X_n\,dx$, that is $400/(n\pi)$ for $n$ odd and zero for $n$ even.
+
+        **Check**: the term $n=3$ at $586$ s has a factor $e^{-22.9}$, negligible. $\tau$ scales as $L^2$: doubling the bar quadruples the time.
+    - label: Why and when it works
+      steps: |
+        The operator and the boundary conditions must split in the variables (rectangular, spherical, cylindrical geometry). Then one diagonalizes the spatial part and each mode evolves on its own: it is $e^{tA}$ with $A=\alpha\,\partial_x^2$.
+
+        With inhomogeneous boundary values one first subtracts the stationary solution, here linear: $u=100\,x/L+v$ if the hot end is at $x=L$, and $v$ has zero ends.
+      uses:
+        - field: Linear algebra
+          result: Evolution by the exponential in a basis of eigenvectors (card al-esponenziale).
+  applications: |
+    Quick estimate of diffusion times, $t\sim L^2/(\pi^2\alpha)$: cooking, quenching, doping of semiconductors. The same computation with insulated ends uses cosines, and the mode $n=0$ (mean temperature) does not decay.
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The infinite well has the same modes; with $i$ in front of time the phases rotate instead of decaying.
+
+- id: ed-ex-tamburo
+  field: Differential equations and Fourier analysis
+  kind: esercizio
+  title: Modes of a drum and of a string
+  prereq: [ed-ex-bessel, ed-sturm-liouville]
+  prompt: |
+    A circular membrane of radius $R=15$ cm, tension $T=2000$ N/m and surface density $\sigma=0.26$ kg/m² is fixed at its rim.
+
+    1. Find the modes and the fundamental frequency.
+    2. Compute the ratios of the next three frequencies to the fundamental.
+    3. Compare with a string: why does the drum not give such a definite pitch?
+
+    Bessel zeros: $j_{01}=2.405$, $j_{11}=3.832$, $j_{21}=5.136$, $j_{02}=5.520$.
+  answer: |
+    $$u_{mn}=J_m\!\Big(j_{mn}\frac rR\Big)\cos(m\phi+\phi_0)\cos\omega_{mn}t,\qquad\omega_{mn}=\frac{c\,j_{mn}}R .$$
+    $c=\sqrt{T/\sigma}\approx87.7$ m/s and $f_{01}\approx224$ Hz. The ratios are $1.59$, $2.14$, $2.30$. The string has $f_n=nc/2L$, integer multiples: **harmonics** merge into one note; those of the drum do not.
+  solutions:
+    - label: Polar coordinates
+      steps: |
+        $u_{tt}=c^2\Delta u$. With $u=F(r)e^{im\phi}e^{-i\omega t}$:
+        $$r^2F''+rF'+(k^2r^2-m^2)F=0,\qquad k=\omega/c .$$
+        It is Bessel in $kr$. Regularity at $0$ picks $J_m$, the rim $J_m(kR)=0$. $m$ is an integer because $u$ is single-valued.
+
+        **Check**: $[T/\sigma]$ is (N/m)/(kg/m²) = m²/s². Modes with $m\ge1$ are double (sine and cosine), as for periodic conditions.
+  applications: |
+    Tuning instruments and predicting resonances of diaphragms, microphones, panels. A guitar string of length $65$ cm at $82.4$ Hz has $c\approx107$ m/s. Timpani sound in tune because the air in the kettle shifts the frequencies towards simple ratios (about 2:3:4).
+  connections:
+    - field: Quantum mechanics
+      note: |
+        These are the states of a particle in a disk; the $\pm m$ degeneracies come from rotational symmetry.
+    - field: Differential geometry
+      note: |
+        "Can one hear the shape of a drum?": not in general, but the area can be read from how the number of eigenvalues grows (Weyl's law).
+
+- id: ed-caratteristiche
+  field: Differential equations and Fourier analysis
+  kind: derivazione
+  title: Method of characteristics and d'Alembert's formula
+  prereq: [ed-tre-pde]
+  prompt: |
+    An initial profile is transported with a speed that depends on its value:
+    $$u_t+c(u)\,u_x=0,\qquad u(x,0)=u_0(x).$$
+
+    1. Solve this initial value problem.
+    2. From this derive the solution of $u_{tt}=c^2u_{xx}$ with $u(x,0)=f$ and $u_t(x,0)=g$.
+  answer: |
+    Along the curves $\dot x=c(u)$ the solution is **constant**, so they are straight lines:
+    $$x=\xi+c(u_0(\xi))\,t,\qquad u=u_0(\xi).$$
+    The implicit solution holds as long as the map $\xi\mapsto x$ is invertible. For waves, with constant $c$, one has **d'Alembert's** formula:
+    $$u=\frac{f(x-ct)+f(x+ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds .$$
+  solutions:
+    - label: Derivative along the curve
+      steps: |
+        $$\frac d{dt}u(x(t),t)=u_t+\dot x\,u_x .$$
+        If $\dot x=c(u)$ it is zero by the equation. Then $c(u)$ is constant too and the curve is a straight line. The PDE becomes a system of ordinary equations.
+    - label: Factorizing the wave operator
+      steps: |
+        $$\partial_t^2-c^2\partial_x^2=(\partial_t-c\,\partial_x)(\partial_t+c\,\partial_x).$$
+        With $v=u_t+cu_x$ one has $v_t-cv_x=0$: two transports in cascade. The general solution is $F(x-ct)+G(x+ct)$, and the data give $F+G=f$, $c(G'-F')=g$.
+
+        **Check**: at $t=0$ one gets back $f$, and the $t$ derivative gives $g$. $u(x,t)$ depends only on the data in $[x-ct,x+ct]$: the light cone.
+  structures: |
+    It works for **first-order** equations (also nonlinear, with $x$ and $u$ evolving together) and for hyperbolic systems in one dimension. The data must be given on a curve never tangent to the characteristics. Elliptic equations have no real characteristics.
+  applications: |
+    Traffic, gases, flood waves, the Liouville equation in phase space. At boundaries it tells where conditions can be imposed: only where characteristics enter. "Upwind" numerical schemes copy this direction, with the CFL condition $c\,\Delta t\le\Delta x$.
+  source: Strauss, chs. 1 and 2; Evans, ch. 3
+  connections:
+    - field: Classical mechanics
+      note: |
+        The characteristics of Hamilton-Jacobi are Hamilton's trajectories (card cm-hj). Geometrical optics is the limit of waves.
+
+- id: ed-ex-burgers
+  field: Differential equations and Fourier analysis
+  kind: esercizio
+  title: Burgers, wave breaking and shocks
+  prereq: [ed-caratteristiche, ed-distribuzioni]
+  prompt: |
+    Burgers' equation is the simplest model of a steepening wave:
+    $$u_t+u\,u_x=0,\qquad u(x,0)=e^{-x^2}$$
+
+    1. When and where does the solution stop being regular?
+    2. With a step from $u_L=1$ to $u_R=0$, at what speed does the shock travel?
+    3. And with the step reversed, from $0$ to $1$?
+  answer: |
+    Characteristics first cross at
+    $$t^*=\frac{-1}{\min u_0'}=\sqrt{e/2}\approx1.17,$$
+    at $x=\sqrt2$. The shock from $1$ to $0$ travels at
+    $$s=\frac{[u^2/2]}{[u]}=\frac{u_L+u_R}2=\frac12 .$$
+    From $0$ to $1$ a **rarefaction** fan forms: $u=x/t$ for $0<x<t$.
+  figure_answer: Characteristics in the plane. They bunch up on the descending front and cross after the critical time.
+  solutions:
+    - label: Breaking time
+      steps: |
+        $x=\xi+u_0(\xi)t$, so $u_x=u_0'(\xi)/(1+u_0'(\xi)\,t)$, which diverges when the denominator vanishes.
+
+        $u_0'=-2\xi e^{-\xi^2}$ is minimal at $\xi=1/\sqrt2$, where it equals $-\sqrt{2/e}$. The point is $x=\xi+e^{-1/2}t^*=\sqrt2$.
+    - label: Rankine-Hugoniot condition
+      steps: |
+        Write the conservation law $u_t+(u^2/2)_x=0$ in the weak sense. For a jump at $x=st$, $u_t=-s[u]\,\delta$ and $(u^2/2)_x=[u^2/2]\,\delta$.
+
+        The weak solution is not unique: the shock is kept only if characteristics **enter** it, $u_L>s>u_R$ (entropy).
+
+        **Check**: multiplying by $2u$ gives $(u^2)_t+(2u^3/3)_x=0$, equivalent for smooth solutions, but its shock travels at $2/3$. What matters is which quantity is really conserved.
+      uses:
+        - field: Analysis
+          result: Distributional derivative of a step (card ed-distribuzioni).
+  applications: |
+    Traffic jams, shock waves, sonic boom. With a small viscosity $\nu u_{xx}$ the shock becomes a front of thickness proportional to $\nu$ and picks the right solution by itself. In code one needs a **conservative** scheme, otherwise the shock travels at the wrong speed.
+  source: Evans, ch. 3
+  connections:
+    - field: Differential geometry
+      note: |
+        Breaking is the fold of the projection of a smooth surface onto the $(x,t)$ plane.
+
+- id: ed-poisson
+  field: Differential equations and Fourier analysis
+  kind: teorema
+  title: Poisson summation and the sampling theorem
+  prereq: [ed-trasformata, ed-distribuzioni]
+  prompt: |
+    With the convention $\hat f(k)=\int f(x)\,e^{-ikx}\,dx$, consider the periodized function
+    $$\sum_{n\in\mathbb Z}f(x+nL).$$
+
+    1. Derive the Poisson summation formula.
+    2. If $\hat f(k)=0$ for $|k|\ge K$, with what step $\Delta$ must the samples be taken to reconstruct $f$, and how?
+    3. What happens if the step is larger?
+  answer: |
+    $$\sum_{n}f(x+nL)=\frac1L\sum_{m}\hat f\!\Big(\frac{2\pi m}L\Big)e^{2\pi imx/L}.$$
+    **Sampling**: one needs $\Delta\le\pi/K$, that is a sampling frequency at least twice the maximum one. Then
+    $$f(x)=\sum_nf(n\Delta)\,\frac{\sin\pi(x/\Delta-n)}{\pi(x/\Delta-n)} .$$
+    With a larger step the copies of the spectrum overlap (**aliasing**) and different frequencies give the same samples.
+  solutions:
+    - label: Poisson
+      steps: |
+        $F(x)=\sum_nf(x+nL)$ has period $L$. Its Fourier coefficient is
+        $$\frac1L\int_0^LF\,e^{-2\pi imx/L}dx=\frac1L\int_{-\infty}^{\infty}f\,e^{-2\pi imx/L}dx .$$
+        The pieces rebuild the line, and the result is $\hat f(2\pi m/L)/L$. One needs $f$ and $\hat f$ to decay fast enough.
+    - label: Sampling, by duality
+      steps: |
+        The same formula applied to the spectrum:
+        $$\sum_m\hat f\Big(k+\frac{2\pi m}\Delta\Big)=\Delta\sum_nf(n\Delta)\,e^{-ikn\Delta}.$$
+        The samples determine the **repeated** spectrum. If the copies do not touch, one cuts out the one in $|k|<\pi/\Delta$ and transforms back: the cut becomes the cardinal sine.
+  structures: |
+    Band limitation is a strong assumption: such an $f$ is analytic and cannot vanish outside an interval. With $\Delta=\pi/K$ exactly, a sinusoid at the edge can slip through: $\sin Kx$ has all samples equal to zero.
+  applications: |
+    Audio at $44.1$ kHz to cover $20$ kHz; before the converter one needs an **analog** low-pass filter, because aliasing cannot be corrected afterwards. Poisson trades slow sums for fast ones: $\sum e^{-\pi n^2t}=t^{-1/2}\sum e^{-\pi m^2/t}$, used in Ewald sums for crystals.
+  source: Stein and Shakarchi, Fourier Analysis, ch. 5
+  connections:
+    - field: Quantum mechanics
+      note: |
+        A lattice in $x$ makes quasi-momentum periodic: the Brillouin zone is the sampling band (card qm-bloch).
+    - field: Number theory
+      note: |
+        The transformation of Jacobi's theta function gives the functional equation of the Riemann zeta.
+
+- id: ed-ex-fft
+  field: Differential equations and Fourier analysis
+  kind: esercizio
+  title: The FFT in practice, aliasing, resolution and windows
+  prereq: [ed-poisson]
+  prompt: |
+    You sample at $f_s=1000$ Hz for $T=0.2$ s.
+
+    1. How many points, what frequency step, what maximum frequency?
+    2. Where does a $700$ Hz sinusoid show up?
+    3. Can you separate two tones at $100$ and $103$ Hz? Does zero padding help?
+    4. A tone at $102.5$ Hz of amplitude $1$ and one at $140$ Hz of amplitude $0.01$: do you see the second?
+  answer: |
+    $N=200$, $\Delta f=1/T=5$ Hz, maximum $f_s/2=500$ Hz. The $700$ Hz shows up at **$300$ Hz**.
+
+    The two tones cannot be separated: the resolution is about $1/T$, and one needs at least $T\approx0.33$ s. Zeros at the end interpolate the spectrum, they add no information.
+
+    With the rectangular window the second tone is buried: the leakage of the first is $0.037$ at $140$ Hz. With **Hann** it is $0.0008$ and the tone is visible.
+  figure_answer: The same signal with rectangular and Hann windows. With the first one the tails of the strong tone cover the weak one.
+  solutions:
+    - label: What the window does
+      steps: |
+        Recording for a time $T$ means multiplying by a window, hence **convolving** the spectrum with its transform.
+
+        Rectangular: cardinal sine, first zero at $1/T=5$ Hz, tails decaying like $1/\Delta f$.
+
+        Hann, $w_n=\frac12-\frac12\cos(2\pi n/N)$: main lobe twice as wide, tails decaying like $1/\Delta f^3$.
+
+        **Check**: a tone halfway between two points, normalized with $\sum w$, reads $2/\pi\approx0.64$ with the rectangular window and $0.85$ with Hann.
+    - label: Aliasing
+      steps: |
+        On the samples, $700=1000-300$: $\sin(2\pi\cdot700\,n/1000)=-\sin(2\pi\cdot300\,n/1000)$. The two sinusoids coincide up to a sign.
+      uses:
+        - field: Fourier analysis
+          result: Sampling theorem (card ed-poisson).
+  applications: |
+    Recipe: anti-aliasing filter, remove the mean, choose $T$ from the desired resolution, Hann window if you look for weak signals (rectangular only if the tones fall on exact points), normalize with $\sum w$. In code `numpy.fft.rfft` and `rfftfreq`. The FFT costs $N\log N$ instead of $N^2$.
+  source: Oppenheim and Schafer, Discrete-Time Signal Processing
+  connections:
+    - field: Quantum mechanics
+      note: |
+        $\Delta f\approx1/T$ is the time-energy relation: a short measurement cannot separate close levels.
+    - field: Linear algebra
+      note: |
+        The DFT is a unitary change of basis (up to $\sqrt N$) that diagonalizes circulant matrices.

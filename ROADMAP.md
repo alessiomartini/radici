@@ -39,7 +39,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Meccanica statistica (21 carte)
 - [x] Gruppi, algebre di Lie, rappresentazioni (19 carte)
 - [ ] Elettromagnetismo e relatività ristretta
-- [ ] Equazioni differenziali e Fourier
+- [x] Equazioni differenziali e Fourier (17 carte)
 - [ ] Relatività generale
 - [ ] Fibrati e teorie di gauge
 - [ ] QFT
@@ -59,7 +59,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [ ] Argomenti nuovi dalla lista di studio: RMT, meccanica statistica fuori equilibrio e grandi deviazioni, informazione classica e quantistica, caos, complessità, teoria dei giochi / economia / finanza
 - [ ] Carte ponte esplicite: Wick ⇔ Isserlis, QFT euclidea ⇔ meccanica statistica, Langevin ⇔ MSRJD
 - [ ] Elettromagnetismo (quando ci sarà): una domanda sull'espansione in multipoli (nota dal sito, 2026-11-28)
-- [ ] Equazioni differenziali (quando ci saranno): ripasso delle tecniche di soluzione, serie di potenze, teoria di (Sturm-)Liouville, ecc. (nota dal sito, 2026-11-28)
+- [x] Equazioni differenziali: ripasso delle tecniche di soluzione, serie di potenze, teoria di (Sturm-)Liouville, ecc. (nota dal sito, 2026-11-28)
 
 ## Idee
 - [ ] Vista "connessioni": grafo dei campi e dei ponti fra carte
@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-23: equazioni differenziali e Fourier (17 carte, 5 figure)
 - 2026-12-23: meccanica statistica (21 carte, 5 figure)
 - 2026-12-23: probabilità e processi stocastici (24 carte, 5 figure)
 - 2026-12-23: gruppi, algebre di Lie, rappresentazioni (19 carte, 4 figure)
