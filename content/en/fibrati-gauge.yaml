@@ -1,0 +1,780 @@
+# Fiber bundles and gauge theory. Based on F. P. Schuller, Geometric Anatomy, ch. 19-27; Nakahara; Baez and Muniain. Schema in README.md.
+# Conventions: A is a Lie-algebra valued 1-form (anti-Hermitian for unitary groups), D = d + A, F = dA + A∧A.
+# Change of section sigma' = sigma·g: A' = g^-1 A g + g^-1 dg, F' = g^-1 F g, psi' = g^-1 psi.
+# Dictionary to the physicists' convention: A = -i g_c A^a T^a, with [T^a,T^b] = i f^{abc} T^c. Transport: U = P exp(-∫A).
+
+- id: fg-fibrato
+  field: Fiber bundles and gauge theories
+  kind: definizione
+  title: Fiber bundles, sections and transition functions
+  prereq: [dg-varieta]
+  prompt: |
+    A field on a spacetime is "locally a function", but globally it may fail to be one.
+
+    1. What is a fiber bundle $\pi:E\to M$ with typical fiber $F$, and what is a section of it?
+    2. What are the transition functions, and which condition do they satisfy on triple overlaps?
+    3. Give an example of a bundle that is not a product.
+  answer: |
+    A **fiber bundle** is a surjective map $\pi:E\to M$ such that every point of $M$ has a neighborhood $U_i$ with a diffeomorphism $\phi_i:\pi^{-1}(U_i)\to U_i\times F$ compatible with the projection (**local trivialization**). A **section** is a map $s:M\to E$ with $\pi\circ s=\mathrm{id}_M$: it picks one point in every fiber.
+
+    On overlaps the two trivializations differ by a **transition function** $t_{ij}:U_i\cap U_j\to G$, with $G$ a group acting on $F$:
+    $$\phi_i\circ\phi_j^{-1}(x,f)=(x,\,t_{ij}(x)\,f).$$
+
+    One needs $t_{ii}=1$ and the **cocycle condition**
+    $$t_{ij}\,t_{jk}=t_{ik}\quad\text{on }U_i\cap U_j\cap U_k.$$
+
+    The Möbius strip is a bundle over $S^1$ with an interval as fiber, different from the cylinder $S^1\times[-1,1]$.
+  figure_answer: Cylinder and Möbius strip. The fibers are the segments; on the Möbius strip the orientation of the fiber is reversed after one turn.
+  solutions:
+    - label: Rebuilding the bundle from the transitions
+      steps: |
+        Given a cover $U_i$ and functions $t_{ij}$ obeying the cocycle condition, take the disjoint union of the pieces $U_i\times F$ and identify $(x,f)_j$ with $(x,t_{ij}(x)f)_i$. The cocycle condition is exactly what makes this an equivalence relation.
+
+        Two systems of transitions give isomorphic bundles if $t'_{ij}=h_i^{-1}t_{ij}h_j$ with $h_i:U_i\to G$: this is a change of trivialization.
+
+        **Möbius**: cover $S^1$ with two arcs, which overlap in two pieces. Choose $t=1$ on one piece and $t=-1$ on the other. The sign cannot be removed with continuous $h_i$ valued in $\{\pm1\}$: each $h_i$ is constant on its arc.
+    - label: Sections in practice
+      steps: |
+        A section is a family of functions $s_i:U_i\to F$ with
+        $$s_i=t_{ij}\,s_j.$$
+
+        On the Möbius strip (fiber $\mathbb R$) a section is an **antiperiodic** function, $s(\theta+2\pi)=-s(\theta)$: if continuous, it vanishes at least once.
+  structures: |
+    One needs the smooth structure of $M$ and $F$ and a group $G$ (the **structure group**). A vector bundle has a vector space as fiber and linear $t_{ij}$: it always has the zero section. A general bundle may have no global section at all.
+  applications: |
+    When a quantity is defined only up to a local choice (basis, phase, sign), the right object is a section. Recipe: cover $M$ with charts, write the gluing rules, check the cocycle. For instance the Bloch functions of a band over the torus of quasi-momenta form a bundle, which may have no smooth global basis (Chern insulators).
+  source: Schuller, Geometric Anatomy, ch. 6 and 19; Nakahara, ch. 9
+  connections:
+    - field: Differential geometry
+      note: The tangent bundle has the Jacobians of the chart changes as transition functions (card dg-vettore).
+
+- id: fg-principale
+  field: Fiber bundles and gauge theories
+  kind: teorema
+  title: Principal bundles and global sections
+  prereq: [fg-fibrato, gr-azione, gr-quoziente]
+  prompt: |
+    1. What is a principal $G$-bundle $\pi:P\to M$? Why is the frame bundle an example?
+    2. Prove that $P$ is trivial if and only if it has a global section.
+    3. Is the frame bundle of $S^2$ trivial?
+  answer: |
+    It is a bundle with a **right** action of $G$ on $P$ that is **free**, whose orbits are exactly the fibers, with equivariant local trivializations. Every fiber is a copy of $G$ **without a preferred identity**.
+
+    The **frame bundle** $LM$ has as points the bases $(e_1,\dots,e_d)$ of $T_xM$, with $G=GL(d,\mathbb R)$ acting by $(e\cdot g)_b=e_a\,g^a{}_b$: two bases differ by exactly one matrix.
+
+    **Theorem**: $P\cong M\times G$ if and only if there is a smooth section $\sigma:M\to P$.
+
+    $LS^2$ is **not** trivial: a section would give two nowhere vanishing vector fields on $S^2$, which is impossible (hairy ball theorem).
+  solutions:
+    - label: From the section to the trivialization
+      steps: |
+        If $P=M\times G$, $\sigma(x)=(x,1)$ is a section.
+
+        Conversely let $\sigma$ be given. For every $p$ the points $p$ and $\sigma(\pi(p))$ lie in the same fiber: there is **exactly one** $h(p)\in G$ with
+        $$p=\sigma(\pi(p))\cdot h(p),$$
+        because the action is free and transitive on the fibers.
+
+        From $p\cdot g=\sigma(\pi(p))\cdot(h(p)g)$ it follows that $h(pg)=h(p)g$. So $p\mapsto(\pi(p),h(p))$ is an equivariant isomorphism, with inverse $(x,g)\mapsto\sigma(x)\cdot g$.
+    - label: Changing section
+      steps: |
+        Two local sections are related by a unique $g:U\cap U'\to G$:
+        $$\sigma'(x)=\sigma(x)\cdot g(x).$$
+
+        This is the **gauge transformation**. For a point $p=\sigma h=\sigma'h'$ the fiber coordinates transform from the left, $h=g\,h'$.
+  structures: |
+    Contrast with vector bundles: there the zero section always exists, here a single global section trivializes everything. "Fixing the gauge" globally means finding a section, and if the bundle is not trivial this cannot be done.
+  applications: |
+    A potential $A$ defined everywhere exists only if there is a global section: on $S^2$ around a monopole one needs two charts (card fg-ex-monopolo). The same obstruction appears in non-abelian theories as the **Gribov ambiguity**: the Coulomb gauge does not pick a single configuration per orbit.
+  source: Schuller, Geometric Anatomy, ch. 19; Nakahara, ch. 9
+  connections:
+    - field: Groups, Lie algebras, representations
+      note: |
+        $G\to G/H$ is a principal $H$-bundle; for instance $SU(2)\to S^2$ with fiber $U(1)$ (Hopf bundle).
+
+- id: fg-associato
+  field: Fiber bundles and gauge theories
+  kind: teorema
+  title: Associated bundles and matter fields
+  prereq: [fg-principale, gr-rappresentazione]
+  prompt: |
+    Given a principal $G$-bundle $P\to M$ and a representation $\rho:G\to GL(V)$:
+
+    1. Construct the associated bundle $P\times_\rho V$. Which bundle do you get from $LM$ with $V=\mathbb R^d$?
+    2. Prove that its sections are the equivariant functions on $P$.
+    3. Why are matter fields sections and not functions?
+  answer: |
+    $P\times_\rho V$ is the quotient of $P\times V$ by $(p,v)\sim(p\cdot g,\rho(g)^{-1}v)$. The fiber is $V$, the transitions are $\rho(g_{ij})$. From $LM$ and $V=\mathbb R^d$ one gets $TM$: the pair (basis, components) is the vector $e_av^a$.
+
+    **Theorem**: sections of $P\times_\rho V$ and **equivariant** functions $\Phi:P\to V$ are in bijection,
+    $$\Phi(p\cdot g)=\rho(g)^{-1}\Phi(p).$$
+
+    In a local section $\sigma$ the field is $\psi=\Phi\circ\sigma:U\to V$, and with $\sigma'=\sigma\cdot g$ it becomes
+    $$\psi'=\rho(g)^{-1}\psi.$$
+
+    A charged matter field has no absolute phase (or internal basis): what is defined is the class $[p,v]$, hence the section.
+  solutions:
+    - label: The bijection
+      steps: |
+        Given $\Phi$, set $s(x)=[p,\Phi(p)]$ with $p$ any point in the fiber over $x$. It does not depend on $p$:
+        $$[pg,\Phi(pg)]=[pg,\rho(g)^{-1}\Phi(p)]=[p,\Phi(p)].$$
+
+        Given $s$, for every $p$ there is exactly one $v$ with $s(\pi(p))=[p,v]$, because the action is free; set $\Phi(p)=v$. The two constructions are inverse to each other.
+    - label: The case of vectors
+      steps: |
+        $\Phi(e)$ are the components of the vector in the basis $e$. Changing basis $e\to e\cdot g$ they become $g^{-1}v$: equivariance is the usual rule "a vector is something whose components transform like this" (card al-tensori).
+  structures: |
+    Choosing $\rho$ means choosing the types of field: the dual representation for covectors, the tensor product for tensors, $\det(g)^w$ for densities. The adjoint representation gives the bundle $\mathrm{ad}\,P$, where $F$ and the differences of connections live.
+  applications: |
+    Recipe to build a gauge model: choose $G$ (the group), then a representation for each field. In the standard model a doublet of left-handed quarks sits in the $(3,2)$ of $SU(3)\times SU(2)$ with hypercharge $1/6$. The invariants of the representation tell which mass and coupling terms are allowed.
+  source: Schuller, Geometric Anatomy, ch. 20 and 25
+  connections:
+    - field: Quantum mechanics
+      note: The wave function of a charged particle is a section of a complex line bundle, not a function; one writes it as a function only after choosing a gauge.
+
+- id: fg-connessione
+  field: Fiber bundles and gauge theories
+  kind: definizione
+  title: Ehresmann connection and connection 1-form
+  prereq: [fg-principale, gr-algebra, dg-forme]
+  prompt: |
+    On a principal bundle $P$ there is, by itself, no way to compare points of different fibers.
+
+    1. What are the vertical subspace and an Ehresmann connection?
+    2. Which properties does the connection 1-form $\omega$ have, and why is it equivalent to the connection?
+  answer: |
+    The **vertical** space $V_p=\ker\pi_*$ is tangent to the fiber. For $\xi\in\mathfrak g$ the field $X^\xi_p=\frac{d}{dt}\big|_0\,p\cdot e^{t\xi}$ gives an isomorphism $\mathfrak g\cong V_p$: it is canonical.
+
+    A **connection** is a smooth choice of a **horizontal** complement $H_p$ such that
+    $$T_pP=V_p\oplus H_p,\qquad (R_g)_*H_p=H_{p\cdot g}.$$
+
+    The **1-form** $\omega\in\Omega^1(P,\mathfrak g)$ is the projection onto the vertical part, read in $\mathfrak g$:
+    $$\omega(X^\xi)=\xi,\qquad R_g^*\omega=g^{-1}\omega\,g.$$
+
+    Then $H_p=\ker\omega_p$. An $\omega$ with these two properties defines a connection, and conversely.
+  figure_answer: |
+    The horizontal lift of a closed path $\gamma$ in $M$ moves in $P$ staying tangent to the $H_p$; in general it does not close, and the mismatch in the fiber is the holonomy.
+  solutions:
+    - label: The two properties
+      steps: |
+        $\omega_p(X)$ is the $\xi$ with $X^\xi_p$ equal to the vertical part of $X$, so $\omega(X^\xi)=\xi$ and $\ker\omega=H$.
+
+        For a vertical field: $(R_g)_*X^\xi_p$ is the derivative of $p\,e^{t\xi}g=pg\,(g^{-1}e^{t\xi}g)$, that is $X^{g^{-1}\xi g}_{pg}$. For a horizontal vector $(R_g)_*$ stays horizontal, by the invariance of $H$. Adding the two cases gives $R_g^*\omega=g^{-1}\omega g$.
+
+        Conversely, given $\omega$, $H=\ker\omega$ has the right dimension because $\omega$ is surjective onto $\mathfrak g$, and the equivariance of $\omega$ gives the invariance of $H$.
+  structures: |
+    The connection is **extra** data on top of the bundle. The space of connections is affine: the difference $\omega-\omega'$ vanishes on vertical vectors and is a 1-form on $M$ valued in $\mathrm{ad}\,P$. There is no "zero" connection without having chosen a trivialization.
+  applications: |
+    It is the way to say "move without changing the internal part". The case of the falling cat: the space of shapes is $M$, the orientation is the fiber $SO(3)$, and the connection is "zero total angular momentum"; a cycle of shapes produces a net rotation.
+  source: Schuller, Geometric Anatomy, ch. 21; Nakahara, ch. 10
+  connections:
+    - field: Differential equations
+      note: The $H_p$ form a distribution; they integrate to horizontal leaves only if it is closed under the commutator (Frobenius integrability theorem, card dg-commutatore), that is if the curvature vanishes.
+
+- id: fg-potenziale
+  field: Fiber bundles and gauge theories
+  kind: derivazione
+  title: Gauge potential and its transformation law
+  prereq: [fg-connessione]
+  prompt: |
+    Choose a local section $\sigma:U\to P$ and define the potential (Yang-Mills field) $A=\sigma^*\omega$. For another section $\sigma'=\sigma\cdot g$, with $g:U\to G$:
+
+    1. Derive $A'$ in terms of $A$ and $g$ (matrix group).
+    2. Specialize to $U(1)$ with $g=e^{i\alpha}$.
+    3. Translate into the physicists' convention $A_\mu=-ig_c\,A^a_\mu T^a$ with the transformation $\psi\to V\psi$.
+  answer: |
+    $$A'=g^{-1}A\,g+g^{-1}dg.$$
+
+    For $U(1)$, with $g=e^{i\alpha}$: $A'=A+i\,d\alpha$ and $\psi'=e^{-i\alpha}\psi$.
+
+    The first term is the adjoint action, the second one (pulled back Maurer-Cartan form) does not depend on $A$: **$A$ is not a tensor**.
+
+    Physicists write $\psi'=V\psi$ with $V=g^{-1}$:
+    $$A'=V A V^{-1}-(dV)\,V^{-1}.$$
+
+    With $A_\mu=-ig_c\,\mathsf A_\mu$, where $\mathsf A_\mu=A^a_\mu T^a$:
+    $$\mathsf A'_\mu=V\mathsf A_\mu V^{-1}-\frac{i}{g_c}(\partial_\mu V)V^{-1}.$$
+
+    Here $g_c$ is the coupling constant; $g$ is the group element.
+  solutions:
+    - label: Differentiating the transformed section
+      steps: |
+        Let $v=\dot x(0)$. Differentiate $\sigma'(x(t))=\sigma(x(t))\cdot g(x(t))$ with the Leibniz rule:
+        $$\sigma'_*v=(R_g)_*\,\sigma_*v+X^{g^{-1}dg(v)}.$$
+
+        The second piece is vertical: it comes from the variation of $g$ along the fiber, $g(x(t))=g\,(1+t\,g^{-1}dg(v)+\dots)$.
+
+        Apply $\omega$, using the two properties: $\omega((R_g)_*\sigma_*v)=g^{-1}A(v)\,g$ and $\omega(X^\xi)=\xi$.
+    - label: From the covariance of D
+      steps: |
+        Require that $D\psi=d\psi+A\psi$ transforms like $\psi$, that is $D'(g^{-1}\psi)=g^{-1}D\psi$ for every $\psi$.
+
+        With $d(g^{-1})=-g^{-1}dg\,g^{-1}$ the left-hand side is
+        $$-g^{-1}dg\,g^{-1}\psi+g^{-1}d\psi+A'g^{-1}\psi.$$
+
+        Setting it equal to $g^{-1}(d\psi+A\psi)$ gives $A'g^{-1}=g^{-1}A+g^{-1}dg\,g^{-1}$, the same law.
+  structures: |
+    $\omega$ is global on $P$; $A$ exists only where $\sigma$ exists. On overlaps the $A_i$ are glued by this law with $g=g_{ij}$. Knowing all the $A_i$ and the $g_{ij}$ is the same as knowing bundle and connection.
+
+    Electric charge $q$: the spatial part is $A=-\tfrac{iq}{\hbar}\,\mathbf A_{em}\cdot d\mathbf x$, with $\mathbf A_{em}$ the vector potential. In signature $(+,-,-,-)$ $A^{em}_\mu dx^\mu$ contains $-\mathbf A_{em}\cdot d\mathbf x$, so the same connection reads $A=+\tfrac{iq}{\hbar}A^{em}_\mu dx^\mu$.
+  applications: |
+    Before comparing results from different books, check three things: the sign in $D$, whether $\psi$ goes to $V\psi$ or $V^{-1}\psi$, and whether the generators are Hermitian. Quick test: $D'\psi'$ must equal $V D\psi$.
+  source: Schuller, Geometric Anatomy, ch. 22; Baez and Muniain, part II
+  connections:
+    - field: Differential geometry
+      note: For $LM$ this is the non-tensorial law of the Christoffel symbols (card fg-ex-levi-civita).
+
+- id: fg-curvatura
+  field: Fiber bundles and gauge theories
+  kind: derivazione
+  title: Curvature, structure equation and Bianchi identity
+  prereq: [fg-potenziale, dg-d2]
+  prompt: |
+    The curvature of a connection is $\Omega(X,Y)=d\omega(X_H,Y_H)$, where $X_H$ is the horizontal part of $X$.
+
+    1. Prove the structure equation $\Omega=d\omega+\omega\wedge\omega$, with $(\omega\wedge\omega)(X,Y)=[\omega(X),\omega(Y)]$.
+    2. Write $F=\sigma^*\Omega$ in components and its law under $\sigma\to\sigma\cdot g$.
+    3. Derive the Bianchi identity. What does $\Omega$ measure geometrically?
+  answer: |
+    $$F=dA+A\wedge A,\qquad F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu+[A_\mu,A_\nu],$$
+    $$F'=g^{-1}F\,g.$$
+
+    **Bianchi**:
+    $$dF+A\wedge F-F\wedge A=0,\qquad D_{[\lambda}F_{\mu\nu]}=0.$$
+
+    For horizontal $X,Y$ one has $\Omega(X,Y)=-\omega([X,Y])$: the curvature is the **vertical** part of the commutator, that is what prevents integrating the horizontal spaces. For abelian $G$, $F=dA$ is invariant and Bianchi is $dF=0$.
+  solutions:
+    - label: Structure equation, three cases
+      steps: |
+        It is enough to check it on pairs of vertical or horizontal vectors, using $d\omega(X,Y)=X\omega(Y)-Y\omega(X)-\omega([X,Y])$.
+
+        **Horizontal**: $\omega$ vanishes, what is left is $d\omega(X,Y)$, which is the definition.
+
+        **Vertical**, $X^\xi$ and $X^\eta$: $\Omega=0$. On the right $d\omega=-\omega([X^\xi,X^\eta])=-[\xi,\eta]$, and $[\omega,\omega]=[\xi,\eta]$: they cancel.
+
+        **Mixed**, $X^\xi$ and $Y$ horizontal: $\Omega=0$ and $\omega(Y)=0$. $[X^\xi,Y]$ is horizontal, because $X^\xi$ generates the $R_g$, which preserve $H$; so $d\omega=0$ too.
+    - label: Covariance of F from the commutator
+      steps: |
+        $[D_\mu,D_\nu]\psi=F_{\mu\nu}\psi$. Since $D'(g^{-1}\psi)=g^{-1}D\psi$, the commutator is covariant too: $F'g^{-1}\psi=g^{-1}F\psi$.
+    - label: Bianchi
+      steps: |
+        $d$ of $F=dA+A\wedge A$ gives $dF=dA\wedge A-A\wedge dA$. On the other hand $F\wedge A-A\wedge F=dA\wedge A-A\wedge dA$, because the cubic terms cancel. Here $A\wedge A$ is the matrix product of forms.
+
+        It is equivalent to the Jacobi identity for $D_\lambda,D_\mu,D_\nu$.
+  structures: |
+    $\Omega$ is horizontal and equivariant: therefore it descends to a 2-form on $M$ valued in $\mathrm{ad}\,P$. $A$ does not.
+
+    $F=0$ on a simply connected open set if and only if $A=g^{-1}dg$ (**pure gauge**).
+  applications: |
+    Test to know whether a complicated potential is physical: compute $F$. If it vanishes and the domain is simply connected, it can be removed by a change of gauge. On a domain with holes it cannot (card fg-ex-aharonov-bohm).
+  source: Schuller, Geometric Anatomy, ch. 24; Nakahara, ch. 10
+  connections:
+    - field: Differential geometry
+      note: With $G=GL(d)$ and $A=\Gamma$ one gets the Riemann tensor (card dg-curvatura).
+    - field: Electromagnetism
+      note: For $U(1)$, in signature $(+,-,-,-)$, $F_{\mu\nu}=\tfrac{iq}{\hbar}F^{em}_{\mu\nu}$ with $F^{em}$ the electromagnetic tensor, and Bianchi is the pair of Maxwell equations without sources.
+
+- id: fg-ex-su2
+  field: Fiber bundles and gauge theories
+  kind: esercizio
+  title: An explicit gauge transformation for SU(2)
+  prereq: [fg-curvatura]
+  prompt: |
+    In the plane consider the $SU(2)$ potential with **constant** components, with $a,b,\lambda$ real,
+    $$A_x=-\frac{ia}{2}\sigma_1,\qquad A_y=-\frac{ib}{2}\sigma_2.$$
+
+    1. Compute $F_{xy}$.
+    2. Transform with $g=e^{-i\lambda x\sigma_3/2}$ and recompute $F'_{xy}$ directly from $A'$. Check that it equals $g^{-1}F_{xy}\,g$.
+    3. Write $F^a_{xy}$ in the physicists' convention.
+  answer: |
+    $$F_{xy}=[A_x,A_y]=-\frac{iab}{2}\sigma_3.$$
+
+    Constant potentials give a nonzero field: this is a purely **non-abelian** effect.
+
+    With $c=\cos\lambda x$, $s=\sin\lambda x$:
+    $$A'_x=-\frac{ia}{2}(c\,\sigma_1-s\,\sigma_2)-\frac{i\lambda}{2}\sigma_3,\qquad A'_y=-\frac{ib}{2}(c\,\sigma_2+s\,\sigma_1).$$
+
+    One finds $F'_{xy}=F_{xy}$, consistent with $g^{-1}\sigma_3g=\sigma_3$.
+
+    With $A_\mu=-ig_cA^a_\mu\sigma_a/2$: $g_cA^1_x=a$, $g_cA^2_y=b$, $F^3_{xy}=g_c\,A^1_xA^2_y=ab/g_c$.
+  solutions:
+    - label: Full computation
+      steps: |
+        $[\sigma_1,\sigma_2]=2i\sigma_3$, hence $[A_x,A_y]=-\frac{ab}{4}\,2i\sigma_3$.
+
+        $g^{-1}\sigma_1g=c\,\sigma_1-s\,\sigma_2$ and $g^{-1}\sigma_2g=c\,\sigma_2+s\,\sigma_1$; moreover $g^{-1}\partial_xg=-\frac{i\lambda}{2}\sigma_3$.
+
+        Derivative:
+        $$\partial_xA'_y=-\frac{ib\lambda}{2}(c\,\sigma_1-s\,\sigma_2),\qquad\partial_yA'_x=0.$$
+
+        Commutator:
+        $$[A'_x,A'_y]=-\frac{iab}{2}\sigma_3+\frac{ib\lambda}{2}(c\,\sigma_1-s\,\sigma_2).$$
+
+        The terms in $\lambda$ cancel in the sum. **Check**: with $b=0$ one has $F=0$ both before and after.
+  applications: |
+    This is the test to run on any gauge theory code: transform the fields with a random $g(x)$ and check that physical quantities ($\mathrm{tr}F^2$, Wilson loops) do not change. Uniform $SU(2)$ fields of this kind are realized with cold atoms and in the spin-orbit coupling of semiconductors (Rashba).
+
+- id: fg-trasporto
+  field: Fiber bundles and gauge theories
+  kind: derivazione
+  title: Parallel transport, holonomy and Wilson loop
+  prereq: [fg-potenziale, dg-connessione]
+  prompt: |
+    A field $\psi$ is parallel transported along $x(t)$, $t\in[0,1]$, if
+
+    $$\frac{d\psi}{dt}+A_\mu(x(t))\,\dot x^\mu\,\psi=0.$$
+
+    1. Solve for $\psi(1)=U\,\psi(0)$ with non-abelian $A$.
+    2. How does $U$ transform under $\psi'=g^{-1}\psi$?
+    3. What is the holonomy, and what is gauge invariant for a closed path?
+  answer: |
+    $$U=\mathcal P\exp\Big(-\int_\gamma A\Big),$$
+    where $\mathcal P$ orders the factors with **later times to the left**. For $U(1)$ the order does not matter.
+
+    $$U'=g(x(1))^{-1}\,U\,g(x(0)).$$
+
+    For a closed path with base point $x$ the **holonomy** is $U_\gamma\in G$; all of them together form the holonomy group. It transforms by conjugation, so its eigenvalues and the **Wilson loop** are invariant:
+    $$W(\gamma)=\mathrm{tr}_\rho\,\mathcal P\exp\Big(-\oint_\gamma A\Big).$$
+  solutions:
+    - label: Picard iteration
+      steps: |
+        Let $a(t)=A_\mu\dot x^\mu$. Write $U(t)=1-\int_0^ta(t_1)U(t_1)\,dt_1$ and insert the formula into itself:
+        $$U(t)=1-\int_0^t a(t_1)\,dt_1+\int_0^t dt_1\int_0^{t_1}dt_2\,a(t_1)\,a(t_2)-\dots$$
+
+        Term $n$ is integrated over $t>t_1>\dots>t_n>0$. Extending to the cube one divides by $n!$, provided the factors are reordered: this is the definition of $\mathcal P\exp$.
+      uses:
+        - field: Differential equations
+          result: Existence, uniqueness and Picard iteration (card ed-picard).
+    - label: Transformation law
+      steps: |
+        $\tilde\psi(t)=g(x(t))^{-1}\psi(t)$ solves the equation with $A'$, by the covariance of $D$. Hence $\tilde\psi(1)=g(x(1))^{-1}U\,g(x(0))\,\tilde\psi(0)$.
+
+        For a composition of paths $U_{\gamma_2\gamma_1}=U_{\gamma_2}U_{\gamma_1}$, where $\gamma_1$ is traveled first.
+    - label: Small path
+      steps: |
+        For a small square of side $\epsilon$ in the $\mu\nu$ plane, traveled first along $\mu$, $U=1-\epsilon^2F_{\mu\nu}+O(\epsilon^3)$ (card fg-ex-placchetta): curvature is infinitesimal holonomy.
+  structures: |
+    On the principal bundle transport is the **horizontal lift** of the path. **Ambrose-Singer**: the Lie algebra of the holonomy group is generated by the values of $\Omega$ at the points reachable by horizontal paths.
+  applications: |
+    Numerical recipe: $U\approx\prod_k\exp(-a(t_k)\,\Delta t)$, with the $t_k$ at midpoints and new factors to the left; it stays exactly in the group. In QCD the rectangular $R\times T$ Wilson loop gives the potential between static quarks, $W\sim e^{-V(R)T}$: the **area law** is the signal of confinement.
+  source: Schuller, Geometric Anatomy, ch. 23; Nakahara, ch. 10
+  connections:
+    - field: Quantum mechanics
+      note: |
+        It is the same Dyson series as for evolution with $H(t)$, with time ordering: $a(t)=iH(t)/\hbar$.
+
+- id: fg-covariante
+  field: Fiber bundles and gauge theories
+  kind: proposizione
+  title: Covariant derivative on associated bundles
+  prereq: [fg-associato, fg-curvatura]
+  prompt: |
+    1. How does $D$ act on a field $\psi$ in the representation $\rho$? And on $\bar\psi$ (dual) and on a field in the adjoint?
+    2. Compute $[D_\mu,D_\nu]$.
+    3. Where does the formula come from, if $\psi$ is an equivariant function on $P$?
+  answer: |
+    $$D_\mu\psi=\partial_\mu\psi+\rho_*(A_\mu)\,\psi,$$
+    with $\rho_*$ the representation of the Lie algebra. On the dual $D_\mu\bar\psi=\partial_\mu\bar\psi-\bar\psi\,\rho_*(A_\mu)$; on the adjoint
+    $$D_\mu\chi=\partial_\mu\chi+[A_\mu,\chi].$$
+
+    $$[D_\mu,D_\nu]\psi=\rho_*(F_{\mu\nu})\,\psi.$$
+
+    $D$ is the derivative of $\Phi$ along the **horizontal** directions, read in the section $\sigma$.
+  solutions:
+    - label: From equivariant functions
+      steps: |
+        The vector $\sigma_*v$ has vertical part $X^{A(v)}$. So the horizontal part is $\sigma_*v-X^{A(v)}$.
+
+        By equivariance, $X^\xi\Phi=\frac d{dt}\big|_0\rho(e^{-t\xi})\Phi=-\rho_*(\xi)\Phi$.
+
+        Then
+        $$d\Phi(\sigma_*v-X^{A(v)})=d\psi(v)+\rho_*(A(v))\,\psi.$$
+    - label: The commutator
+      steps: |
+        With $\rho_*$ understood, $D_\mu D_\nu\psi$ contains $\partial_\mu\partial_\nu\psi+(\partial_\mu A_\nu)\psi+A_\nu\partial_\mu\psi+A_\mu\partial_\nu\psi+A_\mu A_\nu\psi$. Antisymmetrizing leaves $\partial_\mu A_\nu-\partial_\nu A_\mu+[A_\mu,A_\nu]$, and $\rho_*$ preserves commutators.
+
+        On $\bar\psi$: require $\partial(\bar\psi\psi)=(D\bar\psi)\psi+\bar\psi D\psi$, because $\bar\psi\psi$ is a scalar.
+  structures: |
+    A single connection on $P$ gives the covariant derivative on **all** associated bundles, compatible with tensor products and contractions. With unitary $\rho$, $D$ respects the inner product: $\partial(\psi^\dagger\chi)=(D\psi)^\dagger\chi+\psi^\dagger D\chi$.
+  applications: |
+    **Minimal coupling**: in a Lagrangian with global symmetry $G$ replace $\partial\to D$ to make it local. The representation fixes the charges: with $D_\mu=\partial_\mu+\tfrac{iq}{\hbar}A^{em}_\mu$ (signature $(+,-,-,-)$) two fields of different charge see the same $A^{em}$ with different strengths.
+  source: Schuller, Geometric Anatomy, ch. 25
+  connections:
+    - field: Differential geometry
+      note: |
+        $\nabla V$ and $\nabla\omega$, with the opposite sign on covectors, are the fundamental and dual cases (card dg-connessione).
+
+- id: fg-ex-levi-civita
+  field: Fiber bundles and gauge theories
+  kind: esercizio
+  title: Christoffel symbols as a gauge potential
+  prereq: [fg-potenziale, dg-levi-civita]
+  prompt: |
+    On $LM$ the section given by coordinates is $e_i=\partial/\partial x^i$, and the potential is the matrix of 1-forms
+    $$A^i{}_j=\Gamma^i{}_{\mu j}\,dx^\mu,$$
+    with the derivative index $\mu$ first.
+
+    1. Go to coordinates $y$ and derive the transformation law of the $\Gamma$ from $A'=g^{-1}Ag+g^{-1}dg$.
+    2. On the plane in polar coordinates compute $A$, then go to the orthonormal basis $(\partial_r,\partial_\theta/r)$. Which group appears?
+  answer: |
+    $g^i{}_b=\partial x^i/\partial y^b$, and
+    $$\Gamma'^a{}_{\mu b}=\frac{\partial y^a}{\partial x^i}\frac{\partial x^j}{\partial y^b}\frac{\partial x^k}{\partial y^\mu}\,\Gamma^i{}_{kj}+\frac{\partial y^a}{\partial x^i}\frac{\partial^2x^i}{\partial y^\mu\partial y^b}.$$
+
+    The non-tensorial term is $g^{-1}dg$.
+
+    In the polar coordinate basis
+    $$A=\begin{pmatrix}0&-r\,d\theta\\d\theta/r&dr/r\end{pmatrix},$$
+    and in the orthonormal one
+    $$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}d\theta.$$
+
+    It is antisymmetric: $A\in\mathfrak{so}(2)$. Metric compatibility reduces $GL(2)$ to $SO(2)$.
+  solutions:
+    - label: The general transformation
+      steps: |
+        The new basis is $\partial/\partial y^b=\partial_i\,g^i{}_b$: it is $\sigma'=\sigma\cdot g$, with $g^{-1}$ equal to $\partial y/\partial x$.
+
+        $g^{-1}dg$ has entries $\frac{\partial y^a}{\partial x^i}\partial_\mu\frac{\partial x^i}{\partial y^b}\,dy^\mu$.
+
+        In $g^{-1}Ag$ one also rewrites the **form**: $dx^k=\frac{\partial x^k}{\partial y^\mu}dy^\mu$. These are two different operations: changing basis in the fiber and changing coordinates on the base.
+    - label: The plane
+      steps: |
+        Starting from $A=0$ in Cartesian coordinates, $A_{pol}=J^{-1}dJ$ with $J$ the Jacobian: one reads off $\Gamma^r{}_{\theta\theta}=-r$ and $\Gamma^\theta{}_{r\theta}=\Gamma^\theta{}_{\theta r}=1/r$.
+
+        With $g=\mathrm{diag}(1,1/r)$ one gets the antisymmetric matrix.
+
+        **Check**: $F=dA+A\wedge A=0$, because the plane is flat. Yet $A\neq0$: it is pure gauge on every simply connected open set where it is defined.
+  applications: |
+    The orthonormal basis (**tetrad**) is what one needs to put spinors on curved space (card fg-spin). For curvatures by hand it is faster than components: on the sphere $A$ is $\cos\theta\,d\varphi$ times the same matrix, $F=-\sin\theta\,d\theta\wedge d\varphi$ times the same matrix, and the holonomy along a parallel gives back the angle of card dg-ex-foucault.
+  source: Schuller, Geometric Anatomy, ch. 22; Nakahara, ch. 7
+
+- id: fg-ex-aharonov-bohm
+  field: Fiber bundles and gauge theories
+  kind: esercizio
+  title: Aharonov-Bohm as holonomy
+  prereq: [fg-trasporto, dg-derham]
+  prompt: |
+    An infinite solenoid with flux $\Phi$ crosses the plane; outside $\mathbf B=0$. Electrons of charge $q$ pass on both sides and interfere.
+
+    1. Write $\mathbf A$ outside the solenoid and the holonomy around one turn.
+    2. How does the intensity change? When is the solenoid invisible?
+    3. Why can the potential not be removed, even though $F=0$?
+    4. In a ring of radius $0.5\ \mu\mathrm m$, with which period in $B$ does the conductance oscillate?
+  answer: |
+    $\mathbf A=\dfrac{\Phi}{2\pi r}\hat\varphi$, and with $A=-\tfrac{iq}{\hbar}\mathbf A\cdot d\mathbf x$
+    $$U=\exp\Big(-\oint A\Big)=e^{iq\Phi/\hbar}.$$
+
+    At a point of the screen, with equal amplitudes on the two paths, the intensity is
+    $$I\propto\cos^2\Big(\frac{\delta_0+q\Phi/\hbar}{2}\Big),$$
+    with $\delta_0$ the phase difference at that point without flux (the sign in front of $\Phi$ depends on which path is subtracted). It is periodic in $\Phi$ with period $h/|q|$: for $\Phi=n\,h/q$ the solenoid cannot be seen.
+
+    $F=0$ but the domain is not simply connected: the bundle is trivial, the connection is flat, the holonomy is not trivial.
+
+    Period: $\Delta B=\dfrac{h}{e\,\pi R^2}\approx5.3\ \mathrm{mT}$.
+  solutions:
+    - label: Local gauge
+      steps: |
+        On a simply connected open set $\mathbf A=\nabla\chi$ with $\chi=\Phi\varphi/2\pi$, and the solution is $\psi=e^{iq\chi/\hbar}\psi_0$, with $\psi_0$ a solution without field.
+
+        Along the two paths $\chi$ differs by $\Phi$: this is the relative phase. $\chi$ is not single valued, so the gauge is not global.
+
+        It becomes global only if $e^{iq\chi/\hbar}$ is single valued, that is $q\Phi/h\in\mathbb Z$.
+      uses:
+        - field: Quantum mechanics
+          result: |
+            Sum of the amplitudes over the two paths (card qm-doppia-fenditura).
+    - label: Cohomology
+      steps: |
+        $\mathbf A\cdot d\mathbf x=\frac{\Phi}{2\pi}d\varphi$ is closed but not exact on the punctured plane, with $H^1=\mathbb R$ (card dg-derham). Flat connections modulo gauge are labeled by the holonomy $e^{iq\Phi/\hbar}\in U(1)$, not by $F$.
+
+        **Check**: the phase $q\Phi/\hbar$ is dimensionless, and reversing $\Phi$ or $q$ shifts the fringes the other way.
+  applications: |
+    Seen with electrons around shielded toroidal magnets (Tonomura 1986) and as $h/e$ oscillations of the conductance in gold rings (Webb et al. 1985). The same periodicity in the flux gives persistent currents and, with $q=2e$, the working of the SQUID. On a lattice the flux enters as a phase on the links (Peierls substitution).
+  source: Aharonov and Bohm, Phys. Rev. 115, 485 (1959); Baez and Muniain, part I
+  connections:
+    - field: Quantum mechanics
+      note: The "twisted" boundary conditions of a ring are an Aharonov-Bohm flux, and they move the levels inside the band (card qm-bloch).
+
+- id: fg-ex-placchetta
+  field: Fiber bundles and gauge theories
+  kind: esercizio
+  title: The plaquette and the Wilson action
+  prereq: [fg-trasporto, fg-curvatura]
+  prompt: |
+    On a lattice of spacing $a$ each link carries the transport $U_x(n)=e^{-aA_x(n+a\hat x/2)}$ from $n$ to $n+a\hat x$. Go around a small square first along $x$, then $y$, then back:
+
+    $$U_P=U_y(n)^{-1}\,U_x(n+a\hat y)^{-1}\,U_y(n+a\hat x)\,U_x(n).$$
+
+    1. How does $U_P$ transform?
+    2. Expand up to order $a^2$.
+    3. With $SU(N)$, show that $\mathrm{Re\,tr}(1-U_P)$ gives the Yang-Mills Lagrangian.
+  figure: A plaquette of the lattice. The gauge variables live on the links, the transformations on the sites.
+  answer: |
+    $U_P\to g(n)^{-1}U_P\,g(n)$: the trace is invariant **exactly**, also at finite spacing.
+
+    $$U_P=1-a^2F_{xy}+O(a^3).$$
+
+    Since $U_P$ is unitary and $F$ anti-Hermitian,
+    $$\mathrm{Re\,tr}(1-U_P)=-\frac{a^4}{2}\mathrm{tr}(F_{xy}^2)+\dots=\frac{a^4g_c^2}{4}\sum_b(F^b_{xy})^2.$$
+
+    The **Wilson action** $S=\frac{2N}{g_c^2}\sum_P\big(1-\tfrac1N\mathrm{Re\,tr}\,U_P\big)$ tends to $\int d^4x\,\tfrac14F^a_{\mu\nu}F^a_{\mu\nu}$ (Euclidean).
+  solutions:
+    - label: Baker-Campbell-Hausdorff
+      steps: |
+        Up to $a^3$, $e^{X}e^{Y}=e^{X+Y+[X,Y]/2}$. In $U_P$ the four exponents are, from the right, $-aA_x(n+a\hat x/2)$, $-aA_y(n+a\hat x+a\hat y/2)$, $+aA_x(n+a\hat y+a\hat x/2)$, $+aA_y(n+a\hat y/2)$.
+
+        The sum is $a^2(\partial_yA_x-\partial_xA_y)$.
+
+        The commutators, with the factor $1/2$ and in the order of the factors, give $-a^2[A_x,A_y]$. Total: $-a^2F_{xy}$.
+
+        **Check**: for $U(1)$ it is $e^{-\oint A}$, and Stokes gives the flux through the square.
+    - label: The trace
+      steps: |
+        Write $U_P=e^{-a^2\mathcal F}$ with $\mathcal F=F+O(a)$ anti-Hermitian. $\mathrm{Re\,tr}$ removes the linear term (the trace of an anti-Hermitian matrix is imaginary), and what is left is $-\tfrac{a^4}{2}\mathrm{tr}\,\mathcal F^2$.
+
+        With $F=-ig_cF^aT^a$ and $\mathrm{tr}(T^aT^b)=\delta^{ab}/2$ one has $-\mathrm{tr}F^2=g_c^2F^aF^a/2$. The sum over plaquettes counts each pair $\mu<\nu$ once, hence $\tfrac14\sum_{\mu\nu}$.
+  applications: |
+    It is the basis of **lattice QCD**: the integral over the $U\in SU(N)$ (Haar measure, compact) is done by Monte Carlo without fixing the gauge. Gauge equivariant neural networks use the same plaquettes as ingredients.
+  source: Wilson, Phys. Rev. D 10, 2445 (1974)
+  connections:
+    - field: Statistical mechanics
+      note: It is a statistical model with spins on the links and $\beta=2N/g_c^2$; strong coupling means high temperature.
+
+- id: fg-yang-mills
+  field: Fiber bundles and gauge theories
+  kind: derivazione
+  title: Yang-Mills action and equations of motion
+  prereq: [fg-covariante, cm-el]
+  prompt: |
+    In Minkowski space, signature $(+,-,-,-)$, consider
+    $$S=\frac{1}{2g_c^2}\int d^4x\,\mathrm{tr}\big(F_{\mu\nu}F^{\mu\nu}\big).$$
+
+    1. Why is it gauge invariant? Rewrite it in components.
+    2. Derive the equations of motion.
+    3. Adding matter with $S_m=g_c\int d^4x\,A^a_\mu j^{a\mu}$, what must the current satisfy?
+  answer: |
+    $F\to g^{-1}Fg$ and the trace is cyclic. With $A=-ig_cA^aT^a$:
+    $$S=-\frac14\int d^4x\,F^a_{\mu\nu}F^{a\,\mu\nu},\qquad F^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+g_cf^{abc}A^b_\mu A^c_\nu.$$
+
+    Varying:
+    $$D_\mu F^{\mu\nu}=\partial_\mu F^{\mu\nu}+[A_\mu,F^{\mu\nu}]=0,$$
+    and with matter
+    $$(D_\mu F^{\mu\nu})^a=-g_c\,j^{a\nu}.$$
+
+    The current must be **covariantly** conserved, $D_\nu j^\nu=0$, not conserved in the ordinary sense: the gauge field carries charge.
+  solutions:
+    - label: The variation
+      steps: |
+        $\delta F_{\mu\nu}=D_\mu\delta A_\nu-D_\nu\delta A_\mu$, with $\delta A$ in the adjoint. Hence
+        $$\delta S=\frac{2}{g_c^2}\int\mathrm{tr}\big(F^{\mu\nu}D_\mu\delta A_\nu\big)=-\frac{2}{g_c^2}\int\mathrm{tr}\big((D_\mu F^{\mu\nu})\,\delta A_\nu\big).$$
+
+        Integration by parts is allowed because $\mathrm{tr}$ is invariant: $\mathrm{tr}(X[A,Y])=-\mathrm{tr}([A,X]Y)$.
+
+        With matter: $\delta S=\int\delta A^a_\nu\big((D_\mu F^{\mu\nu})^a+g_cj^{a\nu}\big)$.
+    - label: Conservation
+      steps: |
+        $D_\nu D_\mu F^{\mu\nu}=\tfrac12[D_\nu,D_\mu]F^{\mu\nu}=\tfrac12[F_{\nu\mu},F^{\mu\nu}]=0$, because each component commutes with itself.
+
+        It is the Noether identity associated with local invariance.
+    - label: With forms
+      steps: |
+        $S$ is proportional to $\int\mathrm{tr}(F\wedge\star F)$, and the equations are $D\star F=0$, next to Bianchi $DF=0$. The metric enters only through $\star$.
+
+        One can add $\theta\int\mathrm{tr}(F\wedge F)$: it does not use the metric, it is locally a total derivative (Chern-Simons) and does not change the equations.
+  structures: |
+    One needs an invariant non-degenerate bilinear form on the Lie algebra (minus the Killing form for compact semisimple groups, card gr-killing) and a metric on $M$. In 4 dimensions the action is conformally invariant.
+  applications: |
+    The equations are **nonlinear** even without matter: gluons interact with each other (three- and four-body vertices), whence asymptotic freedom. For classical simulations one works on the lattice, where Gauss's law stays exactly conserved.
+  source: Baez and Muniain, part II; Nakahara, ch. 10
+  connections:
+    - field: Classical mechanics
+      note: |
+        $A_0$ has no conjugate momentum: it is a Lagrange multiplier, and its equation is the Gauss constraint, generator of gauge transformations.
+    - field: Electromagnetism
+      note: With $G=U(1)$ the commutators disappear and Maxwell's equations are left.
+
+- id: fg-ex-monopolo
+  field: Fiber bundles and gauge theories
+  kind: esercizio
+  title: Dirac monopole and Hopf bundle
+  prereq: [fg-potenziale, dg-derham]
+  prompt: |
+    Around a monopole with total flux $\Phi$ the field is $\mathbf B=\Phi\,\hat r/4\pi r^2$. On $S^2$ use
+
+    $$\mathbf A_N=\frac{\Phi}{4\pi}(1-\cos\theta)\,\nabla\varphi,\qquad\mathbf A_S=-\frac{\Phi}{4\pi}(1+\cos\theta)\,\nabla\varphi.$$
+
+    1. Why is a single potential not enough?
+    2. With $A=-\tfrac{iq}{\hbar}\mathbf A\cdot d\mathbf x$ find the transition function $g_{NS}$, with $\sigma_S=\sigma_N\,g_{NS}$. What does it impose?
+    3. Which bundle is it for the smallest nonzero value of $|\Phi|$?
+  answer: |
+    If $\mathbf A$ were global, Stokes on $S^2$ (no boundary) would give zero flux. $\mathbf A_N$ is singular at the south pole, $\mathbf A_S$ at the north pole.
+
+    $$g_{NS}=e^{in\varphi},\qquad n=\frac{q\Phi}{h}.$$
+
+    $g_{NS}$ must be single valued on the equator, so $n\in\mathbb Z$: this is **Dirac quantization**, $q\Phi=nh$. A single monopole in the universe would make electric charge quantized.
+
+    For $|n|=1$ the total space is $S^3$: the **Hopf bundle** $S^3\to S^2$ with fiber $U(1)$.
+  figure_answer: The two charts on the sphere, each regular at its own pole. On the equator the two potentials differ by a gauge transformation that winds $n$ times.
+  solutions:
+    - label: Gluing the potentials
+      steps: |
+        $\mathbf A_N-\mathbf A_S=\frac{\Phi}{2\pi}\nabla\varphi$. Then $g^{-1}dg=A_S-A_N=\frac{iq\Phi}{h}d\varphi$, with $\frac{q}{\hbar}\frac{\Phi}{2\pi}=\frac{q\Phi}{h}$.
+
+        The wave function is glued by $\psi_S=e^{-in\varphi}\psi_N$.
+
+        **Check**: $\nabla\times\mathbf A_N=\nabla\times\mathbf A_S=\mathbf B$ and the flux is $\int_{S^2}\mathbf B\cdot d\mathbf S=\Phi$.
+    - label: Hopf
+      steps: |
+        $S^3=\{z\in\mathbb C^2:|z|=1\}$, projection $z\mapsto n^a=z^\dagger\sigma_az$, fiber $z\mapsto ze^{i\alpha}$. The canonical connection is $\omega=z^\dagger dz$.
+
+        With the sections $z_N=(\cos\frac\theta2,\,e^{i\varphi}\sin\frac\theta2)$ and $z_S=e^{-i\varphi}z_N$ one has $z_N^\dagger dz_N=\frac i2(1-\cos\theta)\,d\varphi$ and $g_{NS}=e^{-i\varphi}$.
+
+        So with these conventions for action and orientation $n=-1$; complex conjugation gives $n=+1$.
+      uses:
+        - field: Groups, Lie algebras, representations
+          result: $SU(2)\cong S^3$ and its quotient by $U(1)$ is $S^2$ (card gr-su2-so3).
+    - label: Angular momentum
+      steps: |
+        Charge and monopole have in the field an angular momentum along the line joining them, with magnitude $|q\Phi|/4\pi$. Requiring it to be an integer multiple of $\hbar/2$ gives back $q\Phi=nh$.
+      uses:
+        - field: Quantum mechanics
+          result: Angular momentum is quantized in multiples of $\hbar/2$ (card qm-momento-angolare).
+  applications: |
+    No monopole has ever been seen, but the bundle shows up whenever a parameter lives on a sphere: the Berry phase of a spin (card fg-ex-berry) and Weyl points in crystals have a monopole in parameter space. In "spin ice" there are emergent monopoles.
+  source: Nakahara, ch. 9 and 10; Dirac, Proc. R. Soc. A 133, 60 (1931)
+  connections:
+    - field: Differential geometry
+      note: $F$ is closed but not exact, $H^2(S^2)=\mathbb R$ (card dg-derham).
+
+- id: fg-chern
+  field: Fiber bundles and gauge theories
+  kind: teorema
+  title: First Chern number and flux quantization
+  prereq: [fg-ex-monopolo, fg-curvatura]
+  prompt: |
+    Let $A$ be a $U(1)$ connection over a closed oriented surface $M$.
+
+    1. Define the first Chern number.
+    2. Prove that it is an integer and does not depend on the connection.
+    3. What does it say about magnetic flux?
+  answer: |
+    $$c_1=\frac{i}{2\pi}\int_MF\in\mathbb Z.$$
+
+    It is the winding number of the transition function: it depends only on the **bundle**, and two $U(1)$ bundles over $M$ with the same $c_1$ are isomorphic.
+
+    With $F=-\tfrac{iq}{\hbar}F_{em}$, where $F_{em}=d(\mathbf A\cdot d\mathbf x)=\mathbf B\cdot d\mathbf S$ is the 2-form of the magnetic field:
+    $$c_1=\frac{q}{h}\int_MF_{em},\qquad\Phi=c_1\,\frac hq.$$
+
+    On a torus, for an electron, the flux is a multiple of $h/e\approx4.14\times10^{-15}\ \mathrm{Wb}$.
+  solutions:
+    - label: Two pieces
+      steps: |
+        On the sphere, hemispheres $N$ and $S$ with the equator $C$ as boundary, oriented as the boundary of $N$. Stokes gives
+        $$\int_MF=\oint_CA_N-\oint_CA_S=-\oint_Cg_{NS}^{-1}dg_{NS}.$$
+
+        With $g_{NS}=e^{i\lambda}$ the right-hand side is $-i\,\Delta\lambda=-2\pi in$, and $c_1=n$.
+
+        On a generic surface remove a disk $D$: on the rest the bundle is trivial, and one repeats with $C=\partial D$.
+    - label: Independence of the connection
+      steps: |
+        If $A$ and $\tilde A$ live on the same bundle, $a=\tilde A-A$ is a **global** 1-form (the terms $g^{-1}dg$ cancel). So $\tilde F-F=da$, and $\int_Mda=0$.
+
+        $F$ defines a de Rham class (card dg-derham) that does not see the connection.
+  structures: |
+    For $U(n)$ one uses $c_1=\frac{i}{2\pi}\int\mathrm{tr}F$. For $SU(N)$ one has $\mathrm{tr}F=0$, and the first interesting invariant in 4 dimensions is the one with $\mathrm{tr}(F\wedge F)$ (instanton number).
+  applications: |
+    **Quantum Hall effect**: the conductance of a band insulator is $\sigma_{xy}=C\,e^2/h$, with $C$ the Chern number (with the sign fixed by conventions) of the Bloch bundle over the Brillouin torus (TKNN). In a superconducting ring the phase of the order parameter is single valued and the flux takes multiples of $h/2e\approx2.07\times10^{-15}\ \mathrm{Wb}$. Numerically one computes $C$ from the holonomies on the plaquettes (Fukui-Hatsugai-Suzuki method), an exact integer.
+  source: Nakahara, ch. 11; Baez and Muniain, part II
+  connections:
+    - field: Differential geometry
+      note: Gauss-Bonnet is the analog for $TM$; the integral of the Gaussian curvature divided by $2\pi$ is the Euler characteristic.
+    - field: Complex analysis
+      note: |
+        $\frac1{2\pi i}\oint g^{-1}dg$ is the winding number, the same as in the argument principle (card ca-residui).
+
+- id: fg-ex-berry
+  field: Fiber bundles and gauge theories
+  kind: esercizio
+  title: Berry phase of a spin 1/2
+  prereq: [fg-trasporto, qm-spin]
+  prompt: |
+    A spin has $H=-\mu\,\mathbf n(t)\cdot\boldsymbol\sigma$, with $\mu>0$; the unit vector $\mathbf n$ slowly traces a closed curve on the sphere. The spin starts aligned with $\mathbf n$.
+
+    1. Which phase does it have at the end, besides the dynamical one?
+    2. Compute the Berry connection and curvature, and the Chern number over the sphere.
+  answer: |
+    $$\gamma=-\frac{\Omega}{2},$$
+    with $\Omega$ the oriented solid angle enclosed by the curve. For a parallel at colatitude $\theta$: $\gamma=-\pi(1-\cos\theta)$. The anti-aligned state gets $+\Omega/2$.
+
+    The connection is $A=\langle n|dn\rangle=\frac i2(1-\cos\theta)\,d\varphi$, and
+    $$F=\frac i2\sin\theta\,d\theta\wedge d\varphi,\qquad c_1=-1.$$
+
+    It is a monopole in the space of directions.
+  solutions:
+    - label: Adiabatic limit
+      steps: |
+        By the adiabatic theorem $\psi(t)\approx c(t)\,e^{i\mu t/\hbar}|n(t)\rangle$. Projecting Schrödinger onto $\langle n|$:
+        $$\dot c+\langle n|\dot n\rangle\,c=0.$$
+
+        It is parallel transport with $A=\langle n|dn\rangle$, imaginary because $\langle n|n\rangle=1$. So $c=e^{-\oint A}c(0)$ and $\gamma=i\oint A$.
+
+        With $|n\rangle=(\cos\frac\theta2,\,e^{i\varphi}\sin\frac\theta2)$: $\langle n|dn\rangle=i\sin^2\frac\theta2\,d\varphi$, whence $\gamma=-2\pi\sin^2\frac\theta2$.
+      uses:
+        - field: Quantum mechanics
+          result: Adiabatic theorem for a non-degenerate level.
+    - label: Gauge and flux
+      steps: |
+        Changing the phase $|n\rangle\to e^{i\alpha(n)}|n\rangle$, $A$ goes to $A+i\,d\alpha$, but $\oint A$ changes only by multiples of $2\pi i$: the phase is physical.
+
+        $F=dA$ integrated over the cap gives $i\Omega/2$. **Check**: choosing the complementary cap the angle changes by $4\pi$ and the phase by $2\pi$, that is nothing.
+
+        It is the Hopf bundle of card fg-ex-monopolo.
+  applications: |
+    Geometric gates on qubits, weakly sensitive to the speed at which the path is traveled. In crystals the Berry curvature gives electrons an anomalous velocity (anomalous Hall effect). The practical formula without differentiating the states, also valid numerically, is the sum over the other levels $m$ of $\langle n|\partial H|m\rangle\langle m|\partial H|n\rangle/(E_n-E_m)^2$, antisymmetrized in the two derivatives (up to the factor $i$).
+  source: Berry, Proc. R. Soc. A 392, 45 (1984); Nakahara, ch. 10
+  connections:
+    - field: Differential geometry
+      note: |
+        On the sphere the transport of a tangent vector rotates by $\Omega$ (card dg-ex-foucault), the spinor takes half of it.
+
+- id: fg-spin
+  field: Fiber bundles and gauge theories
+  kind: definizione
+  title: Spin structures
+  prereq: [fg-associato, gr-su2-so3]
+  prompt: |
+    On an oriented Riemannian manifold $M$ of dimension $d$ you want to define spinor fields.
+
+    1. Why can they not be built as a bundle associated with the orthonormal frames?
+    2. Define a spin structure and say what the obstruction is.
+    3. How is the covariant derivative of a spinor written?
+  answer: |
+    The spinor representation is not a representation of $SO(d)$: a turn by $2\pi$ gives $-1$ (card qm-spin). It is a representation of the double cover $\mathrm{Spin}(d)$.
+
+    A **spin structure** is a principal $\mathrm{Spin}(d)$-bundle $P$ with a map onto the orthonormal frame bundle, compatible with $\mathrm{Spin}(d)\to SO(d)$. Spinors are the sections of the bundle associated with $P$.
+
+    It exists if and only if the second Stiefel-Whitney class vanishes, $w_2(M)=0$. If it exists, the inequivalent choices are counted by $H^1(M,\mathbb Z_2)$.
+
+    With $\{\gamma^a,\gamma^b\}=2\delta^{ab}$ and $A_{ab}$ the potential in $\mathfrak{so}(d)$:
+    $$D\psi=d\psi+\tfrac14A_{ab}\,\gamma^a\gamma^b\,\psi.$$
+  solutions:
+    - label: Lifting the transitions
+      steps: |
+        The transitions $g_{ij}\in SO(d)$ of the frames can be lifted (on simple overlaps) to $\tilde g_{ij}\in\mathrm{Spin}(d)$, each with a free sign.
+
+        On triple overlaps one has $\tilde g_{ij}\tilde g_{jk}\tilde g_{ki}=\pm1$. One needs $+1$ everywhere, by choosing the signs well: the class of these signs is $w_2$.
+
+        Different solutions differ by a cocycle in $\mathbb Z_2$: on the torus $T^d$ there are $2^d$, that is periodic or antiperiodic spinors along each cycle.
+    - label: The coefficient 1/4
+      steps: |
+        One needs $\tfrac14A_{ab}\gamma^a\gamma^b$ to act on the $\gamma$ as $A$ acts on vectors. For antisymmetric $A_{ab}$:
+        $$\big[\tfrac14A_{ab}\gamma^a\gamma^b,\;\gamma^c\big]=\gamma^a\,A_{ac}.$$
+
+        It is the basis transformed by $A$, so $\bar\psi\gamma^\mu\psi$ is differentiated like a vector.
+  structures: |
+    One needs orientation and metric (for orthonormal frames) and the topological condition $w_2=0$. Every orientable manifold of dimension at most 3 has a spin structure; in dimension 4 the complex projective plane $\mathbb{CP}^2$ has none. In Lorentzian signature the group is $SL(2,\mathbb C)\to SO^+(1,3)$ (card gr-lorentz).
+  applications: |
+    Dirac equation on curved spacetime and in curvilinear coordinates (deformed graphene, fermions around black holes). In theories on compact spaces the choice of boundary signs is part of the definition: in thermal field theory fermions are antiperiodic in Euclidean time.
+  source: Schuller, Geometric Anatomy, ch. 27; Nakahara, ch. 11
+  connections:
+    - field: Statistical mechanics
+      note: |
+        Fermionic Matsubara frequencies $(2n+1)\pi T$: this is the antiperiodic condition.
