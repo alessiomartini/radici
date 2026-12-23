@@ -1,0 +1,808 @@
+# Electromagnetism and special relativity. Schema in README.md.
+# Conventions: SI units; signature (+,-,-,-); x^0 = ct; A^mu = (phi/c, A), hence A_mu = (phi/c, -A);
+# F_{mu nu} = d_mu A_nu - d_nu A_mu, hence F_{0i} = E_i/c and F_{ij} = -eps_{ijk} B_k; J^mu = (c rho, j).
+
+- id: em-maxwell
+  field: Electromagnetism and special relativity
+  kind: proposizione
+  title: Maxwell equations, charge and displacement current
+  prereq: []
+  prompt: |
+    In vacuum, in SI units, with charge density $\rho$ and current density $\mathbf j$:
+
+    1. Write the four Maxwell equations, local and integral, and say what each one states.
+    2. Show that without the $\partial_t\mathbf E$ term in Ampère's law one reaches a contradiction.
+    3. What constraint do the equations put on the sources?
+  answer: |
+    $$\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0},\qquad\nabla\cdot\mathbf B=0$$
+    $$\nabla\times\mathbf E=-\partial_t\mathbf B,\qquad\nabla\times\mathbf B=\mu_0\mathbf j+\mu_0\varepsilon_0\,\partial_t\mathbf E$$
+    **Gauss**: the flux of $\mathbf E$ through a closed surface is the enclosed charge divided by $\varepsilon_0$. **No monopoles**: the flux of $\mathbf B$ is zero, its lines have no beginning and no end. **Faraday**: the circulation of $\mathbf E$ is minus the time derivative of the flux of $\mathbf B$. **Ampère-Maxwell**: the circulation of $\mathbf B$ comes from the current and from the change of the flux of $\mathbf E$.
+
+    The divergence of the last one forces **charge conservation**
+    $$\partial_t\rho+\nabla\cdot\mathbf j=0 .$$
+  solutions:
+    - label: Why the displacement current is needed
+      steps: |
+        The divergence of a curl is zero. With $\nabla\times\mathbf B=\mu_0\mathbf j$ one would always have $\nabla\cdot\mathbf j=0$, which is false while a capacitor is charging.
+
+        Adding the term,
+        $$0=\mu_0\nabla\cdot\mathbf j+\mu_0\varepsilon_0\,\partial_t\nabla\cdot\mathbf E=\mu_0\big(\nabla\cdot\mathbf j+\partial_t\rho\big).$$
+
+        Integral form: two surfaces with the same boundary, one crossing the wire and one passing between the plates. The first sees the current $I$, the second $\varepsilon_0\,d\Phi_E/dt$, with $\Phi_E=Q/\varepsilon_0$: the two numbers coincide.
+    - label: Constraints and evolution
+      steps: |
+        The two curl equations evolve the fields; the two divergence equations are **constraints** on the initial data.
+
+        If charge is conserved, the constraints propagate by themselves:
+        $$\partial_t\Big(\nabla\cdot\mathbf E-\frac{\rho}{\varepsilon_0}\Big)=-\frac{1}{\varepsilon_0}\big(\nabla\cdot\mathbf j+\partial_t\rho\big)=0,\qquad\partial_t\nabla\cdot\mathbf B=0 .$$
+  applications: |
+    Recipe for problems with symmetry (sphere, wire, plane, solenoid): choose the surface or loop on which the field is constant and use the integral form. Time-domain simulators (FDTD method) evolve only the two curl equations, on staggered grids that preserve the constraints. The displacement current is what allows waves: without it, no radio and no light, with $c=1/\sqrt{\mu_0\varepsilon_0}$.
+  source: Griffiths, Introduction to Electrodynamics, ch. 7; Jackson, Classical Electrodynamics, ch. 6
+  connections:
+    - field: Differential geometry
+      note: |
+        The integral forms are Stokes' theorem (card dg-stokes); compatibility with charge is $d^2=0$ (card dg-d2).
+    - field: Fluid dynamics
+      note: |
+        $\partial_t\rho+\nabla\cdot\mathbf j=0$ is the continuity equation: the same for mass, quantum probability, heat.
+
+- id: em-potenziali
+  field: Electromagnetism and special relativity
+  kind: derivazione
+  title: Potentials and gauge freedom
+  prereq: [em-maxwell]
+  prompt: |
+    1. Introduce $\phi$ and $\mathbf A$: which Maxwell equations do they solve, and under which assumption on the domain?
+    2. Which transformations of $(\phi,\mathbf A)$ leave the fields unchanged?
+    3. Write the equations for the potentials in the Lorenz gauge and in the Coulomb gauge.
+  answer: |
+    $$\mathbf B=\nabla\times\mathbf A,\qquad\mathbf E=-\nabla\phi-\partial_t\mathbf A$$
+    solve the two source-free equations. The **gauge** freedom is
+    $$\mathbf A\to\mathbf A+\nabla\chi,\qquad\phi\to\phi-\partial_t\chi .$$
+    With $\Box=\frac1{c^2}\partial_t^2-\nabla^2$:
+
+    **Lorenz**, $\nabla\cdot\mathbf A+\frac1{c^2}\partial_t\phi=0$: $\;\Box\phi=\rho/\varepsilon_0$, $\;\Box\mathbf A=\mu_0\mathbf j$.
+
+    **Coulomb**, $\nabla\cdot\mathbf A=0$: $\;\nabla^2\phi=-\rho/\varepsilon_0$, $\;\Box\mathbf A+\frac1{c^2}\nabla\partial_t\phi=\mu_0\mathbf j$.
+  solutions:
+    - label: From the equations with sources
+      steps: |
+        $\nabla\cdot\mathbf B=0$ gives $\mathbf B=\nabla\times\mathbf A$; then Faraday says $\nabla\times(\mathbf E+\partial_t\mathbf A)=0$, so that field is $-\nabla\phi$.
+
+        Substituting into the other two:
+        $$-\nabla^2\phi-\partial_t\nabla\cdot\mathbf A=\frac{\rho}{\varepsilon_0},\qquad\Box\mathbf A+\nabla\Big(\nabla\cdot\mathbf A+\frac1{c^2}\partial_t\phi\Big)=\mu_0\mathbf j .$$
+
+        The bracket is what vanishes in the Lorenz gauge. One can always get there by solving a wave equation for $\chi$; the $\chi$ with $\Box\chi=0$ remain free.
+    - label: The Coulomb paradox
+      steps: |
+        In the Coulomb gauge $\phi$ is the **instantaneous** potential of the charges. It does not violate causality: $\phi$ is not measured, and the term $\partial_t\mathbf A$ cancels the instantaneous part in $\mathbf E$.
+
+        It is the natural gauge when there are no sources ($\phi=0$): the two transverse polarizations remain.
+  structures: |
+    Going from $\nabla\cdot\mathbf B=0$ to a global $\mathbf A$ requires the second cohomology group of the domain to be trivial (card dg-derham). With a monopole at the origin two potentials are needed, on two charts, related by a gauge transformation.
+  applications: |
+    Practical choice: Lorenz for radiation and covariant calculations (four decoupled wave equations), Coulomb for atoms and quantum optics. In magnetostatics one solves $\nabla^2\mathbf A=-\mu_0\mathbf j$ as three Poisson problems. The **Aharonov-Bohm** effect shows that the circulation of $\mathbf A$ is observable even where $\mathbf B=0$.
+  source: Jackson, Classical Electrodynamics, ch. 6
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The gauge also acts on the wave function, with a phase $e^{iq\chi/\hbar}$: demanding that the phase be local forces one to introduce $A$.
+    - field: Differential geometry
+      note: |
+        $A$ is a connection, $F$ its curvature (card dg-connessione).
+
+- id: em-trasformazioni
+  field: Electromagnetism and special relativity
+  kind: derivazione
+  title: Postulates and Lorentz transformations
+  prereq: []
+  prompt: |
+    Two inertial frames, with $S'$ moving with velocity $v$ along $x$ relative to $S$.
+
+    1. State the postulates, including those one uses without saying so.
+    2. Derive the transformations between $(t,x,y,z)$ and $(t',x',y',z')$.
+    3. What do you get if you do not postulate the invariance of $c$?
+  answer: |
+    Postulates: **relativity** (no inertial frame is preferred), **invariance of $c$**; also homogeneity and isotropy.
+    $$x'=\gamma(x-vt),\qquad t'=\gamma\Big(t-\frac{vx}{c^2}\Big),\qquad y'=y,\quad z'=z,\qquad\gamma=\frac{1}{\sqrt{1-v^2/c^2}} .$$
+    Without the postulate on $c$ one is left with a family with a universal constant $K$: $K=0$ is Galilei, $K=1/c^2$ is Lorentz.
+  solutions:
+    - label: With a flash of light
+      steps: |
+        Homogeneity: the map is linear. The origin of $S'$ has $x=vt$, hence $x'=a(x-vt)$.
+
+        Relativity and isotropy: the inverse has the same form with $v\to-v$ and the same factor, $x=a(x'+vt')$.
+
+        A light signal has $x=ct$ and $x'=ct'$:
+        $$ct'=a(c-v)t,\qquad ct=a(c+v)t'.$$
+        Multiplying, $c^2=a^2(c^2-v^2)$, hence $a=\gamma$. Then $t'$ follows from $x=\gamma(x'+vt')$.
+
+        $y'=y$ because a possible factor $\kappa(v)$ must hold for the inverse too and does not depend on the direction: $\kappa^2=1$.
+
+        **Check**: for $v\ll c$ one recovers $x'=x-vt$, $t'=t$.
+    - label: Without light (Ignatowski)
+      steps: |
+        Linearity, isotropy, relativity and the fact that the transformations form a group give
+        $$x'=\gamma(x-vt),\qquad t'=\gamma(t-Kvx),\qquad\gamma=\frac{1}{\sqrt{1-Kv^2}},$$
+        with the same $K$ for everyone: composing two boosts with different $K$ would not give a boost again.
+
+        $K<0$ gives Euclidean rotations of the $(t,x)$ plane: composing positive velocities one can go through infinity and change sign, and there is no invariant causal order. It is discarded.
+
+        $K>0$ implies an invariant limiting speed $1/\sqrt K$. Its value is measured.
+      uses:
+        - field: Group theory
+          result: Closure under composition of a one-parameter family of transformations (card gr-ex-boost).
+  structures: |
+    One needs a group of linear transformations of $\mathbb R^4$ leaving invariant the quadratic form $c^2t^2-|\mathbf x|^2$. Dropping homogeneity, linearity fails: that is the door to general relativity, where inertial frames exist only locally.
+  applications: |
+    Recipe for a kinematics problem: give a name to the **events**, write their coordinates in one frame, transform. Almost all paradoxes come from confusing "simultaneous in $S$" with "simultaneous in $S'$": two events with $\Delta t=0$ have $\Delta t'=-\gamma v\,\Delta x/c^2$.
+  source: Jackson, Classical Electrodynamics, ch. 11; Landau, Lifshitz, The Classical Theory of Fields, ch. 1
+  connections:
+    - field: Groups and Lie algebras
+      note: |
+        With rotations and boosts one gets the Lorentz group (card gr-lorentz); rapidities add (card gr-ex-boost).
+
+- id: em-minkowski
+  field: Electromagnetism and special relativity
+  kind: definizione
+  title: Minkowski geometry, proper time and the twins
+  prereq: [em-trasformazioni]
+  prompt: |
+    Let the interval between two events be
+    $$\Delta s^2=c^2\Delta t^2-|\Delta\mathbf x|^2 .$$
+    1. Classify intervals. For which ones is the time order absolute?
+    2. Define proper time and derive time dilation and length contraction.
+    3. Twins: one stays, the other goes and comes back at $0.8\,c$, and 10 years pass at home. Why is the situation not symmetric?
+  answer: |
+    $\Delta s^2>0$ **timelike**, $=0$ **lightlike**, $<0$ **spacelike**. For the first two the order is the same for everyone (causality); for the third it depends on the frame.
+
+    **Proper time**, the one shown by a clock that travels along the world line:
+    $$\tau=\int\sqrt{1-v^2/c^2}\;dt .$$
+    Hence $\Delta t=\gamma\,\Delta\tau$; a length, measured at simultaneous times, is $L=L_0/\gamma$.
+
+    The travelling twin ages 6 years. Their line is a broken one: they change inertial frame, the other does not. Between two events the straight line is the line of **maximal** proper time.
+  figure_answer: Twin diagram. The dashed lines are the traveller's simultaneity lines just before and just after the turnaround, and at home they jump from year 1.8 to year 8.2.
+  solutions:
+    - label: Reversed triangle inequality
+      steps: |
+        Each leg of the trip lasts 5 years at home: $\tau=5\sqrt{1-0.64}=3$ years, $6$ in total.
+
+        For future-pointing timelike vectors $|u+v|\ge|u|+|v|$: the minus sign in the metric reverses the inequality. In the rest frame of $u+v$ (the home one) it is obvious, since $\sqrt{1-v^2/c^2}\le1$.
+
+        Acceleration does not "cause" the difference: it only says which of the two lines is bent.
+    - label: Where the missing years are
+      steps: |
+        On the way out the traveller sees the home clock running slow: at the turnaround, what is simultaneous for them is year $3/\gamma=1.8$.
+
+        Right after, with the new velocity, it is year $8.2$. Simultaneity has jumped by $6.4$ years.
+
+        **Check**: $1.8+6.4+1.8=10$.
+  structures: |
+    An affine space with a bilinear form of signature $(+,-,-,-)$: it is not a distance (it can be zero or negative). A time orientation is also needed to tell past from future. The formula for proper time holds unchanged with $g_{\mu\nu}(x)$: it is the clock postulate of general relativity.
+  applications: |
+    Cosmic muons with energy 3 GeV have $\gamma\approx28$: on average they travel about $19$ km instead of the $660$ m without dilation, and reach the ground. GPS clocks must be corrected: about $-7\,\mu\text{s}$ per day for velocity and $+45\,\mu\text{s}$ for gravity.
+  source: Schuller, Theoretische Mechanik, ch. 22; Landau, Lifshitz, The Classical Theory of Fields, ch. 1
+  connections:
+    - field: Differential geometry
+      note: |
+        Lines of maximal proper time are the geodesics (card dg-geodetiche).
+    - field: Analysis
+      note: |
+        The indefinite form makes the wave equation hyperbolic: data propagate inside the light cone.
+
+- id: em-quadrimpulso
+  field: Electromagnetism and special relativity
+  kind: formula
+  title: Four-momentum and energy-momentum relation
+  prereq: [em-minkowski]
+  prompt: |
+    1. Define four-velocity and four-momentum, with signature $(+,-,-,-)$.
+    2. Derive
+    $$E^2=p^2c^2+m^2c^4$$
+    and discuss the limits $p\ll mc$ and $m=0$.
+    3. Is the mass of a system the sum of the masses?
+  answer: |
+    $u^\mu=dx^\mu/d\tau=\gamma(c,\mathbf v)$, with $u^\mu u_\mu=c^2$. $p^\mu=mu^\mu=(E/c,\mathbf p)$, that is
+    $$E=\gamma mc^2,\qquad\mathbf p=\gamma m\mathbf v .$$
+    $p^\mu p_\mu=m^2c^2$ gives the relation. For $p\ll mc$: $E\approx mc^2+p^2/2m$. For $m=0$: $E=pc$ and the speed is $c$.
+
+    No. The **invariant mass** is $M^2c^2=\big(\sum p^\mu\big)\big(\sum p_\mu\big)$: two photons of energy $E$ in opposite directions have $M=2E/c^2$.
+  solutions:
+    - label: Why precisely this four-vector
+      steps: |
+        $d\tau$ is invariant and $dx^\mu$ is a four-vector, hence so is $u^\mu$. The norm is computed in the rest frame, $u=(c,0)$.
+
+        A conservation law $\sum p^\mu$ written with four-vectors holds in all frames. With $m\mathbf v$ it would not.
+
+        $v=pc^2/E$ in every case, so $v=c$ if $m=0$.
+    - label: From the action
+      steps: |
+        With $L=-mc^2\sqrt{1-v^2/c^2}$ one has $\mathbf p=\partial L/\partial\mathbf v=\gamma m\mathbf v$ and $H=\gamma mc^2$ (card cm-ex-relativistica).
+
+        $E$ and $\mathbf p$ are the Noether charges of time and space translations (card cm-noether).
+  applications: |
+    In particle kinematics one works with invariants: write the conservation of $p^\mu$, isolate what you do not care about and square. The mass of an unstable particle is reconstructed from its decay products (this is how the Higgs boson was seen in two photons). The mass of the proton is mostly energy of its constituents, not the sum of the quark masses.
+  source: Jackson, Classical Electrodynamics, ch. 11
+  connections:
+    - field: Quantum mechanics
+      note: |
+        With $p^\mu\to i\hbar\,\partial^\mu$ the relation becomes the Klein-Gordon equation.
+
+- id: em-ex-compton
+  field: Electromagnetism and special relativity
+  kind: esercizio
+  title: Compton effect and threshold energy
+  prereq: [em-quadrimpulso]
+  prompt: |
+    1. A photon of energy $E$ hits an electron at rest and leaves at angle $\theta$. Find $E'$, then the numerical values for $E=661.7$ keV and $\theta=180^\circ$.
+    2. What is the minimum kinetic energy of a proton on a proton at rest for the reaction
+    $$p+p\to p+p+p+\bar p\;?$$
+    And if the two protons collide head-on?
+  answer: |
+    $$\frac1{E'}-\frac1E=\frac{1-\cos\theta}{m_ec^2},\qquad\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta),$$
+    with $h/m_ec\approx2.43$ pm. At $180^\circ$: $E'\approx184$ keV, the electron gets $477$ keV.
+
+    Fixed target: $T_{\min}=6\,m_pc^2\approx5.63$ GeV. Colliding beams: $m_pc^2\approx0.94$ GeV per proton.
+  solutions:
+    - label: Squaring the four-momentum
+      steps: |
+        Let $k,k'$ be the four-momenta of the photon and $p,p'$ of the electron. Isolate what is not measured: $p'=p+k-k'$.
+
+        Squaring, with $p'^2=p^2$ and $k^2=k'^2=0$:
+        $$p\cdot(k-k')=k\cdot k' .$$
+        With $p=(m_ec,0)$: $m_e(E-E')=EE'(1-\cos\theta)/c^2$.
+
+        **Check**: at $\theta=0$ one has $E'=E$; for $E\ll m_ec^2$ one has $E'\approx E$ (Thomson).
+    - label: The threshold
+      steps: |
+        At threshold the four final particles are at rest in the center of mass frame: invariant mass $4m_p$.
+
+        Fixed target, $E$ total energy of the projectile:
+        $$(E+m_pc^2)^2-p^2c^2=2m_p^2c^4+2m_pc^2E\ge16\,m_p^2c^4,$$
+        hence $E\ge7m_pc^2$.
+
+        In a head-on collision the total momentum vanishes and all the energy is available: $2E\ge4m_pc^2$.
+  applications: |
+    The **Compton edge** at $477$ keV is seen in the spectra of gamma detectors with a caesium 137 source. The Berkeley Bevatron was sized above $5.6$ GeV precisely to produce antiprotons. The gain of colliders explains why almost all frontier accelerators use colliding beams.
+  source: Jackson, Classical Electrodynamics, ch. 11
+  connections:
+    - field: Astrophysics
+      note: |
+        Same computation for the GZK threshold: ultra-high-energy cosmic protons produce pions on the photons of the microwave background.
+
+- id: em-covarianza
+  field: Electromagnetism and special relativity
+  kind: derivazione
+  title: How E and B transform, and the invariants
+  prereq: [em-potenziali, em-minkowski]
+  prompt: |
+    With $A_\mu=(\phi/c,-\mathbf A)$ and
+    $$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$$
+    (signature $(+,-,-,-)$)
+
+    1. Write the components of $F$ in terms of $\mathbf E$ and $\mathbf B$.
+    2. Derive how the fields change under a boost of velocity $v$ along $x$.
+    3. Which combinations are invariant, and what do they imply?
+  answer: |
+    $F_{0i}=E_i/c$, $F_{ij}=-\epsilon_{ijk}B_k$. For the boost:
+    $$E'_x=E_x,\qquad E'_y=\gamma(E_y-vB_z),\qquad E'_z=\gamma(E_z+vB_y)$$
+    $$B'_x=B_x,\qquad B'_y=\gamma\Big(B_y+\frac{v}{c^2}E_z\Big),\qquad B'_z=\gamma\Big(B_z-\frac{v}{c^2}E_y\Big)$$
+    Invariants: $|\mathbf E|^2-c^2|\mathbf B|^2$ and $\mathbf E\cdot\mathbf B$. A plane wave (both zero) is a plane wave for everyone. If $\mathbf E\cdot\mathbf B=0$ and $E<cB$ there is a frame without $\mathbf E$; if $E>cB$ one without $\mathbf B$.
+  solutions:
+    - label: Transforming a tensor
+      steps: |
+        $F'^{\mu\nu}=\Lambda^\mu{}_\alpha\Lambda^\nu{}_\beta F^{\alpha\beta}$, that is in matrices $F'=\Lambda F\Lambda^T$ with upper indices.
+
+        The components $01$ and $23$ are invariant (the boost block has determinant 1); $02,12$ mix with each other, and so do $03,13$.
+
+        **Check**: for $v\ll c$, $\mathbf E'\approx\mathbf E+\mathbf v\times\mathbf B$: it is the Lorentz force seen by the charge.
+    - label: Invariants as contractions
+      steps: |
+        $$F_{\mu\nu}F^{\mu\nu}=2\Big(|\mathbf B|^2-\frac{|\mathbf E|^2}{c^2}\Big),\qquad\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}\propto\frac{\mathbf E\cdot\mathbf B}{c}.$$
+        The second one changes sign under parity: it is a **pseudoscalar**.
+
+        Frame without $\mathbf E$: velocity $\mathbf v=\mathbf E\times\mathbf B/B^2$, of modulus $E/B<c$ if the fields are orthogonal.
+  applications: |
+    **The magnetism of a wire** is a relativistic effect: in the frame of a charge running parallel to it, the neutral wire appears charged and the force $q\mathbf v\times\mathbf B$ becomes electric. In crossed fields a particle drifts with $\mathbf E\times\mathbf B/B^2$ whatever its charge (plasmas, magnetrons, velocity selectors).
+  source: Jackson, Classical Electrodynamics, ch. 11; Schuller, Theoretische Mechanik, ch. 23
+  connections:
+    - field: Groups and Lie algebras
+      note: |
+        $F$ lives in $(1,0)\oplus(0,1)$: $\mathbf E\pm ic\mathbf B$ transforms with a complex rotation (card gr-lorentz), and its square gives both invariants at once.
+
+- id: em-ex-carica-moto
+  field: Electromagnetism and special relativity
+  kind: esercizio
+  title: Field of a uniformly moving charge
+  prereq: [em-covarianza]
+  prompt: |
+    A charge $q$ moves with constant velocity $v=\beta c$ along $x$.
+
+    1. Find $\mathbf E$ and $\mathbf B$ by boosting the Coulomb field.
+    2. Where does $\mathbf E$ point? How large is it along the motion and across it, at the same distance?
+    3. Check the flux through a sphere.
+  answer: |
+    With $r$ and $\theta$ measured from the **present** position of the charge:
+    $$\mathbf E=\frac{q}{4\pi\varepsilon_0r^2}\,\frac{1-\beta^2}{(1-\beta^2\sin^2\theta)^{3/2}}\,\hat{\mathbf r},\qquad\mathbf B=\frac{\mathbf v\times\mathbf E}{c^2}.$$
+    $\mathbf E$ is radial from the present position. Compared with Coulomb, along the motion it is reduced by $1/\gamma^2$, across it enhanced by $\gamma$. The flux is $q/\varepsilon_0$.
+  figure_answer: Field lines of a charge at rest and of one with speed 0.9 c. When moving they crowd towards the transverse plane.
+  solutions:
+    - label: Boost
+      steps: |
+        In the rest frame $\mathbf E'=q\mathbf r'/4\pi\varepsilon_0r'^3$ and $\mathbf B'=0$. Going back: $E_x=E'_x$, $E_{y,z}=\gamma E'_{y,z}$, with $x'=\gamma(x-vt)$, $y'=y$, $z'=z$:
+        $$\mathbf E=\frac{q\gamma}{4\pi\varepsilon_0}\,\frac{(x-vt,\,y,\,z)}{[\gamma^2(x-vt)^2+y^2+z^2]^{3/2}} .$$
+        The denominator is $\gamma^3r^3(1-\beta^2\sin^2\theta)^{3/2}$.
+
+        The field comes from the past (retardation), but for uniform motion it "extrapolates" exactly to the present position.
+    - label: The flux
+      steps: |
+        With $\mu=\cos\theta$:
+        $$\frac{q}{2\varepsilon_0}(1-\beta^2)\int_{-1}^{1}\frac{d\mu}{(1-\beta^2+\beta^2\mu^2)^{3/2}}=\frac{q}{\varepsilon_0},$$
+        using the primitive $\mu/\big[(1-\beta^2)\sqrt{1-\beta^2+\beta^2\mu^2}\big]$.
+
+        **Check**: for $\beta\to0$ it is Coulomb. Charge is invariant: the same at every speed.
+  applications: |
+    For $\gamma\gg1$ an observer to the side sees a short transverse pulse, of duration about $b/\gamma v$: it is like a flash of nearly real photons (**Weizsäcker-Williams**), used to estimate cross sections in heavy-ion collisions and the energy loss in matter.
+  source: Jackson, Classical Electrodynamics, ch. 11; Griffiths, ch. 12
+  connections:
+    - field: QFT
+      note: |
+        The equivalent photon approximation is the ancestor of parton distribution functions.
+
+- id: em-forme
+  field: Electromagnetism and special relativity
+  kind: proposizione
+  title: Maxwell with forms and the role of the metric
+  prereq: [dg-ex-maxwell, dg-metrica, em-covarianza]
+  prompt: |
+    With $A=A_\mu dx^\mu$, $F=dA$ and the current $J=J_\mu dx^\mu$:
+
+    1. Write Maxwell's equations in two lines.
+    2. Where does the metric enter, and how much of it is really needed?
+    3. Derive charge conservation.
+  answer: |
+    $$dF=0,\qquad d\star F=-\mu_0\star J$$
+    The first is automatic from $F=dA$ and does not use the metric. The second uses it in $\star$. On 2-forms in 4 dimensions $\star$ does not change if $g\to\Omega^2g$: in vacuum the **conformal** class is enough, that is the light cones.
+
+    $d^2=0$ gives $d\star J=0$, which is $\partial_\mu J^\mu=0$.
+
+    Conventions: $\alpha\wedge\star\beta=g(\alpha,\beta)\,\mathrm{vol}$, $\mathrm{vol}=dx^0\wedge dx^1\wedge dx^2\wedge dx^3$, signature $(+,-,-,-)$. In these, $F$ has the sign **opposite** to the one in card dg-ex-maxwell.
+  solutions:
+    - label: Signs and components
+      steps: |
+        $$F=E_x\,dt\wedge dx+E_y\,dt\wedge dy+E_z\,dt\wedge dz-B_x\,dy\wedge dz-B_y\,dz\wedge dx-B_z\,dx\wedge dy$$
+        and $J=\rho c^2\,dt-\mathbf j\cdot d\mathbf x$. $dF=0$ does not feel the overall sign of $F$; the equation with sources does.
+
+        In components the second one is $\partial_\mu F^{\mu\nu}=\mu_0J^\nu$; for $\nu=0$ it is Gauss.
+    - label: Why conformal
+      steps: |
+        $(\star F)_{\mu\nu}$ is proportional to $\sqrt{|g|}\,\epsilon_{\mu\nu\rho\sigma}g^{\rho\alpha}g^{\sigma\beta}F_{\alpha\beta}$. With $g\to\Omega^2g$: $\sqrt{|g|}$ picks up $\Omega^4$, the two inverses $\Omega^{-4}$.
+
+        The 3-form $\star J$ can be regarded as primary (charges are counted, without a metric). Then $g$ sits only in the **constitutive relation** $H=\star F/\mu_0$, with $dH$ equal to the source (sign according to conventions).
+      uses:
+        - field: Differential geometry
+          result: Hodge star and volume form (card dg-metrica).
+  structures: |
+    For $dF=0$: only the smooth structure. For the other one: orientation, a metric (or a relation $H(F)$, for instance that of a medium). If the domain has nontrivial cohomology, $dF=0$ does not imply $F=dA$ (monopole, card dg-derham).
+  applications: |
+    Conformal invariance: light follows the same trajectories in conformal metrics, so an expanding universe with flat slices does not mix the waves, it dilutes and redshifts them. In numerical methods (discrete exterior calculus, edge elements) $E$ lives on edges and $B$ on faces, and the constraints are exact.
+  source: Jackson, Classical Electrodynamics, ch. 11 for the components; Schuller, Gravity and Light, ch. 14
+  connections:
+    - field: Gauge theories
+      note: |
+        With a non-abelian group $F=dA+A\wedge A$ and the equations become $D F=0$, $D\star F\propto\star J$: Yang-Mills.
+
+- id: em-azione
+  field: Electromagnetism and special relativity
+  kind: derivazione
+  title: Action, Maxwell equations and Lorentz force
+  prereq: [cm-azione, cm-el, em-covarianza]
+  prompt: |
+    Consider
+    $$S=-mc\int ds-q\int A_\mu\,dx^\mu-\frac{1}{4\mu_0}\int F_{\mu\nu}F^{\mu\nu}\,d^3x\,dt$$
+    in SI units and signature $(+,-,-,-)$.
+
+    1. Varying the world line, derive the Lorentz force.
+    2. Varying $A_\mu$, derive Maxwell's equations with sources.
+    3. Where is gauge invariance, and what does it require?
+  answer: |
+    $$m\frac{du_\mu}{d\tau}=qF_{\mu\nu}u^\nu,$$
+    that is $\frac{d}{dt}(\gamma m\mathbf v)=q(\mathbf E+\mathbf v\times\mathbf B)$ and $\frac{d}{dt}(\gamma mc^2)=q\,\mathbf E\cdot\mathbf v$.
+    $$\partial_\mu F^{\mu\nu}=\mu_0J^\nu .$$
+    With $A_\mu\to A_\mu-\partial_\mu\chi$ the coupling term changes by $\int J^\mu\partial_\mu\chi$, a boundary term **if and only if** $\partial_\mu J^\mu=0$.
+  solutions:
+    - label: The particle
+      steps: |
+        Free part: $\delta(-mc\int ds)=\int m\,\frac{du_\mu}{d\tau}\,\delta x^\mu\,d\tau$ (one integration by parts).
+
+        Coupling:
+        $$\delta\Big(-q\int A_\nu dx^\nu\Big)=-q\int(\partial_\mu A_\nu-\partial_\nu A_\mu)\,u^\nu\,\delta x^\mu\,d\tau .$$
+        The sum must vanish for every $\delta x^\mu$. The spatial component has $F_{i0}u^0+F_{ij}u^j=-\gamma(\mathbf E+\mathbf v\times\mathbf B)_i$ and $u_i=-\gamma v_i$.
+    - label: The field
+      steps: |
+        For a particle $J^\mu=q\,(c,\mathbf v)\,\delta^3(\mathbf x-\mathbf x(t))$, and the coupling becomes $-\int J^\mu A_\mu\,d^3x\,dt$. The field Lagrangian is $\varepsilon_0E^2/2-B^2/2\mu_0$.
+        $$\delta S=\int\delta A_\nu\Big(\frac1{\mu_0}\partial_\mu F^{\mu\nu}-J^\nu\Big)d^3x\,dt .$$
+        One varies $A$, not $\mathbf E$ and $\mathbf B$: varying the fields as independent one would find that they vanish.
+      uses:
+        - field: Calculus of variations
+          result: Fundamental lemma, after integrating by parts (card cm-el).
+  structures: |
+    Choices that fix the action: Lorentz and gauge invariance, at most first derivatives of $A$, linear field (quadratic action). $\epsilon FF$ is still possible, but it is a total derivative. Dropping gauge invariance one can add $A_\mu A^\mu$: a massive photon (Proca).
+  applications: |
+    Recipe to couple a particle to a field: $\mathbf p\to\mathbf p-q\mathbf A$ and add $q\phi$. From this comes the Hamiltonian for accelerators and for an atom in a field. The magnetic field does no work: the energy changes only through $\mathbf E$.
+  source: Landau, Lifshitz, The Classical Theory of Fields, ch. 3-4; Schuller, Gravity and Light, ch. 14
+  connections:
+    - field: General relativity
+      note: |
+        With $\sqrt{-g}\,g^{\mu\alpha}g^{\nu\beta}$ the action holds in curved spacetime; varying it with respect to the metric gives the energy-momentum tensor.
+    - field: QFT
+      note: |
+        It is the action of quantum electrodynamics, with the Dirac field in place of the particle.
+
+- id: em-poynting
+  field: Electromagnetism and special relativity
+  kind: teorema
+  title: Poynting theorem and energy-momentum tensor
+  prereq: [em-azione, cm-noether]
+  prompt: |
+    1. Derive from Maxwell the local balance of the field energy.
+    2. Collect energy, flux and stresses into a tensor $T^{\mu\nu}$ and write its balance law (signature $(+,-,-,-)$).
+    3. What does Noether's theorem give for translations, and why is it not immediately $T^{\mu\nu}$?
+  answer: |
+    $$\partial_t u+\nabla\cdot\mathbf S=-\mathbf j\cdot\mathbf E,\qquad u=\frac{\varepsilon_0E^2}{2}+\frac{B^2}{2\mu_0},\qquad\mathbf S=\frac{\mathbf E\times\mathbf B}{\mu_0}.$$
+    $$T^{\mu\nu}=\frac1{\mu_0}\Big(F^{\mu\alpha}F_\alpha{}^\nu+\frac14\eta^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\Big),\qquad\partial_\mu T^{\mu\nu}=-F^{\nu\alpha}J_\alpha .$$
+    $T^{00}=u$, $T^{0i}=S_i/c$ (that is $c$ times the momentum density $\mathbf S/c^2$), $T^{ij}$ is minus the Maxwell stress tensor. It is symmetric and traceless.
+
+    Noether gives the **canonical** tensor, neither symmetric nor gauge invariant: it differs from $T$ by an identically conserved divergence.
+  solutions:
+    - label: Two lines of vector calculus
+      steps: |
+        $\nabla\cdot(\mathbf E\times\mathbf B)=\mathbf B\cdot\nabla\times\mathbf E-\mathbf E\cdot\nabla\times\mathbf B$. Substitute Faraday and Ampère-Maxwell:
+        $$\nabla\cdot(\mathbf E\times\mathbf B)=-\mathbf B\cdot\partial_t\mathbf B-\mu_0\,\mathbf j\cdot\mathbf E-\mu_0\varepsilon_0\,\mathbf E\cdot\partial_t\mathbf E .$$
+        $-\mathbf j\cdot\mathbf E$ is the work taken from the field: together with matter, the total energy is conserved.
+
+        For momentum, with $g_i=S_i/c^2$ and $\sigma_{ij}=\varepsilon_0(E_iE_j-\frac12\delta_{ij}E^2)+\frac1{\mu_0}(B_iB_j-\frac12\delta_{ij}B^2)$:
+        $$\partial_t g_i-\partial_j\sigma_{ij}=-(\rho\mathbf E+\mathbf j\times\mathbf B)_i .$$
+    - label: Noether and the Belinfante correction
+      steps: |
+        In vacuum, for translations (card cm-noether, field version):
+        $$\Theta^\mu{}_\nu=-\frac1{\mu_0}F^{\mu\alpha}\partial_\nu A_\alpha+\frac1{4\mu_0}\delta^\mu_\nu F^2 .$$
+        Writing $\partial_\nu A_\alpha=F_{\nu\alpha}+\partial_\alpha A_\nu$ and using $\partial_\alpha F^{\mu\alpha}=0$:
+        $$T^\mu{}_\nu=\Theta^\mu{}_\nu+\frac1{\mu_0}\partial_\alpha\big(F^{\mu\alpha}A_\nu\big).$$
+        The added term has vanishing divergence because $F^{\mu\alpha}$ is antisymmetric, and does not change the total charges if the fields decay.
+  applications: |
+    In a DC cable the energy does not travel inside the copper: it flows in the space around, along the wires, and enters sideways to give Joule heating. The **radiation pressure** of absorbed sunlight is $I/c\approx4.5\,\mu\text{Pa}$ (solar sails). Maxwell stresses give the force on a conductor by integrating over its surface only.
+  source: Jackson, Classical Electrodynamics, ch. 6 and 12; Schuller, Gravity and Light, ch. 14
+  connections:
+    - field: General relativity
+      note: |
+        $T_{\mu\nu}$ defined by varying the metric comes out already symmetric and gauge invariant, and is the source of Einstein's equations.
+    - field: Cosmology
+      note: |
+        Vanishing trace means pressure equal to one third of the energy density: the equation of state of radiation.
+
+- id: em-immagini
+  field: Electromagnetism and special relativity
+  kind: derivazione
+  title: Boundary value problems and image charges
+  prereq: [em-potenziali]
+  prompt: |
+    A charge $q$ sits at distance $d$ from a grounded conducting plane.
+
+    1. Why is the solution of $\nabla^2\phi=-\rho/\varepsilon_0$ with $\phi$ given on the boundary unique?
+    2. Find $\phi$, the induced charge, the force on the charge and the energy.
+    3. And for a grounded sphere of radius $R$, with the charge at distance $D>R$ from the center?
+  answer: |
+    Place an **image** charge $-q$ at the mirror point: in the half space of the charge $\phi$ satisfies equation and boundary condition, hence it is the solution.
+    $$\sigma(r)=-\frac{qd}{2\pi(r^2+d^2)^{3/2}},\qquad F=\frac{q^2}{16\pi\varepsilon_0d^2},\qquad U=-\frac{q^2}{16\pi\varepsilon_0d}.$$
+    The total induced charge is $-q$, the force is attractive, the energy is **half** that of two real charges. Sphere: image $q'=-qR/D$ at distance $R^2/D$ from the center.
+  figure_answer: Field lines of the charge and, dashed, of its image. They reach the plane perpendicularly.
+  solutions:
+    - label: Uniqueness
+      steps: |
+        The difference $w$ of two solutions has $\nabla^2w=0$ and $w=0$ on the boundary:
+        $$\int_V|\nabla w|^2=\oint w\,\partial_nw-\int_Vw\,\nabla^2w=0,$$
+        hence $w$ is constant, that is zero. With $\partial_nw=0$ (Neumann) the solution is unique up to a constant.
+    - label: The plane and the sphere
+      steps: |
+        $$\phi=\frac{q}{4\pi\varepsilon_0}\Big(\frac1{\sqrt{r^2+(z-d)^2}}-\frac1{\sqrt{r^2+(z+d)^2}}\Big),\qquad\sigma=-\varepsilon_0\,\partial_z\phi\big|_{z=0}.$$
+        The energy is the work to bring the charge from infinity: the image moves too, $U=-\int_d^\infty F\,dz$. The factor $1/2$: the field exists only in half of space.
+
+        Sphere: on the surface the distance from the image is $R/D$ times that from the charge, at every angle (similar triangles).
+      uses:
+        - field: Geometry
+          result: The sphere is the locus of points with a fixed ratio of distances from two points (circle of Apollonius).
+  applications: |
+    Electrons near a metal surface (Schottky effect), antennas above a ground plane, dipoles in biophysics near a dielectric interface. For generic geometries: separation of variables (series of harmonics), Green's function, or numerically with finite elements or relaxation.
+  source: Jackson, Classical Electrodynamics, ch. 1-2
+  connections:
+    - field: Complex analysis
+      note: |
+        In two dimensions conformal maps turn a difficult boundary into an easy one (card ca-ex-cilindro).
+    - field: Probability
+      note: |
+        The method of images for heat and the reflection principle of Brownian motion are the same computation (card pr-browniano).
+
+- id: em-multipoli
+  field: Electromagnetism and special relativity
+  kind: derivazione
+  title: Multipole expansion
+  prereq: [em-potenziali]
+  prompt: |
+    Charges localized in a region of radius $a$, observed at distance $r\gg a$.
+
+    1. Expand the potential up to the quadrupole term.
+    2. What do monopole, dipole and quadrupole say about the distribution? How do the fields decay?
+    3. How do $q$, $\mathbf p$, $Q_{ij}$ change if you shift the origin by $\mathbf d$?
+  answer: |
+    $$\phi=\frac1{4\pi\varepsilon_0}\Big(\frac qr+\frac{\mathbf p\cdot\hat{\mathbf n}}{r^2}+\frac{Q_{ij}n_in_j}{2r^3}+\dots\Big)$$
+    $$q=\int\rho,\qquad\mathbf p=\int\mathbf x\,\rho,\qquad Q_{ij}=\int\big(3x_ix_j-|\mathbf x|^2\delta_{ij}\big)\rho .$$
+    **Monopole**: the total charge, what one sees from very far away. **Dipole**: separation between positive and negative. **Quadrupole**: departure from spherical symmetry (elongated or flattened), or two opposite dipoles side by side. The field of the term $l$ goes like $1/r^{l+2}$.
+
+    New origin at $\mathbf d$:
+    $$q'=q,\qquad\mathbf p'=\mathbf p-q\,\mathbf d,$$
+    $$Q'_{ij}=Q_{ij}-3(d_ip_j+p_id_j)+2(\mathbf d\cdot\mathbf p)\delta_{ij}+q(3d_id_j-d^2\delta_{ij}).$$
+    Only the **first nonvanishing moment** is independent of the origin.
+  figure_answer: Equipotentials in a plane for monopole, dipole and linear quadrupole. Red is positive, blue negative.
+  solutions:
+    - label: Taylor
+      steps: |
+        $$\frac1{|\mathbf x-\mathbf x'|}=\frac1r+\frac{\hat{\mathbf n}\cdot\mathbf x'}{r^2}+\frac{3(\hat{\mathbf n}\cdot\mathbf x')^2-r'^2}{2r^3}+O\Big(\frac{r'^3}{r^4}\Big)$$
+        Integrate against $\rho(\mathbf x')$. The term $-r'^2$ is written $-r'^2\delta_{ij}n_in_j$: this is why $Q$ is traceless, with $5$ independent components.
+
+        For the origin: $\mathbf x\to\mathbf x-\mathbf d$ inside the definitions and expand.
+
+        If $q\ne0$, the origin $\mathbf d=\mathbf p/q$ (center of charge) kills the dipole.
+    - label: Spherical harmonics
+      steps: |
+        $$\phi=\frac1{\varepsilon_0}\sum_{l,m}\frac{q_{lm}}{2l+1}\frac{Y_{lm}(\theta,\varphi)}{r^{l+1}},\qquad q_{lm}=\int r^l\,Y_{lm}^*\,\rho .$$
+        Order $l$ has $2l+1$ components: $1,3,5$. They are the irreducible representations of $SO(3)$, which is why rotations do not mix different orders.
+      uses:
+        - field: Representation theory
+          result: Harmonics of fixed degree form the irreducible representation of spin $l$ (card qm-momento-angolare).
+  structures: |
+    The series converges for $r$ larger than the radius of a sphere containing all charges. Inside a void surrounded by charges one uses the interior expansion, in $r^l$ (local field, gradient, ...).
+  applications: |
+    In a slowly varying external field the energy is $U=q\phi-\mathbf p\cdot\mathbf E-\frac16Q_{ij}\partial_iE_j$. CO$_2$ has no dipole but has a quadrupole, which governs its long-range interaction. Deformed nuclei are recognized by their quadrupole. The **fast multipole method** uses the expansion to sum $N$ interactions in about $N$ operations.
+  source: Jackson, Classical Electrodynamics, ch. 4; Griffiths, ch. 3
+  connections:
+    - field: Gravitation
+      note: |
+        Mass has no sign: choosing the center of mass the dipole vanishes. This is why gravitational waves start at the quadrupole.
+    - field: Quantum mechanics
+      note: |
+        Selection rules for multipole transitions come from the addition of angular momenta (card gr-ex-dipolo).
+
+- id: em-ex-multipoli
+  field: Electromagnetism and special relativity
+  kind: esercizio
+  title: Multipoles of three charges
+  prereq: [em-multipoli]
+  prompt: |
+    Three charges: $+2q$ at $(0,0,a)$, $-q$ at $(a,0,0)$, $-q$ at $(-a,0,0)$.
+
+    1. Compute $q_{\text{tot}}$, $\mathbf p$, $Q_{ij}$.
+    2. Write the far potential up to $1/r^3$ and the field of the leading term.
+    3. With $q=1$ nC and $a=1$ cm, what is $\phi$ on the $z$ axis at $1$ m?
+    4. Can one choose the origin on the $z$ axis so as to make $Q$ axially symmetric?
+  answer: |
+    $q_{\text{tot}}=0$, $\mathbf p=2qa\,\hat{\mathbf z}$, $Q=qa^2\,\mathrm{diag}(-6,0,6)$.
+    $$\phi\approx\frac1{4\pi\varepsilon_0}\Big[\frac{2qa\cos\theta}{r^2}+\frac{3qa^2(\cos^2\theta-\sin^2\theta\cos^2\varphi)}{r^3}\Big]$$
+    $$\mathbf E_{\text{dip}}=\frac{2qa}{4\pi\varepsilon_0r^3}\big(2\cos\theta\,\hat{\mathbf r}+\sin\theta\,\hat{\boldsymbol\theta}\big)$$
+    On the axis at $1$ m: $0.180$ V from the dipole plus $0.0027$ V from the quadrupole.
+
+    Yes, in two ways: with the origin at $(0,0,a/2)$ it is $Q'=qa^2\,\mathrm{diag}(-4,2,2)$, symmetric around $x$; at $(0,0,a)$ it is $Q'=qa^2\,\mathrm{diag}(-2,4,-2)$, symmetric around $y$.
+  solutions:
+    - label: Moments
+      steps: |
+        $Q_{zz}$: the charge $+2q$ gives $2q(3a^2-a^2)=4qa^2$, the two $-q$ give $+2qa^2$. $Q_{xx}$: $-2qa^2-4qa^2$. $Q_{yy}$: $-2qa^2+2qa^2=0$. **Check**: zero trace.
+
+        The quadrupole term is $Q_{ij}n_in_j/2r^3$ with $n_x=\sin\theta\cos\varphi$, $n_z=\cos\theta$.
+    - label: Check and origin
+      steps: |
+        On the axis the exact potential is
+        $$\frac1{4\pi\varepsilon_0}\Big(\frac{2q}{r-a}-\frac{2q}{\sqrt{r^2+a^2}}\Big),$$
+        which equals $0.1825$ V, like the sum of the two terms.
+
+        The total charge vanishes, so $\mathbf p$ does not depend on the origin. With $\mathbf d=(0,0,h)$:
+        $$Q'=qa^2\,\mathrm{diag}(-6,0,6)+qah\,\mathrm{diag}(4,4,-8).$$
+        Two equal eigenvalues for $h=a/2$ ($y$ and $z$) and for $h=a$ ($x$ and $z$). The case $x=y$ requires $-6=0$: impossible.
+  applications: |
+    Same procedure for a molecule: partial charges on the atoms, weighted sums, and one gets the dipole (rotational and infrared spectra) and the quadrupole. Before quoting a quadrupole of a polar molecule the origin must be stated.
+  source: Jackson, Classical Electrodynamics, ch. 4
+  connections:
+    - field: Linear algebra
+      note: |
+        $Q$ is a symmetric form: its principal axes are the eigenvectors (card al-ex-ellisse).
+
+- id: em-onde
+  field: Electromagnetism and special relativity
+  kind: derivazione
+  title: Electromagnetic waves, waveguides and cut-off
+  prereq: [em-maxwell]
+  prompt: |
+    1. Derive the wave equation in vacuum and the properties of a plane wave.
+    2. In a pipe along $z$ with perfectly conducting walls, with fields proportional to $e^{i(kz-\omega t)}$, derive the dispersion relation.
+    3. What is the cut-off, what are phase and group velocity, and why is there no TEM mode in a hollow pipe?
+  answer: |
+    $$\nabla^2\mathbf E=\frac1{c^2}\partial_t^2\mathbf E$$
+    Plane wave: transverse, $\mathbf B=\hat{\mathbf k}\times\mathbf E/c$, $\omega=ck$.
+
+    In a guide each mode has
+    $$k^2=\frac{\omega^2-\omega_c^2}{c^2}.$$
+    Below $\omega_c$, $k$ is imaginary: the field decays without propagating. Above,
+    $$v_{\text{phase}}=\frac{c}{\sqrt{1-\omega_c^2/\omega^2}}>c,\qquad v_{\text{group}}=c\sqrt{1-\omega_c^2/\omega^2},\qquad v_{\text{phase}}\,v_{\text{group}}=c^2 .$$
+    A TEM mode would require a two-dimensional electrostatic field in a simply connected cross section with an equipotential boundary: it vanishes.
+  figure_answer: Dispersion relation of the first modes. Below the cut-off frequency there is no propagation; the dashed asymptote is light in vacuum.
+  solutions:
+    - label: Vacuum
+      steps: |
+        $\nabla\times\nabla\times\mathbf E=-\partial_t\nabla\times\mathbf B$; the left side is $\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E$ and $\nabla\cdot\mathbf E=0$.
+
+        With $e^{i(\mathbf k\cdot\mathbf x-\omega t)}$: $\mathbf k\cdot\mathbf E=0$ and $\mathbf k\times\mathbf E=\omega\mathbf B$.
+    - label: The guide
+      steps: |
+        For the longitudinal component $\psi$:
+        $$\Big(\nabla_\perp^2+\frac{\omega^2}{c^2}-k^2\Big)\psi=0 .$$
+        The transverse components follow from $\psi$. **TM**: $\psi=E_z$, zero on the boundary. **TE**: $\psi=B_z$, zero normal derivative. The eigenvalues $k_c^2$ of the transverse Laplacian give $\omega_c=ck_c$.
+      uses:
+        - field: Functional analysis
+          result: The Laplacian on a bounded domain has discrete spectrum (card al-autoaggiunto for the role of boundary conditions).
+  applications: |
+    The guide is a high-pass filter: it is sized so that at the working frequency only one mode propagates. The grid of a microwave oven door has holes far below cut-off (wavelength $12$ cm). Coaxial cables have two conductors, hence a TEM mode without cut-off.
+  source: Jackson, Classical Electrodynamics, ch. 7-8; Griffiths, ch. 9
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The dispersion in a guide is that of a massive particle, $E^2=p^2c^2+m^2c^4$ with $mc^2=\hbar\omega_c$; the mode below cut-off is tunneling (card qm-wkb).
+
+- id: em-ex-pelle
+  field: Electromagnetism and special relativity
+  kind: esercizio
+  title: Skin depth and reflection from a metal
+  prereq: [em-onde]
+  prompt: |
+    A wave of angular frequency $\omega$ hits at normal incidence a non-magnetic metal of conductivity $\sigma$, with $\sigma\gg\varepsilon_0\omega$.
+
+    1. Find the wave number in the metal and the skin depth $\delta$.
+    2. Compute $\delta$ in copper ($\sigma=5.96\cdot10^7$ S/m) at $50$ Hz and at $1$ GHz.
+    3. How much power is absorbed at $1$ GHz?
+  answer: |
+    $$k=\frac{1+i}{\delta},\qquad\delta=\sqrt{\frac{2}{\mu_0\sigma\omega}}.$$
+    Copper: $\delta\approx9.2$ mm at $50$ Hz, $2.1\,\mu\text{m}$ at $1$ GHz.
+
+    Reflectance $R\approx1-\sqrt{8\varepsilon_0\omega/\sigma}$: at $1$ GHz a fraction $8.6\cdot10^{-5}$ is absorbed.
+  solutions:
+    - label: Dispersion and Fresnel
+      steps: |
+        With $\mathbf j=\sigma\mathbf E$ the wave equation becomes
+        $$k^2=\frac{\omega^2}{c^2}+i\mu_0\sigma\omega\approx i\mu_0\sigma\omega,$$
+        and $\sqrt i=(1+i)/\sqrt2$. The field goes like $e^{-z/\delta}$.
+
+        Index $n=ck/\omega=(1+i)\kappa$ with $\kappa=\sqrt{\sigma/2\varepsilon_0\omega}\gg1$. Continuity of $E_\parallel$ and $B_\parallel$ gives
+        $$R=\Big|\frac{1-n}{1+n}\Big|^2\approx1-\frac2\kappa .$$
+    - label: Check from the surface resistance
+      steps: |
+        The current flows in a layer of thickness $\delta$: $R_s=1/\sigma\delta$. The absorbed fraction is $4R_s/Z_0$ with $Z_0=\mu_0c\approx377\,\Omega$: at $1$ GHz $R_s\approx8.1$ m$\Omega$ and the ratio is again $8.6\cdot10^{-5}$.
+
+        **Validity**: one needs $\omega\tau\ll1$ (electron relaxation time about $2\cdot10^{-14}$ s), hence up to millimeter waves and beyond, not in the visible.
+  applications: |
+    The AC resistance of a wire grows like $\sqrt\omega$: one uses thin braided strands (litz wire) or hollow conductors. A few microns of good conductor are enough to plate a waveguide. Electromagnetic shields are sized in multiples of $\delta$.
+  source: Jackson, Classical Electrodynamics, ch. 5, 7 and 8
+  connections:
+    - field: Mathematical physics
+      note: |
+        Without the displacement current the field in the metal obeys the heat equation: $\delta$ is the same penetration length as that of thermal oscillations in the ground.
+
+- id: em-ex-guida
+  field: Electromagnetism and special relativity
+  kind: esercizio
+  title: WR-90 rectangular waveguide
+  prereq: [em-onde]
+  prompt: |
+    A rectangular guide has inner sides $a=22.86$ mm and $b=10.16$ mm.
+
+    1. Find the cut-off frequencies and the band in which only one mode passes.
+    2. Write the fields of the fundamental mode.
+    3. At $10$ GHz: guide wavelength and group velocity. At $5$ GHz: over what distance is the field reduced?
+  answer: |
+    $$f_{mn}=\frac c2\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}$$
+    TE$_{10}$: $6.56$ GHz; TE$_{20}$: $13.11$; TE$_{01}$: $14.75$; TE$_{11}$/TM$_{11}$: $16.15$. A single mode between $6.56$ and $13.11$ GHz.
+    $$E_y=E_0\sin\frac{\pi x}{a}\,e^{i(kz-\omega t)},\quad B_x=-\frac k\omega E_y,\quad B_z=-\frac{i\pi E_0}{\omega a}\cos\frac{\pi x}{a}\,e^{i(kz-\omega t)}$$
+    At $10$ GHz: $\lambda_g\approx39.7$ mm (in free space $30$ mm), $v_g\approx0.755\,c$. At $5$ GHz the field drops by a factor $e$ every $1.1$ cm.
+  solutions:
+    - label: Separation of variables
+      steps: |
+        TE: $B_z\propto\cos\frac{m\pi x}{a}\cos\frac{n\pi y}{b}$, with $(m,n)\ne(0,0)$. TM: $E_z$ with two sines, $m,n\ge1$. Hence $k_c^2=(m\pi/a)^2+(n\pi/b)^2$.
+
+        For TE$_{10}$, $B$ follows from $\nabla\times\mathbf E=i\omega\mathbf B$. **Check**: $E_y$ vanishes on the walls $x=0,a$, to which it is tangent.
+    - label: Numbers
+      steps: |
+        $f_c=c/2a$. At $10$ GHz $\sqrt{1-f_c^2/f^2}=0.755$ and $\lambda_g=\lambda_0/0.755$.
+
+        At $5$ GHz:
+        $$\kappa=\frac{2\pi}{c}\sqrt{f_c^2-f^2}\approx89\ \text{m}^{-1}.$$
+  applications: |
+    It is the standard guide of the X band (radar, satellite links). The margin above the first cut-off avoids the strong dispersion near $f_c$; the margin below the second one avoids the power splitting among modes with different velocities.
+  source: Jackson, Classical Electrodynamics, ch. 8
+  connections:
+    - field: Quantum mechanics
+      note: |
+        Same eigenvalues as a particle in a two-dimensional rectangular well.
+
+- id: em-ritardati
+  field: Electromagnetism and special relativity
+  kind: derivazione
+  title: Retarded potentials and Larmor formula
+  prereq: [em-multipoli, em-poynting]
+  prompt: |
+    1. In the Lorenz gauge solve
+    $$\Box\phi=\frac{\rho}{\varepsilon_0}$$
+    with the causal solution, and write $\mathbf A$ too.
+    2. For a small and slow source, derive the far field and the radiated power.
+    3. Deduce the Larmor formula.
+  answer: |
+    $$\phi(\mathbf x,t)=\frac1{4\pi\varepsilon_0}\int\frac{\rho(\mathbf x',t-|\mathbf x-\mathbf x'|/c)}{|\mathbf x-\mathbf x'|}d^3x',\qquad\mathbf A=\frac{\mu_0}{4\pi}\int\frac{\mathbf j(\dots)}{|\mathbf x-\mathbf x'|}d^3x' .$$
+    Dipole, radiation zone ($r\gg\lambda\gg a$), with $\ddot{\mathbf p}$ at the retarded time:
+    $$\mathbf B=\frac{\mu_0}{4\pi rc}\,\ddot{\mathbf p}\times\hat{\mathbf n},\qquad\mathbf E=c\,\mathbf B\times\hat{\mathbf n},$$
+    $$\frac{dP}{d\Omega}=\frac{\mu_0|\ddot{\mathbf p}|^2}{16\pi^2c}\sin^2\theta,\qquad P=\frac{\mu_0|\ddot{\mathbf p}|^2}{6\pi c}.$$
+    With $\ddot{\mathbf p}=q\mathbf a$ (Larmor, $v\ll c$): $P=q^2a^2/6\pi\varepsilon_0c^3$.
+  solutions:
+    - label: Green's function
+      steps: |
+        $\Box G=\delta(t)\,\delta^3(\mathbf x)$ has the retarded solution $G=\delta(t-r/c)/4\pi r$; the advanced one is discarded by causality, not because the equations forbid it.
+
+        Far away and for a slow source $\mathbf A\approx\mu_0\dot{\mathbf p}(t-r/c)/4\pi r$, because $\int\mathbf j=\dot{\mathbf p}$.
+      uses:
+        - field: Complex analysis
+          result: The choice of contour around the poles selects the retarded Green's function (card ca-ex-green).
+    - label: From the far field to the power
+      steps: |
+        In the curl only the derivative of the retardation survives at large distance: $\nabla\to-\frac{\hat{\mathbf n}}c\partial_t$. The field goes like $1/r$, so $S$ like $1/r^2$ and the flux at infinity is finite: this is radiation.
+
+        $$S=\frac{c}{\mu_0}B^2,\qquad\int\sin^2\theta\,d\Omega=\frac{8\pi}{3}.$$
+        Relativistic charge (Liénard): $P=\frac{q^2\gamma^6}{6\pi\varepsilon_0c^3}\big(a^2-|\mathbf v\times\mathbf a|^2/c^2\big)$.
+  applications: |
+    A classical electron orbiting a proton would fall in about $1.6\cdot10^{-11}$ s: quantum mechanics is needed. In a synchrotron the loss per turn grows like $E^4/(m^4\rho)$: for the LEP electrons at $100$ GeV about $2.9$ GeV per turn, which is why frontier circular colliders use protons. Thomson scattering and Rayleigh's blue sky ($\omega^4$) come from here.
+  source: Jackson, Classical Electrodynamics, ch. 6, 9 and 14; Griffiths, ch. 10-11
+  connections:
+    - field: Gravitation
+      note: |
+        Same structure for gravitational waves: retarded potentials and, at the first nonvanishing order, the quadrupole: second derivative in the amplitude, third derivative in the power.
+
+- id: em-ex-dipolo
+  field: Electromagnetism and special relativity
+  kind: esercizio
+  title: Power of an oscillating dipole
+  prereq: [em-ritardati]
+  prompt: |
+    A short antenna of length $\ell=1$ m carries a uniform current $I_0\cos\omega t$, with $I_0=1$ A at $3$ MHz.
+
+    1. Find the dipole moment and the average radiated power.
+    2. What is the radiation resistance?
+    3. What intensity and field amplitude are there at $1$ km, broadside?
+  answer: |
+    $p_0=I_0\ell/\omega$ and
+    $$\langle P\rangle=\frac{\mu_0p_0^2\omega^4}{12\pi c}=\frac{\mu_0\omega^2I_0^2\ell^2}{12\pi c}\approx39.5\ \text{mW}.$$
+    $R_{\text{rad}}=2\langle P\rangle/I_0^2\approx0.079\,\Omega$.
+
+    At $1$ km, for $\theta=90^\circ$: $\langle S\rangle\approx4.7\cdot10^{-9}$ W/m$^2$, $E_0\approx1.9$ mV/m.
+  solutions:
+    - label: From Larmor for a dipole
+      steps: |
+        The charge at the ends obeys $\dot q=I$, hence $\dot p=I_0\ell\cos\omega t$. The average of $\ddot p^{\,2}$ is $\omega^4p_0^2/2$: this gives $12\pi$ instead of $6\pi$.
+
+        Broadside the intensity is $3/2$ of the average over the sphere:
+        $$\langle S\rangle=\frac32\frac{\langle P\rangle}{4\pi r^2},\qquad E_0=\sqrt{\frac{2\langle S\rangle}{\varepsilon_0c}}.$$
+    - label: Checks
+      steps: |
+        $\lambda=100$ m: $\ell\ll\lambda$ holds, and $r=10\lambda$ is in the radiation zone.
+
+        $$R_{\text{rad}}\approx80\pi^2\Big(\frac\ell\lambda\Big)^2\,\Omega=0.079\,\Omega .$$
+  applications: |
+    A short antenna radiates poorly: with $0.08\,\Omega$ of radiation resistance, ohmic losses of a few ohms eat almost all the power. This is why efficient antennas have dimensions of order $\lambda/2$ (resistance about $73\,\Omega$) or use tuning coils and end capacitances.
+  source: Jackson, Classical Electrodynamics, ch. 9; Griffiths, ch. 11
+  connections:
+    - field: Quantum mechanics
+      note: |
+        The spontaneous emission rate is the power of the transition dipole divided by $\hbar\omega$.
