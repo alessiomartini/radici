@@ -101,13 +101,11 @@ const unlocked = (it) => (it.prereq || []).every(p => state.cards[p]);
 
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-// Nuove carte alternando i campi (interleaving), nell'ordine dei file (che rispetta i prerequisiti).
+// Nuove carte alternando i campi (interleaving): prima i campi di cui si è visto meno, a parità nell'ordine dei file.
 function interleave(list) {
-  const groups = {};
-  list.forEach(it => (groups[it.field] ??= []).push(it));
-  const cols = Object.values(groups), out = [];
-  for (let i = 0; out.length < list.length; i++) cols.forEach(c => c[i] && out.push(c[i]));
-  return out;
+  const n = {};  // campo -> carte già viste, poi anche quelle già messe in fila
+  items.forEach(it => { if (state.cards[it.id]) n[it.field] = (n[it.field] || 0) + 1; });
+  return list.map(it => [n[it.field] = (n[it.field] || 0) + 1, it]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 }
 
 function buildQueue() {
@@ -213,7 +211,7 @@ function renderCatalog(openId) {
   window.scrollTo(0, 0);
 }
 
-const VERSION = 13;  // alzare quando cambia il contenuto (cache-busting)
+const VERSION = 14;  // alzare quando cambia il contenuto (cache-busting)
 
 function save() {
   localStorage.setItem(STORE, JSON.stringify(state));
@@ -251,8 +249,7 @@ function rate(r) {
   state.cards[id] = JSON.parse(JSON.stringify(scheduler.next(card, now, r).card));  // date -> stringhe ISO
   state.log.push({ item: id, rating: r, review_datetime: now.toISOString() });
   save();
-  queue.shift();
-  if (r === 1) queue.push(current);  // "Di nuovo": la rivedi alla fine della sessione di oggi
+  queue.shift();  // mai due volte nella stessa sessione: anche "Di nuovo" torna domani
   renderSession();
 }
 

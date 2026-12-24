@@ -23,7 +23,8 @@ Una sessione al giorno, 20–30 minuti:
 Dopo ogni carta dai un voto (1 Di nuovo, 2 Difficile, 3 Bene, 4 Facile; tastiera: spazio e 1–4). Il voto va a
 [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) (lo scheduler di Anki, versione JS `ts-fsrs` da CDN), che decide quando rivederla.
 **Salta domanda** (tasto S) toglie la carta dalla sessione di oggi senza voto: torna domani.
-Le carte nuove arrivano solo quando i loro prerequisiti sono già stati visti, alternando i campi (interleaving).
+Le carte nuove arrivano solo quando i loro prerequisiti sono già stati visti, partendo dai campi di cui hai visto meno.
+Nessuna carta torna due volte nella stessa sessione: anche "Di nuovo" la ripropone domani.
 
 Perché così (evidenza): retrieval practice e ripetizione spaziata sono le tecniche più efficaci nella review di
 Dunlosky et al. 2013; sessioni brevi e distribuite battono quelle lunghe (Cepeda et al. 2006); mescolare i campi

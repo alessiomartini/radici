@@ -23,7 +23,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Approfondimenti: o una spiegazione completa o un link (es. Wikipedia), mai a metà (nota dal sito, 2026-11-28, su `cm-hj`)
 - [x] Dopo le domande di teoria/definizioni, brevi esercizi (`kind: esercizio`) per fissare i concetti (nota dal sito, 2026-11-28)
 - [x] Nei temi matematici, dire esplicitamente (campo `structures`) quali strutture servono e come si usano (insieme, topologia, metrica, forma simplettica, fibrato vettoriale, connessione, G-struttura su fibrato principale...) (nota dal sito, 2026-11-26, su `ca-olomorfa`)
-- [ ] Sessione: mai la stessa carta due volte nella stessa sessione; almeno all'inizio preferire la varietà, fino ad averle viste tutte (oggi «Di nuovo» la ripropone a fine sessione) (nota dal sito, 2026-11-29)
+- [x] Sessione: mai la stessa carta due volte nella stessa sessione; almeno all'inizio preferire la varietà, fino ad averle viste tutte (oggi «Di nuovo» la ripropone a fine sessione) (nota dal sito, 2026-11-29)
 - [x] `ca-cr`: controllare la soluzione 2, il passaggio a u_{z z̄} = 0 non sembra giustificato (nota dal sito, 2026-12-01)
 - [x] Applicazioni pratiche (`applications`) su tutte le carte di teoria: a cosa serve lo strumento e come si usa
 - [ ] Aggiungere `structures` anche alle 19 carte del primo pilota
@@ -83,7 +83,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 
 ## Decisioni e cose provate
 - Niente Anki a parte: il sito fa anche la ripetizione spaziata, ma lo scheduler è la libreria ufficiale `ts-fsrs` (non riscritto a mano).
-- Niente passi di apprendimento in minuti (`enable_short_term: false`): una sessione al giorno, intervalli in giorni; "Di nuovo" ripropone la carta a fine sessione.
+- Niente passi di apprendimento in minuti (`enable_short_term: false`): una sessione al giorno, intervalli in giorni; "Di nuovo" ripropone la carta il giorno dopo (dal 2026-12-24; prima a fine sessione).
 - Prima versione con server Python locale (`fsrs` + `state.json`), sostituita lo stesso giorno: Alessio ha voluto il sito pubblico su GitHub Pages, quindi tutto nel browser. Lo storico in localStorage si perde se si cancellano i dati del browser: per questo Esporta/Importa e l'avviso dopo 7 giorni. Sincronizzazione su D1 rimandata finché il backup a mano basta.
 - Gamification minima (calendario, carte consolidate): l'evidenza sugli effetti è debole e gli streak rotti fanno mollare.
 - Soluzioni da confrontare invece della correzione di Claude: costa troppo uso ogni giorno.
@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-24: sessione senza ripetizioni ("Di nuovo" torna domani); le carte nuove partono dai campi meno visti
 - 2026-12-23: giochi, economia, moneta (14 carte, 4 figure), logica e insiemi (11, 2), CFT e stringhe (16, 4), ricerca di Schuller (9, 3): tutti gli ambiti della mappa sono scritti, 426 carte in 23 campi
 - 2026-12-23: machine learning (18 carte, 5 figure), sistemi dinamici e caos (20, 7), finanza quantitativa (18, 5); soluzione 2 di `ca-cr` completata
 - 2026-12-23: topologia (16 carte, 6 figure), materia condensata (16, 7), teoria dell'informazione (19, 6)
