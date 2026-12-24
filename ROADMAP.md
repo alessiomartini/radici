@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-24: widget note 2.1: sulla pagina resta solo il pulsante Feedback, i link al sito personale stanno nel pannello
 - 2026-12-24: sessione senza ripetizioni ("Di nuovo" torna domani); le carte nuove partono dai campi meno visti
 - 2026-12-23: giochi, economia, moneta (14 carte, 4 figure), logica e insiemi (11, 2), CFT e stringhe (16, 4), ricerca di Schuller (9, 3): tutti gli ambiti della mappa sono scritti, 426 carte in 23 campi
 - 2026-12-23: machine learning (18 carte, 5 figure), sistemi dinamici e caos (20, 7), finanza quantitativa (18, 5); soluzione 2 di `ca-cr` completata
