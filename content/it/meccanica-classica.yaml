@@ -947,3 +947,137 @@
         L'inviluppo di $x_1$ è $\cos\frac{(\omega_--\omega_+)t}{2}$, che si annulla per $(\omega_--\omega_+)t=\pi$.
   applications: |
     Lo stesso metodo, con matrici più grandi, dà le vibrazioni di edifici e ponti e gli spettri infrarossi delle molecole; al calcolatore è un problema agli autovalori generalizzato (`scipy.linalg.eigh(V, T)`).
+
+# --- Ampliamento del pilota ---
+
+- id: cm-canoniche
+  field: Meccanica classica
+  kind: derivazione
+  title: Trasformazioni canoniche e funzioni generatrici
+  prereq: [cm-poisson]
+  prompt: |
+    Considera un cambio di variabili nello spazio delle fasi, che può dipendere dal tempo,
+    $$(q,p)\mapsto(Q,P)$$
+
+    1. Quando si dice canonico? Scrivi le condizioni per $n$ gradi di libertà.
+    2. Ricava le relazioni di una funzione generatrice $F_2(q,P,t)$ e la nuova hamiltoniana $K$.
+    3. Che cosa genera $F_2=\sum_iq_iP_i+\varepsilon\,G(q,P)$, al primo ordine in $\varepsilon$?
+  answer: |
+    È canonico se a $t$ fissato conserva le parentesi fondamentali, **tutte**:
+    $$\{Q_i,Q_j\}=0,\qquad\{P_i,P_j\}=0,\qquad\{Q_i,P_j\}=\delta_{ij}.$$
+    Con $F_2$:
+    $$p_i=\frac{\partial F_2}{\partial q_i},\qquad Q_i=\frac{\partial F_2}{\partial P_i},\qquad K=H+\frac{\partial F_2}{\partial t}.$$
+    $F_2=\sum q_iP_i$ è l'identità; con il termine in $\varepsilon$ si ha
+    $$Q_i=q_i+\varepsilon\frac{\partial G}{\partial p_i},\qquad P_i=p_i-\varepsilon\frac{\partial G}{\partial q_i},$$
+    cioè un passo del flusso hamiltoniano di $G$.
+  solutions:
+    - label: Principio di Hamilton nello spazio delle fasi
+      steps: |
+        Le equazioni di Hamilton rendono stazionaria $\int(\sum_ip_i\,dq_i-H\,dt)$. Le nuove variabili obbediscono alle equazioni con $K$ se le due forme differiscono per un differenziale esatto (condizione sufficiente):
+        $$\sum_ip_i\,dq_i-H\,dt=\sum_iP_i\,dQ_i-K\,dt+dF_1.$$
+        Con $F_2=F_1+\sum_iP_iQ_i$ diventa
+        $$dF_2=\sum_i\big(p_i\,dq_i+Q_i\,dP_i\big)+(K-H)\,dt,$$
+        e si leggono le tre relazioni. A $t$ fissato, $d(dF_2)=0$ dà $\sum dQ_i\wedge dP_i=\sum dq_i\wedge dp_i$.
+    - label: Matrice jacobiana
+      steps: |
+        Senza tempo: sia $z=(q,p)$, $Z=Z(z)$, $M$ la jacobiana e
+        $$\mathsf J=\begin{pmatrix}0&\mathbb 1\\-\mathbb 1&0\end{pmatrix}.$$
+        Le equazioni $\dot z=\mathsf J\,\nabla_zH$ diventano $\dot Z=M\mathsf JM^T\nabla_ZH$. Hanno di nuovo la forma di Hamilton, con $K=H$, per **ogni** $H$ se e solo se $M\mathsf JM^T=\mathsf J$. Gli elementi di $M\mathsf JM^T$ sono proprio le parentesi $\{Z_a,Z_b\}$.
+  structures: |
+    Varietà simplettica: una trasformazione canonica è una mappa che conserva $\omega=\sum_idq_i\wedge dp_i$ (un **simplettomorfismo**). Non serve una metrica.
+    Una generatrice di un dato tipo esiste in generale solo **localmente**, e non per tutte: $Q=p$, $P=-q$ non ha una $F_2(q,P)$, perché $q$ e $P$ non sono indipendenti. Ha invece $F_1=qQ$.
+    Riscalare $P=2p$, $Q=q$ conserva la forma delle equazioni con $K=2H$, ma non è canonica nel senso dato qui.
+  applications: |
+    Cambiare variabili per semplificare $H$ senza ricontrollare le equazioni del moto: variabili azione-angolo, teoria delle perturbazioni, Hamilton-Jacobi (si cerca $F_2$ che dia $K=0$). Gli integratori simplettici sono mappe canoniche.
+  source: Goldstein, Classical Mechanics, cap. 9
+  connections:
+    - field: Meccanica quantistica
+      note: Il corrispettivo sono le trasformazioni unitarie, che conservano i commutatori come queste conservano le parentesi.
+
+- id: cm-azione-angolo
+  field: Meccanica classica
+  kind: derivazione
+  title: Variabili azione-angolo
+  prereq: [cm-canoniche, cm-hj]
+  prompt: |
+    Un grado di libertà, $H(q,p)$ senza tempo, con curve di livello chiuse.
+
+    1. Definisci l'azione $I$ e l'angolo $\theta$.
+    2. Dimostra che $\theta$ cresce di $2\pi$ a ogni giro e ricava il periodo.
+    3. Cosa succede vicino alla separatrice del pendolo?
+  answer: |
+    $$I(E)=\frac1{2\pi}\oint p\,dq,$$
+    l'area racchiusa dall'orbita divisa per $2\pi$. L'angolo è $\theta=\partial W/\partial I$, con $W(q,I)=\int^qp\,dq'$. Allora
+    $$\dot I=0,\qquad\dot\theta=\omega(I)=\frac{dE}{dI},\qquad T=\frac{2\pi}{\omega}=2\pi\frac{dI}{dE}.$$
+    Alla separatrice il periodo diverge ($\omega\to0$) e le coordinate non si prolungano dall'altra parte: oscillazioni e rotazioni hanno ciascuna le proprie $(I,\theta)$.
+  solutions:
+    - label: Generatrice W
+      steps: |
+        Si usa $W(q,I)$ come funzione generatrice di tipo $F_2$, con $I$ nuovo momento (carta cm-canoniche):
+        $$p=\frac{\partial W}{\partial q},\qquad\theta=\frac{\partial W}{\partial I}.$$
+        Non c'è tempo, quindi $K=E(I)$, che non dipende da $\theta$: da Hamilton, $\dot I=0$ e $\dot\theta=E'(I)$.
+        In un giro
+        $$\Delta\theta=\oint\frac{\partial^2W}{\partial q\,\partial I}\,dq=\frac{d}{dI}\oint p\,dq=2\pi.$$
+        Agli estremi dell'orbita $p=0$, quindi derivare gli estremi di integrazione non aggiunge termini.
+    - label: Il periodo dall'area
+      steps: |
+        Lungo l'orbita $dt=dq/(\partial H/\partial p)$, e a $q$ fissato $\partial p/\partial E=1/(\partial H/\partial p)$. Quindi
+        $$T=\oint\frac{\partial p}{\partial E}\,dq=\frac{d}{dE}\oint p\,dq.$$
+        Il periodo è la velocità con cui cresce l'area con l'energia.
+  structures: |
+    Il piano delle fasi con $\omega=dq\wedge dp$: $I$ è un'area, quindi non cambia per trasformazioni canoniche. $W$ è a più valori (cresce di $2\pi I$ a ogni giro), e per questo $\theta$ è un angolo, una coordinata su un cerchio.
+    Con $n$ gradi di libertà servono $n$ integrali in involuzione (Liouville-Arnold, carta sd-hamiltoniano).
+  applications: |
+    Trovare la frequenza di un moto periodico senza risolverlo: calcola l'area e derivala.
+    **Invarianti adiabatici**: se un parametro cambia lentamente rispetto al periodo, lontano dalle separatrici, $I$ resta quasi costante. Si usa per particelle in campi magnetici che variano piano.
+  source: Arnold, Mathematical Methods of Classical Mechanics, cap. 10
+  connections:
+    - field: Meccanica quantistica
+      note: La quantizzazione di Bohr-Sommerfeld $I=\hbar(n+\tfrac12)$ è l'approssimazione WKB per un pozzo con due punti di inversione regolari.
+
+- id: cm-rigido
+  field: Meccanica classica
+  kind: derivazione
+  title: Corpo rigido ed equazioni di Eulero
+  prereq: [cm-noether]
+  prompt: |
+    Un corpo rigido ruota attorno a un punto fisso (o al suo centro di massa), con ogni punto a velocità
+    $$\mathbf v=\boldsymbol\omega\times\mathbf r$$
+
+    1. Scrivi energia cinetica e momento angolare, e definisci il tensore d'inerzia.
+    2. Ricava le equazioni di Eulero.
+    3. Senza momento delle forze, quali rotazioni attorno agli assi principali sono stabili?
+  figure_answer: Curve percorse dal momento angolare sulla sfera $\lvert L\rvert$ costante, con $I_1<I_2<I_3$. Attorno agli assi 1 e 3 sono chiuse; nel punto dell'asse 2 si incrociano.
+  answer: |
+    $$I_{ij}=\sum m\,(r^2\delta_{ij}-x_ix_j),\qquad T=\frac12\boldsymbol\omega\cdot I\boldsymbol\omega,\qquad\mathbf L=I\boldsymbol\omega.$$
+    Negli assi principali **solidali al corpo**, con $N_i$ il momento delle forze:
+    $$I_1\dot\omega_1=(I_2-I_3)\,\omega_2\omega_3+N_1$$
+    e le due equazioni ottenute permutando ciclicamente gli indici.
+    Con $I_1<I_2<I_3$ sono stabili le rotazioni attorno agli assi 1 e 3, instabile quella attorno all'asse intermedio 2.
+  solutions:
+    - label: Derivata in un sistema rotante
+      steps: |
+        $T=\frac12\sum m\,|\boldsymbol\omega\times\mathbf r|^2$ e $\mathbf L=\sum m\,\mathbf r\times(\boldsymbol\omega\times\mathbf r)$ danno le formule con $I_{ij}$. $I$ è simmetrico, quindi si diagonalizza, ed è costante solo negli assi del corpo. Per un vettore
+        $$\Big(\frac{d\mathbf L}{dt}\Big)_{\text{spazio}}=\Big(\frac{d\mathbf L}{dt}\Big)_{\text{corpo}}+\boldsymbol\omega\times\mathbf L=\mathbf N,$$
+        e la prima componente è $I_1\dot\omega_1+(I_3-I_2)\,\omega_2\omega_3=N_1$.
+        **Stabilità**: attorno a $(\Omega,0,0)$, al primo ordine,
+        $$\ddot\omega_2=\frac{(I_3-I_1)(I_1-I_2)}{I_2I_3}\,\Omega^2\,\omega_2.$$
+        Il coefficiente è negativo (oscillazione) se $I_1$ è il minimo o il massimo, positivo (crescita) se è intermedio.
+    - label: Parentesi di Poisson
+      steps: |
+        Per le componenti **nel corpo** vale $\{L_i,L_j\}=-\epsilon_{ijk}L_k$ (nello spazio il segno è $+$), e
+        $$H=\sum_i\frac{L_i^2}{2I_i}.$$
+        Allora
+        $$\dot L_1=\{L_1,H\}=\Big(\frac1{I_3}-\frac1{I_2}\Big)L_2L_3,$$
+        che è l'equazione di Eulero. Si conservano $|\mathbf L|^2$ e $H$: il moto percorre l'intersezione di una sfera con un ellissoide. Vicino agli assi estremi sono piccole curve chiuse, vicino a quello intermedio due curve che si incrociano.
+  structures: |
+    Lo spazio delle configurazioni è il gruppo $SO(3)$. $\boldsymbol\omega$ sta nella sua algebra di Lie ($R^{-1}\dot R$ è antisimmetrica) e $I$ è un prodotto scalare su di essa: il moto libero è una geodetica su $SO(3)$.
+    Lo spazio delle $L_i$ ha una parentesi di Poisson **degenere**: $|\mathbf L|^2$ commuta con tutto, e ogni sfera è una varietà simplettica.
+  applications: |
+    Assetto di satelliti e l'effetto della racchetta da tennis (Džanibekov). Per stabilizzare con la rotazione si sceglie l'asse di inerzia massima o minima; con dissipazione interna resta stabile solo il massimo, perché l'energia cala a $\mathbf L$ fissato.
+  source: Goldstein, Classical Mechanics, cap. 5
+  connections:
+    - field: Algebra lineare e analisi funzionale
+      note: Gli assi principali sono gli autovettori del tensore d'inerzia (teorema spettrale).
+    - field: Meccanica quantistica
+      note: Lo spettro del rotatore rigido si ottiene dallo stesso $H$, con le $L_i$ operatori.

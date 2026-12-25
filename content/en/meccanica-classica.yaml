@@ -947,3 +947,137 @@
         The envelope of $x_1$ is $\cos\frac{(\omega_--\omega_+)t}{2}$, which vanishes for $(\omega_--\omega_+)t=\pi$.
   applications: |
     The same method, with larger matrices, gives the vibrations of buildings and bridges and the infrared spectra of molecules; on a computer it is a generalized eigenvalue problem (`scipy.linalg.eigh(V, T)`).
+
+# --- Extension of the pilot ---
+
+- id: cm-canoniche
+  field: Classical mechanics
+  kind: derivazione
+  title: Canonical transformations and generating functions
+  prereq: [cm-poisson]
+  prompt: |
+    Consider a change of variables in phase space, which may depend on time,
+    $$(q,p)\mapsto(Q,P)$$
+
+    1. When is it called canonical? Write the conditions for $n$ degrees of freedom.
+    2. Derive the relations of a generating function $F_2(q,P,t)$ and the new Hamiltonian $K$.
+    3. What does $F_2=\sum_iq_iP_i+\varepsilon\,G(q,P)$ generate, to first order in $\varepsilon$?
+  answer: |
+    It is canonical if at fixed $t$ it preserves the fundamental brackets, **all of them**:
+    $$\{Q_i,Q_j\}=0,\qquad\{P_i,P_j\}=0,\qquad\{Q_i,P_j\}=\delta_{ij}.$$
+    With $F_2$:
+    $$p_i=\frac{\partial F_2}{\partial q_i},\qquad Q_i=\frac{\partial F_2}{\partial P_i},\qquad K=H+\frac{\partial F_2}{\partial t}.$$
+    $F_2=\sum q_iP_i$ is the identity; with the term in $\varepsilon$ one gets
+    $$Q_i=q_i+\varepsilon\frac{\partial G}{\partial p_i},\qquad P_i=p_i-\varepsilon\frac{\partial G}{\partial q_i},$$
+    that is one step of the Hamiltonian flow of $G$.
+  solutions:
+    - label: Hamilton's principle in phase space
+      steps: |
+        Hamilton's equations make $\int(\sum_ip_i\,dq_i-H\,dt)$ stationary. The new variables obey the equations with $K$ if the two forms differ by an exact differential (a sufficient condition):
+        $$\sum_ip_i\,dq_i-H\,dt=\sum_iP_i\,dQ_i-K\,dt+dF_1.$$
+        With $F_2=F_1+\sum_iP_iQ_i$ this becomes
+        $$dF_2=\sum_i\big(p_i\,dq_i+Q_i\,dP_i\big)+(K-H)\,dt,$$
+        from which the three relations are read off. At fixed $t$, $d(dF_2)=0$ gives $\sum dQ_i\wedge dP_i=\sum dq_i\wedge dp_i$.
+    - label: Jacobian matrix
+      steps: |
+        Without time: let $z=(q,p)$, $Z=Z(z)$, $M$ the Jacobian and
+        $$\mathsf J=\begin{pmatrix}0&\mathbb 1\\-\mathbb 1&0\end{pmatrix}.$$
+        The equations $\dot z=\mathsf J\,\nabla_zH$ become $\dot Z=M\mathsf JM^T\nabla_ZH$. They have Hamilton's form again, with $K=H$, for **every** $H$ if and only if $M\mathsf JM^T=\mathsf J$. The entries of $M\mathsf JM^T$ are precisely the brackets $\{Z_a,Z_b\}$.
+  structures: |
+    A symplectic manifold: a canonical transformation is a map that preserves $\omega=\sum_idq_i\wedge dp_i$ (a **symplectomorphism**). No metric is needed.
+    A generating function of a given type generally exists only **locally**, and not for every map: $Q=p$, $P=-q$ has no $F_2(q,P)$, because $q$ and $P$ are not independent. It does have $F_1=qQ$.
+    Rescaling $P=2p$, $Q=q$ preserves the form of the equations with $K=2H$, but it is not canonical in the sense given here.
+  applications: |
+    Changing variables to simplify $H$ without rechecking the equations of motion: action-angle variables, perturbation theory, Hamilton-Jacobi (one looks for an $F_2$ giving $K=0$). Symplectic integrators are canonical maps.
+  source: Goldstein, Classical Mechanics, ch. 9
+  connections:
+    - field: Quantum mechanics
+      note: The counterpart is unitary transformations, which preserve commutators as these preserve brackets.
+
+- id: cm-azione-angolo
+  field: Classical mechanics
+  kind: derivazione
+  title: Action-angle variables
+  prereq: [cm-canoniche, cm-hj]
+  prompt: |
+    One degree of freedom, $H(q,p)$ with no time dependence, with closed level curves.
+
+    1. Define the action $I$ and the angle $\theta$.
+    2. Show that $\theta$ increases by $2\pi$ at each turn and derive the period.
+    3. What happens near the separatrix of the pendulum?
+  answer: |
+    $$I(E)=\frac1{2\pi}\oint p\,dq,$$
+    the area enclosed by the orbit divided by $2\pi$. The angle is $\theta=\partial W/\partial I$, with $W(q,I)=\int^qp\,dq'$. Then
+    $$\dot I=0,\qquad\dot\theta=\omega(I)=\frac{dE}{dI},\qquad T=\frac{2\pi}{\omega}=2\pi\frac{dI}{dE}.$$
+    At the separatrix the period diverges ($\omega\to0$) and the coordinates do not extend to the other side: oscillations and rotations each have their own $(I,\theta)$.
+  solutions:
+    - label: Generating function W
+      steps: |
+        One uses $W(q,I)$ as a generating function of type $F_2$, with $I$ the new momentum (card cm-canoniche):
+        $$p=\frac{\partial W}{\partial q},\qquad\theta=\frac{\partial W}{\partial I}.$$
+        There is no time, so $K=E(I)$, independent of $\theta$: by Hamilton, $\dot I=0$ and $\dot\theta=E'(I)$.
+        Over one turn
+        $$\Delta\theta=\oint\frac{\partial^2W}{\partial q\,\partial I}\,dq=\frac{d}{dI}\oint p\,dq=2\pi.$$
+        At the turning points $p=0$, so differentiating the limits of integration adds no terms.
+    - label: The period from the area
+      steps: |
+        Along the orbit $dt=dq/(\partial H/\partial p)$, and at fixed $q$ one has $\partial p/\partial E=1/(\partial H/\partial p)$. So
+        $$T=\oint\frac{\partial p}{\partial E}\,dq=\frac{d}{dE}\oint p\,dq.$$
+        The period is the rate at which the area grows with energy.
+  structures: |
+    The phase plane with $\omega=dq\wedge dp$: $I$ is an area, so it does not change under canonical transformations. $W$ is multivalued (it grows by $2\pi I$ at each turn), and for this reason $\theta$ is an angle, a coordinate on a circle.
+    With $n$ degrees of freedom one needs $n$ integrals in involution (Liouville-Arnold, card sd-hamiltoniano).
+  applications: |
+    Finding the frequency of a periodic motion without solving it: compute the area and differentiate it.
+    **Adiabatic invariants**: if a parameter changes slowly compared with the period, away from separatrices, $I$ stays nearly constant. It is used for particles in slowly varying magnetic fields.
+  source: Arnold, Mathematical Methods of Classical Mechanics, ch. 10
+  connections:
+    - field: Quantum mechanics
+      note: Bohr-Sommerfeld quantization $I=\hbar(n+\tfrac12)$ is the WKB approximation for a well with two regular turning points.
+
+- id: cm-rigido
+  field: Classical mechanics
+  kind: derivazione
+  title: Rigid body and Euler's equations
+  prereq: [cm-noether]
+  prompt: |
+    A rigid body rotates about a fixed point (or about its center of mass), each point having velocity
+    $$\mathbf v=\boldsymbol\omega\times\mathbf r$$
+
+    1. Write kinetic energy and angular momentum, and define the inertia tensor.
+    2. Derive Euler's equations.
+    3. With no torque, which rotations about the principal axes are stable?
+  figure_answer: Curves traced by the angular momentum on the sphere of constant $\lvert L\rvert$, with $I_1<I_2<I_3$. Around axes 1 and 3 they are closed; at the point of axis 2 they cross.
+  answer: |
+    $$I_{ij}=\sum m\,(r^2\delta_{ij}-x_ix_j),\qquad T=\frac12\boldsymbol\omega\cdot I\boldsymbol\omega,\qquad\mathbf L=I\boldsymbol\omega.$$
+    In the principal axes **fixed in the body**, with $N_i$ the torque:
+    $$I_1\dot\omega_1=(I_2-I_3)\,\omega_2\omega_3+N_1$$
+    and the two equations obtained by cyclically permuting the indices.
+    With $I_1<I_2<I_3$ the rotations about axes 1 and 3 are stable, the one about the intermediate axis 2 is unstable.
+  solutions:
+    - label: Derivative in a rotating frame
+      steps: |
+        $T=\frac12\sum m\,|\boldsymbol\omega\times\mathbf r|^2$ and $\mathbf L=\sum m\,\mathbf r\times(\boldsymbol\omega\times\mathbf r)$ give the formulas with $I_{ij}$. $I$ is symmetric, so it can be diagonalized, and it is constant only in body axes. For a vector
+        $$\Big(\frac{d\mathbf L}{dt}\Big)_{\text{space}}=\Big(\frac{d\mathbf L}{dt}\Big)_{\text{body}}+\boldsymbol\omega\times\mathbf L=\mathbf N,$$
+        and the first component is $I_1\dot\omega_1+(I_3-I_2)\,\omega_2\omega_3=N_1$.
+        **Stability**: around $(\Omega,0,0)$, to first order,
+        $$\ddot\omega_2=\frac{(I_3-I_1)(I_1-I_2)}{I_2I_3}\,\Omega^2\,\omega_2.$$
+        The coefficient is negative (oscillation) if $I_1$ is the smallest or the largest, positive (growth) if it is intermediate.
+    - label: Poisson brackets
+      steps: |
+        For the **body** components one has $\{L_i,L_j\}=-\epsilon_{ijk}L_k$ (in space the sign is $+$), and
+        $$H=\sum_i\frac{L_i^2}{2I_i}.$$
+        Then
+        $$\dot L_1=\{L_1,H\}=\Big(\frac1{I_3}-\frac1{I_2}\Big)L_2L_3,$$
+        which is Euler's equation. $|\mathbf L|^2$ and $H$ are conserved: the motion follows the intersection of a sphere with an ellipsoid. Near the extreme axes these are small closed curves, near the intermediate one two curves that cross.
+  structures: |
+    The configuration space is the group $SO(3)$. $\boldsymbol\omega$ lives in its Lie algebra ($R^{-1}\dot R$ is antisymmetric) and $I$ is an inner product on it: free motion is a geodesic on $SO(3)$.
+    The space of the $L_i$ carries a **degenerate** Poisson bracket: $|\mathbf L|^2$ commutes with everything, and each sphere is a symplectic manifold.
+  applications: |
+    Satellite attitude and the tennis racket effect (Dzhanibekov). To stabilize by spinning one chooses the axis of largest or smallest inertia; with internal dissipation only the largest stays stable, because energy decreases at fixed $\mathbf L$.
+  source: Goldstein, Classical Mechanics, ch. 5
+  connections:
+    - field: Linear algebra and functional analysis
+      note: The principal axes are the eigenvectors of the inertia tensor (spectral theorem).
+    - field: Quantum mechanics
+      note: The spectrum of the rigid rotor follows from the same $H$, with the $L_i$ as operators.
