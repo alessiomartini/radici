@@ -1081,3 +1081,28 @@
       note: The principal axes are the eigenvectors of the inertia tensor (spectral theorem).
     - field: Quantum mechanics
       note: The spectrum of the rigid rotor follows from the same $H$, with the $L_i$ as operators.
+
+- id: cm-ex-azione-angolo
+  field: Classical mechanics
+  kind: esercizio
+  title: Oscillator in action-angle variables
+  prereq: [cm-azione-angolo]
+  prompt: |
+    Consider the harmonic oscillator
+    $$H=\frac{p^2}{2m}+\frac12m\omega^2q^2$$
+
+    1. Compute $I(E)$ and the frequency.
+    2. Write $q$ and $p$ as functions of $(\theta,I)$ and check that the transformation is canonical.
+    3. $\omega$ doubles very slowly: what happens to the energy and to the amplitudes of $q$ and $p$?
+  answer: |
+    $$I=\frac E\omega,\qquad q=\sqrt{\frac{2I}{m\omega}}\sin\theta,\qquad p=\sqrt{2m\omega I}\cos\theta.$$
+    $I$ is an adiabatic invariant: the energy doubles, the amplitude of $q$ is divided by $\sqrt2$, that of $p$ is multiplied by $\sqrt2$.
+  solutions:
+    - label: Area of the ellipse
+      steps: |
+        The orbit is an ellipse with semi-axes $\sqrt{2E/(m\omega^2)}$ and $\sqrt{2mE}$, of area $2\pi E/\omega$. So $I=E/\omega$ and $dE/dI=\omega$.
+        **Canonicity**:
+        $$\{q,p\}_{\theta,I}=\frac{\partial q}{\partial\theta}\frac{\partial p}{\partial I}-\frac{\partial q}{\partial I}\frac{\partial p}{\partial\theta}=\cos^2\theta+\sin^2\theta=1.$$
+        **Slowly** means that $\omega$ changes little in one period: then $I$ stays nearly constant and $E=I\omega$.
+  applications: |
+    The same constant $E/\omega$ holds for a pendulum that is slowly shortened. In quantum mechanics it is the number of quanta, $E/(\hbar\omega)$, which does not change under a slow variation.

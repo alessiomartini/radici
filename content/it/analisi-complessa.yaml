@@ -584,3 +584,61 @@
   connections:
     - field: CFT
       note: Le **mappe di Möbius** $z\mapsto(az+b)/(cz+d)$, con $ad-bc\ne0$, portano rette e cerchi in rette e cerchi; sono le trasformazioni conformi globali della sfera (carta ca-witt).
+
+- id: ca-ex-laurent
+  field: Analisi complessa
+  kind: esercizio
+  title: Una funzione, tre serie di Laurent
+  prereq: [ca-laurent]
+  prompt: |
+    Sviluppa attorno a $0$
+    $$f(z)=\frac1{(z-1)(z-2)}$$
+
+    1. In $|z|<1$, in $1<|z|<2$ e in $|z|>2$.
+    2. Trova i residui nei due poli.
+    3. Controlla i coefficienti di $z^{-1}$ con il teorema dei residui.
+  answer: |
+    $$|z|<1:\quad\sum_{n\ge0}\big(1-2^{-n-1}\big)z^n.$$
+    $$1<|z|<2:\quad-\sum_{n\ge0}\frac{z^n}{2^{n+1}}-\sum_{n\ge1}z^{-n}.$$
+    $$|z|>2:\quad\sum_{n\ge1}\big(2^{n-1}-1\big)z^{-n}.$$
+    Residui: $-1$ in $z=1$ e $+1$ in $z=2$.
+  solutions:
+    - label: Fratti semplici
+      steps: |
+        $$f(z)=\frac1{z-2}-\frac1{z-1}.$$
+        Ogni termine si sviluppa nella serie geometrica che converge nella regione: se $|z|<|a|$,
+        $$\frac1{z-a}=-\sum_{n\ge0}\frac{z^n}{a^{n+1}},$$
+        e se $|z|>|a|$,
+        $$\frac1{z-a}=\sum_{n\ge1}\frac{a^{n-1}}{z^n}.$$
+        **Controllo**: il coefficiente di $z^{-1}$ è la somma dei residui dentro il cerchio di integrazione: $0$ nel disco, $-1$ nella corona (c'è solo $z=1$), $-1+1=0$ all'esterno.
+  applications: |
+    È la trasformata zeta inversa: la stessa funzione razionale dà segnali diversi (causale, anticausale, bilatero) a seconda della corona scelta.
+
+- id: ca-ex-conforme
+  field: Analisi complessa
+  kind: esercizio
+  title: Laplace nel disco con una mappa conforme
+  prereq: [ca-conforme]
+  prompt: |
+    Trova la funzione armonica e limitata nel disco unitario $|w|<1$ che vale $1$ sulla semicirconferenza superiore e $0$ su quella inferiore. Usa
+    $$w=\frac{z-i}{z+i}$$
+
+    1. Risolvi nel semipiano e torna nel disco.
+    2. Quanto vale al centro? Era prevedibile?
+  answer: |
+    $$\varphi(u,v)=\frac12+\frac1\pi\arctan\frac{2v}{1-u^2-v^2},\qquad w=u+iv.$$
+    Al centro vale $\tfrac12$: è la media dei valori al bordo, come deve essere per una funzione armonica.
+  solutions:
+    - label: Semipiano
+      steps: |
+        Per $z=x$ reale e positivo $w$ sta sulla semicirconferenza inferiore. Nel semipiano serve quindi $\varphi=1$ per $x<0$ e $0$ per $x>0$:
+        $$\varphi=\frac{\arg z}{\pi},$$
+        armonica perché è la parte immaginaria di $\log z/\pi$.
+        L'inversa della mappa è
+        $$z=i\,\frac{1+w}{1-w},\qquad\arg z=\frac\pi2+\arg\frac{1+w}{1-w}.$$
+        Poiché
+        $$\frac{1+w}{1-w}=\frac{1-u^2-v^2+2iv}{|1-w|^2}$$
+        ha parte reale positiva nel disco, il suo argomento è l'arcotangente scritta sopra.
+        **Controllo**: con $v>0$ e $|w|\to1$ l'arcotangente tende a $\pi/2$ e $\varphi\to1$; con $v<0$, $\varphi\to0$.
+  applications: |
+    Potenziale dentro un cilindro conduttore tagliato in due metà a tensioni diverse, o temperatura stazionaria con metà bordo caldo.

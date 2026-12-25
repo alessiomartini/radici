@@ -1081,3 +1081,28 @@
       note: Gli assi principali sono gli autovettori del tensore d'inerzia (teorema spettrale).
     - field: Meccanica quantistica
       note: Lo spettro del rotatore rigido si ottiene dallo stesso $H$, con le $L_i$ operatori.
+
+- id: cm-ex-azione-angolo
+  field: Meccanica classica
+  kind: esercizio
+  title: Oscillatore in variabili azione-angolo
+  prereq: [cm-azione-angolo]
+  prompt: |
+    Considera l'oscillatore armonico
+    $$H=\frac{p^2}{2m}+\frac12m\omega^2q^2$$
+
+    1. Calcola $I(E)$ e la frequenza.
+    2. Scrivi $q$ e $p$ in funzione di $(\theta,I)$ e controlla che la trasformazione sia canonica.
+    3. $\omega$ raddoppia molto lentamente: cosa succede all'energia e alle ampiezze di $q$ e di $p$?
+  answer: |
+    $$I=\frac E\omega,\qquad q=\sqrt{\frac{2I}{m\omega}}\sin\theta,\qquad p=\sqrt{2m\omega I}\cos\theta.$$
+    $I$ è un invariante adiabatico: l'energia raddoppia, l'ampiezza di $q$ si divide per $\sqrt2$, quella di $p$ si moltiplica per $\sqrt2$.
+  solutions:
+    - label: Area dell'ellisse
+      steps: |
+        L'orbita è un'ellisse con semiassi $\sqrt{2E/(m\omega^2)}$ e $\sqrt{2mE}$, di area $2\pi E/\omega$. Quindi $I=E/\omega$ e $dE/dI=\omega$.
+        **Canonicità**:
+        $$\{q,p\}_{\theta,I}=\frac{\partial q}{\partial\theta}\frac{\partial p}{\partial I}-\frac{\partial q}{\partial I}\frac{\partial p}{\partial\theta}=\cos^2\theta+\sin^2\theta=1.$$
+        **Lentamente** vuol dire che $\omega$ cambia poco in un periodo: allora $I$ resta quasi costante e $E=I\omega$.
+  applications: |
+    Lo stesso $E/\omega$ costante vale per un pendolo che si accorcia piano. In quantistica è il numero di quanti, $E/(\hbar\omega)$, che in un cambio lento non varia.

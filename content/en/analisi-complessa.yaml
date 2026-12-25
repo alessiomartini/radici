@@ -584,3 +584,61 @@
   connections:
     - field: CFT
       note: The **Möbius maps** $z\mapsto(az+b)/(cz+d)$, with $ad-bc\ne0$, take lines and circles to lines and circles; they are the global conformal transformations of the sphere (card ca-witt).
+
+- id: ca-ex-laurent
+  field: Complex analysis
+  kind: esercizio
+  title: One function, three Laurent series
+  prereq: [ca-laurent]
+  prompt: |
+    Expand around $0$
+    $$f(z)=\frac1{(z-1)(z-2)}$$
+
+    1. In $|z|<1$, in $1<|z|<2$ and in $|z|>2$.
+    2. Find the residues at the two poles.
+    3. Check the coefficients of $z^{-1}$ with the residue theorem.
+  answer: |
+    $$|z|<1:\quad\sum_{n\ge0}\big(1-2^{-n-1}\big)z^n.$$
+    $$1<|z|<2:\quad-\sum_{n\ge0}\frac{z^n}{2^{n+1}}-\sum_{n\ge1}z^{-n}.$$
+    $$|z|>2:\quad\sum_{n\ge1}\big(2^{n-1}-1\big)z^{-n}.$$
+    Residues: $-1$ at $z=1$ and $+1$ at $z=2$.
+  solutions:
+    - label: Partial fractions
+      steps: |
+        $$f(z)=\frac1{z-2}-\frac1{z-1}.$$
+        Each term is expanded in the geometric series that converges in the region: if $|z|<|a|$,
+        $$\frac1{z-a}=-\sum_{n\ge0}\frac{z^n}{a^{n+1}},$$
+        and if $|z|>|a|$,
+        $$\frac1{z-a}=\sum_{n\ge1}\frac{a^{n-1}}{z^n}.$$
+        **Check**: the coefficient of $z^{-1}$ is the sum of the residues inside the integration circle: $0$ in the disc, $-1$ in the annulus (only $z=1$), $-1+1=0$ outside.
+  applications: |
+    It is the inverse z-transform: the same rational function gives different signals (causal, anticausal, two-sided) depending on the chosen annulus.
+
+- id: ca-ex-conforme
+  field: Complex analysis
+  kind: esercizio
+  title: Laplace in the disc with a conformal map
+  prereq: [ca-conforme]
+  prompt: |
+    Find the bounded harmonic function in the unit disc $|w|<1$ equal to $1$ on the upper semicircle and $0$ on the lower one. Use
+    $$w=\frac{z-i}{z+i}$$
+
+    1. Solve in the half-plane and go back to the disc.
+    2. What is its value at the center? Could it be predicted?
+  answer: |
+    $$\varphi(u,v)=\frac12+\frac1\pi\arctan\frac{2v}{1-u^2-v^2},\qquad w=u+iv.$$
+    At the center it equals $\tfrac12$: it is the average of the boundary values, as it must be for a harmonic function.
+  solutions:
+    - label: Half-plane
+      steps: |
+        For $z=x$ real and positive $w$ lies on the lower semicircle. So in the half-plane one needs $\varphi=1$ for $x<0$ and $0$ for $x>0$:
+        $$\varphi=\frac{\arg z}{\pi},$$
+        harmonic because it is the imaginary part of $\log z/\pi$.
+        The inverse map is
+        $$z=i\,\frac{1+w}{1-w},\qquad\arg z=\frac\pi2+\arg\frac{1+w}{1-w}.$$
+        Since
+        $$\frac{1+w}{1-w}=\frac{1-u^2-v^2+2iv}{|1-w|^2}$$
+        has positive real part in the disc, its argument is the arctangent written above.
+        **Check**: with $v>0$ and $|w|\to1$ the arctangent tends to $\pi/2$ and $\varphi\to1$; with $v<0$, $\varphi\to0$.
+  applications: |
+    The potential inside a conducting cylinder cut into two halves at different voltages, or a steady temperature with half of the boundary hot.
