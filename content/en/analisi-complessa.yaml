@@ -460,3 +460,127 @@
         The pressure is symmetric front and back, so the drag is zero (d'Alembert's paradox): viscosity is missing.
   applications: |
     With a conformal map (Joukowski) the cylinder becomes an airfoil, and adding a circulation gives lift. The same computations solve the electrostatics around a conducting wire.
+
+# --- Extension of the pilot ---
+
+- id: ca-laurent
+  field: Complex analysis
+  kind: teorema
+  title: Laurent series and isolated singularities
+  prereq: [ca-formula-integrale]
+  prompt: |
+    Let $f$ be holomorphic in the annulus
+    $$r<|z-z_0|<R$$
+
+    1. State and prove the Laurent expansion, with the formula for the coefficients.
+    2. Classify isolated singularities, from the coefficients and from the behavior of $f$.
+    3. Why do the coefficients depend on the annulus?
+  answer: |
+    $$f(z)=\sum_{n\in\mathbb Z}a_n(z-z_0)^n,\qquad a_n=\frac1{2\pi i}\oint_{|\zeta-z_0|=\rho}\frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta,\quad r<\rho<R.$$
+    With $r=0$ (punctured disc) the singularity is:
+
+    **removable** if there are no negative powers, that is if $f$ is bounded near $z_0$;
+
+    a **pole** of order $m$ if the lowest power is $-m$, and then $|f|\to\infty$;
+
+    **essential** if there are infinitely many negative powers, and then the image of every punctured neighborhood is dense in $\mathbb C$.
+
+    Different annuli separated by singularities have different series. The residue is the $a_{-1}$ of the punctured disc around the point.
+  solutions:
+    - label: Two circles and the geometric series
+      steps: |
+        By Cauchy, with two radii $\rho_1<|z-z_0|<\rho_2$,
+        $$f(z)=\frac1{2\pi i}\oint_{\rho_2}\frac{f(\zeta)}{\zeta-z}d\zeta-\frac1{2\pi i}\oint_{\rho_1}\frac{f(\zeta)}{\zeta-z}d\zeta.$$
+        On the outer circle one expands in powers of $(z-z_0)/(\zeta-z_0)$, on the inner one in the inverse ratio:
+        $$\frac1{\zeta-z}=\sum_{n\ge0}\frac{(z-z_0)^n}{(\zeta-z_0)^{n+1}},\qquad\frac1{\zeta-z}=-\sum_{m\ge0}\frac{(\zeta-z_0)^m}{(z-z_0)^{m+1}}.$$
+        Convergence is uniform, so one integrates term by term. Uniqueness follows by integrating $f/(z-z_0)^{n+1}$ with card ca-cerchio.
+    - label: Riemann and Casorati-Weierstrass
+      steps: |
+        If $|f|\le M$ near $z_0$, for $m\ge1$ the formula gives $|a_{-m}|\le M\rho^m\to0$: the singularity is removable.
+
+        If the image of a punctured neighborhood avoids a disc around $w$, then $g=1/(f-w)$ is bounded, so it extends. It follows that $f=w+1/g$ has at most a pole. Hence near an essential singularity $f$ comes arbitrarily close to every $w$.
+  structures: |
+    The topology of an annulus: it is not simply connected, and this is why negative powers are needed too.
+    **Isolated** means that $f$ is holomorphic (single-valued) on a whole punctured disc. The branch point of $\log z$ is not, and neither is $z=0$ for $1/\sin(1/z)$: it is a limit of poles.
+  applications: |
+    Residues; the z-transform, where the annulus of convergence tells a causal signal from an anticausal one; the multipole expansion, interior and exterior.
+  connections:
+    - field: Fourier analysis
+      note: On the circle $|z-z_0|=\rho$ the Laurent series is the Fourier series of $f$, and $a_n\rho^n$ are the coefficients.
+
+- id: ca-prolungamento
+  field: Complex analysis
+  kind: teorema
+  title: Identity theorem and analytic continuation
+  prereq: [ca-formula-integrale]
+  prompt: |
+    A sum like this one defines a function only in a disc:
+    $$\sum_{n\ge0}z^n,\qquad|z|<1$$
+
+    1. State and prove the identity theorem.
+    2. What is an analytic continuation? What is the value of the one of this sum at $z=-1$?
+    3. Why does the result of continuing $\log z$ from $1$ to $-1$ depend on the path?
+  answer: |
+    If $f$ and $g$ are holomorphic on a **connected** open set $U$ and agree on a set with an accumulation point **inside** $U$, then $f=g$ on all of $U$.
+    To continue means to find $F$ holomorphic on a larger connected open set that agrees with $f$ on the original one: if it exists it is unique.
+    The sum continues as $1/(1-z)$ to $\mathbb C\setminus\{1\}$; at $-1$ it equals $\tfrac12$, although the series does not converge there.
+    The logarithm reaches $-1$ with value $i\pi$ passing above zero and $-i\pi$ passing below: the difference is $2\pi i$.
+  solutions:
+    - label: Accumulating zeros
+      steps: |
+        Let $h=f-g$ and $z_0$ the accumulation point. If the Taylor series at $z_0$ is not zero, with $c_m$ the first non-zero coefficient,
+        $$h(z)=(z-z_0)^m\big(c_m+O(z-z_0)\big),$$
+        which has no other zeros near $z_0$: a contradiction. So $h=0$ on a disc.
+        The set of points where $h$ and all its derivatives vanish is closed (continuity), open (Taylor) and non-empty. $U$ is connected, so it is all of $U$.
+    - label: Monodromy
+      steps: |
+        One continues along a path with a chain of discs, each overlapping the previous one. The identity theorem makes each step unique.
+        **Monodromy theorem**: if the continuation exists along every path of a simply connected domain, the result does not depend on the path.
+        For $\log z$ along the semicircle $z=e^{i\theta}$ one has $\log z=i\theta$, with $\theta$ going from $0$ to $\pi$ or to $-\pi$. In $\mathbb C\setminus\{0\}$ the two paths cannot be deformed into each other.
+  structures: |
+    Connectedness of $U$ (topology) and analyticity. The accumulation point must lie in $U$: $\sin\big(\pi/(1-z)\big)$ has infinitely many zeros in the unit disc without vanishing, because they accumulate at $1$, on the boundary.
+    The natural domain of a multivalued function is its **Riemann surface**, a covering.
+  applications: |
+    Extending formulas: $\Gamma(z)=\Gamma(z+1)/z$ takes $\Gamma$ outside the right half-plane; zeta regularization gives $\zeta(-1)=-\tfrac1{12}$. Careful: from the values at the Matsubara frequencies alone the continuation is not unique without growth conditions, because those points accumulate only at infinity.
+  connections:
+    - field: Topology
+      note: The dependence on the path is an action of $\pi_1$ on the branches of the function (monodromy), as in covering spaces.
+
+- id: ca-conforme
+  field: Complex analysis
+  kind: proposizione
+  title: Conformal maps and transport of the Laplacian
+  prereq: [ca-struttura-complessa]
+  prompt: |
+    Let $f:U\to V$ be biholomorphic and $\varphi$ a function on $V$.
+
+    1. Compute $\Delta(\varphi\circ f)$. What happens if $\varphi$ is harmonic?
+    2. What does the following map turn the upper half-plane into?
+    $$w=\frac{z-i}{z+i}$$
+    3. State the Riemann mapping theorem.
+  figure_answer: Horizontal and vertical lines of the upper half-plane and their images in the disc. They still meet at right angles.
+  answer: |
+    $$\Delta(\varphi\circ f)=|f'|^2\,(\Delta\varphi)\circ f,$$
+    so harmonic functions stay harmonic.
+    The map takes the upper half-plane to the unit disc, the real axis to the circle and $i$ to $0$.
+    **Riemann**: every non-empty, simply connected open set $U\subset\mathbb C$ other than $\mathbb C$ is biholomorphic to the unit disc.
+  solutions:
+    - label: Wirtinger derivatives
+      steps: |
+        $\Delta=4\,\partial_z\partial_{\bar z}$ and $w=f(z)$ holomorphic. By the chain rule $\partial_z(\varphi\circ f)=(\partial_w\varphi)\,f'$; differentiating with respect to $\bar z$, where $\partial_{\bar z}f'=0$,
+        $$\partial_{\bar z}\partial_z(\varphi\circ f)=(\partial_{\bar w}\partial_w\varphi)\,|f'|^2.$$
+        For the half-plane: $|z-i|<|z+i|$ means that $z$ is closer to $i$ than to $-i$, that is $\mathrm{Im}\,z>0$.
+    - label: Dirichlet energy
+      steps: |
+        A conformal map scales gradients by $|f'|$ and areas by $|f'|^2$:
+        $$|\nabla(\varphi\circ f)|^2=|f'|^2\,|\nabla\varphi|^2\circ f,\qquad dA_w=|f'|^2\,dA_z.$$
+        So $\int|\nabla\varphi|^2dA$ does not change. Harmonic functions are its stationary points, and they remain so.
+  structures: |
+    Only the complex structure is needed, that is the metric up to a factor: the Laplacian is **not** invariant (it picks up $|f'|^2$), the equation $\Delta\varphi=0$ is. This holds in two dimensions.
+    $f$ biholomorphic implies $f'\ne0$; where $f'=0$ angles are not preserved ($z^2$ doubles them at $0$).
+    $\mathbb C$ is excluded from Riemann's theorem by Liouville: an entire map with values in the disc is constant.
+  applications: |
+    Solving Laplace on a complicated domain: map it to the disc or the half-plane, solve there, go back. Electrostatics, ideal flows, steady heat. Dirichlet data and the zero normal derivative condition are preserved.
+  connections:
+    - field: CFT
+      note: The **Möbius maps** $z\mapsto(az+b)/(cz+d)$, with $ad-bc\ne0$, take lines and circles to lines and circles; they are the global conformal transformations of the sphere (card ca-witt).

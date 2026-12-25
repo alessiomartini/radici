@@ -460,3 +460,127 @@
         La pressione è simmetrica davanti e dietro, quindi la resistenza è zero (paradosso di d'Alembert): manca la viscosità.
   applications: |
     Con una mappa conforme (Joukowski) il cilindro diventa un profilo alare, e aggiungendo una circolazione si ottiene la portanza. Gli stessi conti risolvono l'elettrostatica attorno a un filo conduttore.
+
+# --- Ampliamento del pilota ---
+
+- id: ca-laurent
+  field: Analisi complessa
+  kind: teorema
+  title: Serie di Laurent e singolarità isolate
+  prereq: [ca-formula-integrale]
+  prompt: |
+    Sia $f$ olomorfa nella corona
+    $$r<|z-z_0|<R$$
+
+    1. Enuncia e dimostra lo sviluppo di Laurent, con la formula dei coefficienti.
+    2. Classifica le singolarità isolate, dai coefficienti e dal comportamento di $f$.
+    3. Perché i coefficienti dipendono dalla corona?
+  answer: |
+    $$f(z)=\sum_{n\in\mathbb Z}a_n(z-z_0)^n,\qquad a_n=\frac1{2\pi i}\oint_{|\zeta-z_0|=\rho}\frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta,\quad r<\rho<R.$$
+    Con $r=0$ (disco forato) la singolarità è:
+
+    **eliminabile** se non ci sono potenze negative, cioè se $f$ è limitata vicino a $z_0$;
+
+    un **polo** di ordine $m$ se la potenza più bassa è $-m$, e allora $|f|\to\infty$;
+
+    **essenziale** se le potenze negative sono infinite, e allora l'immagine di ogni intorno forato è densa in $\mathbb C$.
+
+    Corone diverse separate da singolarità hanno serie diverse. Il residuo è l'$a_{-1}$ del disco forato attorno al punto.
+  solutions:
+    - label: Due cerchi e serie geometrica
+      steps: |
+        Per Cauchy, con due raggi $\rho_1<|z-z_0|<\rho_2$,
+        $$f(z)=\frac1{2\pi i}\oint_{\rho_2}\frac{f(\zeta)}{\zeta-z}d\zeta-\frac1{2\pi i}\oint_{\rho_1}\frac{f(\zeta)}{\zeta-z}d\zeta.$$
+        Sul cerchio esterno si sviluppa in potenze di $(z-z_0)/(\zeta-z_0)$, su quello interno nel rapporto inverso:
+        $$\frac1{\zeta-z}=\sum_{n\ge0}\frac{(z-z_0)^n}{(\zeta-z_0)^{n+1}},\qquad\frac1{\zeta-z}=-\sum_{m\ge0}\frac{(\zeta-z_0)^m}{(z-z_0)^{m+1}}.$$
+        La convergenza è uniforme, quindi si integra termine a termine. L'unicità viene integrando $f/(z-z_0)^{n+1}$ con la carta ca-cerchio.
+    - label: Riemann e Casorati-Weierstrass
+      steps: |
+        Se $|f|\le M$ vicino a $z_0$, per $m\ge1$ la formula dà $|a_{-m}|\le M\rho^m\to0$: la singolarità è eliminabile.
+
+        Se l'immagine di un intorno forato evita un disco attorno a $w$, allora $g=1/(f-w)$ è limitata, quindi si estende. Ne segue che $f=w+1/g$ ha al più un polo. Dunque vicino a una singolarità essenziale $f$ si avvicina quanto si vuole a ogni $w$.
+  structures: |
+    La topologia di una corona: non è semplicemente connessa, e per questo servono anche le potenze negative.
+    **Isolata** vuol dire che $f$ è olomorfa (a un solo valore) su un intero disco forato. Il punto di diramazione di $\log z$ non lo è, e $z=0$ per $1/\sin(1/z)$ nemmeno: è limite di poli.
+  applications: |
+    Residui; la trasformata zeta, dove la corona di convergenza distingue un segnale causale da uno anticausale; lo sviluppo in multipoli, interno ed esterno.
+  connections:
+    - field: Analisi di Fourier
+      note: Sul cerchio $|z-z_0|=\rho$ la serie di Laurent è la serie di Fourier di $f$, e $a_n\rho^n$ sono i coefficienti.
+
+- id: ca-prolungamento
+  field: Analisi complessa
+  kind: teorema
+  title: Principio di identità e prolungamento analitico
+  prereq: [ca-formula-integrale]
+  prompt: |
+    Una somma come questa definisce una funzione solo in un disco:
+    $$\sum_{n\ge0}z^n,\qquad|z|<1$$
+
+    1. Enuncia e dimostra il principio di identità.
+    2. Che cos'è un prolungamento analitico? Quanto vale quello della somma in $z=-1$?
+    3. Perché prolungando $\log z$ da $1$ a $-1$ il risultato dipende dal cammino?
+  answer: |
+    Se $f$ e $g$ sono olomorfe su un aperto **connesso** $U$ e coincidono su un insieme con un punto di accumulazione **dentro** $U$, allora $f=g$ su tutto $U$.
+    Prolungare vuol dire trovare $F$ olomorfa su un aperto connesso più grande che coincide con $f$ su quello di partenza: se esiste è unica.
+    La somma si prolunga con $1/(1-z)$ a $\mathbb C\setminus\{1\}$; in $-1$ vale $\tfrac12$, anche se lì la serie non converge.
+    Il logaritmo arriva in $-1$ con valore $i\pi$ passando sopra lo zero e $-i\pi$ passando sotto: la differenza è $2\pi i$.
+  solutions:
+    - label: Zeri che si accumulano
+      steps: |
+        Sia $h=f-g$ e $z_0$ il punto di accumulazione. Se la serie di Taylor in $z_0$ non è nulla, detto $c_m$ il primo coefficiente non nullo,
+        $$h(z)=(z-z_0)^m\big(c_m+O(z-z_0)\big),$$
+        che non ha altri zeri vicino a $z_0$: assurdo. Quindi $h=0$ in un disco.
+        L'insieme dei punti in cui $h$ e tutte le derivate si annullano è chiuso (continuità), aperto (Taylor) e non vuoto. $U$ è connesso, quindi è tutto $U$.
+    - label: Monodromia
+      steps: |
+        Si prolunga lungo un cammino con una catena di dischi, ognuno sovrapposto al precedente. Il principio di identità rende unico ogni passo.
+        **Teorema di monodromia**: se il prolungamento esiste lungo ogni cammino di un dominio semplicemente connesso, il risultato non dipende dal cammino.
+        Per $\log z$ lungo il semicerchio $z=e^{i\theta}$ si ha $\log z=i\theta$, con $\theta$ da $0$ a $\pi$ oppure a $-\pi$. In $\mathbb C\setminus\{0\}$ i due cammini non sono deformabili l'uno nell'altro.
+  structures: |
+    Connessione di $U$ (topologia) e analiticità. Il punto di accumulazione deve stare in $U$: $\sin\big(\pi/(1-z)\big)$ ha infiniti zeri nel disco unitario senza essere nulla, perché si accumulano in $1$, sul bordo.
+    Il dominio naturale di una funzione a più valori è la sua **superficie di Riemann**, un rivestimento.
+  applications: |
+    Estendere formule: $\Gamma(z)=\Gamma(z+1)/z$ porta $\Gamma$ fuori dal semipiano destro; la regolarizzazione zeta dà $\zeta(-1)=-\tfrac1{12}$. Attenzione: dai soli valori alle frequenze di Matsubara il prolungamento non è unico senza condizioni di crescita, perché quei punti si accumulano solo all'infinito.
+  connections:
+    - field: Topologia
+      note: La dipendenza dal cammino è un'azione di $\pi_1$ sui rami della funzione (monodromia), come nei rivestimenti.
+
+- id: ca-conforme
+  field: Analisi complessa
+  kind: proposizione
+  title: Mappe conformi e trasporto del laplaciano
+  prereq: [ca-struttura-complessa]
+  prompt: |
+    Sia $f:U\to V$ biolomorfa e $\varphi$ una funzione su $V$.
+
+    1. Calcola $\Delta(\varphi\circ f)$. Cosa succede se $\varphi$ è armonica?
+    2. In che cosa la mappa seguente trasforma il semipiano superiore?
+    $$w=\frac{z-i}{z+i}$$
+    3. Enuncia il teorema della mappa di Riemann.
+  figure_answer: Rette orizzontali e verticali del semipiano superiore e le loro immagini nel disco. Si incontrano ancora ad angolo retto.
+  answer: |
+    $$\Delta(\varphi\circ f)=|f'|^2\,(\Delta\varphi)\circ f,$$
+    quindi le funzioni armoniche restano armoniche.
+    La mappa porta il semipiano superiore nel disco unitario, l'asse reale sul cerchio e $i$ in $0$.
+    **Riemann**: ogni aperto $U\subset\mathbb C$ non vuoto, semplicemente connesso e diverso da $\mathbb C$ è biolomorfo al disco unitario.
+  solutions:
+    - label: Derivate di Wirtinger
+      steps: |
+        $\Delta=4\,\partial_z\partial_{\bar z}$ e $w=f(z)$ olomorfa. Per la regola della catena $\partial_z(\varphi\circ f)=(\partial_w\varphi)\,f'$; derivando rispetto a $\bar z$, dove $\partial_{\bar z}f'=0$,
+        $$\partial_{\bar z}\partial_z(\varphi\circ f)=(\partial_{\bar w}\partial_w\varphi)\,|f'|^2.$$
+        Per il semipiano: $|z-i|<|z+i|$ vuol dire che $z$ è più vicino a $i$ che a $-i$, cioè $\mathrm{Im}\,z>0$.
+    - label: Energia di Dirichlet
+      steps: |
+        Una mappa conforme scala i gradienti di $|f'|$ e le aree di $|f'|^2$:
+        $$|\nabla(\varphi\circ f)|^2=|f'|^2\,|\nabla\varphi|^2\circ f,\qquad dA_w=|f'|^2\,dA_z.$$
+        Quindi $\int|\nabla\varphi|^2dA$ non cambia. Le funzioni armoniche sono i suoi punti stazionari, e restano tali.
+  structures: |
+    Basta la struttura complessa, cioè la metrica a meno di un fattore: il laplaciano **non** è invariante (prende $|f'|^2$), l'equazione $\Delta\varphi=0$ sì. Questo vale in due dimensioni.
+    $f$ biolomorfa implica $f'\ne0$; dove $f'=0$ gli angoli non si conservano ($z^2$ li raddoppia in $0$).
+    $\mathbb C$ è escluso dal teorema di Riemann per Liouville: una mappa intera a valori nel disco è costante.
+  applications: |
+    Risolvere Laplace su un dominio complicato: lo si mappa sul disco o sul semipiano, si risolve lì, si torna indietro. Elettrostatica, flussi ideali, calore stazionario. Si conservano i dati di Dirichlet e la condizione di derivata normale nulla.
+  connections:
+    - field: CFT
+      note: Le **mappe di Möbius** $z\mapsto(az+b)/(cz+d)$, con $ad-bc\ne0$, portano rette e cerchi in rette e cerchi; sono le trasformazioni conformi globali della sfera (carta ca-witt).
