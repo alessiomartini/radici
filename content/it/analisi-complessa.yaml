@@ -16,6 +16,14 @@
     $$f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$$
     con $h\in\mathbb C$, indipendente da come $h\to0$.
     Come mappa reale il differenziale deve essere una moltiplicazione per un numero complesso (una rotazione composta con una dilatazione), non una matrice $2\times2$ qualsiasi.
+  structures: |
+    Tre ingredienti.
+
+    1. **Un aperto** $U$ (topologia): attorno a $z_0$ ci si deve poter avvicinare da tutte le direzioni.
+    2. **Il prodotto di** $\mathbb C$: per scrivere il rapporto si divide per $h$. È ciò che $\mathbb R^2$ da solo non ha, ed equivale alla struttura complessa $J$, la moltiplicazione per $i$ (carta ca-struttura-complessa).
+    3. **Una nozione di limite**: si usa il modulo, ma qualunque norma sul piano dà gli stessi limiti. Lunghezze e angoli quindi non entrano nella definizione.
+
+    Non servono forma simplettica né connessione. Su una superficie, perché "olomorfa" non dipenda dalla carta, i cambi di carta devono essere olomorfi: è una **superficie di Riemann**.
   applications: |
     Riconoscere quando si possono usare gli strumenti dell'analisi complessa: polinomi, esponenziali, funzioni razionali e loro composizioni sono olomorfe dove sono definite; $\bar z$, $|z|$ e $\mathrm{Re}\,z$ no.
 
@@ -36,6 +44,10 @@
       steps: |
         **L'idea che semplifica tutto**: usare $z$ e $\bar z$ come variabili al posto di $x$ e $y$. Due equazioni reali diventano una complessa, e il laplaciano si fattorizza.
         Con $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, le equazioni di Cauchy-Riemann sono la sola $\partial_{\bar z}f = 0$: $f$ non dipende da $\bar z$. E $\Delta = 4\,\partial_z\partial_{\bar z}$, quindi $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$. Il laplaciano ha coefficienti reali, quindi $0 = \Delta f = \Delta u + i\,\Delta v$ con $\Delta u$ e $\Delta v$ reali: si annullano separatamente, cioè $u_{z\bar z} = v_{z\bar z} = 0$. (Attenzione: $\partial_{\bar z}u$ da sola non è zero, lo è solo $\partial_{\bar z}(u+iv)$.)
+  structures: |
+    La differenziabilità reale di $f$ come mappa $\mathbb R^2\to\mathbb R^2$, più la compatibilità di $df$ con la struttura complessa.
+    **Attenzione**: l'esistenza delle derivate parziali che soddisfano Cauchy-Riemann in un punto non basta; serve che $f$ sia differenziabile lì (per esempio $u,v$ di classe $C^1$).
+    Per l'armonicità servono due derivate: per le olomorfe c'è automaticamente, ma lo si dimostra dopo (formula integrale). Il laplaciano usa la metrica, però in 2D l'essere armonica non cambia riscalando la metrica punto per punto.
   applications: |
     Ogni funzione olomorfa dà gratis due soluzioni dell'equazione di Laplace in 2D: elettrostatica, flussi ideali, temperatura stazionaria.
   connections:
@@ -52,6 +64,9 @@
   prompt: Calcola $\oint_{|z|=r} z^n\,dz$ per ogni $n\in\mathbb Z$.
   answer: |
     $2\pi i$ se $n=-1$, zero altrimenti. Con $z = re^{i\theta}$: $\int_0^{2\pi} r^{n+1}\,i\,e^{i(n+1)\theta}d\theta = 2\pi i\,\delta_{n,-1}$.
+  structures: |
+    Una curva **orientata** (il verso antiorario fissa il segno) e la 1-forma $z^n\,dz$, olomorfa almeno su $\mathbb C\setminus\{0\}$.
+    Per $n\ne-1$ c'è la primitiva $z^{n+1}/(n+1)$ a un solo valore, quindi l'integrale su una curva chiusa è zero. Per $n=-1$ la primitiva è il logaritmo, che dopo un giro non torna al valore di partenza: è il buco di $\mathbb C\setminus\{0\}$.
   applications: |
     È il solo integrale da sapere a memoria: insieme alla serie di Laurent dà il teorema dei residui, e scritto in $\theta$ estrae un coefficiente di Fourier.
   connections:
@@ -88,6 +103,10 @@
         Si dimostra prima per i triangoli: si divide il triangolo in quattro, uno dei quattro porta almeno $1/4$ dell'integrale, si itera. Vicino al punto limite $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ e i termini lineari hanno integrale zero.
 
         Poi si passa a curve generali.
+  structures: |
+    La 1-forma complessa $f\,dz$, che è **chiusa** per Cauchy-Riemann (proprietà locale), e la topologia di $U$, che decide se l'integrale su una curva chiusa è zero (proprietà globale).
+    Se si toglie la semplice connessione il teorema è falso: $dz/z$ sul cerchio in $\mathbb C\setminus\{0\}$ dà $2\pi i$. Resta vero per le curve che si possono contrarre a un punto dentro $U$.
+    Non serve una metrica.
   applications: |
     Permette di spostare un contorno dove l'integrale è facile. È il primo passo di quasi ogni conto con i residui.
   connections:
@@ -110,6 +129,10 @@
         $$\oint\frac{f(z)}{z-z_0}dz = f(z_0)\oint\frac{dz}{z-z_0} + \oint\frac{f(z)-f(z_0)}{z-z_0}dz.$$
         Il primo termine vale $2\pi i f(z_0)$. Nel secondo l'integrando è limitato vicino a $z_0$ (tende a $f'(z_0)$) e la lunghezza è $2\pi\epsilon$, quindi tende a zero per $\epsilon\to0$.
         Le derivate si ottengono derivando sotto il segno di integrale rispetto a $z_0$.
+  structures: |
+    $f$ olomorfa su un aperto che contiene $\gamma$ **e tutta la regione che racchiude**: un buco dentro $\gamma$ rovina la formula.
+    "Gira una volta" è il numero di avvolgimento; se $\gamma$ ne fa $k$, il lato sinistro diventa $k\,f(z_0)$.
+    Il nucleo $1/(z-z_0)$ fa da funzione di Green: per questo i valori sul bordo determinano quelli interni.
   applications: |
     Calcolare derivate di ordine alto o coefficienti di Taylor come integrali su un cerchio; al calcolatore, con la FFT sui punti del cerchio, è molto più stabile delle differenze finite.
   connections:
@@ -129,6 +152,10 @@
         Dalla formula integrale su $|z-z_0|=R$:
         $$|f'(z_0)| = \Big|\frac{1}{2\pi i}\oint\frac{f(z)}{(z-z_0)^2}dz\Big| \le \frac{1}{2\pi}\cdot\frac{M}{R^2}\cdot 2\pi R = \frac MR\xrightarrow{R\to\infty}0.$$
         Per il teorema fondamentale: se $p$ non si annulla mai, $1/p$ è intera; e $|p(z)|\to\infty$ per $|z|\to\infty$, quindi $1/p$ è limitata. Allora $1/p$ è costante, cioè $p$ è costante.
+  structures: |
+    Il dominio deve essere **tutto** $\mathbb C$: sul disco unitario $f(z)=z$ è olomorfa, limitata e non costante.
+    In termini globali: una funzione intera limitata si estende alla sfera di Riemann, e su una superficie complessa **compatta** e connessa le funzioni olomorfe sono costanti.
+    Per il teorema fondamentale serve anche che $|p|\to\infty$ all'infinito, così che $1/p$ sia limitata.
   applications: |
     Dimostrare che due espressioni sono uguali: se la differenza è intera, limitata e nulla all'infinito, è zero. Si usa così per identità fra funzioni ellittiche e per funzioni di correlazione in CFT.
   connections:
@@ -159,6 +186,9 @@
       uses:
         - field: Analisi complessa
           result: Serie di Laurent e integrale di $z^n$ sul cerchio (carta ca-cerchio).
+  structures: |
+    Singolarità **isolate**, in numero finito dentro $\gamma$, nessuna sulla curva, e $f$ olomorfa nel resto della regione racchiusa. La curva è orientata; se gira più volte, ogni residuo va pesato con il suo numero di avvolgimento.
+    Il residuo appartiene in realtà alla 1-forma $f\,dz$: per questo non cambia con un cambio di coordinata olomorfo, e si può definire anche all'infinito.
   applications: |
     Integrali reali su tutta la retta o su un periodo, trasformate inverse di Fourier e Laplace, somme di serie come $\sum1/n^2$ e le somme di Matsubara a temperatura finita.
   connections:
@@ -191,6 +221,9 @@
       uses:
         - field: Analisi di Fourier
           result: Formula di inversione di Fourier.
+  structures: |
+    Si passa dalla retta reale al piano: $1/(1+x^2)$ si estende a una funzione **meromorfa** con poli in $\pm i$, e l'integrale sulla retta si legge dalle singolarità.
+    Serve un decadimento abbastanza rapido perché l'arco non contribuisca. La via di Fourier usa invece solo analisi reale: funzione e trasformata integrabili, così vale l'inversione punto per punto.
   applications: |
     Riconoscere la forma di riga di una risonanza: larghezza $\gamma$ in frequenza vuol dire decadimento in un tempo $\sim1/\gamma$.
   connections:
@@ -232,6 +265,10 @@
       uses:
         - field: Analisi complessa
           result: Teorema di Cauchy (si ruota il contorno senza attraversare poli).
+  structures: |
+    Senza $i\epsilon$ i poli stanno sul cammino e l'integrale non è definito: la prescrizione sceglie **quale** funzione di Green dell'operatore $\partial_t^2+\omega^2$ si prende, cioè le condizioni al contorno nel tempo. Qui
+    $$(\partial_t^2+\omega^2)\,G=-i\,\delta(t).$$
+    Il limite $\epsilon\to0^+$ si intende nel senso delle distribuzioni. Il segno di $t$ decide dove chiudere il contorno.
   applications: |
     Leggere dal $\pm i\epsilon$ quale funzione di Green si sta usando: ritardata (tutti i poli sotto), avanzata (tutti sopra), di Feynman (uno e uno).
   connections:
