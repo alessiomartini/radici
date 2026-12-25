@@ -12,8 +12,8 @@ Sigle: GA = Geometric Anatomy, GL = Gravity and Light, ME = Mechanik, QM = Quant
 ## Primo gruppo
 | Campo | Carte | Schuller |
 |---|---|---|
-| Meccanica classica (+ Legendre in termodinamica e grandi deviazioni) | 30 | ME 13-21, GA 28 |
-| Analisi complessa | 15 | - |
+| Meccanica classica (+ Legendre in termodinamica e grandi deviazioni) | 34 | ME 13-21, GA 28 |
+| Analisi complessa | 20 | - |
 | Geometria differenziale | 19 | GA 4-12, 21-25; GL 1-12; ME 2-7 |
 
 ## Gli altri campi, nell'ordine in cui sono stati scritti
@@ -40,7 +40,7 @@ Sigle: GA = Geometric Anatomy, GL = Gravity and Light, ME = Mechanik, QM = Quant
 | 20 | CFT e stringhe | 16 | OPE, Virasoro, stati e operatori, corda bosonica, AdS/CFT | funzioni a 2-3 punti, spettro della corda | - |
 | 21 | Argomenti di ricerca di Schuller | 9 | sistemi port-Hamiltonian, gravità costruttiva, struttura causale da materia | modellare un circuito o un fluido per porte | ME 24-28, GL 26, 29-35 |
 
-Totale: 426 carte in 23 campi, di cui 362 in questa tabella. A 5 piccole e 1 grande al giorno sono circa tre mesi di carte nuove, più i ripassi.
+Totale: 435 carte in 23 campi, di cui 362 in questa tabella. A 5 piccole e 1 grande al giorno sono circa tre mesi di carte nuove, più i ripassi.
 
 ## Carte ponte (da mettere nel secondo dei due campi)
 - Wick ⇔ Isserlis (QFT, probabilità); QFT euclidea ⇔ meccanica statistica; Langevin ⇔ MSRJD

@@ -19,14 +19,14 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Sito multilingua: italiano (fonte) e inglese, selettore di lingua, `check.py` controlla che le traduzioni restino allineate
 - [ ] Traduzione in spagnolo (`content/es/` + blocco `es` in `app.js`)
 - [ ] Tre settimane di uso quotidiano, poi rivedere limiti (5 nuove/giorno, 1 grande) e formato delle carte
-- [ ] Ampliare il pilota a ~15 carte per campo (meccanica: trasformazioni canoniche, corpo rigido, variabili azione-angolo; complessa: Laurent e singolarità, prolungamento analitico, mappe conformi)
+- [x] Ampliare il pilota a ~15 carte per campo (meccanica: trasformazioni canoniche, corpo rigido, variabili azione-angolo; complessa: Laurent e singolarità, prolungamento analitico, mappe conformi)
 - [x] Approfondimenti: o una spiegazione completa o un link (es. Wikipedia), mai a metà (nota dal sito, 2026-11-28, su `cm-hj`)
 - [x] Dopo le domande di teoria/definizioni, brevi esercizi (`kind: esercizio`) per fissare i concetti (nota dal sito, 2026-11-28)
 - [x] Nei temi matematici, dire esplicitamente (campo `structures`) quali strutture servono e come si usano (insieme, topologia, metrica, forma simplettica, fibrato vettoriale, connessione, G-struttura su fibrato principale...) (nota dal sito, 2026-11-26, su `ca-olomorfa`)
 - [x] Sessione: mai la stessa carta due volte nella stessa sessione; almeno all'inizio preferire la varietà, fino ad averle viste tutte (oggi «Di nuovo» la ripropone a fine sessione) (nota dal sito, 2026-11-29)
 - [x] `ca-cr`: controllare la soluzione 2, il passaggio a u_{z z̄} = 0 non sembra giustificato (nota dal sito, 2026-12-01)
 - [x] Applicazioni pratiche (`applications`) su tutte le carte di teoria: a cosa serve lo strumento e come si usa
-- [ ] Aggiungere `structures` anche alle 19 carte del primo pilota
+- [x] Aggiungere `structures` anche alle 19 carte del primo pilota
 - [x] Pulsante "Salta domanda" (tasto S): niente voto, la carta torna domani
 - [x] Impaginazione delle domande: formule su riga propria, elenchi numerati, figure SVG (`img/`, generate da `tools/figure_*.py`)
 
@@ -92,6 +92,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-25: `structures` sulle 19 carte del primo pilota; 9 carte nuove (trasformazioni canoniche, corpo rigido, azione-angolo, Laurent, prolungamento analitico, mappe conformi e 3 esercizi): 34 di meccanica e 20 di analisi complessa
 - 2026-12-24: widget note 2.1: sulla pagina resta solo il pulsante Feedback, i link al sito personale stanno nel pannello
 - 2026-12-24: sessione senza ripetizioni ("Di nuovo" torna domani); le carte nuove partono dai campi meno visti
 - 2026-12-23: giochi, economia, moneta (14 carte, 4 figure), logica e insiemi (11, 2), CFT e stringhe (16, 4), ricerca di Schuller (9, 3): tutti gli ambiti della mappa sono scritti, 426 carte in 23 campi

@@ -211,7 +211,7 @@ function renderCatalog(openId) {
   window.scrollTo(0, 0);
 }
 
-const VERSION = 14;  // alzare quando cambia il contenuto (cache-busting)
+const VERSION = 15;  // alzare quando cambia il contenuto (cache-busting)
 
 function save() {
   localStorage.setItem(STORE, JSON.stringify(state));
