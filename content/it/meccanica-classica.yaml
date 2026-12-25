@@ -1019,6 +1019,7 @@
         In un giro
         $$\Delta\theta=\oint\frac{\partial^2W}{\partial q\,\partial I}\,dq=\frac{d}{dI}\oint p\,dq=2\pi.$$
         Agli estremi dell'orbita $p=0$, quindi derivare gli estremi di integrazione non aggiunge termini.
+        Per le rotazioni l'orbita si chiude sul cilindro: $I$ è l'area sotto la curva in un giro divisa per $2\pi$, gli estremi di integrazione sono fissi e la derivazione è la stessa.
     - label: Il periodo dall'area
       steps: |
         Lungo l'orbita $dt=dq/(\partial H/\partial p)$, e a $q$ fissato $\partial p/\partial E=1/(\partial H/\partial p)$. Quindi
@@ -1039,7 +1040,7 @@
   field: Meccanica classica
   kind: derivazione
   title: Corpo rigido ed equazioni di Eulero
-  prereq: [cm-noether]
+  prereq: [cm-noether, cm-poisson]
   prompt: |
     Un corpo rigido ruota attorno a un punto fisso (o al suo centro di massa), con ogni punto a velocità
     $$\mathbf v=\boldsymbol\omega\times\mathbf r$$

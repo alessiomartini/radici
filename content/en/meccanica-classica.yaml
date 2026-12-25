@@ -1019,6 +1019,7 @@
         Over one turn
         $$\Delta\theta=\oint\frac{\partial^2W}{\partial q\,\partial I}\,dq=\frac{d}{dI}\oint p\,dq=2\pi.$$
         At the turning points $p=0$, so differentiating the limits of integration adds no terms.
+        For rotations the orbit closes on the cylinder: $I$ is the area under the curve over one turn divided by $2\pi$, the limits of integration are fixed and the derivation is the same.
     - label: The period from the area
       steps: |
         Along the orbit $dt=dq/(\partial H/\partial p)$, and at fixed $q$ one has $\partial p/\partial E=1/(\partial H/\partial p)$. So
@@ -1039,7 +1040,7 @@
   field: Classical mechanics
   kind: derivazione
   title: Rigid body and Euler's equations
-  prereq: [cm-noether]
+  prereq: [cm-noether, cm-poisson]
   prompt: |
     A rigid body rotates about a fixed point (or about its center of mass), each point having velocity
     $$\mathbf v=\boldsymbol\omega\times\mathbf r$$

@@ -589,7 +589,7 @@
   field: Analisi complessa
   kind: esercizio
   title: Una funzione, tre serie di Laurent
-  prereq: [ca-laurent]
+  prereq: [ca-laurent, ca-residui]
   prompt: |
     Sviluppa attorno a $0$
     $$f(z)=\frac1{(z-1)(z-2)}$$

@@ -589,7 +589,7 @@
   field: Complex analysis
   kind: esercizio
   title: One function, three Laurent series
-  prereq: [ca-laurent]
+  prereq: [ca-laurent, ca-residui]
   prompt: |
     Expand around $0$
     $$f(z)=\frac1{(z-1)(z-2)}$$
