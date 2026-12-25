@@ -16,6 +16,14 @@
     $$f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$$
     exists, with $h\in\mathbb C$, independent of how $h\to0$.
     As a real map, the differential must be multiplication by a complex number (a rotation composed with a dilation), not an arbitrary $2\times2$ matrix.
+  structures: |
+    Three ingredients.
+
+    1. **An open set** $U$ (topology): one must be able to approach $z_0$ from all directions.
+    2. **The product of** $\mathbb C$: to write the quotient one divides by $h$. This is what $\mathbb R^2$ alone lacks, and it amounts to the complex structure $J$, multiplication by $i$ (card ca-struttura-complessa).
+    3. **A notion of limit**: one uses the modulus, but any norm on the plane gives the same limits. So lengths and angles do not enter the definition.
+
+    No symplectic form and no connection are needed. On a surface, for "holomorphic" not to depend on the chart, the changes of chart must be holomorphic: that is a **Riemann surface**.
   applications: |
     Recognizing when the tools of complex analysis can be used: polynomials, exponentials, rational functions and their compositions are holomorphic where they are defined; $\bar z$, $|z|$ and $\mathrm{Re}\,z$ are not.
 
@@ -36,6 +44,10 @@
       steps: |
         **The idea that simplifies everything**: use $z$ and $\bar z$ as variables instead of $x$ and $y$. Two real equations become one complex one, and the Laplacian factorizes.
         With $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, the Cauchy-Riemann equations are the single equation $\partial_{\bar z}f = 0$: $f$ does not depend on $\bar z$. And $\Delta = 4\,\partial_z\partial_{\bar z}$, so $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$. The Laplacian has real coefficients, so $0 = \Delta f = \Delta u + i\,\Delta v$ with $\Delta u$ and $\Delta v$ real: they vanish separately, i.e. $u_{z\bar z} = v_{z\bar z} = 0$. (Careful: $\partial_{\bar z}u$ alone is not zero, only $\partial_{\bar z}(u+iv)$ is.)
+  structures: |
+    Real differentiability of $f$ as a map $\mathbb R^2\to\mathbb R^2$, plus compatibility of $df$ with the complex structure.
+    **Careful**: partial derivatives that satisfy Cauchy-Riemann at a point are not enough; $f$ must be differentiable there (for instance $u,v$ of class $C^1$).
+    Harmonicity needs two derivatives: holomorphic functions have them automatically, but that is proved later (integral formula). The Laplacian uses the metric, but in 2D being harmonic does not change if the metric is rescaled point by point.
   applications: |
     Every holomorphic function gives two solutions of the 2D Laplace equation for free: electrostatics, ideal flows, steady-state temperature.
   connections:
@@ -52,6 +64,9 @@
   prompt: Compute $\oint_{|z|=r} z^n\,dz$ for every $n\in\mathbb Z$.
   answer: |
     $2\pi i$ if $n=-1$, zero otherwise. With $z = re^{i\theta}$: $\int_0^{2\pi} r^{n+1}\,i\,e^{i(n+1)\theta}d\theta = 2\pi i\,\delta_{n,-1}$.
+  structures: |
+    An **oriented** curve (the counterclockwise direction fixes the sign) and the 1-form $z^n\,dz$, holomorphic at least on $\mathbb C\setminus\{0\}$.
+    For $n\ne-1$ there is the single-valued primitive $z^{n+1}/(n+1)$, so the integral over a closed curve vanishes. For $n=-1$ the primitive is the logarithm, which does not return to its starting value after one turn: that is the hole of $\mathbb C\setminus\{0\}$.
   applications: |
     It is the only integral you need to know by heart: together with the Laurent series it gives the residue theorem, and written in $\theta$ it extracts a Fourier coefficient.
   connections:
@@ -88,6 +103,10 @@
         One first proves it for triangles: split the triangle into four, one of the four carries at least $1/4$ of the integral, and iterate. Near the limit point $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ and the linear terms have zero integral.
 
         Then one passes to general curves.
+  structures: |
+    The complex 1-form $f\,dz$, which is **closed** by Cauchy-Riemann (a local property), and the topology of $U$, which decides whether the integral over a closed curve vanishes (a global property).
+    Without simple connectedness the theorem is false: $dz/z$ on the circle in $\mathbb C\setminus\{0\}$ gives $2\pi i$. It remains true for curves that can be contracted to a point inside $U$.
+    No metric is needed.
   applications: |
     It lets you move a contour to where the integral is easy. It is the first step of almost every residue computation.
   connections:
@@ -110,6 +129,10 @@
         $$\oint\frac{f(z)}{z-z_0}dz = f(z_0)\oint\frac{dz}{z-z_0} + \oint\frac{f(z)-f(z_0)}{z-z_0}dz.$$
         The first term equals $2\pi i f(z_0)$. In the second the integrand is bounded near $z_0$ (it tends to $f'(z_0)$) and the length is $2\pi\epsilon$, so it tends to zero as $\epsilon\to0$.
         The derivatives follow by differentiating under the integral sign with respect to $z_0$.
+  structures: |
+    $f$ holomorphic on an open set containing $\gamma$ **and the whole region it encloses**: a hole inside $\gamma$ spoils the formula.
+    "Goes around once" is the winding number; if $\gamma$ winds $k$ times, the left-hand side becomes $k\,f(z_0)$.
+    The kernel $1/(z-z_0)$ acts as a Green function: this is why boundary values determine the interior ones.
   applications: |
     Computing high-order derivatives or Taylor coefficients as integrals on a circle; numerically, with the FFT on the points of the circle, it is much more stable than finite differences.
   connections:
@@ -129,6 +152,10 @@
         From the integral formula on $|z-z_0|=R$:
         $$|f'(z_0)| = \Big|\frac{1}{2\pi i}\oint\frac{f(z)}{(z-z_0)^2}dz\Big| \le \frac{1}{2\pi}\cdot\frac{M}{R^2}\cdot 2\pi R = \frac MR\xrightarrow{R\to\infty}0.$$
         For the fundamental theorem: if $p$ never vanishes, $1/p$ is entire; and $|p(z)|\to\infty$ as $|z|\to\infty$, so $1/p$ is bounded. Then $1/p$ is constant, that is $p$ is constant.
+  structures: |
+    The domain must be **all** of $\mathbb C$: on the unit disc $f(z)=z$ is holomorphic, bounded and not constant.
+    In global terms: a bounded entire function extends to the Riemann sphere, and on a **compact** connected complex surface holomorphic functions are constant.
+    For the fundamental theorem one also needs $|p|\to\infty$ at infinity, so that $1/p$ is bounded.
   applications: |
     Proving that two expressions are equal: if the difference is entire, bounded and vanishes at infinity, it is zero. This is how one proves identities between elliptic functions and for correlation functions in CFT.
   connections:
@@ -159,6 +186,9 @@
       uses:
         - field: Complex analysis
           result: Laurent series and the integral of $z^n$ around the circle (card ca-cerchio).
+  structures: |
+    **Isolated** singularities, finitely many inside $\gamma$, none on the curve, and $f$ holomorphic in the rest of the enclosed region. The curve is oriented; if it winds several times, each residue is weighted by its winding number.
+    The residue really belongs to the 1-form $f\,dz$: this is why it does not change under a holomorphic change of coordinate, and it can also be defined at infinity.
   applications: |
     Real integrals over the whole line or over a period, inverse Fourier and Laplace transforms, sums of series such as $\sum1/n^2$ and Matsubara sums at finite temperature.
   connections:
@@ -191,6 +221,9 @@
       uses:
         - field: Fourier analysis
           result: Fourier inversion formula.
+  structures: |
+    One goes from the real line to the plane: $1/(1+x^2)$ extends to a **meromorphic** function with poles at $\pm i$, and the integral on the line is read off from the singularities.
+    A fast enough decay is needed for the arc not to contribute. The Fourier route instead uses only real analysis: function and transform both integrable, so that pointwise inversion holds.
   applications: |
     Recognizing the line shape of a resonance: width $\gamma$ in frequency means decay in a time $\sim1/\gamma$.
   connections:
@@ -232,6 +265,10 @@
       uses:
         - field: Complex analysis
           result: Cauchy's theorem (the contour is rotated without crossing poles).
+  structures: |
+    Without $i\epsilon$ the poles lie on the path and the integral is not defined: the prescription chooses **which** Green function of the operator $\partial_t^2+\omega^2$ is taken, that is the boundary conditions in time. Here
+    $$(\partial_t^2+\omega^2)\,G=-i\,\delta(t).$$
+    The limit $\epsilon\to0^+$ is understood in the sense of distributions. The sign of $t$ decides where to close the contour.
   applications: |
     Reading from the $\pm i\epsilon$ which Green's function is being used: retarded (all poles below), advanced (all above), Feynman (one and one).
   connections:
@@ -423,3 +460,185 @@
         The pressure is symmetric front and back, so the drag is zero (d'Alembert's paradox): viscosity is missing.
   applications: |
     With a conformal map (Joukowski) the cylinder becomes an airfoil, and adding a circulation gives lift. The same computations solve the electrostatics around a conducting wire.
+
+# --- Extension of the pilot ---
+
+- id: ca-laurent
+  field: Complex analysis
+  kind: teorema
+  title: Laurent series and isolated singularities
+  prereq: [ca-formula-integrale]
+  prompt: |
+    Let $f$ be holomorphic in the annulus
+    $$r<|z-z_0|<R$$
+
+    1. State and prove the Laurent expansion, with the formula for the coefficients.
+    2. Classify isolated singularities, from the coefficients and from the behavior of $f$.
+    3. Why do the coefficients depend on the annulus?
+  answer: |
+    $$f(z)=\sum_{n\in\mathbb Z}a_n(z-z_0)^n,\qquad a_n=\frac1{2\pi i}\oint_{|\zeta-z_0|=\rho}\frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta,\quad r<\rho<R.$$
+    With $r=0$ (punctured disc) the singularity is:
+
+    **removable** if there are no negative powers, that is if $f$ is bounded near $z_0$;
+
+    a **pole** of order $m$ if the lowest power is $-m$, and then $|f|\to\infty$;
+
+    **essential** if there are infinitely many negative powers, and then the image of every punctured neighborhood is dense in $\mathbb C$.
+
+    Different annuli separated by singularities have different series. The residue is the $a_{-1}$ of the punctured disc around the point.
+  solutions:
+    - label: Two circles and the geometric series
+      steps: |
+        By Cauchy, with two radii $\rho_1<|z-z_0|<\rho_2$,
+        $$f(z)=\frac1{2\pi i}\oint_{\rho_2}\frac{f(\zeta)}{\zeta-z}d\zeta-\frac1{2\pi i}\oint_{\rho_1}\frac{f(\zeta)}{\zeta-z}d\zeta.$$
+        On the outer circle one expands in powers of $(z-z_0)/(\zeta-z_0)$, on the inner one in the inverse ratio:
+        $$\frac1{\zeta-z}=\sum_{n\ge0}\frac{(z-z_0)^n}{(\zeta-z_0)^{n+1}},\qquad\frac1{\zeta-z}=-\sum_{m\ge0}\frac{(\zeta-z_0)^m}{(z-z_0)^{m+1}}.$$
+        Convergence is uniform, so one integrates term by term. Uniqueness follows by integrating $f/(z-z_0)^{n+1}$ with card ca-cerchio.
+    - label: Riemann and Casorati-Weierstrass
+      steps: |
+        If $|f|\le M$ near $z_0$, for $m\ge1$ the formula gives $|a_{-m}|\le M\rho^m\to0$: the singularity is removable.
+
+        If the image of a punctured neighborhood avoids a disc around $w$, then $g=1/(f-w)$ is bounded, so it extends. It follows that $f=w+1/g$ has at most a pole. Hence near an essential singularity $f$ comes arbitrarily close to every $w$.
+  structures: |
+    The topology of an annulus: it is not simply connected, and this is why negative powers are needed too.
+    **Isolated** means that $f$ is holomorphic (single-valued) on a whole punctured disc. The branch point of $\log z$ is not, and neither is $z=0$ for $1/\sin(1/z)$: it is a limit of poles.
+  applications: |
+    Residues; the z-transform, where the annulus of convergence tells a causal signal from an anticausal one; the multipole expansion, interior and exterior.
+  connections:
+    - field: Fourier analysis
+      note: On the circle $|z-z_0|=\rho$ the Laurent series is the Fourier series of $f$, and $a_n\rho^n$ are the coefficients.
+
+- id: ca-prolungamento
+  field: Complex analysis
+  kind: teorema
+  title: Identity theorem and analytic continuation
+  prereq: [ca-formula-integrale]
+  prompt: |
+    A sum like this one defines a function only in a disc:
+    $$\sum_{n\ge0}z^n,\qquad|z|<1$$
+
+    1. State and prove the identity theorem.
+    2. What is an analytic continuation? What is the value of the one of this sum at $z=-1$?
+    3. Why does the result of continuing $\log z$ from $1$ to $-1$ depend on the path?
+  answer: |
+    If $f$ and $g$ are holomorphic on a **connected** open set $U$ and agree on a set with an accumulation point **inside** $U$, then $f=g$ on all of $U$.
+    To continue means to find $F$ holomorphic on a larger connected open set that agrees with $f$ on the original one: if it exists it is unique.
+    The sum continues as $1/(1-z)$ to $\mathbb C\setminus\{1\}$; at $-1$ it equals $\tfrac12$, although the series does not converge there.
+    The logarithm reaches $-1$ with value $i\pi$ passing above zero and $-i\pi$ passing below: the difference is $2\pi i$.
+  solutions:
+    - label: Accumulating zeros
+      steps: |
+        Let $h=f-g$ and $z_0$ the accumulation point. If the Taylor series at $z_0$ is not zero, with $c_m$ the first non-zero coefficient,
+        $$h(z)=(z-z_0)^m\big(c_m+O(z-z_0)\big),$$
+        which has no other zeros near $z_0$: a contradiction. So $h=0$ on a disc.
+        The set of points where $h$ and all its derivatives vanish is closed (continuity), open (Taylor) and non-empty. $U$ is connected, so it is all of $U$.
+    - label: Monodromy
+      steps: |
+        One continues along a path with a chain of discs, each overlapping the previous one. The identity theorem makes each step unique.
+        **Monodromy theorem**: if the continuation exists along every path of a simply connected domain, the result does not depend on the path.
+        For $\log z$ along the semicircle $z=e^{i\theta}$ one has $\log z=i\theta$, with $\theta$ going from $0$ to $\pi$ or to $-\pi$. In $\mathbb C\setminus\{0\}$ the two paths cannot be deformed into each other.
+  structures: |
+    Connectedness of $U$ (topology) and analyticity. The accumulation point must lie in $U$: $\sin\big(\pi/(1-z)\big)$ has infinitely many zeros in the unit disc without vanishing, because they accumulate at $1$, on the boundary.
+    The natural domain of a multivalued function is its **Riemann surface**, a covering.
+  applications: |
+    Extending formulas: $\Gamma(z)=\Gamma(z+1)/z$ takes $\Gamma$ outside the right half-plane; zeta regularization gives $\zeta(-1)=-\tfrac1{12}$. Careful: from the values at the Matsubara frequencies alone the continuation is not unique without growth conditions, because those points accumulate only at infinity.
+  connections:
+    - field: Topology
+      note: The dependence on the path is an action of $\pi_1$ on the branches of the function (monodromy), as in covering spaces.
+
+- id: ca-conforme
+  field: Complex analysis
+  kind: proposizione
+  title: Conformal maps and transport of the Laplacian
+  prereq: [ca-struttura-complessa]
+  prompt: |
+    Let $f:U\to V$ be biholomorphic and $\varphi$ a function on $V$.
+
+    1. Compute $\Delta(\varphi\circ f)$. What happens if $\varphi$ is harmonic?
+    2. What does the following map turn the upper half-plane into?
+    $$w=\frac{z-i}{z+i}$$
+    3. State the Riemann mapping theorem.
+  figure_answer: Horizontal and vertical lines of the upper half-plane and their images in the disc. They still meet at right angles.
+  answer: |
+    $$\Delta(\varphi\circ f)=|f'|^2\,(\Delta\varphi)\circ f,$$
+    so harmonic functions stay harmonic.
+    The map takes the upper half-plane to the unit disc, the real axis to the circle and $i$ to $0$.
+    **Riemann**: every non-empty, simply connected open set $U\subset\mathbb C$ other than $\mathbb C$ is biholomorphic to the unit disc.
+  solutions:
+    - label: Wirtinger derivatives
+      steps: |
+        $\Delta=4\,\partial_z\partial_{\bar z}$ and $w=f(z)$ holomorphic. By the chain rule $\partial_z(\varphi\circ f)=(\partial_w\varphi)\,f'$; differentiating with respect to $\bar z$, where $\partial_{\bar z}f'=0$,
+        $$\partial_{\bar z}\partial_z(\varphi\circ f)=(\partial_{\bar w}\partial_w\varphi)\,|f'|^2.$$
+        For the half-plane: $|z-i|<|z+i|$ means that $z$ is closer to $i$ than to $-i$, that is $\mathrm{Im}\,z>0$.
+    - label: Dirichlet energy
+      steps: |
+        A conformal map scales gradients by $|f'|$ and areas by $|f'|^2$:
+        $$|\nabla(\varphi\circ f)|^2=|f'|^2\,|\nabla\varphi|^2\circ f,\qquad dA_w=|f'|^2\,dA_z.$$
+        So $\int|\nabla\varphi|^2dA$ does not change. Harmonic functions are its stationary points, and they remain so.
+  structures: |
+    Only the complex structure is needed, that is the metric up to a factor: the Laplacian is **not** invariant (it picks up $|f'|^2$), the equation $\Delta\varphi=0$ is. This holds in two dimensions.
+    $f$ biholomorphic implies $f'\ne0$; where $f'=0$ angles are not preserved ($z^2$ doubles them at $0$).
+    $\mathbb C$ is excluded from Riemann's theorem by Liouville: an entire map with values in the disc is constant.
+  applications: |
+    Solving Laplace on a complicated domain: map it to the disc or the half-plane, solve there, go back. Electrostatics, ideal flows, steady heat. Dirichlet data and the zero normal derivative condition are preserved.
+  connections:
+    - field: CFT
+      note: The **Möbius maps** $z\mapsto(az+b)/(cz+d)$, with $ad-bc\ne0$, take lines and circles to lines and circles; they are the global conformal transformations of the sphere (card ca-witt).
+
+- id: ca-ex-laurent
+  field: Complex analysis
+  kind: esercizio
+  title: One function, three Laurent series
+  prereq: [ca-laurent, ca-residui]
+  prompt: |
+    Expand around $0$
+    $$f(z)=\frac1{(z-1)(z-2)}$$
+
+    1. In $|z|<1$, in $1<|z|<2$ and in $|z|>2$.
+    2. Find the residues at the two poles.
+    3. Check the coefficients of $z^{-1}$ with the residue theorem.
+  answer: |
+    $$|z|<1:\quad\sum_{n\ge0}\big(1-2^{-n-1}\big)z^n.$$
+    $$1<|z|<2:\quad-\sum_{n\ge0}\frac{z^n}{2^{n+1}}-\sum_{n\ge1}z^{-n}.$$
+    $$|z|>2:\quad\sum_{n\ge1}\big(2^{n-1}-1\big)z^{-n}.$$
+    Residues: $-1$ at $z=1$ and $+1$ at $z=2$.
+  solutions:
+    - label: Partial fractions
+      steps: |
+        $$f(z)=\frac1{z-2}-\frac1{z-1}.$$
+        Each term is expanded in the geometric series that converges in the region: if $|z|<|a|$,
+        $$\frac1{z-a}=-\sum_{n\ge0}\frac{z^n}{a^{n+1}},$$
+        and if $|z|>|a|$,
+        $$\frac1{z-a}=\sum_{n\ge1}\frac{a^{n-1}}{z^n}.$$
+        **Check**: the coefficient of $z^{-1}$ is the sum of the residues inside the integration circle: $0$ in the disc, $-1$ in the annulus (only $z=1$), $-1+1=0$ outside.
+  applications: |
+    It is the inverse z-transform: the same rational function gives different signals (causal, anticausal, two-sided) depending on the chosen annulus.
+
+- id: ca-ex-conforme
+  field: Complex analysis
+  kind: esercizio
+  title: Laplace in the disc with a conformal map
+  prereq: [ca-conforme]
+  prompt: |
+    Find the bounded harmonic function in the unit disc $|w|<1$ equal to $1$ on the upper semicircle and $0$ on the lower one. Use
+    $$w=\frac{z-i}{z+i}$$
+
+    1. Solve in the half-plane and go back to the disc.
+    2. What is its value at the center? Could it be predicted?
+  answer: |
+    $$\varphi(u,v)=\frac12+\frac1\pi\arctan\frac{2v}{1-u^2-v^2},\qquad w=u+iv.$$
+    At the center it equals $\tfrac12$: it is the average of the boundary values, as it must be for a harmonic function.
+  solutions:
+    - label: Half-plane
+      steps: |
+        For $z=x$ real and positive $w$ lies on the lower semicircle. So in the half-plane one needs $\varphi=1$ for $x<0$ and $0$ for $x>0$:
+        $$\varphi=\frac{\arg z}{\pi},$$
+        harmonic because it is the imaginary part of $\log z/\pi$.
+        The inverse map is
+        $$z=i\,\frac{1+w}{1-w},\qquad\arg z=\frac\pi2+\arg\frac{1+w}{1-w}.$$
+        Since
+        $$\frac{1+w}{1-w}=\frac{1-u^2-v^2+2iv}{|1-w|^2}$$
+        has positive real part in the disc, its argument is the arctangent written above.
+        **Check**: with $v>0$ and $|w|\to1$ the arctangent tends to $\pi/2$ and $\varphi\to1$; with $v<0$, $\varphi\to0$.
+  applications: |
+    The potential inside a conducting cylinder cut into two halves at different voltages, or a steady temperature with half of the boundary hot.

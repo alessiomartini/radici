@@ -73,3 +73,25 @@ def cilindro():
 
 
 deformazione(); ieps(); cilindro()
+
+
+def conforme():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    f = lambda z: (z - 1j) / (z + 1j)
+    t = np.linspace(-1, 1, 1001)
+    righe = [(np.tan(t * np.pi / 2 * 0.999) + 1j * y, C1) for y in (0.3, 1, 2.5)]
+    righe += [(x + 1j * np.tan((t + 1) * np.pi / 4 * 0.999), C2) for x in (-2, -0.7, 0, 0.7, 2)]
+    for z, c in righe:
+        a.plot(z.real, z.imag, color=c, lw=1.4)
+        b.plot(f(z).real, f(z).imag, color=c, lw=1.4)
+    a.axhline(0, color=INK, lw=1.6)
+    b.add_patch(plt.Circle((0, 0), 1, fill=False, color=INK, lw=1.6))
+    a.plot([0], [1], "o", color=C3); b.plot([0], [0], "o", color=C3)
+    a.text(0.12, 1.12, "$i$", color=C3); b.text(0.07, 0.07, "$0$", color=C3)
+    a.set(xlim=(-3, 3), ylim=(-0.2, 3.8)); b.set(xlim=(-1.1, 1.1), ylim=(-1.1, 1.1))
+    for ax, lab in ((a, "$z$"), (b, "$w$")):
+        ax.set_aspect("equal"); ax.axis("off"); ax.set_title(lab)
+    save(fig, "ca-conforme-r")
+
+
+conforme()

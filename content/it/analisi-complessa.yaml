@@ -16,6 +16,14 @@
     $$f'(z_0) = \lim_{h\to 0}\frac{f(z_0+h)-f(z_0)}{h}$$
     con $h\in\mathbb C$, indipendente da come $h\to0$.
     Come mappa reale il differenziale deve essere una moltiplicazione per un numero complesso (una rotazione composta con una dilatazione), non una matrice $2\times2$ qualsiasi.
+  structures: |
+    Tre ingredienti.
+
+    1. **Un aperto** $U$ (topologia): attorno a $z_0$ ci si deve poter avvicinare da tutte le direzioni.
+    2. **Il prodotto di** $\mathbb C$: per scrivere il rapporto si divide per $h$. È ciò che $\mathbb R^2$ da solo non ha, ed equivale alla struttura complessa $J$, la moltiplicazione per $i$ (carta ca-struttura-complessa).
+    3. **Una nozione di limite**: si usa il modulo, ma qualunque norma sul piano dà gli stessi limiti. Lunghezze e angoli quindi non entrano nella definizione.
+
+    Non servono forma simplettica né connessione. Su una superficie, perché "olomorfa" non dipenda dalla carta, i cambi di carta devono essere olomorfi: è una **superficie di Riemann**.
   applications: |
     Riconoscere quando si possono usare gli strumenti dell'analisi complessa: polinomi, esponenziali, funzioni razionali e loro composizioni sono olomorfe dove sono definite; $\bar z$, $|z|$ e $\mathrm{Re}\,z$ no.
 
@@ -36,6 +44,10 @@
       steps: |
         **L'idea che semplifica tutto**: usare $z$ e $\bar z$ come variabili al posto di $x$ e $y$. Due equazioni reali diventano una complessa, e il laplaciano si fattorizza.
         Con $\partial_{\bar z} = \frac12(\partial_x + i\partial_y)$, le equazioni di Cauchy-Riemann sono la sola $\partial_{\bar z}f = 0$: $f$ non dipende da $\bar z$. E $\Delta = 4\,\partial_z\partial_{\bar z}$, quindi $\Delta f = 4\,\partial_z(\partial_{\bar z}f) = 0$. Il laplaciano ha coefficienti reali, quindi $0 = \Delta f = \Delta u + i\,\Delta v$ con $\Delta u$ e $\Delta v$ reali: si annullano separatamente, cioè $u_{z\bar z} = v_{z\bar z} = 0$. (Attenzione: $\partial_{\bar z}u$ da sola non è zero, lo è solo $\partial_{\bar z}(u+iv)$.)
+  structures: |
+    La differenziabilità reale di $f$ come mappa $\mathbb R^2\to\mathbb R^2$, più la compatibilità di $df$ con la struttura complessa.
+    **Attenzione**: l'esistenza delle derivate parziali che soddisfano Cauchy-Riemann in un punto non basta; serve che $f$ sia differenziabile lì (per esempio $u,v$ di classe $C^1$).
+    Per l'armonicità servono due derivate: per le olomorfe c'è automaticamente, ma lo si dimostra dopo (formula integrale). Il laplaciano usa la metrica, però in 2D l'essere armonica non cambia riscalando la metrica punto per punto.
   applications: |
     Ogni funzione olomorfa dà gratis due soluzioni dell'equazione di Laplace in 2D: elettrostatica, flussi ideali, temperatura stazionaria.
   connections:
@@ -52,6 +64,9 @@
   prompt: Calcola $\oint_{|z|=r} z^n\,dz$ per ogni $n\in\mathbb Z$.
   answer: |
     $2\pi i$ se $n=-1$, zero altrimenti. Con $z = re^{i\theta}$: $\int_0^{2\pi} r^{n+1}\,i\,e^{i(n+1)\theta}d\theta = 2\pi i\,\delta_{n,-1}$.
+  structures: |
+    Una curva **orientata** (il verso antiorario fissa il segno) e la 1-forma $z^n\,dz$, olomorfa almeno su $\mathbb C\setminus\{0\}$.
+    Per $n\ne-1$ c'è la primitiva $z^{n+1}/(n+1)$ a un solo valore, quindi l'integrale su una curva chiusa è zero. Per $n=-1$ la primitiva è il logaritmo, che dopo un giro non torna al valore di partenza: è il buco di $\mathbb C\setminus\{0\}$.
   applications: |
     È il solo integrale da sapere a memoria: insieme alla serie di Laurent dà il teorema dei residui, e scritto in $\theta$ estrae un coefficiente di Fourier.
   connections:
@@ -88,6 +103,10 @@
         Si dimostra prima per i triangoli: si divide il triangolo in quattro, uno dei quattro porta almeno $1/4$ dell'integrale, si itera. Vicino al punto limite $f(z) = f(z_0) + f'(z_0)(z-z_0) + o(|z-z_0|)$ e i termini lineari hanno integrale zero.
 
         Poi si passa a curve generali.
+  structures: |
+    La 1-forma complessa $f\,dz$, che è **chiusa** per Cauchy-Riemann (proprietà locale), e la topologia di $U$, che decide se l'integrale su una curva chiusa è zero (proprietà globale).
+    Se si toglie la semplice connessione il teorema è falso: $dz/z$ sul cerchio in $\mathbb C\setminus\{0\}$ dà $2\pi i$. Resta vero per le curve che si possono contrarre a un punto dentro $U$.
+    Non serve una metrica.
   applications: |
     Permette di spostare un contorno dove l'integrale è facile. È il primo passo di quasi ogni conto con i residui.
   connections:
@@ -110,6 +129,10 @@
         $$\oint\frac{f(z)}{z-z_0}dz = f(z_0)\oint\frac{dz}{z-z_0} + \oint\frac{f(z)-f(z_0)}{z-z_0}dz.$$
         Il primo termine vale $2\pi i f(z_0)$. Nel secondo l'integrando è limitato vicino a $z_0$ (tende a $f'(z_0)$) e la lunghezza è $2\pi\epsilon$, quindi tende a zero per $\epsilon\to0$.
         Le derivate si ottengono derivando sotto il segno di integrale rispetto a $z_0$.
+  structures: |
+    $f$ olomorfa su un aperto che contiene $\gamma$ **e tutta la regione che racchiude**: un buco dentro $\gamma$ rovina la formula.
+    "Gira una volta" è il numero di avvolgimento; se $\gamma$ ne fa $k$, il lato sinistro diventa $k\,f(z_0)$.
+    Il nucleo $1/(z-z_0)$ fa da funzione di Green: per questo i valori sul bordo determinano quelli interni.
   applications: |
     Calcolare derivate di ordine alto o coefficienti di Taylor come integrali su un cerchio; al calcolatore, con la FFT sui punti del cerchio, è molto più stabile delle differenze finite.
   connections:
@@ -129,6 +152,10 @@
         Dalla formula integrale su $|z-z_0|=R$:
         $$|f'(z_0)| = \Big|\frac{1}{2\pi i}\oint\frac{f(z)}{(z-z_0)^2}dz\Big| \le \frac{1}{2\pi}\cdot\frac{M}{R^2}\cdot 2\pi R = \frac MR\xrightarrow{R\to\infty}0.$$
         Per il teorema fondamentale: se $p$ non si annulla mai, $1/p$ è intera; e $|p(z)|\to\infty$ per $|z|\to\infty$, quindi $1/p$ è limitata. Allora $1/p$ è costante, cioè $p$ è costante.
+  structures: |
+    Il dominio deve essere **tutto** $\mathbb C$: sul disco unitario $f(z)=z$ è olomorfa, limitata e non costante.
+    In termini globali: una funzione intera limitata si estende alla sfera di Riemann, e su una superficie complessa **compatta** e connessa le funzioni olomorfe sono costanti.
+    Per il teorema fondamentale serve anche che $|p|\to\infty$ all'infinito, così che $1/p$ sia limitata.
   applications: |
     Dimostrare che due espressioni sono uguali: se la differenza è intera, limitata e nulla all'infinito, è zero. Si usa così per identità fra funzioni ellittiche e per funzioni di correlazione in CFT.
   connections:
@@ -159,6 +186,9 @@
       uses:
         - field: Analisi complessa
           result: Serie di Laurent e integrale di $z^n$ sul cerchio (carta ca-cerchio).
+  structures: |
+    Singolarità **isolate**, in numero finito dentro $\gamma$, nessuna sulla curva, e $f$ olomorfa nel resto della regione racchiusa. La curva è orientata; se gira più volte, ogni residuo va pesato con il suo numero di avvolgimento.
+    Il residuo appartiene in realtà alla 1-forma $f\,dz$: per questo non cambia con un cambio di coordinata olomorfo, e si può definire anche all'infinito.
   applications: |
     Integrali reali su tutta la retta o su un periodo, trasformate inverse di Fourier e Laplace, somme di serie come $\sum1/n^2$ e le somme di Matsubara a temperatura finita.
   connections:
@@ -191,6 +221,9 @@
       uses:
         - field: Analisi di Fourier
           result: Formula di inversione di Fourier.
+  structures: |
+    Si passa dalla retta reale al piano: $1/(1+x^2)$ si estende a una funzione **meromorfa** con poli in $\pm i$, e l'integrale sulla retta si legge dalle singolarità.
+    Serve un decadimento abbastanza rapido perché l'arco non contribuisca. La via di Fourier usa invece solo analisi reale: funzione e trasformata integrabili, così vale l'inversione punto per punto.
   applications: |
     Riconoscere la forma di riga di una risonanza: larghezza $\gamma$ in frequenza vuol dire decadimento in un tempo $\sim1/\gamma$.
   connections:
@@ -232,6 +265,10 @@
       uses:
         - field: Analisi complessa
           result: Teorema di Cauchy (si ruota il contorno senza attraversare poli).
+  structures: |
+    Senza $i\epsilon$ i poli stanno sul cammino e l'integrale non è definito: la prescrizione sceglie **quale** funzione di Green dell'operatore $\partial_t^2+\omega^2$ si prende, cioè le condizioni al contorno nel tempo. Qui
+    $$(\partial_t^2+\omega^2)\,G=-i\,\delta(t).$$
+    Il limite $\epsilon\to0^+$ si intende nel senso delle distribuzioni. Il segno di $t$ decide dove chiudere il contorno.
   applications: |
     Leggere dal $\pm i\epsilon$ quale funzione di Green si sta usando: ritardata (tutti i poli sotto), avanzata (tutti sopra), di Feynman (uno e uno).
   connections:
@@ -423,3 +460,185 @@
         La pressione è simmetrica davanti e dietro, quindi la resistenza è zero (paradosso di d'Alembert): manca la viscosità.
   applications: |
     Con una mappa conforme (Joukowski) il cilindro diventa un profilo alare, e aggiungendo una circolazione si ottiene la portanza. Gli stessi conti risolvono l'elettrostatica attorno a un filo conduttore.
+
+# --- Ampliamento del pilota ---
+
+- id: ca-laurent
+  field: Analisi complessa
+  kind: teorema
+  title: Serie di Laurent e singolarità isolate
+  prereq: [ca-formula-integrale]
+  prompt: |
+    Sia $f$ olomorfa nella corona
+    $$r<|z-z_0|<R$$
+
+    1. Enuncia e dimostra lo sviluppo di Laurent, con la formula dei coefficienti.
+    2. Classifica le singolarità isolate, dai coefficienti e dal comportamento di $f$.
+    3. Perché i coefficienti dipendono dalla corona?
+  answer: |
+    $$f(z)=\sum_{n\in\mathbb Z}a_n(z-z_0)^n,\qquad a_n=\frac1{2\pi i}\oint_{|\zeta-z_0|=\rho}\frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta,\quad r<\rho<R.$$
+    Con $r=0$ (disco forato) la singolarità è:
+
+    **eliminabile** se non ci sono potenze negative, cioè se $f$ è limitata vicino a $z_0$;
+
+    un **polo** di ordine $m$ se la potenza più bassa è $-m$, e allora $|f|\to\infty$;
+
+    **essenziale** se le potenze negative sono infinite, e allora l'immagine di ogni intorno forato è densa in $\mathbb C$.
+
+    Corone diverse separate da singolarità hanno serie diverse. Il residuo è l'$a_{-1}$ del disco forato attorno al punto.
+  solutions:
+    - label: Due cerchi e serie geometrica
+      steps: |
+        Per Cauchy, con due raggi $\rho_1<|z-z_0|<\rho_2$,
+        $$f(z)=\frac1{2\pi i}\oint_{\rho_2}\frac{f(\zeta)}{\zeta-z}d\zeta-\frac1{2\pi i}\oint_{\rho_1}\frac{f(\zeta)}{\zeta-z}d\zeta.$$
+        Sul cerchio esterno si sviluppa in potenze di $(z-z_0)/(\zeta-z_0)$, su quello interno nel rapporto inverso:
+        $$\frac1{\zeta-z}=\sum_{n\ge0}\frac{(z-z_0)^n}{(\zeta-z_0)^{n+1}},\qquad\frac1{\zeta-z}=-\sum_{m\ge0}\frac{(\zeta-z_0)^m}{(z-z_0)^{m+1}}.$$
+        La convergenza è uniforme, quindi si integra termine a termine. L'unicità viene integrando $f/(z-z_0)^{n+1}$ con la carta ca-cerchio.
+    - label: Riemann e Casorati-Weierstrass
+      steps: |
+        Se $|f|\le M$ vicino a $z_0$, per $m\ge1$ la formula dà $|a_{-m}|\le M\rho^m\to0$: la singolarità è eliminabile.
+
+        Se l'immagine di un intorno forato evita un disco attorno a $w$, allora $g=1/(f-w)$ è limitata, quindi si estende. Ne segue che $f=w+1/g$ ha al più un polo. Dunque vicino a una singolarità essenziale $f$ si avvicina quanto si vuole a ogni $w$.
+  structures: |
+    La topologia di una corona: non è semplicemente connessa, e per questo servono anche le potenze negative.
+    **Isolata** vuol dire che $f$ è olomorfa (a un solo valore) su un intero disco forato. Il punto di diramazione di $\log z$ non lo è, e $z=0$ per $1/\sin(1/z)$ nemmeno: è limite di poli.
+  applications: |
+    Residui; la trasformata zeta, dove la corona di convergenza distingue un segnale causale da uno anticausale; lo sviluppo in multipoli, interno ed esterno.
+  connections:
+    - field: Analisi di Fourier
+      note: Sul cerchio $|z-z_0|=\rho$ la serie di Laurent è la serie di Fourier di $f$, e $a_n\rho^n$ sono i coefficienti.
+
+- id: ca-prolungamento
+  field: Analisi complessa
+  kind: teorema
+  title: Principio di identità e prolungamento analitico
+  prereq: [ca-formula-integrale]
+  prompt: |
+    Una somma come questa definisce una funzione solo in un disco:
+    $$\sum_{n\ge0}z^n,\qquad|z|<1$$
+
+    1. Enuncia e dimostra il principio di identità.
+    2. Che cos'è un prolungamento analitico? Quanto vale quello della somma in $z=-1$?
+    3. Perché prolungando $\log z$ da $1$ a $-1$ il risultato dipende dal cammino?
+  answer: |
+    Se $f$ e $g$ sono olomorfe su un aperto **connesso** $U$ e coincidono su un insieme con un punto di accumulazione **dentro** $U$, allora $f=g$ su tutto $U$.
+    Prolungare vuol dire trovare $F$ olomorfa su un aperto connesso più grande che coincide con $f$ su quello di partenza: se esiste è unica.
+    La somma si prolunga con $1/(1-z)$ a $\mathbb C\setminus\{1\}$; in $-1$ vale $\tfrac12$, anche se lì la serie non converge.
+    Il logaritmo arriva in $-1$ con valore $i\pi$ passando sopra lo zero e $-i\pi$ passando sotto: la differenza è $2\pi i$.
+  solutions:
+    - label: Zeri che si accumulano
+      steps: |
+        Sia $h=f-g$ e $z_0$ il punto di accumulazione. Se la serie di Taylor in $z_0$ non è nulla, detto $c_m$ il primo coefficiente non nullo,
+        $$h(z)=(z-z_0)^m\big(c_m+O(z-z_0)\big),$$
+        che non ha altri zeri vicino a $z_0$: assurdo. Quindi $h=0$ in un disco.
+        L'insieme dei punti in cui $h$ e tutte le derivate si annullano è chiuso (continuità), aperto (Taylor) e non vuoto. $U$ è connesso, quindi è tutto $U$.
+    - label: Monodromia
+      steps: |
+        Si prolunga lungo un cammino con una catena di dischi, ognuno sovrapposto al precedente. Il principio di identità rende unico ogni passo.
+        **Teorema di monodromia**: se il prolungamento esiste lungo ogni cammino di un dominio semplicemente connesso, il risultato non dipende dal cammino.
+        Per $\log z$ lungo il semicerchio $z=e^{i\theta}$ si ha $\log z=i\theta$, con $\theta$ da $0$ a $\pi$ oppure a $-\pi$. In $\mathbb C\setminus\{0\}$ i due cammini non sono deformabili l'uno nell'altro.
+  structures: |
+    Connessione di $U$ (topologia) e analiticità. Il punto di accumulazione deve stare in $U$: $\sin\big(\pi/(1-z)\big)$ ha infiniti zeri nel disco unitario senza essere nulla, perché si accumulano in $1$, sul bordo.
+    Il dominio naturale di una funzione a più valori è la sua **superficie di Riemann**, un rivestimento.
+  applications: |
+    Estendere formule: $\Gamma(z)=\Gamma(z+1)/z$ porta $\Gamma$ fuori dal semipiano destro; la regolarizzazione zeta dà $\zeta(-1)=-\tfrac1{12}$. Attenzione: dai soli valori alle frequenze di Matsubara il prolungamento non è unico senza condizioni di crescita, perché quei punti si accumulano solo all'infinito.
+  connections:
+    - field: Topologia
+      note: La dipendenza dal cammino è un'azione di $\pi_1$ sui rami della funzione (monodromia), come nei rivestimenti.
+
+- id: ca-conforme
+  field: Analisi complessa
+  kind: proposizione
+  title: Mappe conformi e trasporto del laplaciano
+  prereq: [ca-struttura-complessa]
+  prompt: |
+    Sia $f:U\to V$ biolomorfa e $\varphi$ una funzione su $V$.
+
+    1. Calcola $\Delta(\varphi\circ f)$. Cosa succede se $\varphi$ è armonica?
+    2. In che cosa la mappa seguente trasforma il semipiano superiore?
+    $$w=\frac{z-i}{z+i}$$
+    3. Enuncia il teorema della mappa di Riemann.
+  figure_answer: Rette orizzontali e verticali del semipiano superiore e le loro immagini nel disco. Si incontrano ancora ad angolo retto.
+  answer: |
+    $$\Delta(\varphi\circ f)=|f'|^2\,(\Delta\varphi)\circ f,$$
+    quindi le funzioni armoniche restano armoniche.
+    La mappa porta il semipiano superiore nel disco unitario, l'asse reale sul cerchio e $i$ in $0$.
+    **Riemann**: ogni aperto $U\subset\mathbb C$ non vuoto, semplicemente connesso e diverso da $\mathbb C$ è biolomorfo al disco unitario.
+  solutions:
+    - label: Derivate di Wirtinger
+      steps: |
+        $\Delta=4\,\partial_z\partial_{\bar z}$ e $w=f(z)$ olomorfa. Per la regola della catena $\partial_z(\varphi\circ f)=(\partial_w\varphi)\,f'$; derivando rispetto a $\bar z$, dove $\partial_{\bar z}f'=0$,
+        $$\partial_{\bar z}\partial_z(\varphi\circ f)=(\partial_{\bar w}\partial_w\varphi)\,|f'|^2.$$
+        Per il semipiano: $|z-i|<|z+i|$ vuol dire che $z$ è più vicino a $i$ che a $-i$, cioè $\mathrm{Im}\,z>0$.
+    - label: Energia di Dirichlet
+      steps: |
+        Una mappa conforme scala i gradienti di $|f'|$ e le aree di $|f'|^2$:
+        $$|\nabla(\varphi\circ f)|^2=|f'|^2\,|\nabla\varphi|^2\circ f,\qquad dA_w=|f'|^2\,dA_z.$$
+        Quindi $\int|\nabla\varphi|^2dA$ non cambia. Le funzioni armoniche sono i suoi punti stazionari, e restano tali.
+  structures: |
+    Basta la struttura complessa, cioè la metrica a meno di un fattore: il laplaciano **non** è invariante (prende $|f'|^2$), l'equazione $\Delta\varphi=0$ sì. Questo vale in due dimensioni.
+    $f$ biolomorfa implica $f'\ne0$; dove $f'=0$ gli angoli non si conservano ($z^2$ li raddoppia in $0$).
+    $\mathbb C$ è escluso dal teorema di Riemann per Liouville: una mappa intera a valori nel disco è costante.
+  applications: |
+    Risolvere Laplace su un dominio complicato: lo si mappa sul disco o sul semipiano, si risolve lì, si torna indietro. Elettrostatica, flussi ideali, calore stazionario. Si conservano i dati di Dirichlet e la condizione di derivata normale nulla.
+  connections:
+    - field: CFT
+      note: Le **mappe di Möbius** $z\mapsto(az+b)/(cz+d)$, con $ad-bc\ne0$, portano rette e cerchi in rette e cerchi; sono le trasformazioni conformi globali della sfera (carta ca-witt).
+
+- id: ca-ex-laurent
+  field: Analisi complessa
+  kind: esercizio
+  title: Una funzione, tre serie di Laurent
+  prereq: [ca-laurent, ca-residui]
+  prompt: |
+    Sviluppa attorno a $0$
+    $$f(z)=\frac1{(z-1)(z-2)}$$
+
+    1. In $|z|<1$, in $1<|z|<2$ e in $|z|>2$.
+    2. Trova i residui nei due poli.
+    3. Controlla i coefficienti di $z^{-1}$ con il teorema dei residui.
+  answer: |
+    $$|z|<1:\quad\sum_{n\ge0}\big(1-2^{-n-1}\big)z^n.$$
+    $$1<|z|<2:\quad-\sum_{n\ge0}\frac{z^n}{2^{n+1}}-\sum_{n\ge1}z^{-n}.$$
+    $$|z|>2:\quad\sum_{n\ge1}\big(2^{n-1}-1\big)z^{-n}.$$
+    Residui: $-1$ in $z=1$ e $+1$ in $z=2$.
+  solutions:
+    - label: Fratti semplici
+      steps: |
+        $$f(z)=\frac1{z-2}-\frac1{z-1}.$$
+        Ogni termine si sviluppa nella serie geometrica che converge nella regione: se $|z|<|a|$,
+        $$\frac1{z-a}=-\sum_{n\ge0}\frac{z^n}{a^{n+1}},$$
+        e se $|z|>|a|$,
+        $$\frac1{z-a}=\sum_{n\ge1}\frac{a^{n-1}}{z^n}.$$
+        **Controllo**: il coefficiente di $z^{-1}$ è la somma dei residui dentro il cerchio di integrazione: $0$ nel disco, $-1$ nella corona (c'è solo $z=1$), $-1+1=0$ all'esterno.
+  applications: |
+    È la trasformata zeta inversa: la stessa funzione razionale dà segnali diversi (causale, anticausale, bilatero) a seconda della corona scelta.
+
+- id: ca-ex-conforme
+  field: Analisi complessa
+  kind: esercizio
+  title: Laplace nel disco con una mappa conforme
+  prereq: [ca-conforme]
+  prompt: |
+    Trova la funzione armonica e limitata nel disco unitario $|w|<1$ che vale $1$ sulla semicirconferenza superiore e $0$ su quella inferiore. Usa
+    $$w=\frac{z-i}{z+i}$$
+
+    1. Risolvi nel semipiano e torna nel disco.
+    2. Quanto vale al centro? Era prevedibile?
+  answer: |
+    $$\varphi(u,v)=\frac12+\frac1\pi\arctan\frac{2v}{1-u^2-v^2},\qquad w=u+iv.$$
+    Al centro vale $\tfrac12$: è la media dei valori al bordo, come deve essere per una funzione armonica.
+  solutions:
+    - label: Semipiano
+      steps: |
+        Per $z=x$ reale e positivo $w$ sta sulla semicirconferenza inferiore. Nel semipiano serve quindi $\varphi=1$ per $x<0$ e $0$ per $x>0$:
+        $$\varphi=\frac{\arg z}{\pi},$$
+        armonica perché è la parte immaginaria di $\log z/\pi$.
+        L'inversa della mappa è
+        $$z=i\,\frac{1+w}{1-w},\qquad\arg z=\frac\pi2+\arg\frac{1+w}{1-w}.$$
+        Poiché
+        $$\frac{1+w}{1-w}=\frac{1-u^2-v^2+2iv}{|1-w|^2}$$
+        ha parte reale positiva nel disco, il suo argomento è l'arcotangente scritta sopra.
+        **Controllo**: con $v>0$ e $|w|\to1$ l'arcotangente tende a $\pi/2$ e $\varphi\to1$; con $v<0$, $\varphi\to0$.
+  applications: |
+    Potenziale dentro un cilindro conduttore tagliato in due metà a tensioni diverse, o temperatura stazionaria con metà bordo caldo.

@@ -9,6 +9,10 @@
   answer: |
     $$S[q] = \int_{t_1}^{t_2} L(q(t),\dot q(t),t)\,dt.$$
     Fra tutte le curve con estremi fissati $q(t_1)=q_1$, $q(t_2)=q_2$, quella fisica rende $S$ **stazionaria**: $\delta S = 0$ per ogni variazione $\delta q$ con $\delta q(t_1)=\delta q(t_2)=0$. Stazionaria, non necessariamente minima.
+  structures: |
+    Una varietà $Q$ delle configurazioni e le curve $q:[t_1,t_2]\to Q$ con estremi fissati, due volte derivabili. $L$ è una funzione su $TQ\times\mathbb R$ (posizione, velocità, tempo).
+    L'azione è un **funzionale** sullo spazio di queste curve: "stazionaria" vuol dire derivata nulla lungo ogni variazione.
+    Non servono né una metrica né una forma simplettica (carta cm-azione-strutture).
   applications: |
     Metodo diretto per problemi di ottimo: geodetiche, traiettorie a consumo minimo, forma di una fune appesa. In fisica si parte quasi sempre dall'azione perché le simmetrie si leggono lì, prima di scrivere le equazioni.
   connections:
@@ -35,6 +39,10 @@
       uses:
         - field: Analisi
           result: Lemma fondamentale del calcolo delle variazioni (se $\int f\eta = 0$ per ogni $\eta$ liscia a supporto compatto e $f$ è continua, allora $f=0$).
+  structures: |
+    Coordinate locali su $Q$ (la variazione $q+\epsilon\eta$ si scrive in una carta), $L$ e la curva di classe $C^2$, integrazione per parti e lemma fondamentale.
+    **Estremi fissati**: se si lascia libero un estremo, il termine di bordo impone in più la condizione $\partial L/\partial\dot q=0$ in quell'estremo.
+    Che le equazioni non dipendano dalla carta è la carta cm-el-varieta.
   applications: |
     Procedura per un sistema vincolato: scegli coordinate libere, scrivi $T-V$, deriva. Nessuna forza vincolare da trovare. Funziona uguale fuori dalla meccanica: con $x$ al posto di $t$ dà la brachistocrona, le superfici minime, le equazioni di campo.
   connections:
@@ -51,6 +59,9 @@
   prompt: Cosa succede se la lagrangiana non dipende da una coordinata $q_k$? Dimostralo in una riga.
   answer: |
     Il momento coniugato $p_k = \partial L/\partial \dot q_k$ si conserva: dalle equazioni di Eulero-Lagrange $\dot p_k = \partial L/\partial q_k = 0$.
+  structures: |
+    Solo coordinate locali e una $L$ su $TQ$. "Non dipende da $q_k$" vuol dire che le traslazioni lungo il campo $\partial/\partial q_k$ lasciano $L$ invariata.
+    La ciclicità è una proprietà delle coordinate scelte insieme a $L$: la simmetria può esserci anche se nessuna delle coordinate usate è ciclica. Non serve una metrica: $p_k$ è la componente di un covettore.
   applications: |
     Ridurre i gradi di libertà. In un potenziale centrale $\varphi$ è ciclica, si sostituisce $\dot\varphi=L/(mr^2)$ nelle **equazioni del moto** (non in $L$) e resta un problema radiale con potenziale efficace $V+\frac{L^2}{2mr^2}$.
   connections:
@@ -84,6 +95,10 @@
       uses:
         - field: Meccanica classica
           result: Parentesi di Poisson ed evoluzione $\dot f = \{f,H\}$.
+  structures: |
+    Una famiglia **continua** a un parametro di trasformazioni di $Q$, generata al primo ordine dal campo vettoriale $K$; sulle velocità agisce di conseguenza, $\delta\dot q=\frac{d}{dt}\delta q$.
+    La carica $\sum_ip_iK_i$ accoppia un covettore con un vettore: non serve una metrica.
+    Se si toglie la continuità (per esempio una riflessione) il teorema non dà nessuna carica.
   applications: |
     Ogni volta che vedi una simmetria continua hai un integrale primo gratis: lo usi per ridurre il problema, o per controllare una simulazione numerica (energia e momento devono restare costanti).
   connections:
@@ -117,6 +132,10 @@
       uses:
         - field: Analisi convessa
           result: La trasformata di Legendre è invertibile se $L$ è strettamente convessa in $\dot q$ (matrice $\partial^2L/\partial\dot q\partial\dot q$ definita positiva).
+  structures: |
+    La mappa $TQ\to T^*Q$, $\dot q\mapsto p=\partial L/\partial\dot q$, fibra per fibra. $H$ esiste come funzione su $T^*Q\times\mathbb R$ se la mappa si può invertire.
+    Hessiana $\partial^2L/\partial\dot q\partial\dot q$ non degenere garantisce l'inversione **locale**; convessità stretta e crescita più che lineare in $\dot q$ quella globale.
+    Se la mappa è degenere i momenti soddisfano dei vincoli e serve il metodo di Dirac (carta cm-legendre-regolare).
   applications: |
     La forma di Hamilton è del primo ordine, quella naturale per il calcolatore. Gli integratori simplettici (leapfrog, Verlet) aggiornano a turno $p$ e $q$ e non accumulano deriva di energia: sono lo standard in dinamica molecolare e astronomia, e nell'Hamiltonian Monte Carlo in statistica.
   connections:
@@ -134,6 +153,10 @@
   answer: |
     $$\{f,g\} = \sum_i\Big(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\Big),\qquad \frac{df}{dt} = \{f,H\} + \frac{\partial f}{\partial t}.$$
     In particolare $\{q_i,p_j\} = \delta_{ij}$.
+  structures: |
+    Lo spazio delle fasi con la forma simplettica $\omega=\sum_idq_i\wedge dp_i$ (su $T^*Q$ c'è sempre). Da $\omega(X_g,\cdot)=dg$ si ha
+    $$\{f,g\}=\omega(X_f,X_g)=X_g(f).$$
+    Non serve una metrica. Per la parentesi bastano in realtà antisimmetria, Leibniz e Jacobi: sono le **varietà di Poisson**, che ammettono anche parentesi degeneri.
   applications: |
     Controllare se una quantità si conserva senza risolvere il moto, verificare che un cambio di variabili sia canonico ($\{Q,P\}=1$), e passare alla meccanica quantistica.
   connections:
@@ -174,6 +197,10 @@
       uses:
         - field: Geometria differenziale
           result: Formula magica di Cartan $\mathcal L_X = d\,\iota_X + \iota_X d$.
+  structures: |
+    La forma simplettica $\omega$ e il flusso di $X_H$ (con $H$ di classe $C^2$, finché il flusso esiste). Il volume è $\omega^n/n!$: viene da $\omega$, non da una metrica.
+    Il punto è che il campo è hamiltoniano: con un attrito la divergenza non è più nulla e i volumi si contraggono.
+    Il linguaggio di $\iota_X$ e $\mathcal L_X$ è nella carta cm-liouville-lie.
   applications: |
     Un fascio di particelle in un acceleratore si può stringere in posizione solo allargandolo in momento: il volume (emittanza) è fissato. In statistica, è il motivo per cui nell'Hamiltonian Monte Carlo non compare un determinante jacobiano.
   connections:
@@ -209,6 +236,10 @@
       uses:
         - field: Algebra
           result: Identità del prodotto triplo $\mathbf a\cdot(\mathbf b\times\mathbf c) = \mathbf c\cdot(\mathbf a\times\mathbf b)$.
+  structures: |
+    $\mathbb R^3$ con la metrica euclidea (serve per definire $r$). La simmetria per rotazioni $SO(3)$ conserva il vettore $\mathbf L$, quindi per $\mathbf L\ne0$ il moto sta nel piano perpendicolare.
+    Usare $\theta$ al posto di $t$ richiede $\dot\theta\ne0$, cioè ancora $L\ne0$: le cadute radiali sono escluse.
+    Il vettore di Runge-Lenz è una conservazione in più, speciale del potenziale in $1/r$.
   applications: |
     Orbite di pianeti e satelliti: da $r$ minimo e massimo si leggono $e$ e $L$. Aggiungendo alla forza il termine correttivo in $1/r^4$ della relatività generale, la stessa equazione dà la precessione del perielio di Mercurio.
   connections:
@@ -238,6 +269,10 @@
       uses:
         - field: Algebra lineare
           result: Diagonalizzazione simultanea di due forme quadratiche simmetriche quando una ($T$) è definita positiva; gli $\omega^2$ sono reali, e positivi se $V$ è definita positiva.
+  structures: |
+    Lo spostamento $\eta$ vive nello spazio tangente $T_{q_0}Q$, che è uno spazio vettoriale. Lì $T_{ij}$ è un **prodotto scalare** (definito positivo) e $V_{ij}$ è l'hessiana, che è una forma bilineare indipendente dalle coordinate solo perché $q_0$ è un punto critico.
+    I modi sono gli autovettori di $T^{-1}V$, autoaggiunto rispetto a $T$: teorema spettrale.
+    Se $V_{ij}$ ha autovalori nulli ci sono modi con $\omega=0$, che non oscillano; lì l'approssimazione va ridiscussa.
   applications: |
     Qualunque sistema vicino all'equilibrio si riduce a questo: vibrazioni di molecole, strutture, circuiti LC accoppiati. Al calcolatore si risolve $Va=\omega^2Ta$ come problema agli autovalori generalizzato.
   connections:
@@ -255,6 +290,10 @@
   answer: |
     $$\frac{\partial S}{\partial t} + H\Big(q,\frac{\partial S}{\partial q},t\Big) = 0.$$
     $S(q,t)$ è l'azione valutata lungo la traiettoria classica che arriva in $q$ al tempo $t$, e $p = \partial S/\partial q$.
+  structures: |
+    $S$ è una funzione su $Q\times\mathbb R$ e $p=\partial S/\partial q$ è la 1-forma $dS$: a ogni $t$ il suo grafico in $T^*Q$ è una sottovarietà **lagrangiana** (dimensione metà, $\omega$ nulla su di essa).
+    È un'equazione non lineare del primo ordine, e le sue caratteristiche sono le equazioni di Hamilton.
+    Una soluzione liscia esiste in generale solo finché le traiettorie non si incrociano: alle caustiche $S$ diventa a più valori.
   applications: |
     Risolvere problemi separabili (Keplero, particella in campo elettrico uniforme) trovando $S$ come somma di funzioni di una variabile. Nella versione con controllo diventa l'equazione di Hamilton-Jacobi-Bellman, alla base del controllo ottimo e della finanza matematica.
   connections:
@@ -908,3 +947,163 @@
         L'inviluppo di $x_1$ è $\cos\frac{(\omega_--\omega_+)t}{2}$, che si annulla per $(\omega_--\omega_+)t=\pi$.
   applications: |
     Lo stesso metodo, con matrici più grandi, dà le vibrazioni di edifici e ponti e gli spettri infrarossi delle molecole; al calcolatore è un problema agli autovalori generalizzato (`scipy.linalg.eigh(V, T)`).
+
+# --- Ampliamento del pilota ---
+
+- id: cm-canoniche
+  field: Meccanica classica
+  kind: derivazione
+  title: Trasformazioni canoniche e funzioni generatrici
+  prereq: [cm-poisson]
+  prompt: |
+    Considera un cambio di variabili nello spazio delle fasi, che può dipendere dal tempo,
+    $$(q,p)\mapsto(Q,P)$$
+
+    1. Quando si dice canonico? Scrivi le condizioni per $n$ gradi di libertà.
+    2. Ricava le relazioni di una funzione generatrice $F_2(q,P,t)$ e la nuova hamiltoniana $K$.
+    3. Che cosa genera $F_2=\sum_iq_iP_i+\varepsilon\,G(q,P)$, al primo ordine in $\varepsilon$?
+  answer: |
+    È canonico se a $t$ fissato conserva le parentesi fondamentali, **tutte**:
+    $$\{Q_i,Q_j\}=0,\qquad\{P_i,P_j\}=0,\qquad\{Q_i,P_j\}=\delta_{ij}.$$
+    Con $F_2$:
+    $$p_i=\frac{\partial F_2}{\partial q_i},\qquad Q_i=\frac{\partial F_2}{\partial P_i},\qquad K=H+\frac{\partial F_2}{\partial t}.$$
+    $F_2=\sum q_iP_i$ è l'identità; con il termine in $\varepsilon$ si ha
+    $$Q_i=q_i+\varepsilon\frac{\partial G}{\partial p_i},\qquad P_i=p_i-\varepsilon\frac{\partial G}{\partial q_i},$$
+    cioè un passo del flusso hamiltoniano di $G$.
+  solutions:
+    - label: Principio di Hamilton nello spazio delle fasi
+      steps: |
+        Le equazioni di Hamilton rendono stazionaria $\int(\sum_ip_i\,dq_i-H\,dt)$. Le nuove variabili obbediscono alle equazioni con $K$ se le due forme differiscono per un differenziale esatto (condizione sufficiente):
+        $$\sum_ip_i\,dq_i-H\,dt=\sum_iP_i\,dQ_i-K\,dt+dF_1.$$
+        Con $F_2=F_1+\sum_iP_iQ_i$ diventa
+        $$dF_2=\sum_i\big(p_i\,dq_i+Q_i\,dP_i\big)+(K-H)\,dt,$$
+        e si leggono le tre relazioni. A $t$ fissato, $d(dF_2)=0$ dà $\sum dQ_i\wedge dP_i=\sum dq_i\wedge dp_i$.
+    - label: Matrice jacobiana
+      steps: |
+        Senza tempo: sia $z=(q,p)$, $Z=Z(z)$, $M$ la jacobiana e
+        $$\mathsf J=\begin{pmatrix}0&\mathbb 1\\-\mathbb 1&0\end{pmatrix}.$$
+        Le equazioni $\dot z=\mathsf J\,\nabla_zH$ diventano $\dot Z=M\mathsf JM^T\nabla_ZH$. Hanno di nuovo la forma di Hamilton, con $K=H$, per **ogni** $H$ se e solo se $M\mathsf JM^T=\mathsf J$. Gli elementi di $M\mathsf JM^T$ sono proprio le parentesi $\{Z_a,Z_b\}$.
+  structures: |
+    Varietà simplettica: una trasformazione canonica è una mappa che conserva $\omega=\sum_idq_i\wedge dp_i$ (un **simplettomorfismo**). Non serve una metrica.
+    Una generatrice di un dato tipo esiste in generale solo **localmente**, e non per tutte: $Q=p$, $P=-q$ non ha una $F_2(q,P)$, perché $q$ e $P$ non sono indipendenti. Ha invece $F_1=qQ$.
+    Riscalare $P=2p$, $Q=q$ conserva la forma delle equazioni con $K=2H$, ma non è canonica nel senso dato qui.
+  applications: |
+    Cambiare variabili per semplificare $H$ senza ricontrollare le equazioni del moto: variabili azione-angolo, teoria delle perturbazioni, Hamilton-Jacobi (si cerca $F_2$ che dia $K=0$). Gli integratori simplettici sono mappe canoniche.
+  source: Goldstein, Classical Mechanics, cap. 9
+  connections:
+    - field: Meccanica quantistica
+      note: Il corrispettivo sono le trasformazioni unitarie, che conservano i commutatori come queste conservano le parentesi.
+
+- id: cm-azione-angolo
+  field: Meccanica classica
+  kind: derivazione
+  title: Variabili azione-angolo
+  prereq: [cm-canoniche, cm-hj]
+  prompt: |
+    Un grado di libertà, $H(q,p)$ senza tempo, con curve di livello chiuse.
+
+    1. Definisci l'azione $I$ e l'angolo $\theta$.
+    2. Dimostra che $\theta$ cresce di $2\pi$ a ogni giro e ricava il periodo.
+    3. Cosa succede vicino alla separatrice del pendolo?
+  answer: |
+    $$I(E)=\frac1{2\pi}\oint p\,dq,$$
+    l'area racchiusa dall'orbita divisa per $2\pi$. L'angolo è $\theta=\partial W/\partial I$, con $W(q,I)=\int^qp\,dq'$. Allora
+    $$\dot I=0,\qquad\dot\theta=\omega(I)=\frac{dE}{dI},\qquad T=\frac{2\pi}{\omega}=2\pi\frac{dI}{dE}.$$
+    Alla separatrice il periodo diverge ($\omega\to0$) e le coordinate non si prolungano dall'altra parte: oscillazioni e rotazioni hanno ciascuna le proprie $(I,\theta)$.
+  solutions:
+    - label: Generatrice W
+      steps: |
+        Si usa $W(q,I)$ come funzione generatrice di tipo $F_2$, con $I$ nuovo momento (carta cm-canoniche):
+        $$p=\frac{\partial W}{\partial q},\qquad\theta=\frac{\partial W}{\partial I}.$$
+        Non c'è tempo, quindi $K=E(I)$, che non dipende da $\theta$: da Hamilton, $\dot I=0$ e $\dot\theta=E'(I)$.
+        In un giro
+        $$\Delta\theta=\oint\frac{\partial^2W}{\partial q\,\partial I}\,dq=\frac{d}{dI}\oint p\,dq=2\pi.$$
+        Agli estremi dell'orbita $p=0$, quindi derivare gli estremi di integrazione non aggiunge termini.
+        Per le rotazioni l'orbita si chiude sul cilindro: $I$ è l'area sotto la curva in un giro divisa per $2\pi$, gli estremi di integrazione sono fissi e la derivazione è la stessa.
+    - label: Il periodo dall'area
+      steps: |
+        Lungo l'orbita $dt=dq/(\partial H/\partial p)$, e a $q$ fissato $\partial p/\partial E=1/(\partial H/\partial p)$. Quindi
+        $$T=\oint\frac{\partial p}{\partial E}\,dq=\frac{d}{dE}\oint p\,dq.$$
+        Il periodo è la velocità con cui cresce l'area con l'energia.
+  structures: |
+    Il piano delle fasi con $\omega=dq\wedge dp$: $I$ è un'area, quindi non cambia per trasformazioni canoniche. $W$ è a più valori (cresce di $2\pi I$ a ogni giro), e per questo $\theta$ è un angolo, una coordinata su un cerchio.
+    Con $n$ gradi di libertà servono $n$ integrali in involuzione (Liouville-Arnold, carta sd-hamiltoniano).
+  applications: |
+    Trovare la frequenza di un moto periodico senza risolverlo: calcola l'area e derivala.
+    **Invarianti adiabatici**: se un parametro cambia lentamente rispetto al periodo, lontano dalle separatrici, $I$ resta quasi costante. Si usa per particelle in campi magnetici che variano piano.
+  source: Arnold, Mathematical Methods of Classical Mechanics, cap. 10
+  connections:
+    - field: Meccanica quantistica
+      note: La quantizzazione di Bohr-Sommerfeld $I=\hbar(n+\tfrac12)$ è l'approssimazione WKB per un pozzo con due punti di inversione regolari.
+
+- id: cm-rigido
+  field: Meccanica classica
+  kind: derivazione
+  title: Corpo rigido ed equazioni di Eulero
+  prereq: [cm-noether, cm-poisson]
+  prompt: |
+    Un corpo rigido ruota attorno a un punto fisso (o al suo centro di massa), con ogni punto a velocità
+    $$\mathbf v=\boldsymbol\omega\times\mathbf r$$
+
+    1. Scrivi energia cinetica e momento angolare, e definisci il tensore d'inerzia.
+    2. Ricava le equazioni di Eulero.
+    3. Senza momento delle forze, quali rotazioni attorno agli assi principali sono stabili?
+  figure_answer: Curve percorse dal momento angolare sulla sfera $\lvert L\rvert$ costante, con $I_1<I_2<I_3$. Attorno agli assi 1 e 3 sono chiuse; nel punto dell'asse 2 si incrociano.
+  answer: |
+    $$I_{ij}=\sum m\,(r^2\delta_{ij}-x_ix_j),\qquad T=\frac12\boldsymbol\omega\cdot I\boldsymbol\omega,\qquad\mathbf L=I\boldsymbol\omega.$$
+    Negli assi principali **solidali al corpo**, con $N_i$ il momento delle forze:
+    $$I_1\dot\omega_1=(I_2-I_3)\,\omega_2\omega_3+N_1$$
+    e le due equazioni ottenute permutando ciclicamente gli indici.
+    Con $I_1<I_2<I_3$ sono stabili le rotazioni attorno agli assi 1 e 3, instabile quella attorno all'asse intermedio 2.
+  solutions:
+    - label: Derivata in un sistema rotante
+      steps: |
+        $T=\frac12\sum m\,|\boldsymbol\omega\times\mathbf r|^2$ e $\mathbf L=\sum m\,\mathbf r\times(\boldsymbol\omega\times\mathbf r)$ danno le formule con $I_{ij}$. $I$ è simmetrico, quindi si diagonalizza, ed è costante solo negli assi del corpo. Per un vettore
+        $$\Big(\frac{d\mathbf L}{dt}\Big)_{\text{spazio}}=\Big(\frac{d\mathbf L}{dt}\Big)_{\text{corpo}}+\boldsymbol\omega\times\mathbf L=\mathbf N,$$
+        e la prima componente è $I_1\dot\omega_1+(I_3-I_2)\,\omega_2\omega_3=N_1$.
+        **Stabilità**: attorno a $(\Omega,0,0)$, al primo ordine,
+        $$\ddot\omega_2=\frac{(I_3-I_1)(I_1-I_2)}{I_2I_3}\,\Omega^2\,\omega_2.$$
+        Il coefficiente è negativo (oscillazione) se $I_1$ è il minimo o il massimo, positivo (crescita) se è intermedio.
+    - label: Parentesi di Poisson
+      steps: |
+        Per le componenti **nel corpo** vale $\{L_i,L_j\}=-\epsilon_{ijk}L_k$ (nello spazio il segno è $+$), e
+        $$H=\sum_i\frac{L_i^2}{2I_i}.$$
+        Allora
+        $$\dot L_1=\{L_1,H\}=\Big(\frac1{I_3}-\frac1{I_2}\Big)L_2L_3,$$
+        che è l'equazione di Eulero. Si conservano $|\mathbf L|^2$ e $H$: il moto percorre l'intersezione di una sfera con un ellissoide. Vicino agli assi estremi sono piccole curve chiuse, vicino a quello intermedio due curve che si incrociano.
+  structures: |
+    Lo spazio delle configurazioni è il gruppo $SO(3)$. $\boldsymbol\omega$ sta nella sua algebra di Lie ($R^{-1}\dot R$ è antisimmetrica) e $I$ è un prodotto scalare su di essa: il moto libero è una geodetica su $SO(3)$.
+    Lo spazio delle $L_i$ ha una parentesi di Poisson **degenere**: $|\mathbf L|^2$ commuta con tutto, e ogni sfera è una varietà simplettica.
+  applications: |
+    Assetto di satelliti e l'effetto della racchetta da tennis (Džanibekov). Per stabilizzare con la rotazione si sceglie l'asse di inerzia massima o minima; con dissipazione interna resta stabile solo il massimo, perché l'energia cala a $\mathbf L$ fissato.
+  source: Goldstein, Classical Mechanics, cap. 5
+  connections:
+    - field: Algebra lineare e analisi funzionale
+      note: Gli assi principali sono gli autovettori del tensore d'inerzia (teorema spettrale).
+    - field: Meccanica quantistica
+      note: Lo spettro del rotatore rigido si ottiene dallo stesso $H$, con le $L_i$ operatori.
+
+- id: cm-ex-azione-angolo
+  field: Meccanica classica
+  kind: esercizio
+  title: Oscillatore in variabili azione-angolo
+  prereq: [cm-azione-angolo]
+  prompt: |
+    Considera l'oscillatore armonico
+    $$H=\frac{p^2}{2m}+\frac12m\omega^2q^2$$
+
+    1. Calcola $I(E)$ e la frequenza.
+    2. Scrivi $q$ e $p$ in funzione di $(\theta,I)$ e controlla che la trasformazione sia canonica.
+    3. $\omega$ raddoppia molto lentamente: cosa succede all'energia e alle ampiezze di $q$ e di $p$?
+  answer: |
+    $$I=\frac E\omega,\qquad q=\sqrt{\frac{2I}{m\omega}}\sin\theta,\qquad p=\sqrt{2m\omega I}\cos\theta.$$
+    $I$ è un invariante adiabatico: l'energia raddoppia, l'ampiezza di $q$ si divide per $\sqrt2$, quella di $p$ si moltiplica per $\sqrt2$.
+  solutions:
+    - label: Area dell'ellisse
+      steps: |
+        L'orbita è un'ellisse con semiassi $\sqrt{2E/(m\omega^2)}$ e $\sqrt{2mE}$, di area $2\pi E/\omega$. Quindi $I=E/\omega$ e $dE/dI=\omega$.
+        **Canonicità**:
+        $$\{q,p\}_{\theta,I}=\frac{\partial q}{\partial\theta}\frac{\partial p}{\partial I}-\frac{\partial q}{\partial I}\frac{\partial p}{\partial\theta}=\cos^2\theta+\sin^2\theta=1.$$
+        **Lentamente** vuol dire che $\omega$ cambia poco in un periodo: allora $I$ resta quasi costante e $E=I\omega$.
+  applications: |
+    Lo stesso $E/\omega$ costante vale per un pendolo che si accorcia piano. In quantistica è il numero di quanti, $E/(\hbar\omega)$, che in un cambio lento non varia.

@@ -172,4 +172,40 @@ def modi():
     save(fig, "cm-ex-modi")
 
 
-poisson_flusso(); liouville(); binet(); legendre_gd(); doppia_buca(); carrello(); modi()
+def rigido():
+    fig, ax = new(4.4, 4.4, blank=True)
+    I = np.array([1.0, 2.0, 3.0])
+    d = np.array([0.45, 0.8, 0.4]); d /= np.linalg.norm(d)  # verso l'osservatore
+    ex = np.cross([0, 0, 1], d); ex /= np.linalg.norm(ex); ey = np.cross(d, ex)
+    a = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(np.cos(a), np.sin(a), color=SOFT, lw=1)
+    f = lambda L: np.cross(L, L / I)  # equazioni di Eulero sulle componenti del corpo
+
+    def curva(L0, color, T=40, dt=0.02):
+        L = [np.array(L0, float) / np.linalg.norm(L0)]
+        for _ in range(int(T / dt)):
+            x = L[-1]; k1 = f(x); k2 = f(x + dt / 2 * k1); k3 = f(x + dt / 2 * k2); k4 = f(x + dt * k3)
+            L.append(x + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4))
+        L = np.array(L)
+        u, v, w = L @ ex, L @ ey, L @ d
+        ax.plot(np.where(w >= 0, u, np.nan), np.where(w >= 0, v, np.nan), color=color, lw=1.5)
+
+    for s in (1, -1):
+        for t in (0.25, 0.5, 0.75):
+            curva([s * np.cos(t), 0, np.sin(t)], C1)
+        for t in (0.2, 0.45):
+            curva([np.sin(t), 0, s * np.cos(t)], C2)
+    r = np.sqrt((1 / 2 - 1 / 3) / (1 - 1 / 2))  # separatrici: L1 = r L3
+    for s in (1, -1):
+        for u in (1, -1):
+            for k in (0.02, -0.02):
+                curva([s * r * k, u, k], C3)
+    for i, lab in enumerate(("$L_1$", "$L_2$", "$L_3$")):
+        e = np.eye(3)[i]
+        x, y = e @ ex, e @ ey
+        ax.plot([x], [y], "o", color=INK, ms=4)
+        ax.text(x + (0.02, 0.11, -0.13)[i], y + (-0.1, 0.1, 0)[i], lab, ha="center", va="center")
+    save(fig, "cm-rigido-r")
+
+
+poisson_flusso(); liouville(); binet(); legendre_gd(); doppia_buca(); carrello(); modi(); rigido()
