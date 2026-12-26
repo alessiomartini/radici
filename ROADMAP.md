@@ -4,10 +4,12 @@
 Unico file per il futuro e il passato del progetto, letto da Projects Overview
 (https://alessiomartini.github.io/projects-overview/). Sezioni:
 - "## <fase>": checkbox "- [ ]" / "- [x]", danno la percentuale di avanzamento
-- "## Idee": checkbox, mostrate a parte, NON contano nella percentuale
+- "## Idee":- [ ] Mappa dei progressi (Alessio, /brief 2026-12-24): "fare la lista di tutti gli argomenti che sto studiando, ho studiato e voglio studiare, e fare un sistema in cui tengo traccia dei progressi, una barra progressi/voto per ogni argomento, raccomandazioni sull'ordine in cui affrontare le cose, su quando fare un refresh di un certo argomento per evitare di dimenticarmelo". Proposta di Claude: una vista di Radici, non un progetto nuovo: catalogo, prerequisiti e FSRS ci sono già; mancano lo stato per argomento (voglio / sto / ho studiato), la barra calcolata dai voti delle carte e la data del prossimo ripasso per argomento
+ checkbox, mostrate a parte, NON contano nella percentuale
 - "## Decisioni e cose provate": prosa (scartato/rimandato e perché, provato e annullato, limiti e bug noti);
   niente checkbox, così non conta. Documenti di progetto lunghi in docs/, con un link da qui
-- "## Log": diario, "- AAAA-MM-GG: testo", una riga per giorno, la più recente in alto
+- "## Log":- 2026-12-26: idea "mappa dei progressi" per argomento (da google-tasks, /brief 24/12)
+ diario, "- AAAA-MM-GG: testo", una riga per giorno, la più recente in alto
 -->
 
 ## Pilota
