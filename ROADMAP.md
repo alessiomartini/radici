@@ -4,12 +4,10 @@
 Unico file per il futuro e il passato del progetto, letto da Projects Overview
 (https://alessiomartini.github.io/projects-overview/). Sezioni:
 - "## <fase>": checkbox "- [ ]" / "- [x]", danno la percentuale di avanzamento
-- "## Idee":- [ ] Mappa dei progressi (Alessio, /brief 2026-12-24): "fare la lista di tutti gli argomenti che sto studiando, ho studiato e voglio studiare, e fare un sistema in cui tengo traccia dei progressi, una barra progressi/voto per ogni argomento, raccomandazioni sull'ordine in cui affrontare le cose, su quando fare un refresh di un certo argomento per evitare di dimenticarmelo". Proposta di Claude: una vista di Radici, non un progetto nuovo: catalogo, prerequisiti e FSRS ci sono già; mancano lo stato per argomento (voglio / sto / ho studiato), la barra calcolata dai voti delle carte e la data del prossimo ripasso per argomento
- checkbox, mostrate a parte, NON contano nella percentuale
+- "## Idee": checkbox, mostrate a parte, NON contano nella percentuale
 - "## Decisioni e cose provate": prosa (scartato/rimandato e perché, provato e annullato, limiti e bug noti);
   niente checkbox, così non conta. Documenti di progetto lunghi in docs/, con un link da qui
-- "## Log":- 2026-12-26: idea "mappa dei progressi" per argomento (da google-tasks, /brief 24/12)
- diario, "- AAAA-MM-GG: testo", una riga per giorno, la più recente in alto
+- "## Log": diario, "- AAAA-MM-GG: testo", una riga per giorno, la più recente in alto
 -->
 
 ## Pilota
@@ -64,6 +62,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - [x] Equazioni differenziali: ripasso delle tecniche di soluzione, serie di potenze, teoria di (Sturm-)Liouville, ecc. (nota dal sito, 2026-11-28)
 
 ## Idee
+- [ ] Mappa dei progressi (Alessio, /brief 2026-12-24): "fare la lista di tutti gli argomenti che sto studiando, ho studiato e voglio studiare, e fare un sistema in cui tengo traccia dei progressi, una barra progressi/voto per ogni argomento, raccomandazioni sull'ordine in cui affrontare le cose, su quando fare un refresh di un certo argomento per evitare di dimenticarmelo". Proposta di Claude: una vista di Radici, non un progetto nuovo: catalogo, prerequisiti e FSRS ci sono già; mancano lo stato per argomento (voglio / sto / ho studiato), la barra calcolata dai voti delle carte e la data del prossimo ripasso per argomento
 - [ ] Vista "connessioni": grafo dei campi e dei ponti fra carte
 - [ ] Carte "cosa si rompe se tolgo l'ipotesi X" generate per ogni teorema
 - [ ] Ottimizzare i parametri FSRS sul mio storico dopo qualche centinaio di voti
@@ -94,6 +93,7 @@ Unico file per il futuro e il passato del progetto, letto da Projects Overview
 - Multilingua con una cartella per lingua (stessi id) invece di campi `{it:, en:}` dentro ogni carta: i file restano leggibili e una lingua nuova è una cartella. Il widget di feedback supporta solo it/en: nelle altre lingue mostra l'inglese.
 
 ## Log
+- 2026-12-26: idea "mappa dei progressi" per argomento (da google-tasks, /brief 24/12)
 - 2026-12-25: `structures` sulle 19 carte del primo pilota; 9 carte nuove (trasformazioni canoniche, corpo rigido, azione-angolo, Laurent, prolungamento analitico, mappe conformi e 3 esercizi): 34 di meccanica e 20 di analisi complessa
 - 2026-12-24: widget note 2.1: sulla pagina resta solo il pulsante Feedback, i link al sito personale stanno nel pannello
 - 2026-12-24: sessione senza ripetizioni ("Di nuovo" torna domani); le carte nuove partono dai campi meno visti
